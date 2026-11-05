@@ -1,0 +1,231 @@
+{
+  "research_question": "How can intelligent agents improve academic literature exploration?",
+  "plan": {
+    "research_question": "How can intelligent agents improve academic literature exploration?",
+    "subquestions": [
+      {
+        "id": "SQ1",
+        "question": "What techniques do intelligent agents use to enhance literature retrieval?",
+        "search_queries": [
+          "intelligent agents literature retrieval techniques",
+          "AI methods for academic literature search"
+        ]
+      },
+      {
+        "id": "SQ2",
+        "question": "How do intelligent agents assess the relevance of academic publications?",
+        "search_queries": [
+          "intelligent agents relevance assessment academic papers",
+          "AI relevance evaluation in literature exploration"
+        ]
+      },
+      {
+        "id": "SQ3",
+        "question": "In what ways can intelligent agents facilitate literature synthesis?",
+        "search_queries": [
+          "intelligent agents literature synthesis methods",
+          "AI support for synthesizing academic research"
+        ]
+      },
+      {
+        "id": "SQ4",
+        "question": "How can intelligent agents improve user interaction during literature exploration?",
+        "search_queries": [
+          "user interaction intelligent agents academic literature",
+          "AI user experience in literature exploration"
+        ]
+      }
+    ],
+    "reasoning": "The subquestions address retrieval, relevance assessment, synthesis, and user interaction as complementary aspects of how intelligent agents can enhance academic literature exploration."
+  },
+  "plan_history": [
+    {
+      "research_question": "How can intelligent agents improve academic literature exploration?",
+      "subquestions": [
+        {
+          "id": "SQ1",
+          "question": "What techniques do intelligent agents use to enhance literature retrieval?",
+          "search_queries": [
+            "intelligent agents literature retrieval techniques",
+            "AI methods for academic literature search"
+          ]
+        },
+        {
+          "id": "SQ2",
+          "question": "How do intelligent agents assess the relevance of academic publications?",
+          "search_queries": [
+            "intelligent agents relevance assessment academic papers",
+            "AI relevance evaluation in literature exploration"
+          ]
+        },
+        {
+          "id": "SQ3",
+          "question": "In what ways can intelligent agents facilitate literature synthesis?",
+          "search_queries": [
+            "intelligent agents literature synthesis methods",
+            "AI support for synthesizing academic research"
+          ]
+        },
+        {
+          "id": "SQ4",
+          "question": "How can intelligent agents improve user interaction during literature exploration?",
+          "search_queries": [
+            "user interaction intelligent agents academic literature",
+            "AI user experience in literature exploration"
+          ]
+        }
+      ],
+      "reasoning": "The subquestions address retrieval, relevance assessment, synthesis, and user interaction as complementary aspects of how intelligent agents can enhance academic literature exploration."
+    }
+  ],
+  "pending_search_queries": [
+    {
+      "query": "AI methods for academic literature search",
+      "subquestion_id": "SQ1"
+    },
+    {
+      "query": "intelligent agents relevance assessment academic papers",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "AI relevance evaluation in literature exploration",
+      "subquestion_id": "SQ2"
+    },
+    {
+      "query": "intelligent agents literature synthesis methods",
+      "subquestion_id": "SQ3"
+    },
+    {
+      "query": "AI support for synthesizing academic research",
+      "subquestion_id": "SQ3"
+    },
+    {
+      "query": "user interaction intelligent agents academic literature",
+      "subquestion_id": "SQ4"
+    },
+    {
+      "query": "AI user experience in literature exploration",
+      "subquestion_id": "SQ4"
+    }
+  ],
+  "search_history": [
+    {
+      "query": "intelligent agents literature retrieval techniques",
+      "subquestion_id": "SQ1",
+      "iteration": 1,
+      "results_count": 2
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W2157892460",
+      "title": "Using an Intelligent Agent to Enhance Search Engine Performance",
+      "abstract": "The amount of information available via networks and databases has rapidly increased and continues to increase. Existing search and retrieval engines provide limited assistance to users in locating the relevant information that they need. Autonomous, intelligent agents may prove to be the needed item in transforming passive search and retrieval engines into active, personal assistants. This proposal explores the quantity of information available that is driving the need for improved search and retrieval engines. It then reviews current information retrieval literature and agency literature. Following these reviews, it proposes that the combination of effective information retrieval techniques and autonomous, intelligent agents can improve the performance of short-term information retrieval in an existing search or retrieval engine. A review of the current status of agents in various areas including information retrieval is also presented. The proposal then presents the objectives of this research, the methodology to achieve these objectives, and concludes with the contributions of this research and a short summary.",
+      "authors": [
+        "James Jansen"
+      ],
+      "publication_year": 1997,
+      "doi": "https://doi.org/10.5210/fm.v2i3.517",
+      "work_type": "article",
+      "cited_by_count": 26,
+      "relevance_score": 5,
+      "relevance_justification": "The publication directly discusses the role of intelligent agents in enhancing search engine performance, which aligns perfectly with the research question on improving academic literature exploration. It outlines the need for better information retrieval methods using intelligent agents, making it highly relevant."
+    },
+    {
+      "publication_id": "https://openalex.org/W7135062550",
+      "title": "Artificial Intelligence-Driven Chatbots and Intelligent Agents for Monitoring, Evaluation, and Organisational Learning: A Review of Techniques and Trends",
+      "abstract": "Artificial Intelligence (AI)-driven chatbots and intelligent agents are increasingly deployed to support monitoring, evaluation, and organisational learning. Advances in large language models, retrieval-augmented generation, and multi-agent architectures have expanded conversational AI. Despite growing adoption, existing research remains fragmented across technical, educational, and organisational domains, limiting holistic understanding of their design, impact, and governance. This gap creates challenges for organisations seeking evidence-based guidance for implementation. The purpose of this study is to examine and synthesise existing literature on the design, adoption, and impact of AI-based chatbots and intelligent agents within the contexts of monitoring, evaluation, and internal organisational operations. This study presents a systematic literature review and bibliometric analysis of peer-reviewed studies (2021-2025). The review analyses publication trends, core techniques, and application areas of AI-driven chatbots and intelligent agents. Findings reveal rapid growth and increasing focus on organisational learning and evaluation use cases. The study contributes a consolidated synthesis of techniques, benefits, and challenges, identifies research gaps, and offers directions for future research and evidence-based adoption of conversational AI in organisational environments.",
+      "authors": [
+        "Alfred Thaga Kgopa",
+        "Nkosikhona Theoren Msweli"
+      ],
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.26697/aids.2026.5",
+      "work_type": "book-chapter",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "While the publication discusses AI-driven chatbots and intelligent agents and their applications in organisational learning and evaluation, it does not specifically address how these agents can enhance academic literature exploration. The focus is more on organisational contexts rather than academic literature, making it weakly relevant to the research question."
+    }
+  ],
+  "publication_mappings": {
+    "SQ1": [
+      "https://openalex.org/W2157892460"
+    ],
+    "SQ2": [
+      "https://openalex.org/W2157892460"
+    ],
+    "SQ3": [],
+    "SQ4": []
+  },
+  "coverage_percentage": 50.0,
+  "sufficiency_results": {
+    "SQ1": {
+      "sufficiency_score": 1,
+      "justification": "The available publication provides meaningful insights into how intelligent agents can enhance search engine performance, which is relevant to literature retrieval techniques. However, it is dated (1997) and lacks recent empirical evidence or a broader range of techniques that may have emerged since then. This indicates that while there is some foundational knowledge, important gaps remain in the current understanding of intelligent agents in literature retrieval.",
+      "unresolved_gaps": [
+        {
+          "gap": "Lack of recent empirical evidence on intelligent agents' techniques for literature retrieval",
+          "explanation": "The sole publication is from 1997, and there may be more recent advancements or techniques that are not covered."
+        },
+        {
+          "gap": "Limited range of techniques discussed",
+          "explanation": "The publication primarily focuses on the performance of search engines without detailing a variety of techniques employed by intelligent agents in literature retrieval."
+        }
+      ],
+      "publication_summaries": [
+        {
+          "publication_id": "https://openalex.org/W2157892460",
+          "summary": "This article discusses the potential of intelligent agents to enhance search engine performance by transforming passive search engines into active personal assistants. It reviews existing literature on information retrieval and proposes that combining effective retrieval techniques with intelligent agents can improve short-term information retrieval."
+        }
+      ],
+      "recommended_action": "refine_search",
+      "suggested_search_queries": [
+        "recent techniques of intelligent agents in literature retrieval",
+        "intelligent agents for academic search optimization",
+        "advancements in intelligent agents for information retrieval"
+      ],
+      "suggested_subquestion_revision": null,
+      "action_reasoning": "The subquestion is appropriately formulated, but the evidence is limited and dated. Refining the search could uncover more recent studies and a broader range of techniques that intelligent agents use to enhance literature retrieval."
+    },
+    "SQ2": {
+      "sufficiency_score": 1,
+      "justification": "The available publication provides meaningful insights into how intelligent agents can enhance search engine performance, which is closely related to assessing the relevance of academic publications. However, it is dated (1997) and lacks recent empirical evidence or diverse perspectives on the topic, indicating important gaps in the current understanding.",
+      "unresolved_gaps": [
+        {
+          "gap": "Lack of recent empirical studies on intelligent agents in literature retrieval",
+          "explanation": "The sole publication is from 1997, and there may be more recent advancements or studies that address how intelligent agents assess relevance in academic literature."
+        },
+        {
+          "gap": "Limited exploration of different intelligent agent methodologies",
+          "explanation": "The publication primarily discusses the theoretical framework without delving into various methodologies or technologies currently used by intelligent agents."
+        }
+      ],
+      "publication_summaries": [
+        {
+          "publication_id": "https://openalex.org/W2157892460",
+          "summary": "This article discusses the potential of intelligent agents to enhance search engine performance by transforming passive retrieval systems into active personal assistants. It reviews existing literature on information retrieval and proposes methodologies for integrating intelligent agents into search engines."
+        }
+      ],
+      "recommended_action": "refine_search",
+      "suggested_search_queries": [
+        "recent advancements in intelligent agents for literature retrieval",
+        "intelligent agents relevance assessment techniques",
+        "impact of intelligent agents on academic search engines"
+      ],
+      "suggested_subquestion_revision": null,
+      "action_reasoning": "The subquestion is appropriately formulated, but the evidence is limited and dated. Refining the search could uncover more recent studies and diverse methodologies that address how intelligent agents assess relevance in academic publications."
+    }
+  },
+  "draft_report": null,
+  "verification_results": null,
+  "final_report": null,
+  "execution": {
+    "iteration": 1,
+    "api_calls": 7,
+    "tokens_used": 8597,
+    "status": "operational_limit_reached"
+  },
+  "mapping_assessed_ids": [
+    "https://openalex.org/W2157892460"
+  ]
+}
