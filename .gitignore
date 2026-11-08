@@ -218,3 +218,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local secrets, generated reports and temporary files
+.env.*
+!.env.example
+/reports/
+.DS_Store
+*.tmp
+*.temp
+*.swp
+*.swo
+*~

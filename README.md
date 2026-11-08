@@ -1,167 +1,117 @@
 # IA_PCOM7E_Group_B
 
-Group B project for the University of Essex Intelligent Agents module (IA_PCOM7E): developing an LLM-powered agent to support **preliminary academic literature exploration and information gathering**.
+University of Essex Intelligent Agents (IA_PCOM7E), Group B: an LLM-powered agent for preliminary academic literature exploration. It assists human research; its output is not a comprehensive systematic review or verified academic synthesis.
 
-The agent is intended to assist researchers with identifying, assessing and organising potentially relevant publications. It is **not** intended to replace a comprehensive or systematic literature review or human academic judgement.
+The controller coordinates input parsing, research planning, OpenAlex retrieval, screening and subquestion mapping, coverage and assessment, controlled search/plan revision, and report writing. Reports contain the evidence and execution record. Prompts, decision rules, API models and execution limits are defined in the source.
 
-## Current functionality
+## Repository structure
 
-The project uses a **single-agent architecture** with an LLM for planning and evaluation, coordinated by a Python controller.
-
-The current workflow is:
-
-1. **Research planning:** break a research question into subquestions and search queries.
-2. **Literature retrieval:** search OpenAlex for publication metadata and abstracts.
-3. **Relevance assessment:** use an LLM-based judge to score retrieved publications.
-4. **Subquestion mapping:** associate publications with relevant research subquestions.
-5. **Coverage and sufficiency assessment:** assess which subquestions have evidence and whether more searching is needed.
-6. **Controlled iteration:** revise or continue searching subject to configured execution limits.
-7. **Draft report:** save a preliminary report containing the research plan, retrieved publications, search history, sufficiency assessments and execution metrics.
-
-The draft report is an **evidence and execution record**, not an academic synthesis. Full synthesis and verification are outside the current reporting scope and may be added for the final module submission.
-
-## Requirements
-
-- Python 3.10+ (recommended; use the version agreed by the group)
-- An OpenAI API key with API access and available credits
-- Internet access for the OpenAI API and OpenAlex
-- Python dependencies used by the project (including `pydantic`, `python-dotenv`, and the OpenAI SDK)
-
-Install dependencies using the repository's `requirements.txt` **if present**:
-
-```bash
-python -m pip install -r requirements.txt
+```text
+agent/                    Active agent package
+  main.py                 Interactive entry point
+  controller.py           Workflow and operational limits
+  shared_state.py         Validated research/execution state
+  planner.py              Research planning and revision
+  openalex_retrieval.py    OpenAlex retrieval and CSV export
+  screening_judge.py      Relevance screening and subquestion mapping
+  assessment_judge.py     Research-level sufficiency and next actions
+  coverage.py             Deterministic coverage calculation
+  api_usage.py            API usage and budget tracking
+  input_parser.py         Research question and filter parsing
+  report_write.py         Report formatting without LLM calls
+evaluation/               Evaluation scripts and experiment support
+  relevance_judge.py      Judge still used by evaluate_relevance
+  sufficiency_judge.py    Judge still used by sufficiency experiments
+  data/                   Preserved CSV/XLSX/JSON datasets and saved results
+tests/                    Existing offline test and report scripts
+archive/                  Superseded implementations retained for reference
+reports/                  Generated reports and agent state (Git-ignored)
+README.md
+requirements.txt
+.gitignore
+.env.example
 ```
 
-If the repository does not yet contain a `requirements.txt`, dependencies must be installed for the imported packages in the project modules. The group should add and maintain a requirements file for reproducible setup.
+`archive/` contains the older assessment implementation, few-shot relevance judge and standalone subquestion mapping judge. None is imported by the active agent or current evaluation scripts. The older relevance and sufficiency judges remain in `evaluation/` because evaluation scripts still use them. `coverage.py` remains active in `agent/`.
 
 ## Setup
 
-1. Clone the repository and open the project folder.
-2. Create and activate a virtual environment:
+Use Python 3.10+ (3.11 or 3.12 recommended). From the repository root:
 
-   **macOS / Linux**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-   **Windows (PowerShell)**
-   ```powershell
-   py -m venv .venv
-   .venv\Scripts\Activate.ps1
-   ```
-3. Install the project dependencies.
-4. Create a `.env` file in the project root and add your own API credentials (see below).
-5. Review the research question and limits in `main.py`.
-6. Run the agent.
-
-## API keys and secrets
-
-Create a file named **`.env`** in the repository root (next to `main.py`):
-
-```dotenv
-OPENAI_API_KEY=your_openai_api_key_here
-# Optional, if you have an OpenAlex API key:
-OPENALEX_API_KEY=your_openalex_api_key_here
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
 ```
 
-- **Each collaborator must create their own `.env` file** with their own credentials. Do not share personal keys through the repository.
-- To **change or rotate a key**, open `.env`, replace the value after `OPENAI_API_KEY=` (or `OPENALEX_API_KEY=`), save the file, and restart the Python process before running again.
-- The OpenAI API key is used for LLM-based components; `OPENALEX_API_KEY` is optional for the OpenAlex retrieval module as currently implemented.
-- An API key alone does not guarantee available API credits or quota. API billing and usage limits are managed separately from ChatGPT subscriptions.
-- **Never commit `.env` or real credentials to GitHub.** Ensure `.gitignore` contains at least:
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` and copy with `Copy-Item .env.example .env`.
 
-  ```gitignore
-  .env
-  .venv/
-  __pycache__/
-  ```
+Set your own `OPENAI_API_KEY` in the root `.env`; `OPENALEX_API_KEY` is optional. Never commit real credentials. The agent loads the root `.env` through python-dotenv. Components that instantiate OpenAI clients during import require an API key even for some offline commands; a dummy key is sufficient when all API operations are mocked. The legacy relevance evaluator expects `OPENAI_API_KEY` in the process environment.
 
-- A safe `.env.example` containing placeholder values may be committed to document the required variable names.
-- If a real key has been committed or exposed, revoke/rotate it through the provider and remove it from the repository history as appropriate.
+Dependencies include the OpenAI SDK, Pydantic, python-dotenv, requests, scikit-learn and openpyxl (workbook evaluations). No dependency installation is needed if your environment already has them.
 
 ## Run the agent
 
-From the project root:
+Run package commands from the repository root:
 
 ```bash
-python main.py
+python -m agent.main
 ```
 
-`main.py` defines the research question, creates the shared research state, configures the controller and starts execution. It also prints the validated final state to the terminal.
+Enter a research question at the prompt. You may include a minimum citation count and publication year range. By default, minimum citations is zero and years are unrestricted.
 
-The controller saves a timestamped draft report under the **`reports/`** directory, using a name similar to:
+Review limits in `agent/main.py` before a live run. Current values are `max_iterations=3`, `max_api_calls=30`, `max_tokens=60000`, and `max_results_per_query=3`. These are application safeguards; changing them can change cost and completeness. OpenAI calls require available API credits, and retrieval requires internet access.
 
-```text
-reports/literature_report_20261105_205906.txt
-```
+The controller saves timestamped `reports/literature_report_*.txt` files. The entry point also saves the validated final state to `reports/output.json` and `reports/output.txt` and prints it. Paths are anchored to the repository location. Prior root-level `output.json` and `output.txt` snapshots are preserved under `evaluation/data/` for reproducibility and report testing. Existing files in `reports/` remain on disk and are excluded from Git.
 
-The report includes the research question, plan, publications, search history, sufficiency assessments and execution information such as **API calls, tokens used, iterations and runtime**. It is based on retrieved metadata and judge outputs; it is not a verified systematic review.
+## Tests
 
-## Change execution limits in `main.py`
-
-**You can adjust the agent's limits directly in `main.py`** before starting a run:
-
-```python
-controller = ResearchController(
-    max_iterations=1,
-    max_api_calls=12,
-    max_tokens=8000,
-    max_results_per_query=2,
-)
-```
-
-| Setting | Purpose |
-| --- | --- |
-| `max_iterations` | Maximum number of research-loop iterations. |
-| `max_api_calls` | Maximum tracked LLM API calls permitted by the controller. |
-| `max_tokens` | Maximum tracked token usage permitted by the controller. |
-| `max_results_per_query` | Maximum publication results requested per search query. |
-
-These are **application-level safeguards**, not account-level spending limits. Raising them may increase API usage, runtime and cost; lowering them may produce incomplete research results. The agent can stop with `operational_limit_reached` before covering every subquestion.
-
-You can also edit the `research_question` variable in `main.py` to investigate a different topic.
-
-## Project modules
-
-| Module | Responsibility |
-| --- | --- |
-| `main.py` | Entry point and configurable run limits. |
-| `controller.py` | Coordinates the research workflow and operational limits. |
-| `shared_state.py` | Defines the shared research and execution state. |
-| `planner.py` | Generates and revises research plans. |
-| `openalex_retrieval.py` | Retrieves publication metadata from OpenAlex. |
-| `relevance_judge.py` | Evaluates publication relevance. |
-| `subquestion_mapping_judge.py` | Maps publications to research subquestions. |
-| `sufficiency_judge.py` | Assesses evidence sufficiency and possible next actions. |
-| `report_write.py` | Formats and saves the preliminary literature report without additional LLM calls. |
-
-Some modules are developed by different group members; the table describes their roles in the integrated workflow.
-
-## Offline evaluation
-
-Evaluation scripts are kept separate from normal agent execution. For example:
-
-- `evaluate_relevance.py` evaluates the relevance judge against a labelled dataset and calculates classification metrics, including precision, recall and F1, as well as score agreement.
-- `evaluate_sufficiency.py` currently serves as a test harness for sufficiency-judge responses; it should not be treated as an independently validated accuracy benchmark unless expected labels and comparison metrics are added.
-
-Run an evaluation script only when needed, for example:
+The assessment/controller tests mock API operations. The report script reads the saved state and formats it without calling APIs:
 
 ```bash
-python evaluate_relevance.py
+python -m unittest discover -s tests -v
+python -m tests.test_report_write
 ```
 
-**Warning:** Some judge evaluation scripts make additional OpenAI API calls and may incur costs. Their datasets and file paths may need to be configured for your local checkout. Offline evaluation results should not be confused with metrics from an individual agent run.
+For an environment with no real key, prefix the unittest command with `OPENAI_API_KEY=offline-test-key` (PowerShell: set `$env:OPENAI_API_KEY = "offline-test-key"` first). Never use this placeholder for live evaluation or agent runs.
 
-## Limitations and future work
+Known baseline issue: the preserved `evaluation/data/mock_assessment_responses.json` predates the required `synthesised_findings_gaps` field in `LLMAssessment` and `AssessmentResult`. The existing assessment/controller tests raise validation errors for this missing field. This mismatch existed before reorganisation; fixtures and agent schema are retained unchanged. The report smoke script still runs. The stop-status/schema mismatch has since been fixed: successful stops use `evidence_sufficient`. See `evaluation/REORGANISATION_VALIDATION.md` for validation evidence and limits.
 
-- The system currently relies primarily on publication metadata and abstracts, not verified full-text analysis.
-- Publication coverage is an operational indicator, not proof that the evidence is comprehensive or sufficient.
-- LLM-generated relevance and sufficiency judgements may be inaccurate and require evaluation.
-- Runs may terminate early when execution limits are reached.
-- Academic synthesis, independent source verification and final-report generation remain future work for the module submission.
+## Evaluations
 
-## Collaboration and security
+These scripts run separately from the agent. Most judge evaluations make paid OpenAI calls; run them deliberately. Package execution replaces direct `python filename.py` commands.
 
-Use separate Git branches for changes, review code before merging, and avoid committing local secrets or generated temporary files. Keep shared configuration and documentation updated when module interfaces or setup requirements change.
+List assessment scenarios without an API call:
+
+```bash
+python -m evaluation.evaluate_assessment --input evaluation/data/assessement_evaluation_sample.xlsx --list
+```
+
+Examples that call APIs:
+
+```bash
+python -m evaluation.evaluate_assessment --input evaluation/data/assessement_evaluation_sample.xlsx --rows 4 --output reports/assessment_results.xlsx
+python -m evaluation.evaluate_screening_sample --input evaluation/data/screening_judge_deduplicated_76.xlsx --limit 4 --output reports/screening_results.xlsx
+python -m evaluation.evaluate_screening
+python -m evaluation.evaluate_relevance
+python -m evaluation.evaluate_sufficiency
+python -m evaluation.evaluate_sufficiency_consolidated
+python -m evaluation.evaluate_sufficiency_revise_plan
+python -m evaluation.evaluate_sufficiency_test2
+```
+
+For workbook scripts, explicit relative `--input` and `--output` paths are relative to your working directory. Default output names remain `<input>_assessed.xlsx` and `<input>_results.xlsx`; existing result workbooks may be resumed by the screening evaluator. Use a separate output path to retain prior results.
+
+The relevance evaluator reads `evaluation/data/relevance-test-3.csv` and writes `evaluation/data/relevance-test-3-zeroshots.results.csv`, retaining its previous overwrite behavior. Back up existing results before rerunning. It computes precision, recall, F1 and score agreement against human labels. Sufficiency scripts are experimental harnesses, not independently validated accuracy benchmarks.
+
+```bash
+python -m evaluation.prepare_sufficiency_publications
+python -m agent.openalex_retrieval
+```
+
+These retrieval commands contact OpenAlex and write `evaluation/data/sufficiency_candidate_publications.csv` and `evaluation/data/openalex_publications.csv`, respectively. They retain their previous overwrite behavior and do not call OpenAI. All supplied datasets and saved evaluation results remain versioned; the Git ignore rules do not exclude `evaluation/data/`.
+
+## Limitations
+
+The agent relies primarily on metadata and abstracts. Coverage is an operational indicator, not proof of comprehensive evidence. LLM judgements can be inaccurate, and execution limits can stop searches early. Reports require human verification; full synthesis and source verification remain outside the reporting scope.

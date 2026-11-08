@@ -1,0 +1,146 @@
+"""Offline tests for agent.main; all external services are mocked.
+
+Run: python -m pytest -q tests/test_main.py
+"""
+from types import SimpleNamespace
+import json
+import sys
+import types
+
+# Support offline test environments without the OpenAI SDK.
+try:
+    from openai import OpenAI
+except ImportError:
+    fake_openai = types.ModuleType("openai")
+    fake_openai.OpenAI = lambda *args, **kwargs: object()
+    sys.modules["openai"] = fake_openai
+
+import pytest
+
+from agent import main as entry
+from agent.shared_state import ResearchState
+
+
+@pytest.fixture
+def harness(monkeypatch, tmp_path):
+    calls = {"parser": [], "controller_init": [], "controller_run": []}
+
+    def parse(text):
+        calls["parser"].append(text)
+        return SimpleNamespace(
+            research_question="How do research agents work?",
+            min_citations=5,
+            year_from=2020,
+            year_to=2025,
+            model_dump_json=lambda indent=2: '{"research_question": "How do research agents work?"}',
+        )
+
+    class FakeController:
+        def __init__(self, **kwargs):
+            calls["controller_init"].append(kwargs)
+
+        def run(self, **kwargs):
+            calls["controller_run"].append(kwargs)
+            state = ResearchState.model_validate(kwargs["state"])
+            state.execution.status = "coverage_met"
+            state.execution.iteration = 1
+            state.execution.api_calls = 3
+            state.execution.tokens_used = 250
+            return state.model_dump()
+
+    monkeypatch.setattr(entry, "parse_research_input", parse)
+    monkeypatch.setattr(entry, "ResearchController", FakeController)
+    calls["dir"] = tmp_path
+    return calls
+
+
+def invoke(harness, *args):
+    return entry.main(["--question", "  Investigate agents since 2020  ",
+                       "--reports-dir", str(harness["dir"]), *args])
+
+
+def test_parser_defaults():
+    args = entry.build_parser().parse_args([])
+    assert (args.max_iterations, args.max_api_calls, args.max_tokens, args.max_results_per_query) == (2, 20, 15000, 3)
+
+
+def test_custom_limits_passed_to_controller(harness):
+    assert invoke(harness, "--max-iterations", "3", "--max-api-calls", "12",
+                  "--max-tokens", "8000", "--max-results-per-query", "2") == 0
+    assert harness["controller_init"] == [{
+        "max_iterations": 3, "max_api_calls": 12,
+        "max_tokens": 8000, "max_results_per_query": 2,
+    }]
+
+
+@pytest.mark.parametrize("flag", ["--max-iterations", "--max-api-calls", "--max-tokens", "--max-results-per-query"])
+def test_nonpositive_limits_rejected_before_any_calls(harness, flag):
+    with pytest.raises(ValueError, match="must be at least 1"):
+        invoke(harness, flag, "0")
+    assert harness["parser"] == []
+    assert harness["controller_run"] == []
+
+
+def test_input_parsing_and_controller_arguments(harness):
+    invoke(harness)
+    assert harness["parser"] == ["Investigate agents since 2020"]
+    call = harness["controller_run"][0]
+    assert call["research_question"] == "How do research agents work?"
+    assert (call["min_citations"], call["year_from"], call["year_to"]) == (5, 2020, 2025)
+    assert call["state"]["research_question"] == "How do research agents work?"
+    assert call["state"]["execution"]["status"] == "not_started"
+
+
+def test_interactive_question_when_no_question_flag(harness, monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda prompt: "  Interactive question  ")
+    assert entry.main(["--reports-dir", str(harness["dir"])]) == 0
+    assert harness["parser"] == ["Interactive question"]
+
+
+def test_blank_question_rejected(harness):
+    with pytest.raises(ValueError, match="Please provide a research question"):
+        entry.main(["--question", "   ", "--reports-dir", str(harness["dir"])])
+    assert harness["parser"] == []
+
+
+def test_saves_validated_json_state(harness):
+    assert invoke(harness) == 0
+    paths = list(harness["dir"].glob("research_state_*.json"))
+    assert len(paths) == 1
+    saved = json.loads(paths[0].read_text(encoding="utf-8"))
+    assert saved["research_question"] == "How do research agents work?"
+    assert saved["execution"]["status"] == "coverage_met"
+    assert saved["execution"]["api_calls"] == 3
+
+
+def test_prints_execution_summary(harness, capsys):
+    invoke(harness)
+    output = capsys.readouterr().out
+    assert "Status: coverage_met" in output
+    assert "API calls: 3/20" in output
+    assert "Tokens used: 250/15000" in output
+    assert "Unresolved subquestions: None" in output
+
+
+def test_invalid_controller_state_not_written(harness, monkeypatch):
+    class InvalidController:
+        def __init__(self, **kwargs):
+            pass
+        def run(self, **kwargs):
+            return {"execution": {"status": "unknown_status"}}
+    monkeypatch.setattr(entry, "ResearchController", InvalidController)
+    with pytest.raises(Exception):
+        invoke(harness)
+    assert list(harness["dir"].glob("research_state_*.json")) == []
+
+
+def test_controller_exception_propagates_without_state_file(harness, monkeypatch):
+    class FailingController:
+        def __init__(self, **kwargs):
+            pass
+        def run(self, **kwargs):
+            raise RuntimeError("Simulated controller failure")
+    monkeypatch.setattr(entry, "ResearchController", FailingController)
+    with pytest.raises(RuntimeError, match="Simulated controller failure"):
+        invoke(harness)
+    assert list(harness["dir"].glob("research_state_*.json")) == []
