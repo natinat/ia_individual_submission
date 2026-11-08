@@ -27,7 +27,7 @@ class ResearchPlan(BaseModel):
 
 
 class PlanRevision(BaseModel):
-    action: Literal["add", "replace", "split", "no_change"]
+    action: Literal["add", "no_change"]
     justification: str
     target_subquestion_ids: list[str]
     proposed_subquestions: list[Subquestion]
@@ -63,27 +63,22 @@ PLAN REVISION
 
 When asked to revise an existing research plan:
 
-- Base the recommendation on the supplied retrieved
-  evidence and the existing research plan.
-- Consider findings identified by the evidence
-  sufficiency judge.
-- Preserve existing subquestions unless the evidence
-  justifies changing them.
-- Add a subquestion when evidence reveals an important
-  research direction not covered by the plan.
-- Replace a subquestion when retrieved findings justify
-  a more meaningful research direction.
-- Split a subquestion when the evidence reveals
-  distinct research directions requiring separate
-  investigation.
-- Avoid introducing duplicate subquestions.
-- Keep changes aligned with the overall research question.
-- If the evidence does not justify a change,
+- Preserve all existing subquestions without modification.
+- Only add new subquestions when retrieved evidence reveals
+  an important research direction not covered by the plan.
+- Do not replace, split, rename, or remove existing subquestions.
+- Avoid introducing duplicate or overlapping subquestions.
+- Ensure additions align with the overall research question.
+- Assign each new subquestion a unique ID.
+- Generate 1–3 academic search queries for each new subquestion.
+- If no genuinely new research direction is justified,
   return no_change.
-- Provide search queries for any proposed subquestions.
 
-Do not treat insufficient evidence alone as a reason
-to revise the research plan.
+For plan revisions, the action must be either
+"add" or "no_change".
+
+Insufficient evidence for an existing subquestion is not
+a reason to revise the plan. It requires search refinement.
 """
 
 # 4. FEW-SHOT EXAMPLES

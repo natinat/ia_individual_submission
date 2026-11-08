@@ -22,6 +22,8 @@ class Publication(BaseModel):
     cited_by_count: int | None = None
     relevance_score: int | None = None
     relevance_justification: str | None = None
+    key_findings: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
 
 
 class ExecutionState(BaseModel):
@@ -65,7 +67,7 @@ class ResearchState(BaseModel):
         default_factory=dict
     )
     coverage_percentage: float = 0.0
-    sufficiency_results: dict[str, dict[str, Any]] = Field(
+    assessment_results: dict[str, Any] = Field(
         default_factory=dict
     )
 

@@ -10,6 +10,19 @@ load_dotenv()
 
 OPENALEX_URL = "https://api.openalex.org/works"
 
+ALLOWED_WORK_TYPES = [
+    "article",
+    "book-chapter",
+    "conference-paper",
+    "dissertation",
+    "peer-review",
+    "preprint",
+    "report",
+    "review",
+    "software-paper",
+]
+
+MAX_ABSTRACT_WORDS = 300
 
 def reconstruct_abstract(inverted_index):
     """Convert OpenAlex's abstract index into readable text."""
@@ -25,17 +38,63 @@ def reconstruct_abstract(inverted_index):
     return " ".join(
         word for position, word in sorted(positions)
     )
+def truncate_abstract(abstract, max_words=MAX_ABSTRACT_WORDS):
+    """Limit abstract length while preserving word boundaries."""
+    words = abstract.split()
+
+    if len(words) <= max_words:
+        return abstract
+
+    return " ".join(words[:max_words]) + " [Truncated]"
 
 
-def retrieve_publications(query, max_results=50):
-    """Retrieve publications with abstracts from OpenAlex."""
+
+def retrieve_publications(
+    query,
+    max_results=50,
+    min_citations=0,
+    year_from=None,
+    year_to=None,
+):
+    """Retrieve publications with abstracts and optional filters from OpenAlex."""
 
     if not 1 <= max_results <= 100:
         raise ValueError("max_results must be between 1 and 100")
 
+    if type(min_citations) is not int or min_citations < 0:
+        raise ValueError("min_citations must be a non-negative integer")
+
+    if year_from is not None and type(year_from) is not int:
+        raise ValueError("year_from must be an integer or None")
+
+    if year_to is not None and type(year_to) is not int:
+        raise ValueError("year_to must be an integer or None")
+
+    if (
+        year_from is not None
+        and year_to is not None
+        and year_from > year_to
+    ):
+        raise ValueError("year_from cannot exceed year_to")
+
+    # Build OpenAlex filters
+    filters = [
+        "has_abstract:true",
+        f"type:{'|'.join(ALLOWED_WORK_TYPES)}",
+    ]
+
+    if min_citations > 0:
+        filters.append(f"cited_by_count:>{min_citations - 1}")
+
+    if year_from is not None:
+        filters.append(f"from_publication_date:{year_from}-01-01")
+
+    if year_to is not None:
+        filters.append(f"to_publication_date:{year_to}-12-31")
+
     params = {
         "search": query,
-        "filter": "has_abstract:true",
+        "filter": ",".join(filters),
         "per_page": max_results,
         "page": 1,
     }
@@ -48,15 +107,19 @@ def retrieve_publications(query, max_results=50):
     response = requests.get(
         OPENALEX_URL,
         params=params,
-        timeout=30
+        timeout=30,
     )
-    response.raise_for_status()
+    if not response.ok:
+        print("OpenAlex error:", response.text)
+        response.raise_for_status()
 
     publications = []
 
     for work in response.json().get("results", []):
-        abstract = reconstruct_abstract(
-            work.get("abstract_inverted_index")
+        abstract = truncate_abstract(
+            reconstruct_abstract(
+                work.get("abstract_inverted_index")
+            )
         )
 
         if not abstract.strip():
@@ -80,6 +143,7 @@ def retrieve_publications(query, max_results=50):
         })
 
     return publications
+
 
 
 def save_to_csv(publications, filename):
@@ -115,3 +179,20 @@ if __name__ == "__main__":
 
     for publication in publications[:5]:
         print("-", publication["title"])
+
+#Code to test the retrieval function with specific parameters.
+#if __name__ == "__main__":
+#    publications = retrieve_publications(
+#        query="remote work employee productivity",
+#        max_results=5,
+#        min_citations=10,
+#        year_from=2020,
+#        year_to=2024,
+#    )
+#    for publication in publications:
+#        print(
+#            publication["publication_year"],
+#            publication["cited_by_count"],
+#            publication["work_type"],
+#            publication["title"],
+#        )
