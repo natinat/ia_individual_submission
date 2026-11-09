@@ -24,7 +24,8 @@ class Publication(BaseModel):
     relevance_score: int | None = None
     relevance_justification: str | None = None
     key_findings: list[str] = Field(default_factory=list)
-    limitations: list[str] = Field(default_factory=list)
+    gaps_by_subquestion: dict[str, list[str]] = Field(default_factory=dict)
+    retrieved_for_subquestion_ids: list[str] = Field(default_factory=list)
 
 
 class ExecutionState(BaseModel):

@@ -1,26 +1,9 @@
 """Offline unit tests for the refactored Planner (no API calls)."""
-import importlib.util
-import os
-import sys
 import types
-from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
-
-# Load the standalone uploaded planner without requiring the full agent package.
-agent = sys.modules.setdefault("agent", types.ModuleType("agent"))
-agent.__path__ = []
-usage = sys.modules.setdefault("agent.api_usage", types.ModuleType("agent.api_usage"))
-usage.APIUsageTracker = type("APIUsageTracker", (), {})
-os.environ.setdefault("OPENAI_API_KEY", "test-key-not-used")
-spec = importlib.util.spec_from_file_location(
-    "agent.planner",
-    Path(__file__).resolve().parents[1] / "agent" / "planner.py"
-)
-planner = importlib.util.module_from_spec(spec)
-sys.modules[spec.name] = planner
-spec.loader.exec_module(planner)
+from agent import planner
 
 RQ = "How do research agents support literature exploration?"
 SQS = [planner.Subquestion(id=f"SQ{i}", question=f"Question {i}?") for i in range(1, 4)]
@@ -109,3 +92,48 @@ def test_original_question_cannot_change(monkeypatch):
     fake_response(monkeypatch, plan([query("one", "SQ1"), query("two", "SQ2"), query("three", "SQ3")], rq="Different"))
     with pytest.raises(ValueError, match="original research question"):
         planner.plan_research(planner.PlannerRequest(original_rq=RQ, mode="initial"))
+
+
+@pytest.mark.parametrize('returned_id', ['sq2', ' SQ2 ', ' Sq2 '])
+def test_requery_canonicalises_target_id_case_and_whitespace(monkeypatch, returned_id):
+    fake_response(monkeypatch, plan([query('new terms', returned_id)]))
+    request = planner.PlannerRequest(
+        original_rq=RQ, mode='requery', targets=['SQ2'], existing_subquestions=SQS,
+    )
+    result = planner.plan_research(request)
+    assert result.search_queries[0].subquestion_ids == ['SQ2']
+    assert result.subquestions == SQS
+
+
+def test_initial_canonicalises_query_references(monkeypatch):
+    fake_response(monkeypatch, plan([
+        query('first terms', 'sq1'), query('second terms', 'sq2'), query('third terms', 'sq3'),
+    ]))
+    result = planner.plan_research(planner.PlannerRequest(original_rq=RQ, mode='initial'))
+    assert [q.subquestion_ids for q in result.search_queries] == [['SQ1'], ['SQ2'], ['SQ3']]
+
+
+@pytest.mark.parametrize('ids,pattern', [
+    (['sq1'], 'non-requested'),
+    (['sq999'], 'non-requested'),
+    (['SQ2', 'sq2'], 'unique'),
+])
+def test_id_canonicalisation_preserves_target_and_duplicate_checks(monkeypatch, ids, pattern):
+    fake_response(monkeypatch, plan([query('new terms', *ids)]))
+    with pytest.raises(ValueError, match=pattern):
+        planner.plan_research(planner.PlannerRequest(
+            original_rq=RQ, mode='requery', targets=['SQ2'], existing_subquestions=SQS,
+        ))
+
+
+def test_ambiguous_id_case_is_not_guessed(monkeypatch):
+    subquestions = [
+        planner.Subquestion(id='Sq2', question='First aspect?'),
+        planner.Subquestion(id='sQ2', question='Second aspect?'),
+        SQS[2],
+    ]
+    fake_response(monkeypatch, plan([query('new terms', 'sq2')], subquestions))
+    with pytest.raises(ValueError, match='non-requested'):
+        planner.plan_research(planner.PlannerRequest(
+            original_rq=RQ, mode='requery', targets=['Sq2'], existing_subquestions=subquestions,
+        ))

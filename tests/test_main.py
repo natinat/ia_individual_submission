@@ -122,7 +122,7 @@ def test_prints_execution_summary(harness, capsys):
     assert "Unresolved subquestions: None" in output
 
 
-def test_invalid_controller_state_not_written(harness, monkeypatch):
+def test_invalid_controller_state_saved_as_failed_snapshot(harness, monkeypatch):
     class InvalidController:
         def __init__(self, **kwargs):
             pass
@@ -132,15 +132,44 @@ def test_invalid_controller_state_not_written(harness, monkeypatch):
     with pytest.raises(Exception):
         invoke(harness)
     assert list(harness["dir"].glob("research_state_*.json")) == []
+    paths = list(harness["dir"].glob("failed_research_state_*.json"))
+    assert len(paths) == 1
+    saved = json.loads(paths[0].read_text())
+    assert saved["failure"]["stage"] == "final_state_validation"
+    assert saved["state"]["execution"]["status"] == "failed"
 
 
-def test_controller_exception_propagates_without_state_file(harness, monkeypatch):
+def test_controller_exception_preserves_partial_state(harness, monkeypatch):
     class FailingController:
         def __init__(self, **kwargs):
             pass
         def run(self, **kwargs):
+            kwargs['state']['publications'].append({'publication_id': 'W1', 'title': 'Saved paper'})
             raise RuntimeError("Simulated controller failure")
     monkeypatch.setattr(entry, "ResearchController", FailingController)
     with pytest.raises(RuntimeError, match="Simulated controller failure"):
         invoke(harness)
     assert list(harness["dir"].glob("research_state_*.json")) == []
+    paths = list(harness["dir"].glob("failed_research_state_*.json"))
+    assert len(paths) == 1
+    saved = json.loads(paths[0].read_text())
+    assert saved['state']['publications'][0]['publication_id'] == 'W1'
+    assert saved['failure'] == {'stage': 'controller', 'type': 'RuntimeError'}
+    assert paths[0].with_suffix('.txt').exists()
+
+
+def test_checkpoint_failure_does_not_mask_original_error(harness, monkeypatch):
+    class FailingController:
+        def __init__(self, **kwargs):
+            pass
+
+        def run(self, **kwargs):
+            raise RuntimeError('Original failure')
+
+    def cannot_save(*args, **kwargs):
+        raise OSError('Disk unavailable')
+
+    monkeypatch.setattr(entry, 'ResearchController', FailingController)
+    monkeypatch.setattr(entry, '_save_failed_run', cannot_save)
+    with pytest.raises(RuntimeError, match='Original failure'):
+        invoke(harness)

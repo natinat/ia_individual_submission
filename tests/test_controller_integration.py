@@ -37,11 +37,12 @@ def paper(pid):
 def screening(*, publications, **kwargs):
     results = []
     for p in publications:
-        # A paper's suffix determines its target SQ, independent of search intent.
-        sqid = 'SQ' + p['publication_id'].split('_')[0][-1]
         results.append(SimpleNamespace(publication_id=p['publication_id'], relevance_score=4,
                                        relevance_justification='Relevant', key_findings=['Finding'],
-                                       limitations=[], mapped_subquestion_ids=[sqid]))
+                                       gaps_by_subquestion={
+                                           sqid: [f'Gap for {sqid}']
+                                           for sqid in p.get('retrieved_for_subquestion_ids', [])
+                                       }))
     return SimpleNamespace(results=results)
 
 
@@ -68,7 +69,7 @@ def harness(monkeypatch, tmp_path):
     def assessment(**kwargs):
         calls['assessment'].append(kwargs)
         return SimpleNamespace(model_dump=lambda: {'synthesised_findings_gaps': 'Synthesis',
-                                                    'justification': 'Evidence considered'})
+                                                    'justification': 'Evidence considered', 'evidence_sufficient': False})
 
     monkeypatch.setattr(module, 'plan_research', plan)
     monkeypatch.setattr(module, 'search_openalex', retrieval)
@@ -95,6 +96,7 @@ def test_coverage_met_stops_without_requery(harness):
     assert [p.mode for p in harness.calls['planner']] == ['initial']
     assert len(harness.calls['assessment']) == 1
     assert result['execution']['iteration'] == 1
+    assert result['assessment_results']['evidence_sufficient'] is False
 
 
 def test_requery_only_undercovered_and_keep_subquestions(harness):
@@ -124,15 +126,17 @@ def test_iteration_cap_is_not_misreported_as_sufficiency(harness):
 
 def test_deduplication_across_queries_and_iterations(harness):
     harness.results.update({'initial 1': [paper('SQ1_a'), paper('SQ1_b')],
-                            'initial 2': [paper('SQ1_a'), paper('SQ2_a')],
+                            'initial 2': [paper('SQ1_a')],
                             'initial 3': [paper('SQ3_a'), paper('SQ3_b')],
-                            'requery SQ2': [paper('SQ2_a'), paper('SQ2_b')]})
+                            'requery SQ2': [paper('SQ1_a'), paper('SQ2_b')]})
     result = run()
     ids = [p['publication_id'] for p in result['publications']]
-    assert len(ids) == len(set(ids)) == 6
+    assert len(ids) == len(set(ids)) == 5
     assert result['assessment_results']['coverage_counts'] == {'SQ1': 2, 'SQ2': 2, 'SQ3': 2}
     assert len(result['search_history']) == 4
     assert len(harness.calls['assessment']) == 1
+    shared = next(p for p in result['publications'] if p['publication_id'] == 'SQ1_a')
+    assert set(shared['retrieved_for_subquestion_ids']) == {'SQ1', 'SQ2'}
 
 
 def test_api_budget_stops_and_preserves_coverage(harness):
@@ -149,5 +153,28 @@ def test_postloop_assessment_sees_extracted_evidence(harness):
     result = run()
     assessed = harness.calls['assessment'][0]
     assert all(p['key_findings'] == ['Finding'] for p in assessed['publications'])
+    assert all(
+        p['gaps_by_subquestion'] == {
+            sqid: [f'Gap for {sqid}']
+            for sqid in p['retrieved_for_subquestion_ids']
+        }
+        for p in assessed['publications']
+    )
     assert assessed['coverage_counts'] == {'SQ1': 2, 'SQ2': 2, 'SQ3': 2}
     assert result['draft_report'] == 'Mock report'
+
+
+def test_screening_only_once_when_duplicate_retrieved_again(harness, monkeypatch):
+    harness.results.update({
+        'initial 1': [paper('SQ1_a'), paper('SQ1_b')],
+        'initial 2': [paper('SQ1_a'), paper('SQ2_a')],
+        'initial 3': [paper('SQ3_a'), paper('SQ3_b')],
+        'requery SQ2': [paper('SQ2_a'), paper('SQ2_b')],
+    })
+    screened = []
+    def record_screening(*, publications, **kwargs):
+        screened.extend(p['publication_id'] for p in publications)
+        return screening(publications=publications)
+    monkeypatch.setattr(module, 'evaluate_screening_batch', record_screening)
+    run()
+    assert len(screened) == len(set(screened)) == 5

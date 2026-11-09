@@ -1,15 +1,9 @@
-"""Evaluate assessment_judge against an exported Excel evaluation sample.
+"""Workbook evaluation of the current post-loop Assessment Judge.
 
-Usage:
-  python -m evaluation.evaluate_assessment --input evaluation/data/assessement_evaluation_sample.xlsx --list
-  python -m evaluation.evaluate_assessment --input evaluation/data/assessement_evaluation_sample.xlsx --rows 4
-  python -m evaluation.evaluate_assessment --input evaluation/data/assessement_evaluation_sample.xlsx --output "assessment_results.xlsx"
-
-Requirements: pip install openpyxl openai python-dotenv pydantic
-Run from the repository root; active components are imported from agent/.
-Set OPENAI_API_KEY in your environment or .env file.
-
-One LLM call per selected scenario. The source workbook is never overwritten.
+Default input: explicit screened findings and gaps in JSON publication records.
+--list/--validate are offline. --legacy-input explicitly enables the old prose
+workbook adapter. The previous evaluator is in archive/evaluate_assessment.py.
+No planning, screening, retrieval or controller action evaluation is performed.
 """
 import argparse
 import json
@@ -17,27 +11,19 @@ import re
 from pathlib import Path
 
 from openpyxl import load_workbook
-from agent.assessment_judge import evaluate_assessment
-from agent.planner import ResearchPlan, Subquestion
+from agent.assessment_judge import EvidenceAssessment, evaluate_assessment
+from evaluation.current_schema import assessment_inputs, ensure_columns, output_path
 
-TAB = "Assessment evaluation"
+TAB = 'Assessment evaluation'
 HEADERS = {
-    "research_question": "research_question",
-    "subquestions": "all_existing_subquestions",
-    "description": "scenario_description",
-    "mappings": "publication_mappings",
-    "evidence": "screened_publication_evidence",
-    "history": "search_history",
+    'research_question': 'research_question', 'subquestions': 'all_existing_subquestions',
+    'description': 'scenario_description', 'mappings': 'publication_mappings',
+    'evidence': 'screened_publication_evidence',
 }
-OUTPUT_HEADERS = {
-    "llm_synthesised_findings_gaps": "synthesised_findings_gaps",
-    "revise_search - yes/no": "revise_search",
-    "review_plan - yes/no": "review_plan",
-    "suggested new sub questions": "proposed_subquestions",
-    "suggested revised search queries": "suggested_search_queries",
-    "final_decision": "decision",
-    "retrieval_scope_next_iteration": "retrieval_scope",
-}
+# The current judge's schema is the source of truth for output field names.
+OUTPUT_HEADERS = ['assessment_' + name for name in EvidenceAssessment.model_fields] + [
+    'assessment_coverage_counts', 'assessment_execution_status', 'assessment_input_notes',
+]
 
 
 def structured(value, label, row):
@@ -107,10 +93,17 @@ def parse_mappings(value, row):
     return result
 
 
-def parse_publications(value, row):
+def parse_publications(value, row, legacy=False):
     """Parse the spreadsheet's plain-text S001 | URL | Title evidence blocks."""
     if not value or str(value).strip().lower() == "none":
         return []
+    if isinstance(value, list) or str(value).lstrip().startswith('['):
+        data = structured(value, 'screened_publication_evidence', row)
+        if not isinstance(data, list):
+            raise ValueError(f'Row {row}: expected a JSON publication list')
+        return data
+    if not legacy:
+        raise ValueError(f'Row {row}: publications must be a JSON list with key_findings and gaps_by_subquestion. Use --legacy-input only for the historical prose workbook.')
     text = str(value)
     blocks = re.split(r"(?m)^\s*[─━-]{5,}\s*$", text)
     publications = []
@@ -139,136 +132,123 @@ def parse_publications(value, row):
             "source_url": url.strip(),
             "key_findings": [findings] if findings else ([abstract] if abstract else []),
             "limitations": [limitations] if limitations else [],
-            "relevance_score": 5,
+            "relevance_score": 4,
+            "gaps_by_subquestion": {},
+            "evaluation_input_source": "legacy_screened_prose" if findings else "legacy_abstract_fallback",
         })
     return publications
 
 
-def parse_history(value, row, sqids):
-    """History is a semicolon-separated list of queries, not JSON."""
-    if not value or str(value).strip().lower() == "none":
-        return []
-    queries = [q.strip() for q in str(value).split(";") if q.strip()]
-    # History in the exported sheet has no per-SQ attribution.
-    # Make it visible to each SQ requiring search without claiming attribution.
-    return [
-        {"subquestion_id": sqid, "query": q, "attribution": "shared_unattributed_history"}
-        for sqid in sqids for q in queries
-    ]
+def prepare_scenario(research_question, subquestions, publications, mappings, row):
+    inputs = assessment_inputs(research_question, subquestions, publications, mappings)
+    known_ids = {sq.id for sq in inputs['plan'].subquestions}
+    for publication in publications:
+        pid = publication['publication_id']
+        if not isinstance(pid, str) or not pid.strip() or not isinstance(publication.get('title'), str) or not publication['title'].strip():
+            raise ValueError(f'Row {row}: publication IDs and titles must be nonempty strings')
+        if publication.get('relevance_score') not in (3, 4):
+            raise ValueError(f'Row {row}: {pid} must have a current screened-relevant score (3 or 4)')
+        findings = publication.get('key_findings')
+        if not isinstance(findings, list) or any(not isinstance(x, str) or not x.strip() for x in findings):
+            raise ValueError(f'Row {row}: {pid} needs an explicit key_findings string list')
+        gaps = publication.get('gaps_by_subquestion')
+        if not isinstance(gaps, dict) or set(gaps) - known_ids:
+            raise ValueError(f'Row {row}: {pid} needs gaps_by_subquestion keyed by known IDs')
+        if any(not isinstance(items, list) or any(not isinstance(x, str) or not x.strip() for x in items)
+               for items in gaps.values()):
+            raise ValueError(f'Row {row}: {pid} gap values must be string lists')
+    return inputs
 
 
-def yesno(value):
-    return "yes" if value else "no"
-
-
-def readable_proposals(items):
-    return "\n".join(
-        f"{x.question} | Why: {x.justification} | Sources: {', '.join(x.supporting_publication_ids)}"
-        for x in items
-    )
-
-
-def readable_queries(items):
-    return "\n".join(
-        f"{x.subquestion_id}: " + " ; ".join(x.suggested_search_queries)
-        for x in items
-    )
-
-
-def next_scope(result):
-    if result.decision == "revise_plan":
-        return "New subquestions only: " + " | ".join(x.question for x in result.proposed_subquestions)
-    if result.decision == "refine_search":
-        return "Existing subquestions: " + ", ".join(result.subquestions_needing_search)
-    return "None (stop)"
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--input", required=True, help="Excel export (.xlsx)")
-    parser.add_argument("--output", help="Result workbook path (default: <input>_assessed.xlsx)")
-    parser.add_argument("--tab", default=TAB)
-    parser.add_argument("--rows", nargs="+", type=int, help="Excel row numbers to evaluate, e.g. --rows 2 4")
-    parser.add_argument("--list", action="store_true", help="List scenarios without calling the API")
-    args = parser.parse_args()
-
-    source = Path(args.input)
-    destination = Path(args.output) if args.output else source.with_name(source.stem + "_assessed.xlsx")
-    if source.resolve() == destination.resolve() and not args.list:
-        parser.error("Output must differ from input to protect the original workbook")
-    wb = load_workbook(source)
-    if args.tab not in wb.sheetnames:
-        parser.error(f"Tab {args.tab!r} not found. Available: {wb.sheetnames}")
-    ws = wb[args.tab]
-    headers = {str(c.value).strip().lower(): c.column for c in ws[1] if c.value is not None}
-    needed = list(HEADERS.values()) + list(OUTPUT_HEADERS)
-    absent = [h for h in needed if h.lower() not in headers]
-    if absent:
-        parser.error(f"Missing expected headers: {absent}")
-    col = lambda header: headers[header.lower()]
-    rows = args.rows if args.rows is not None else [
-        r for r in range(2, ws.max_row + 1)
-        if ws.cell(r, col(HEADERS["description"])).value is not None
-    ]
-    rows = list(dict.fromkeys(rows))
-    if any(r < 2 or r > ws.max_row for r in rows):
-        parser.error(f"Rows must be between 2 and {ws.max_row}")
-
-    for row in rows:
-        description = ws.cell(row, col(HEADERS["description"])).value
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input', required=True, type=Path)
+    parser.add_argument('--output', type=Path, help='New workbook; defaults to <input>_current_assessed.xlsx')
+    parser.add_argument('--tab', default=TAB)
+    parser.add_argument('--rows', nargs='+', type=int)
+    parser.add_argument('--execution-status', default='evaluation_scenario', help='Fallback hypothetical context; a row execution_status takes precedence')
+    parser.add_argument('--legacy-input', action='store_true', help='Explicitly allow the historical prose evidence adapter')
+    parser.add_argument('--list', action='store_true', help='List rows without judge calls or writing outputs')
+    parser.add_argument('--validate', action='store_true', help='Validate all selected inputs without judge calls or writing outputs')
+    args = parser.parse_args(argv)
+    destination = output_path(args.input, args.output, '_current_assessed')
+    if not (args.list or args.validate) and destination.exists():
+        parser.error('Output already exists; choose a new --output to preserve results')
+    wb = load_workbook(args.input)
+    try:
+        if args.tab not in wb.sheetnames:
+            parser.error(f'Tab {args.tab!r} not found. Available: {wb.sheetnames}')
+        ws = wb[args.tab]
+        columns = {str(c.value).strip().lower(): c.column for c in ws[1] if c.value is not None}
+        aliases = dict(HEADERS)
+        # Preferred current-schema input names; historical aliases stay supported.
+        if 'subquestions' in columns:
+            aliases['subquestions'] = 'subquestions'
+        if 'publications' in columns:
+            aliases['evidence'] = 'publications'
+        absent = [header for header in aliases.values() if header.lower() not in columns]
+        if absent:
+            parser.error(f'Missing expected input headers: {absent}')
+        def value(row, key):
+            return ws.cell(row, columns[aliases[key].lower()]).value
+        rows = list(dict.fromkeys(args.rows or [r for r in range(2, ws.max_row + 1)
+                                               if value(r, 'description') is not None]))
+        if not rows or any(r < 2 or r > ws.max_row for r in rows):
+            parser.error('Select existing scenario rows (starting at row 2)')
         if args.list:
-            print(f"Row {row}: {description}")
-            continue
-        try:
-            research_question = str(ws.cell(row, col(HEADERS["research_question"])).value or "").strip()
-            sqs = parse_subquestions(ws.cell(row, col(HEADERS["subquestions"])).value, row)
-            mappings = parse_mappings(ws.cell(row, col(HEADERS["mappings"])).value, row)
-            pubs = parse_publications(ws.cell(row, col(HEADERS["evidence"])).value, row)
-            history = parse_history(ws.cell(row, col(HEADERS["history"])).value, row, [sqid for sqid, _ in sqs])
-            known = {p["publication_id"] for p in pubs}
-            missing_ids = sorted(set(pid for ids in mappings.values() for pid in ids) - known)
-            if missing_ids:
-                raise ValueError(
-                    "Mapped publication IDs missing from exported evidence: "
-                    + ", ".join(missing_ids)
-                    + ". Excel cells are limited to 32,767 characters; "
-                    "export the full-evidence scenario in multiple cells or use a separate evidence file."
+            for row in rows:
+                print(f"Row {row}: {value(row, 'description')}")
+            return 0
+
+        prepared = []
+        # Preflight every selected scenario before making any paid call.
+        for row in rows:
+            try:
+                inputs = prepare_scenario(
+                    str(value(row, 'research_question') or '').strip(),
+                    parse_subquestions(value(row, 'subquestions'), row),
+                    parse_publications(value(row, 'evidence'), row, args.legacy_input),
+                    parse_mappings(value(row, 'mappings'), row), row,
                 )
-            if not research_question:
-                raise ValueError("Missing research question")
-            plan = ResearchPlan(
-                research_question=research_question,
-                subquestions=[
-                    Subquestion(id=sqid, question=question, search_queries=[])
-                    for sqid, question in sqs
-                ],
-                reasoning="Preliminary academic literature exploration.",
-            )
-            print(f"Evaluating Excel row {row}: {description}", flush=True)
-            result = evaluate_assessment(
-                plan=plan, publications=pubs,
-                publication_mappings=mappings, search_history=history,
-            )
-            values = {
-                "llm_synthesised_findings_gaps": result.synthesised_findings_gaps,
-                "revise_search - yes/no": yesno(result.revise_search),
-                "review_plan - yes/no": yesno(result.review_plan),
-                "suggested new sub questions": readable_proposals(result.proposed_subquestions),
-                "suggested revised search queries": readable_queries(result.suggested_search_queries),
-                "final_decision": result.decision,
-                "retrieval_scope_next_iteration": next_scope(result),
-            }
-            for header, value in values.items():
-                ws.cell(row, col(header)).value = value
-            # Save after each successful row, so partial progress survives errors.
-            wb.save(destination)
-            print(f"  Decision: {result.decision}; saved {destination}")
-        except Exception as exc:
-            print(f"  ERROR row {row}: {exc}")
-            print("  Remaining rows will continue; the failed row is unchanged.")
-    if not args.list:
-        print(f"Done. Output: {destination}")
+                status = ws.cell(row, columns['execution_status']).value if 'execution_status' in columns else args.execution_status
+                if not isinstance(status, str) or not status.strip():
+                    raise ValueError('execution_status must be nonempty text')
+                prepared.append((row, inputs, status))
+                print(f"Row {row}: {value(row, 'description')}; coverage={inputs['coverage_counts']}")
+            except (ValueError, TypeError, KeyError) as error:
+                print(f'ERROR row {row}: {error}')
+                return 1
+        if args.validate:
+            return 0
+
+        outcols = ensure_columns(ws, OUTPUT_HEADERS)
+        failures = 0
+        for row, inputs, status in prepared:
+            try:
+                notes = ['Supplied scenario associations provide coverage context; controller action labels are not evaluated.']
+                legacy = [p for p in inputs['publications'] if p.get('evaluation_input_source')]
+                if legacy:
+                    notes.append('Explicit legacy adapter: pre-screened prose assigned relevance 4; study limitations are not relabelled as SQ gaps.')
+                if any(p.get('evaluation_input_source') == 'legacy_abstract_fallback' for p in legacy):
+                    notes.append('Legacy abstract fallback used where explicit findings were absent.')
+                result = evaluate_assessment(**inputs, execution_status=status)
+                # Validate before writing cells, so incomplete results cannot mark a row successful.
+                result = EvidenceAssessment.model_validate(result.model_dump())
+                values = {'assessment_' + key: item for key, item in result.model_dump().items()}
+                values.update(assessment_coverage_counts=inputs['coverage_counts'],
+                              assessment_execution_status=status, assessment_input_notes=' '.join(notes))
+                for header, item in values.items():
+                    ws.cell(row, outcols[header], json.dumps(item, ensure_ascii=False) if isinstance(item, (list, dict)) else item)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                wb.save(destination)
+                print(f'Row {row}: evidence_sufficient={result.evidence_sufficient}; saved {destination}')
+            except Exception as error:
+                failures += 1
+                print(f'ERROR row {row}: {error}')
+        return int(bool(failures))
+    finally:
+        wb.close()
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    raise SystemExit(main())

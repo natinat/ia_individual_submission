@@ -22,7 +22,7 @@ def test_postloop_assessment_is_synthesis_only(monkeypatch):
         synthesised_findings_gaps="W1 supports retrieval; evidence remains limited.",
         evidence_strengths=["W1 supports retrieval"], evidence_limitations=[],
         contradictions=[], future_research_directions=["Evaluate more contexts"],
-        justification="Only one retrieved paper",
+        justification="Only one retrieved paper", evidence_sufficient=False,
     )
     parse = Mock(return_value=SimpleNamespace(output_parsed=expected))
     monkeypatch.setattr(module.client.responses, "parse", parse)
@@ -30,7 +30,8 @@ def test_postloop_assessment_is_synthesis_only(monkeypatch):
     assert actual == expected
     assert parse.call_count == 1
     assert "search_queries" not in actual.model_dump()
-    assert "decision" not in actual.model_dump()
+    assert actual.evidence_sufficient is False
+    assert "search_queries" not in actual.model_dump()
 
 
 def test_rejects_inconsistent_coverage(monkeypatch):
@@ -51,3 +52,19 @@ def test_rejects_low_relevance_paper():
     papers = [{**PAPERS[0], "relevance_score": 2}]
     with pytest.raises(ValueError, match="screened-relevant"):
         evaluate_assessment(PLAN, papers, {"SQ1": ["W1"]}, {"SQ1": 1}, "operational_limit_reached")
+
+
+def test_sufficiency_can_be_true_without_changing_execution_status(monkeypatch):
+    from agent import assessment_judge as module
+    expected = EvidenceAssessment(
+        synthesised_findings_gaps="Evidence supports a preliminary answer.",
+        evidence_strengths=["Consistent findings"], evidence_limitations=[],
+        contradictions=[], future_research_directions=[],
+        justification="Evidence is adequate for a qualified answer.",
+        evidence_sufficient=True,
+    )
+    parse = Mock(return_value=SimpleNamespace(output_parsed=expected))
+    monkeypatch.setattr(module.client.responses, "parse", parse)
+    result = evaluate_assessment(PLAN, PAPERS, {"SQ1": ["W1"]}, {"SQ1": 1}, "operational_limit_reached")
+    assert result.evidence_sufficient is True
+    assert parse.call_count == 1

@@ -51,3 +51,19 @@ After the stop-status fix, a network-blocked local audit checked all 33 Python f
 All 16 evaluation data/result files were readable. Fixed relevance CSV paths, both JSON fixture loaders and the saved-report input resolved. Assessment workbook listing, screening scenario listing, CLI help and documented package execution commands passed. Three stale evaluation docstrings were corrected to describe repository-root package execution.
 
 The full suite still reports the same 8 missing-field errors across 6 test methods; no import/path errors occurred, and the stop-path regression passes. Logs: `reports/validation/link_audit_tests.txt`. No live API calls were made. API-based evaluator bodies were inspected statically rather than executed against live services.
+
+
+## Offline end-to-end hardening (9 November 2026)
+
+Added network-blocked end-to-end tests that use the real OpenAI SDK parser with locally supplied HTTP JSON, plus schema checks for every active API response model. The test suite no longer replaces `agent.planner` in the module registry during collection. Controller/final-state failures now preserve partial diagnostic JSON and reports; successful retrievals survive interruption before screening. Snapshots contain raw state and exception type/stage, and do not resume automatically. Prompts, model selection and existing research decision rules are unchanged.
+
+Run current checks with `python -m pytest -q tests`. This section supersedes historical baseline failure counts above; those counts describe earlier versions. No paid API or live OpenAlex calls are made by these tests. Live service behavior still requires a separately approved smoke run.
+
+
+## Approved live smoke test (9 November 2026)
+
+Executed one live run for sleeping habits in children aged 1–3, minimum five citations, 2015–2026, with `--max-iterations 1 --max-api-calls 8 --max-tokens 4000 --max-results-per-query 2`. The initial sandbox attempt could not resolve the API host; the same command was run with approved network access.
+
+The live run exited successfully with `operational_limit_reached`: four OpenAlex queries returned eight publications; all eight were screened, five scored relevant. Controller-tracked usage was seven API calls and 6,246 OpenAI tokens (input parsing is outside these counts). The 4,000-token threshold was exceeded by the last response because it is checked between requests. Post-loop synthesis was skipped for budget exhaustion, so live assessment acceptance remains unverified. No additional paid run was attempted.
+
+The saved state passed `ResearchState` validation, and its draft report exactly matched `reports/literature_report_20261109_220607.txt`. State: `reports/live_smoke/research_state_20261109_220607_308044.json`. Generated outputs remain Git-ignored.

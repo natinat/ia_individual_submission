@@ -1,7 +1,10 @@
+"""LEGACY benchmark: evaluates the historical action-based sufficiency judge, not the active agent judge.
+Use current screening/assessment evaluations for the active pipeline.
+"""
 """Sufficiency smoke test using actual Test 2 worksheet records.
 Human relevance labels are used as relevance scores, not sufficiency ground truth.
 """
-from evaluation.sufficiency_judge import evaluate_sufficiency
+from archive.sufficiency_judge import evaluate_sufficiency
 
 research_question = "How can intelligent agents improve academic literature exploration?"
 subquestion = "How can intelligent agents support academic literature retrieval and exploration?"
@@ -121,11 +124,18 @@ publications = [{'publication_id': 'https://openalex.org/W7215411055',
   'work_type': 'article',
   'relevance_score': 4}]
 
-result = evaluate_sufficiency(
-    research_question=research_question,
-    subquestion=subquestion,
-    coverage_percentage=100,  # Illustrative; calculate from actual mapping in integrated agent
-    publications=publications,
-    retrieval_history="Initial retrieval only.",
-)
-print(result.model_dump_json(indent=2))
+
+
+def main():
+    print("LEGACY benchmark: results are not comparable to the current active judges.")
+    result = evaluate_sufficiency(
+        research_question=research_question,
+        subquestion=subquestion,
+        coverage_percentage=100,  # Illustrative; calculate from actual mapping in integrated agent
+        publications=publications,
+        retrieval_history="Initial retrieval only.",
+    )
+    print(result.model_dump_json(indent=2))
+
+if __name__ == "__main__":
+    main()

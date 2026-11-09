@@ -15,7 +15,6 @@ agent/                    Active agent package
   openalex_retrieval.py    OpenAlex retrieval and CSV export
   screening_judge.py      Relevance screening and subquestion mapping
   assessment_judge.py     Research-level sufficiency and next actions
-  coverage.py             Deterministic coverage calculation
   api_usage.py            API usage and budget tracking
   input_parser.py         Research question and filter parsing
   report_write.py         Report formatting without LLM calls
@@ -32,7 +31,7 @@ requirements.txt
 .env.example
 ```
 
-`archive/` contains the older assessment implementation, few-shot relevance judge and standalone subquestion mapping judge. None is imported by the active agent or current evaluation scripts. The older relevance and sufficiency judges remain in `evaluation/` because evaluation scripts still use them. `coverage.py` remains active in `agent/`.
+`archive/` contains the older assessment implementation, few-shot relevance judge and standalone subquestion mapping judge. None is imported by the active agent or current evaluation scripts. The older relevance and sufficiency judges remain in `evaluation/` because evaluation scripts still use them. The old `coverage.py` and superseded tests are archived; active coverage counts are calculated by the controller.
 
 ## Setup
 
@@ -61,56 +60,55 @@ python -m agent.main
 
 Enter a research question at the prompt. You may include a minimum citation count and publication year range. By default, minimum citations is zero and years are unrestricted.
 
-Review limits in `agent/main.py` before a live run. Current values are `max_iterations=3`, `max_api_calls=30`, `max_tokens=60000`, and `max_results_per_query=3`. These are application safeguards; changing them can change cost and completeness. OpenAI calls require available API credits, and retrieval requires internet access.
+Review the CLI limits before a live run. Defaults in `agent/main.py` are `max_iterations=2`, `max_api_calls=20`, `max_tokens=15000`, and `max_results_per_query=3`. Override them with `--max-iterations`, `--max-api-calls`, `--max-tokens`, and `--max-results-per-query`. These are application safeguards checked between requests, not hard account spending limits; changing them can change cost and completeness. OpenAI calls require available API credits, and retrieval requires internet access.
 
-The controller saves timestamped `reports/literature_report_*.txt` files. The entry point also saves the validated final state to `reports/output.json` and `reports/output.txt` and prints it. Paths are anchored to the repository location. Prior root-level `output.json` and `output.txt` snapshots are preserved under `evaluation/data/` for reproducibility and report testing. Existing files in `reports/` remain on disk and are excluded from Git.
+The controller saves timestamped `reports/literature_report_*.txt` files. The entry point saves validated final state as `reports/research_state_<timestamp>.json`. Use `--reports-dir PATH` to change the entry point's state/snapshot output directory; the controller's normal report directory remains repository-root `reports/`.
 
-## Tests
+If controller execution or final-state validation raises an exception, the entry point tries to save `failed_research_state_<timestamp>.json` and a matching incomplete `.txt` report. The JSON contains `state` (raw partial data with failed status) and `failure` (stage and exception type). Snapshots deliberately bypass final-state validation so invalid results can still be inspected. The original exception is re-raised. These snapshots are diagnostic artifacts, not automatic resume files. No exception messages, API credentials or HTTP headers are added to snapshots. Filesystem/report errors are reported without replacing the original failure.
 
-The assessment/controller tests mock API operations. The report script reads the saved state and formats it without calling APIs:
+Successful retrievals are retained as unscreened publications if a later request fails or the budget expires before screening. They do not count toward relevant-publication coverage until screened.
+
+Prior root-level `output.json` and `output.txt` snapshots remain preserved under `evaluation/data/`. Reports and new run snapshots are Git-ignored.
+
+## Offline checks
+
+With the existing development environment activated:
 
 ```bash
-python -m unittest discover -s tests -v
-python -m tests.test_report_write
+python -m pytest -q tests
 ```
 
-For an environment with no real key, prefix the unittest command with `OPENAI_API_KEY=offline-test-key` (PowerShell: set `$env:OPENAI_API_KEY = "offline-test-key"` first). Never use this placeholder for live evaluation or agent runs.
+The suite requires pytest and the project dependencies. `tests/conftest.py` supplies a dummy OpenAI key and blocks socket connections and DNS for each test. It does not require real API credentials or an internet connection. No dependencies are automatically installed by these checks.
 
-Known baseline issue: the preserved `evaluation/data/mock_assessment_responses.json` predates the required `synthesised_findings_gaps` field in `LLMAssessment` and `AssessmentResult`. The existing assessment/controller tests raise validation errors for this missing field. This mismatch existed before reorganisation; fixtures and agent schema are retained unchanged. The report smoke script still runs. The stop-status/schema mismatch has since been fixed: successful stops use `evidence_sufficient`. See `evaluation/REORGANISATION_VALIDATION.md` for validation evidence and limits.
+Checks include:
+
+- Unit and controller integration tests for planning, screening, assessment, retrieval, input handling and reporting.
+- SDK-generated schemas for all four active API response models: input parsing, planning, screening and final assessment. These local checks require closed objects, complete required-field lists and resolvable local references; they are not a replacement for server validation.
+- End-to-end runs through the real input parser, controller, API usage tracker, SDK JSON parsing, validators and report/state saving. Only HTTP responses are mocked with synthetic JSON; no agent stage is replaced with a prevalidated result.
+- Coverage completion, targeted requery (including case-normalised IDs), duplicate retrieval, iteration/API/token limits and empty OpenAlex results.
+- Rejection of unknown IDs, repeated queries, duplicate gaps, missing screening/assessment fields and malformed JSON, plus preservation of partial state after a retrieval HTTP error.
+- Original exceptions still propagate even if saving partial progress fails.
+
+The local transport tests use the HTTP client dependency already installed with the OpenAI SDK (`httpx2` or `httpx`). The schemas and parsing are exercised locally; model behavior, service availability and live API acceptance remain unverified until a separately approved live test.
 
 ## Evaluations
 
-These scripts run separately from the agent. Most judge evaluations make paid OpenAI calls; run them deliberately. Package execution replaces direct `python filename.py` commands.
+See [evaluation/README.md](evaluation/README.md) for current judge interfaces, workbook compatibility, preserved legacy benchmarks and runnable commands.
 
-List assessment scenarios without an API call:
-
-```bash
-python -m evaluation.evaluate_assessment --input evaluation/data/assessement_evaluation_sample.xlsx --list
-```
-
-Examples that call APIs:
+Validate current inputs without API calls:
 
 ```bash
-python -m evaluation.evaluate_assessment --input evaluation/data/assessement_evaluation_sample.xlsx --rows 4 --output reports/assessment_results.xlsx
-python -m evaluation.evaluate_screening_sample --input evaluation/data/screening_judge_deduplicated_76.xlsx --limit 4 --output reports/screening_results.xlsx
-python -m evaluation.evaluate_screening
-python -m evaluation.evaluate_relevance
-python -m evaluation.evaluate_sufficiency
-python -m evaluation.evaluate_sufficiency_consolidated
-python -m evaluation.evaluate_sufficiency_revise_plan
-python -m evaluation.evaluate_sufficiency_test2
+python -m evaluation.evaluate_screening --validate
+python -m evaluation.evaluate_screening_sample --input evaluation/data/screening_judge_deduplicated_76.xlsx --validate
+python -m evaluation.evaluate_assessment --input evaluation/data/assessement_evaluation_sample.xlsx --rows 3 4 5 6 7 8 9 10 11 --legacy-input --validate
+python -m evaluation.evaluate_evidence_sufficiency --validate
 ```
 
-For workbook scripts, explicit relative `--input` and `--output` paths are relative to your working directory. Default output names remain `<input>_assessed.xlsx` and `<input>_results.xlsx`; existing result workbooks may be resumed by the screening evaluator. Use a separate output path to retain prior results.
+Current Screening Judge evaluations write relevance, key findings and per-subquestion gaps. Current Assessment Judge evaluations write semantic synthesis and evidence sufficiency; they do not predict controller actions. Existing labels/results are retained in separate columns and output files.
 
-The relevance evaluator reads `evaluation/data/relevance-test-3.csv` and writes `evaluation/data/relevance-test-3-zeroshots.results.csv`, retaining its previous overwrite behavior. Back up existing results before rerunning. It computes precision, recall, F1 and score agreement against human labels. Sufficiency scripts are experimental harnesses, not independently validated accuracy benchmarks.
+Assessment row 2 is incomplete: its mappings reference ten publications absent from the exported evidence. Fix that input before attempting a paid run for that row. Both supplied screening workbook layouts are supported.
 
-```bash
-python -m evaluation.prepare_sufficiency_publications
-python -m agent.openalex_retrieval
-```
-
-These retrieval commands contact OpenAlex and write `evaluation/data/sufficiency_candidate_publications.csv` and `evaluation/data/openalex_publications.csv`, respectively. They retain their previous overwrite behavior and do not call OpenAI. All supplied datasets and saved evaluation results remain versioned; the Git ignore rules do not exclude `evaluation/data/`.
+Actual judge evaluations incur OpenAI API usage. Historical relevance and action-based sufficiency scripts are explicitly labelled legacy and retain their original methodology; their outputs should not be presented as current-judge performance.
 
 ## Limitations
 

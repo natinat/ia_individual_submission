@@ -1,30 +1,28 @@
-"""Evaluate screening_judge.py against a labelled Excel workbook.
+"""Evaluate the current relevance/evidence/gap judge on supplied workbooks.
 
-Run:
-    python -m evaluation.evaluate_screening_sample --input evaluation/data/screening_judge_deduplicated_76.xlsx --limit 4
-    python -m evaluation.evaluate_screening_sample --input evaluation/data/screening_judge_deduplicated_76.xlsx
-
-Requires: pip install openpyxl openai pydantic python-dotenv
-The judge must use the 1–4 relevance rubric (not the older 1–5 rubric).
+Both 'Screening annotations' and 'screening evaluation' layouts are supported.
+Run --validate before a paid evaluation. Historical annotations remain intact.
 """
 import argparse
-from collections import Counter
+import hashlib
+import json
 from pathlib import Path
 
 from openpyxl import load_workbook
-from agent.screening_judge import evaluate_screening_batch
+from agent.screening_judge import BatchScreeningResult, ScreeningItem, evaluate_screening_batch
+from evaluation.screening_schema import validate_inputs, validate_result
+from evaluation.current_schema import ensure_columns, output_path, subquestion_ids
+
+SCHEMA_VERSION = 'gaps_v1'
+OUTPUT_COLUMNS = [
+    'current_relevance_1_4', 'current_relevant_3plus', 'current_relevance_justification',
+    'current_key_findings', 'current_gaps_by_subquestion', 'current_screening_schema',
+    'current_input_sha256',
+]
 
 
 def headers(ws):
-    return {cell.value: cell.column for cell in ws[1] if cell.value}
-
-
-def value(ws, row, col, columns):
-    return ws.cell(row, columns[col]).value
-
-
-def put(ws, row, col, columns, data):
-    ws.cell(row, columns[col]).value = data
+    return {str(c.value).strip(): c.column for c in ws[1] if c.value is not None}
 
 
 def binary_metrics(pairs):
@@ -42,159 +40,203 @@ def binary_metrics(pairs):
 def parse_score(v):
     if v is None or str(v).strip() == '':
         return None
-    score = int(v)
+    numeric = float(v)
+    if not numeric.is_integer():
+        raise ValueError(f'Human relevance score must be an integer, got {v!r}')
+    score = int(numeric)
     if score not in (1, 2, 3, 4):
         raise ValueError(f'Human relevance score must be 1–4, got {v!r}')
     return score
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input', required=True, help='Deduplicated .xlsx workbook')
-    parser.add_argument('--output', help='New results workbook (default: <input>_results.xlsx)')
-    parser.add_argument('--batch-size', type=int, default=4)
-    parser.add_argument('--limit', type=int, help='Run only first N unscored publications (smoke test)')
-    args = parser.parse_args()
-    if args.batch_size < 1 or args.limit is not None and args.limit < 1:
-        parser.error('--batch-size and --limit must be positive')
 
-    source = Path(args.input)
-    destination = Path(args.output) if args.output else source.with_name(source.stem + '_results.xlsx')
-    if source.resolve() == destination.resolve():
-        parser.error('Output must differ from input; original workbook must be preserved')
-    # Resume from an existing results file, if present.
-    wb = load_workbook(destination if destination.exists() else source)
-    ws = wb['Screening annotations']
-    maps = wb['Mapping pairs']
-    cols, mcols = headers(ws), headers(maps)
-    needed = ['research_question', 'publication_id', 'title', 'abstract',
-              'judge_relevance_1_4', 'judge_relevant_3plus',
-              'judge_mapped_SQ_IDs', 'judge_key_findings', 'judge_limitations',
-              'human_relevance_1_4']
-    missing = [c for c in needed if c not in cols]
-    if missing:
-        raise ValueError(f'Missing Screening annotations columns: {missing}')
-    for c in ['publication_id', 'subquestion_id', 'subquestion_text',
-              'judge_mapped_0_1', 'human_mapped_0_1']:
-        if c not in mcols:
-            raise ValueError(f'Missing Mapping pairs column: {c}')
-
-    sq_text = {}
-    mapping_rows = {}
-    for row in range(2, maps.max_row + 1):
-        pid = value(maps, row, 'publication_id', mcols)
-        sid = value(maps, row, 'subquestion_id', mcols)
-        question = value(maps, row, 'subquestion_text', mcols)
-        if not pid or not sid:
-            continue
-        if sid in sq_text and sq_text[sid] != question:
-            raise ValueError(f'Conflicting subquestion text for {sid}')
-        sq_text[sid] = question
-        mapping_rows[(str(pid), str(sid))] = row
-    subquestions = [{'id': sid, 'question': text} for sid, text in sorted(sq_text.items())]
-    if not subquestions:
-        raise ValueError('No subquestions found in Mapping pairs')
-
-    publication_rows = {}
-    questions = set()
-    pending = []
+def read_workbook_inputs(wb, tab=None, subquestions_path=None):
+    name = tab or next((name for name in ('Screening annotations', 'screening evaluation', 'Sheet1') if name in wb.sheetnames), None)
+    if name is None or name not in wb.sheetnames:
+        raise ValueError('No screening worksheet found; use --tab')
+    ws = wb[name]
+    cols = headers(ws)
+    needed = {'research_question', 'publication_id', 'title', 'abstract'}
+    if needed - cols.keys():
+        raise ValueError(f'Missing screening inputs: {sorted(needed - cols.keys())}')
+    if subquestions_path:
+        subquestions = json.loads(Path(subquestions_path).read_text())
+    else:
+        sq_text = {}
+        for candidate in ('Subquestions', 'Mapping pairs', 'Sufficiency publications backup', 'Sufficiency evaluation sample'):
+            if candidate not in wb.sheetnames:
+                continue
+            sheet = wb[candidate]
+            mapping = headers(sheet)
+            text_column = next((c for c in ('subquestion_text', 'subquestion') if c in mapping), None)
+            if 'subquestion_id' not in mapping or not text_column:
+                continue
+            for row in range(2, sheet.max_row + 1):
+                sid, question = sheet.cell(row, mapping['subquestion_id']).value, sheet.cell(row, mapping[text_column]).value
+                if not sid or not question:
+                    continue
+                sid, question = str(sid).strip(), str(question).strip()
+                if sid in sq_text and sq_text[sid] != question:
+                    raise ValueError(f'Conflicting subquestion text for {sid}')
+                sq_text[sid] = question
+            if sq_text:
+                break
+        subquestions = [{'id': sid, 'question': text} for sid, text in sorted(sq_text.items())]
+    if not isinstance(subquestions, list) or not subquestions:
+        raise ValueError('Supply subquestions as a JSON list using --subquestions')
+    ids = [sq['id'] for sq in subquestions]
+    if len(set(ids)) != len(ids) or any(not sq.get('question') for sq in subquestions):
+        raise ValueError('Subquestions must have unique IDs and text')
+    association_column = next((c for c in ('retrieved_for_subquestion_ids', 'retrieved_for_SQ') if c in cols), None)
+    if association_column is None:
+        raise ValueError('Add a retrieved_for_subquestion_ids input column; historical judge/human mappings cannot substitute for retrieval associations')
+    records, seen, questions = [], set(), set()
     for row in range(2, ws.max_row + 1):
-        pid = value(ws, row, 'publication_id', cols)
+        pid = ws.cell(row, cols['publication_id']).value
         if not pid:
             continue
         pid = str(pid)
-        if pid in publication_rows:
+        if pid in seen:
             raise ValueError(f'Duplicate publication ID: {pid}')
-        publication_rows[pid] = row
-        rq = value(ws, row, 'research_question', cols)
-        questions.add(str(rq).strip())
-        score = value(ws, row, 'judge_relevance_1_4', cols)
-        if score is not None and str(score).strip() != '':
-            continue  # Existing results are retained for resumable runs.
-        pending.append({'publication_id': pid,
-                        'title': str(value(ws, row, 'title', cols) or ''),
-                        'abstract': str(value(ws, row, 'abstract', cols) or '')})
-    if len(questions) != 1:
-        raise ValueError(f'Expected one research question, found: {questions}')
-    research_question = next(iter(questions))
-    if args.limit:
-        pending = pending[:args.limit]
-    print(f'Unique publications: {len(publication_rows)}; to screen now: {len(pending)}')
-    print(f'Expected judge calls: {(len(pending) + args.batch_size - 1) // args.batch_size}')
-    print(f'Subquestions: {len(subquestions)}; output: {destination}')
+        seen.add(pid)
+        rq = str(ws.cell(row, cols['research_question']).value or '').strip()
+        questions.add(rq)
+        associations = subquestion_ids(ws.cell(row, cols[association_column]).value)
+        if set(associations) - set(ids):
+            raise ValueError(f'Unknown retrieval subquestion IDs for {pid}: {associations}')
+        records.append((row, {
+            'publication_id': pid, 'title': str(ws.cell(row, cols['title']).value or ''),
+            'abstract': str(ws.cell(row, cols['abstract']).value or ''),
+            'retrieved_for_subquestion_ids': associations,
+        }))
+    if len(questions) != 1 or not next(iter(questions), ''):
+        raise ValueError(f'Expected one nonempty research question, found {questions}')
+    return ws, next(iter(questions)), subquestions, records
 
-    # Only the explicit input fields above are passed to the judge.
-    # Human labels and provisional AI annotations NEVER enter this call.
-    for start in range(0, len(pending), args.batch_size):
-        batch = pending[start:start + args.batch_size]
-        result = evaluate_screening_batch(research_question, subquestions, batch)
-        for item in result.results:
-            score = int(item.relevance_score)
-            if score not in (1, 2, 3, 4):
-                raise ValueError('The imported screening_judge.py returned a 1–5 score. '
-                                 'Use the CURRENT 1–4 version before evaluating.')
-            row = publication_rows[item.publication_id]
-            put(ws, row, 'judge_relevance_1_4', cols, score)
-            put(ws, row, 'judge_relevant_3plus', cols, int(score >= 3))
-            selected = set(item.mapped_subquestion_ids)
-            put(ws, row, 'judge_mapped_SQ_IDs', cols, ', '.join(sorted(selected)))
-            put(ws, row, 'judge_key_findings', cols, '\n'.join(item.key_findings))
-            put(ws, row, 'judge_limitations', cols, '\n'.join(item.limitations))
-            for sid in sq_text:
-                key = (item.publication_id, sid)
-                if key not in mapping_rows:
-                    raise ValueError(f'Missing Mapping pairs row for {key}')
-                put(maps, mapping_rows[key], 'judge_mapped_0_1', mcols,
-                    int(sid in selected))
-        wb.save(destination)  # Checkpoint after each batch; safe to resume.
-        print(f'Completed {min(start + len(batch), len(pending))}/{len(pending)}')
 
-    # Score only records with actual human labels. Never use provisional AI columns.
-    rel_pairs, score_errors = [], []
-    for pid, row in publication_rows.items():
-        predicted = value(ws, row, 'judge_relevance_1_4', cols)
-        human = parse_score(value(ws, row, 'human_relevance_1_4', cols))
+def input_fingerprint(rq, subquestions, publication):
+    payload = {'research_question': rq, 'subquestions': subquestions, 'publication': publication}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def write_metrics(wb, ws, cols, records):
+    pairs, errors = [], []
+    for row, _ in records:
+        if ws.cell(row, cols['current_screening_schema']).value != SCHEMA_VERSION:
+            continue
+        predicted = parse_score(ws.cell(row, cols['current_relevance_1_4']).value)
+        human = parse_score(ws.cell(row, cols['human_relevance_1_4']).value) if 'human_relevance_1_4' in cols else None
         if predicted is not None and human is not None:
-            p = int(predicted)
-            rel_pairs.append((int(p >= 3), int(human >= 3)))
-            score_errors.append(abs(p - human))
+            pairs.append((int(predicted >= 3), int(human >= 3)))
+            errors.append(abs(predicted - human))
+    title = 'Current screening metrics'
+    metrics = wb[title] if title in wb.sheetnames else wb.create_sheet(title)
+    metrics.delete_rows(1, metrics.max_row)
+    metrics.append(['Metric', 'Value'])
+    for name, metric in binary_metrics(pairs).items():
+        metrics.append(['Relevance ' + name, metric])
+    metrics.append(['Relevance MAE (1–4)', sum(errors) / len(errors) if errors else 'Pending human annotations'])
+    metrics.append(['Mapping metrics', 'Not produced: current judge extracts gaps, not semantic mappings'])
+    metrics.append(['Extraction quality', 'Findings/gaps require independent human review'])
+    completed = sum(ws.cell(row, cols['current_screening_schema']).value == SCHEMA_VERSION for row, _ in records)
+    metrics.append(['Screened publications', completed])
+    metrics.append(['Source publications', len(records)])
+    metrics.append(['Evaluation status', 'Complete' if completed == len(records) else 'Partial: metrics cover saved predictions only'])
+    return len(pairs)
 
-    map_pairs = []
-    for (pid, sid), row in mapping_rows.items():
-        predicted = value(maps, row, 'judge_mapped_0_1', mcols)
-        human = value(maps, row, 'human_mapped_0_1', mcols)
-        if predicted in (0, 1) and human in (0, 1):
-            map_pairs.append((int(predicted), int(human)))
 
-    if 'Evaluation metrics' in wb.sheetnames:
-        metrics_ws = wb['Evaluation metrics']
-        metrics_ws.delete_rows(1, metrics_ws.max_row)
-    else:
-        metrics_ws = wb.create_sheet('Evaluation metrics')
-    metrics_ws.append(['Metric', 'Value'])
-    metrics_ws.append(['Unique publications', len(publication_rows)])
-    metrics_ws.append(['Relevance comparisons with human labels', len(rel_pairs)])
-    if rel_pairs:
-        r = binary_metrics(rel_pairs)
-        for k, v in r.items():
-            metrics_ws.append(['Relevance ' + k, v])
-        metrics_ws.append(['Relevance MAE (1–4)', sum(score_errors) / len(score_errors)])
-    else:
-        metrics_ws.append(['Relevance metrics', 'Pending human annotations'])
-    metrics_ws.append(['Mapping comparisons with human labels', len(map_pairs)])
-    if map_pairs:
-        r = binary_metrics(map_pairs)
-        for k, v in r.items():
-            metrics_ws.append(['Mapping ' + k, v])
-    else:
-        metrics_ws.append(['Mapping metrics', 'Pending human annotations'])
-    metrics_ws.column_dimensions['A'].width = 48
-    metrics_ws.column_dimensions['B'].width = 30
-    wb.save(destination)
-    print('Saved:', destination)
-    print('Human-labelled relevance comparisons:', len(rel_pairs))
-    print('Human-labelled mapping comparisons:', len(map_pairs))
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input', required=True, type=Path)
+    parser.add_argument('--output', type=Path, help='New workbook; defaults to <input>_current_screened.xlsx')
+    parser.add_argument('--tab')
+    parser.add_argument('--subquestions', help='JSON file of id/question objects if not present in workbook')
+    parser.add_argument('--batch-size', type=int, default=4)
+    parser.add_argument('--limit', type=int)
+    parser.add_argument('--resume', action='store_true', help='Resume only validated current results matching the input')
+    parser.add_argument('--validate', action='store_true', help='Preflight inputs without API calls or writing outputs')
+    args = parser.parse_args(argv)
+    if args.batch_size < 1 or args.limit is not None and args.limit < 1:
+        parser.error('--batch-size and --limit must be positive')
+    destination = output_path(args.input, args.output, '_current_screened')
+    if destination.exists() and not args.resume and not args.validate:
+        parser.error('Output already exists; choose a new --output or explicitly --resume')
+    wb = load_workbook(destination if destination.exists() and args.resume else args.input)
+    try:
+        ws, rq, subquestions, records = read_workbook_inputs(wb, args.tab, args.subquestions)
+        validate_inputs(rq, subquestions, [p for _, p in records])
+        initial_cols = headers(ws)
+        # Reject invalid annotations before any judge calls, not after a paid run.
+        if 'human_relevance_1_4' in initial_cols:
+            for row, _ in records:
+                parse_score(ws.cell(row, initial_cols['human_relevance_1_4']).value)
+        if args.resume and destination.exists():
+            source_wb = load_workbook(args.input)
+            try:
+                _, source_rq, source_sqs, source_records = read_workbook_inputs(source_wb, args.tab, args.subquestions)
+                if (rq, subquestions, records) != (source_rq, source_sqs, source_records):
+                    raise ValueError('Resume inputs differ from source workbook; choose a new output')
+            finally:
+                source_wb.close()
+        if args.validate:
+            print(f'Valid: {len(records)} publications, {len(subquestions)} subquestions, worksheet {ws.title}')
+            return 0
+        cols = ensure_columns(ws, OUTPUT_COLUMNS)
+        pending = []
+        for row, publication in records:
+            version = ws.cell(row, cols['current_screening_schema']).value
+            if args.resume and version is not None:
+                if version != SCHEMA_VERSION:
+                    raise ValueError(f'Unsupported resume schema at row {row}; choose a new output')
+                if ws.cell(row, cols['current_input_sha256']).value != input_fingerprint(rq, subquestions, publication):
+                    raise ValueError(f'Resume inputs changed or fingerprint missing at row {row}; choose a new output')
+                saved = ScreeningItem(
+                    publication_id=publication['publication_id'],
+                    relevance_score=parse_score(ws.cell(row, cols['current_relevance_1_4']).value),
+                    relevance_justification=ws.cell(row, cols['current_relevance_justification']).value,
+                    key_findings=json.loads(ws.cell(row, cols['current_key_findings']).value),
+                    gaps_by_subquestion=json.loads(ws.cell(row, cols['current_gaps_by_subquestion']).value),
+                )
+                validate_result(BatchScreeningResult(results=[saved]), [publication])
+                continue
+            pending.append((row, publication))
+        if args.limit:
+            pending = pending[:args.limit]
+        print(f'To screen: {len(pending)}; judge calls: {(len(pending) + args.batch_size - 1) // args.batch_size}')
+        for start in range(0, len(pending), args.batch_size):
+            batch = pending[start:start + args.batch_size]
+            publications = [p for _, p in batch]
+            result = validate_result(evaluate_screening_batch(rq, subquestions, publications), publications)
+            by_id = {p['publication_id']: (row, p) for row, p in batch}
+            # Validate the complete response before changing any output cells.
+            for item in result.results:
+                row, publication = by_id[item.publication_id]
+                values = {
+                    'current_relevance_1_4': item.relevance_score,
+                    'current_relevant_3plus': int(item.relevance_score >= 3),
+                    'current_relevance_justification': item.relevance_justification,
+                    'current_key_findings': json.dumps(item.key_findings, ensure_ascii=False),
+                    'current_gaps_by_subquestion': json.dumps(item.gaps_by_subquestion, ensure_ascii=False),
+                    'current_screening_schema': SCHEMA_VERSION,
+                    'current_input_sha256': input_fingerprint(rq, subquestions, publication),
+                }
+                for name, item_value in values.items():
+                    ws.cell(row, cols[name], item_value)
+                # This sample uses a display column for qualitative gap review.
+                # Populate blank cells only; retain any existing reviewer notes.
+                if 'jung_identified_gaps' in cols and ws.cell(row, cols['jung_identified_gaps']).value in (None, ''):
+                    ws.cell(row, cols['jung_identified_gaps'], values['current_gaps_by_subquestion'])
+            write_metrics(wb, ws, cols, records)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            wb.save(destination)
+        comparisons = write_metrics(wb, ws, cols, records)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        wb.save(destination)
+        print(f'Saved: {destination}; human-labelled relevance comparisons: {comparisons}')
+        return 0
+    finally:
+        wb.close()
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

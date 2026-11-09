@@ -1,4 +1,6 @@
-"""Controlled evaluation of sufficiency_judge.evaluate_sufficiency.
+"""LEGACY action-based sufficiency benchmark; not the active Assessment Judge.
+
+Controlled evaluation of sufficiency_judge.evaluate_sufficiency.
 
 Run from the repository root:
     python -m evaluation.evaluate_sufficiency_consolidated
@@ -14,7 +16,7 @@ import json
 from dataclasses import dataclass
 from typing import Any
 
-from evaluation.sufficiency_judge import evaluate_sufficiency
+from archive.sufficiency_judge import evaluate_sufficiency
 
 RESEARCH_QUESTION = "How can intelligent agents improve academic literature exploration?"
 
@@ -130,6 +132,7 @@ def assess(scenario: Scenario, result: Any) -> dict[str, Any]:
 
 
 def main() -> None:
+    print("LEGACY benchmark: action labels are not outputs of the current Assessment Judge.")
     outcomes = []
     for index, scenario in enumerate(SCENARIOS, start=1):
         print(f"\n[{index}/{len(SCENARIOS)}] {scenario.name}", flush=True)

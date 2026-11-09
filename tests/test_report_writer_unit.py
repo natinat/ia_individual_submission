@@ -17,12 +17,15 @@ def sample_state():
         ]},
         "publications": [
             {"publication_id": "W1", "title": "Paper one", "authors": ["A. Smith"],
-             "publication_year": 2024, "doi": "10.1000/example", "relevance_score": 4},
-            {"publication_id": "W2", "title": "Paper two", "relevance_score": 3},
-            {"publication_id": "W3", "title": "Irrelevant paper", "relevance_score": 2},
-            {"publication_id": "W4", "title": "Unscreened paper", "relevance_score": None},
+             "publication_year": 2024, "doi": "10.1000/example", "relevance_score": 4,
+             "retrieved_for_subquestion_ids": ["SQ1", "SQ2"]},
+            {"publication_id": "W2", "title": "Paper two", "relevance_score": 3,
+             "retrieved_for_subquestion_ids": ["SQ1"]},
+            {"publication_id": "W3", "title": "Irrelevant paper", "relevance_score": 2,
+             "retrieved_for_subquestion_ids": ["SQ2"]},
+            {"publication_id": "W4", "title": "Unscreened paper", "relevance_score": None,
+             "retrieved_for_subquestion_ids": ["SQ2"]},
         ],
-        "publication_mappings": {"SQ1": ["W1", "W2"], "SQ2": ["W1", "W3", "W4"]},
         "assessment_results": {
             "synthesised_findings_gaps": "Cross-paper synthesis text.",
             "evidence_strengths": ["Convergent findings"],
@@ -30,14 +33,15 @@ def sample_state():
             "contradictions": ["Conflicting definitions"],
             "future_research_directions": ["Evaluate on full text"],
             "justification": "Assessment based on available abstracts.",
+            "evidence_sufficient": False,
         },
         "execution": {"status": "operational_limit_reached", "api_calls": 7, "tokens_used": 350},
     }
 
 
-def test_coverage_counts_only_distinct_screened_relevant_mapped_papers():
+def test_coverage_counts_only_distinct_screened_relevant_retrieved_papers():
     state = sample_state()
-    state["publication_mappings"]["SQ1"] += ["W1", "unknown"]
+    state["publications"][0]["retrieved_for_subquestion_ids"] += ["SQ1", "SQ1"]
     report = write_report(state)
     assert "**SQ1:** 2 publication(s) — Meets minimum" in report
     assert "**SQ2:** 1 publication(s) — Below minimum" in report
@@ -46,7 +50,7 @@ def test_coverage_counts_only_distinct_screened_relevant_mapped_papers():
 
 def test_coverage_not_equated_with_evidence_sufficiency():
     state = sample_state()
-    state["publication_mappings"]["SQ2"] = ["W1", "W2"]
+    state["publications"][1]["retrieved_for_subquestion_ids"].append("SQ2")
     state["execution"]["status"] = "coverage_met"
     report = write_report(state)
     assert "Meeting the threshold is not proof of scientific evidence sufficiency" in report
@@ -60,6 +64,7 @@ def test_new_assessment_fields_are_rendered():
         "Cross-paper synthesis text.", "Convergent findings", "Abstract-only evidence",
         "Conflicting definitions", "Evaluate on full text",
         "Assessment based on available abstracts.",
+        "Insufficient for preliminary research",
     ):
         assert expected in report
     assert "suggested_search_queries" not in report
@@ -117,3 +122,19 @@ def test_writer_does_not_mutate_state():
     before = deepcopy(state)
     write_report(state)
     assert state == before
+
+
+def test_positive_sufficiency_is_rendered_independently_of_coverage():
+    state = sample_state()
+    state["assessment_results"]["evidence_sufficient"] = True
+    report = write_report(state)
+    assert "Sufficient for preliminary research" in report
+    assert "**Unresolved subquestions:** SQ2" in report
+
+
+def test_legacy_mappings_do_not_affect_coverage():
+    state = sample_state()
+    state["publication_mappings"] = {"SQ1": [], "SQ2": ["W1", "W2", "W3"]}
+    report = write_report(state)
+    assert "**SQ1:** 2 publication(s) — Meets minimum" in report
+    assert "**SQ2:** 1 publication(s) — Below minimum" in report

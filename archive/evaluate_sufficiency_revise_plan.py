@@ -1,4 +1,6 @@
-"""Smoke-test evidence-driven plan revision in the sufficiency judge.
+"""LEGACY action-based sufficiency benchmark; not the active Assessment Judge.
+
+Smoke-test evidence-driven plan revision in the sufficiency judge.
 
 Run from the repository root:
     python -m evaluation.evaluate_sufficiency_revise_plan
@@ -7,7 +9,7 @@ All publication records below are SYNTHETIC TEST FIXTURES, not bibliographic
 claims or verbatim abstracts from the relevance-testing spreadsheet.
 """
 
-from evaluation.sufficiency_judge import evaluate_sufficiency
+from archive.sufficiency_judge import evaluate_sufficiency
 
 RESEARCH_QUESTION = "How can intelligent agents improve academic literature exploration?"
 
@@ -120,6 +122,7 @@ SCENARIOS = [
 
 
 def main():
+    print("LEGACY benchmark: action labels are not outputs of the current Assessment Judge.")
     for scenario in SCENARIOS:
         print(f"\n{'=' * 72}")
         print(scenario["name"])

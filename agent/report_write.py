@@ -52,17 +52,19 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
     plan = _as_dict(state.get("plan"))
     subquestions = [sq for sq in plan.get("subquestions", []) if isinstance(sq, dict)]
     publications = [p for p in state.get("publications", []) if isinstance(p, dict)]
-    mappings = _as_dict(state.get("publication_mappings"))
     assessment = _as_dict(state.get("assessment_results"))
     execution = _as_dict(state.get("execution"))
     status = execution.get("status", "not_started")
     relevant = {p["publication_id"]: p for p in publications
                 if p.get("publication_id") and (p.get("relevance_score") or 0) >= 3}
 
-    # Coverage is computed from screened, relevant, distinct mapped papers.
-    # Do not rely on LLM claims about coverage.
+    # Operational coverage counts distinct relevant publications retrieved for each
+    # subquestion. Retrieval association does not establish evidence support.
     counts = {
-        sq["id"]: len(set(mappings.get(sq["id"], [])) & relevant.keys())
+        sq["id"]: sum(
+            1 for p in relevant.values()
+            if sq["id"] in p.get("retrieved_for_subquestion_ids", [])
+        )
         for sq in subquestions if sq.get("id")
     }
     unresolved = [sqid for sqid, count in counts.items() if count < MIN_MAPPED_PUBLICATIONS]
@@ -82,7 +84,7 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
     lines.extend([
         "", "## 3. Evidence Coverage and Execution", "",
         f"- **Execution status:** `{status}`",
-        f"- **Operational coverage threshold:** {MIN_MAPPED_PUBLICATIONS} distinct relevant publications mapped per subquestion.",
+        f"- **Operational coverage threshold:** {MIN_MAPPED_PUBLICATIONS} distinct relevant publications retrieved per subquestion.",
         "- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.",
     ])
     for sqid, count in counts.items():
@@ -102,6 +104,13 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
     synthesis = assessment.get("synthesised_findings_gaps")
     if isinstance(synthesis, str) and synthesis.strip():
         lines.append(synthesis.strip())
+        if isinstance(assessment.get("evidence_sufficient"), bool):
+            decision = (
+                "Sufficient for preliminary research"
+                if assessment["evidence_sufficient"]
+                else "Insufficient for preliminary research"
+            )
+            lines.extend(["", "### Evidence sufficiency", "", decision])
         _section_items(lines, "Evidence strengths", assessment.get("evidence_strengths"))
         _section_items(lines, "Evidence limitations", assessment.get("evidence_limitations"))
         _section_items(lines, "Contradictions", assessment.get("contradictions"))

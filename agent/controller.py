@@ -5,7 +5,7 @@ import copy
 from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
 from agent.openalex_retrieval import retrieve_publications as search_openalex
 from agent.planner import PlannerRequest, SearchQuery, plan_research
-from agent.screening_judge import evaluate_screening_batch, select_publications_per_subquestion
+from agent.screening_judge import evaluate_screening_batch
 from agent.report_write import write_report
 from agent.assessment_judge import evaluate_assessment
 from agent.planner import ResearchPlan
@@ -38,13 +38,13 @@ class ResearchController:
 
     
     def coverage_counts(self, state):
-        """Count distinct, screened-relevant publications mapped to each fixed SQ."""
-        eligible = {
-            p["publication_id"] for p in state["publications"]
-            if (p.get("relevance_score") or 0) >= 3
-        }
+        """Count distinct relevant publications retrieved for each subquestion."""
         return {
-            sq["id"]: len(set(state["publication_mappings"].get(sq["id"], [])) & eligible)
+            sq["id"]: sum(
+                1 for p in state["publications"]
+                if (p.get("relevance_score") or 0) >= 3
+                and sq["id"] in p.get("retrieved_for_subquestion_ids", [])
+            )
             for sq in state["plan"].get("subquestions", [])
         }
 
@@ -129,6 +129,10 @@ class ResearchController:
             state["execution"]["status"] = "failed"
             raise
         finally:
+            # Keep successful retrievals if a later request fails or hits budget
+            # before the normal deduplication/screening stage is reached.
+            if state.get("_new_publications"):
+                self.deduplicate_publications(state)
             state.pop("_new_publications", None)
             state["execution"]["runtime_seconds"] = round(perf_counter() - start_time, 2)
             counts = self.coverage_counts(state)
@@ -148,7 +152,14 @@ class ResearchController:
             synthesis = evaluate_assessment(
                 plan=ResearchPlan.model_validate(state["plan"]),
                 publications=relevant,
-                publication_mappings=state["publication_mappings"],
+                publication_mappings={
+                    sq["id"]: [
+                        p["publication_id"]
+                        for p in relevant
+                        if sq["id"] in p.get("retrieved_for_subquestion_ids", [])
+                    ]
+                    for sq in state["plan"]["subquestions"]
+                },
                 coverage_counts=state["assessment_results"]["coverage_counts"],
                 execution_status=state["execution"]["status"],
                 tracker=self.tracker,
@@ -258,50 +269,62 @@ class ResearchController:
                     "relevance_score": None,
                     "relevance_justification": None,
                     "key_findings": [],
-                    "limitations": [],
+                    "gaps_by_subquestion": {},
+                    "retrieved_for_subquestion_ids": list(dict.fromkeys(
+                        item.get("subquestion_ids") or [item["subquestion_id"]]
+                    )),
                 })
 
     def deduplicate_publications(self, state):
-        existing_ids = {
-            p["publication_id"] for p in state["publications"]
-            if p.get("publication_id")
-        }
-        existing_dois = {
-            p["doi"].strip().casefold()
-            for p in state["publications"] if p.get("doi")
-        }
-        unique = []
+        """Merge retrieval associations across queries and prior iterations."""
+        by_id = {}
+        by_doi = {}
+
+        def doi_key(publication):
+            doi = publication.get("doi")
+            if not doi:
+                return None
+            return doi.strip().casefold().removeprefix("https://doi.org/").removeprefix("http://doi.org/").removeprefix("doi:")
+
+        def index(publication):
+            if publication.get("publication_id"):
+                by_id[publication["publication_id"]] = publication
+            if doi_key(publication):
+                by_doi[doi_key(publication)] = publication
+
+        for publication in state["publications"]:
+            index(publication)
+
         for publication in state.get("_new_publications", []):
             publication_id = publication.get("publication_id")
-            doi = publication.get("doi")
-            doi_key = doi.strip().casefold() if doi else None
-            if publication_id and publication_id in existing_ids:
+            existing = (by_id.get(publication_id) if publication_id else None)
+            if existing is None:
+                existing = by_doi.get(doi_key(publication)) if doi_key(publication) else None
+            if existing is None:
+                state["publications"].append(publication)
+                index(publication)
                 continue
-            if doi_key and doi_key in existing_dois:
-                continue
-            unique.append(publication)
+
+            old_ids = existing.get("retrieved_for_subquestion_ids", [])
+            new_ids = list(dict.fromkeys(
+                old_ids + publication.get("retrieved_for_subquestion_ids", [])
+            ))
+            if new_ids != old_ids:
+                existing["retrieved_for_subquestion_ids"] = new_ids
+            # Preserve the canonical ID already used by publication_mappings.
             if publication_id:
-                existing_ids.add(publication_id)
-            if doi_key:
-                existing_dois.add(doi_key)
-        state["publications"].extend(unique)
+                by_id[publication_id] = existing
+            if doi_key(publication):
+                by_doi[doi_key(publication)] = existing
         state["_new_publications"] = []
 
     def evaluate_screening(self, state):
-        """Screen new publications and maintain mappings for the current plan."""
+        """Screen only publications that have not yet been evaluated."""
         batch_size = 4
-        subquestions = state["plan"]["subquestions"]
-        mappings = state["publication_mappings"]
-
-        for sq in subquestions:
-            mappings.setdefault(sq["id"], [])
-
-        assessed = set(state["mapping_assessed_ids"])
 
         pending = [
             p for p in state["publications"]
-            if p["relevance_score"] is None
-            or p["publication_id"] not in assessed
+            if p.get("relevance_score") is None
         ]
 
         for start in range(0, len(pending), batch_size):
@@ -309,7 +332,7 @@ class ResearchController:
 
             result = evaluate_screening_batch(
                 research_question=state["research_question"],
-                subquestions=subquestions,
+                subquestions=state["plan"]["subquestions"],
                 publications=batch,
                 tracker=self.tracker,
             )
@@ -324,25 +347,4 @@ class ResearchController:
                 publication["relevance_score"] = item.relevance_score
                 publication["relevance_justification"] = item.relevance_justification
                 publication["key_findings"] = item.key_findings
-                publication["limitations"] = item.limitations
-
-                publication_id = item.publication_id
-
-                if item.relevance_score >= 3:
-                    for subquestion_id in item.mapped_subquestion_ids:
-                        if subquestion_id not in mappings:
-                            raise ValueError(f"Unknown mapped subquestion: {subquestion_id}")
-                        if publication_id not in mappings[subquestion_id]:
-                            mappings[subquestion_id].append(publication_id)
-
-                assessed.add(publication_id)
-
-            # Persist completed batches before another API call.
-            state["mapping_assessed_ids"] = sorted(assessed)
-
-        state["publication_mappings"] = select_publications_per_subquestion(
-            publications=state["publications"],
-            publication_mappings=state["publication_mappings"],
-            max_per_subquestion=4,
-        )
-
+                publication["gaps_by_subquestion"] = item.gaps_by_subquestion
