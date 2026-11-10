@@ -32,7 +32,7 @@ def _save_failed_run(state: dict, reports_dir: Path, stage: str, error: Exceptio
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run a preliminary academic literature search.")
     parser.add_argument("--question", help="Research request, including optional publication filters.")
-    parser.add_argument("--max-iterations", type=int, default=2)
+    parser.add_argument("--max-iterations", type=int, default=1)
     parser.add_argument("--max-api-calls", type=int, default=20)
     parser.add_argument("--max-tokens", type=int, default=15000)
     parser.add_argument("--max-results-per-query", type=int, default=3)

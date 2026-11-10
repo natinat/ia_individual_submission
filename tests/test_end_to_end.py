@@ -48,11 +48,12 @@ def service(monkeypatch, tmp_path):
                 queries = [{'query': f'initial {i}', 'subquestion_ids': [f'SQ{i}']} for i in range(1, 4)]
             else:
                 settings['requeries'] += 1
-                queries = [{'query': f'requery {sq} {settings["requeries"]}', 'subquestion_ids': [sq.lower()]} for sq in context['targets']]
+                queries = {f'target_{i}': {'query': f'requery {sq} {settings["requeries"]}', 'subquestion_id': sq}
+                           for i, sq in enumerate(context['targets'], 1)}
                 if settings['bad'] == 'unknown_id':
-                    queries[0]['subquestion_ids'] = ['SQ999']
+                    queries['target_1']['subquestion_id'] = 'SQ999'
                 if settings['bad'] == 'duplicate_query':
-                    queries[0]['query'] = 'initial 2'
+                    queries['target_1']['query'] = 'initial 2'
             payload = {'research_question': RQ, 'subquestions': SQS, 'search_queries': queries, 'reasoning': 'Synthetic plan'}
         elif schema['name'] == 'BatchScreeningResponse':
             payload = {'results': [{
@@ -139,13 +140,13 @@ def invoke(service, *options):
 
 @pytest.mark.parametrize('scenario,options,status,history', [
     ('coverage', [], 'coverage_met', 3),
-    ('requery', [], 'coverage_met', 4),
+    ('requery', ['--max-iterations', '2'], 'coverage_met', 4),
     ('undercovered', ['--max-iterations', '1'], 'operational_limit_reached', 3),
     ('coverage', ['--max-api-calls', '1'], 'operational_limit_reached', 0),
     ('coverage', ['--max-api-calls', '2'], 'operational_limit_reached', 1),
     ('coverage', ['--max-api-calls', '4'], 'operational_limit_reached', 3),
     ('coverage', ['--max-tokens', '1'], 'operational_limit_reached', 0),
-    ('no_results', [], 'operational_limit_reached', 6),
+    ('no_results', ['--max-iterations', '2'], 'operational_limit_reached', 6),
 ])
 def test_pipeline_round_trip(service, scenario, options, status, history):
     service['scenario'] = scenario
@@ -173,7 +174,7 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
 
 
 @pytest.mark.parametrize('bad,scenario,error,stage', [
-    ('unknown_id', 'requery', ValueError, 'controller'),
+    ('unknown_id', 'requery', ValidationError, 'controller'),
     ('duplicate_query', 'requery', ValueError, 'controller'),
     ('missing_field', 'coverage', ValidationError, 'controller'),
     ('duplicate_gap', 'coverage', ValueError, 'controller'),
@@ -184,7 +185,7 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
 def test_bad_api_responses_fail_with_partial_snapshot(service, bad, scenario, error, stage):
     service.update(bad=bad, scenario=scenario)
     with pytest.raises(error):
-        invoke(service)
+        invoke(service, *(['--max-iterations', '2'] if scenario == 'requery' else []))
     assert not list(service['reports'].glob('research_state_*.json'))
     paths = list(service['reports'].glob('failed_research_state_*.json'))
     assert len(paths) == 1

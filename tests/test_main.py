@@ -61,7 +61,7 @@ def invoke(harness, *args):
 
 def test_parser_defaults():
     args = entry.build_parser().parse_args([])
-    assert (args.max_iterations, args.max_api_calls, args.max_tokens, args.max_results_per_query) == (2, 20, 15000, 3)
+    assert (args.max_iterations, args.max_api_calls, args.max_tokens, args.max_results_per_query) == (1, 20, 15000, 3)
 
 
 def test_custom_limits_passed_to_controller(harness):

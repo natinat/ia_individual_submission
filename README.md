@@ -60,7 +60,7 @@ python -m agent.main
 
 Enter a research question at the prompt. You may include a minimum citation count and publication year range. By default, minimum citations is zero and years are unrestricted.
 
-Review the CLI limits before a live run. Defaults in `agent/main.py` are `max_iterations=2`, `max_api_calls=20`, `max_tokens=15000`, and `max_results_per_query=3`. Override them with `--max-iterations`, `--max-api-calls`, `--max-tokens`, and `--max-results-per-query`. These are application safeguards checked between requests, not hard account spending limits; changing them can change cost and completeness. OpenAI calls require available API credits, and retrieval requires internet access.
+Review the CLI limits before a live run. Defaults in `agent/main.py` are `max_iterations=1`, `max_api_calls=20`, `max_tokens=15000`, and `max_results_per_query=3`. Override them with `--max-iterations`, `--max-api-calls`, `--max-tokens`, and `--max-results-per-query`. These are application safeguards checked between requests, not hard account spending limits; changing them can change cost and completeness. OpenAI calls require available API credits, and retrieval requires internet access.
 
 The controller saves timestamped `reports/literature_report_*.txt` files. The entry point saves validated final state as `reports/research_state_<timestamp>.json`. Use `--reports-dir PATH` to change the entry point's state/snapshot output directory; the controller's normal report directory remains repository-root `reports/`.
 

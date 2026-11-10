@@ -15,7 +15,7 @@ from typing import Literal
 
 from dotenv import load_dotenv
 from openai import OpenAI
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, create_model
 
 from agent.api_usage import APIUsageTracker
 
@@ -80,6 +80,46 @@ QUERY-TO-SUBQUESTION MAPPING:
 
 def _query_key(value: str) -> str:
     return " ".join(value.casefold().split())
+
+
+class RequeryTargetQuery(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    subquestion_id: str
+    query: str
+
+
+def _requery_response_format(request: PlannerRequest) -> type[ResearchPlan]:
+    """Require one query slot per target at the API response boundary."""
+    slots = {}
+    for index, target in enumerate(request.targets, 1):
+        target_format = create_model(
+            f'RequeryTarget{index}', __base__=RequeryTargetQuery,
+            subquestion_id=(Literal[target], ...),
+        )
+        slots[f'target_{index}'] = (target_format, ...)
+    queries_format = create_model('RequeryQueries', __config__=ConfigDict(extra='forbid'), **slots)
+    return create_model(
+        'ResearchPlan', __base__=ResearchPlan,
+        search_queries=(queries_format, ...),
+    )
+
+
+def _decode_requery_response(plan: ResearchPlan) -> ResearchPlan:
+    if not isinstance(plan.search_queries, BaseModel):
+        return plan
+    # Identical text chosen for different targets represents one shared search.
+    # Each target still appears exactly once; no excess queries are discarded.
+    by_query = {}
+    for name in type(plan.search_queries).model_fields:
+        item = getattr(plan.search_queries, name)
+        key = _query_key(item.query)
+        if key not in by_query:
+            by_query[key] = SearchQuery(query=item.query.strip(), subquestion_ids=[])
+        by_query[key].subquestion_ids.append(item.subquestion_id)
+    return ResearchPlan(
+        research_question=plan.research_question, subquestions=plan.subquestions,
+        search_queries=list(by_query.values()), reasoning=plan.reasoning,
+    )
 
 
 def _canonicalise_query_ids(plan: ResearchPlan) -> ResearchPlan:
@@ -153,7 +193,7 @@ def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = Non
             {"role": "system", "content": PLANNER_SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps(request.model_dump(), ensure_ascii=False)},
         ],
-        text_format=ResearchPlan,
+        text_format=ResearchPlan if request.mode == 'initial' else _requery_response_format(request),
         temperature=0,
     )
     if tracker is not None:
@@ -161,6 +201,8 @@ def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = Non
     plan = response.output_parsed
     if plan is None:
         raise ValueError("Planner returned no structured research plan.")
+    if request.mode == 'requery':
+        plan = _decode_requery_response(plan)
     if plan.research_question != request.original_rq:
         raise ValueError("Planner changed the original research question.")
     plan = _canonicalise_query_ids(plan)

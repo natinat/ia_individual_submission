@@ -137,3 +137,73 @@ def test_ambiguous_id_case_is_not_guessed(monkeypatch):
         planner.plan_research(planner.PlannerRequest(
             original_rq=RQ, mode='requery', targets=['Sq2'], existing_subquestions=subquestions,
         ))
+
+
+def requery_wire_request(targets=None):
+    return planner.PlannerRequest(
+        original_rq=RQ, mode='requery', targets=targets or ['subq2'],
+        existing_subquestions=[planner.Subquestion(id=f'subq{i}', question=f'Aspect {i}?') for i in range(1, 4)],
+        queries_already_run=[query('previous search', 'subq2')],
+    )
+
+
+def wire_payload(request, queries):
+    return {'research_question': request.original_rq,
+            'subquestions': [sq.model_dump() for sq in request.existing_subquestions],
+            'search_queries': queries, 'reasoning': 'Targeted refinement'}
+
+
+def test_requery_response_requires_exactly_one_slot_for_subq2():
+    from openai.lib._pydantic import to_strict_json_schema
+    from tests.api_schema_checks import assert_closed_schema
+    request = requery_wire_request()
+    model = planner._requery_response_format(request)
+    schema = to_strict_json_schema(model)
+    assert_closed_schema(schema)
+    assert schema['$defs']['RequeryQueries']['required'] == ['target_1']
+    assert schema['$defs']['RequeryTarget1']['properties']['subquestion_id']['const'] == 'subq2'
+    response = model.model_validate(wire_payload(request, {'target_1': {'subquestion_id': 'subq2', 'query': 'alternative search'}}))
+    result = planner._decode_requery_response(response)
+    assert type(result) is planner.ResearchPlan
+    assert result.search_queries == [query('alternative search', 'subq2')]
+
+
+@pytest.mark.parametrize('queries', [
+    {},
+    {'target_1': {'subquestion_id': 'subq2', 'query': 'a'},
+     'target_2': {'subquestion_id': 'subq2', 'query': 'b'},
+     'target_3': {'subquestion_id': 'subq2', 'query': 'c'}},
+    [{'query': text, 'subquestion_ids': ['subq2']} for text in ['a', 'b', 'c']],
+    {'target_1': {'subquestion_id': 'subq1', 'query': 'wrong target'}},
+])
+def test_requery_wire_rejects_missing_excess_or_wrong_mappings(queries):
+    from pydantic import ValidationError
+    request = requery_wire_request()
+    with pytest.raises(ValidationError):
+        planner._requery_response_format(request).model_validate(wire_payload(request, queries))
+
+
+def test_requery_wire_preserves_shared_queries_without_discarding_targets(monkeypatch):
+    import json
+    request = requery_wire_request(['subq1', 'subq3'])
+    payload = wire_payload(request, {
+        'target_1': {'subquestion_id': 'subq1', 'query': 'Shared scholarly query'},
+        'target_2': {'subquestion_id': 'subq3', 'query': ' SHARED scholarly query '},
+    })
+    def parse(**kwargs):
+        return types.SimpleNamespace(output_parsed=kwargs['text_format'].model_validate_json(json.dumps(payload)))
+    mock = Mock(side_effect=parse)
+    monkeypatch.setattr(planner, 'client', types.SimpleNamespace(responses=types.SimpleNamespace(parse=mock)))
+    result = planner.plan_research(request)
+    assert result.search_queries == [query('Shared scholarly query', 'subq1', 'subq3')]
+    assert result.subquestions == request.existing_subquestions
+    assert result.research_question == request.original_rq
+    mock.assert_called_once()
+
+
+def test_preparsed_three_queries_for_subq2_are_still_rejected(monkeypatch):
+    request = requery_wire_request()
+    fake_response(monkeypatch, plan([query(text, 'subq2') for text in ['a', 'b', 'c']],
+                                   request.existing_subquestions))
+    with pytest.raises(ValueError, match="Exactly one query mapping required per target:.*subq2.*3"):
+        planner.plan_research(request)
