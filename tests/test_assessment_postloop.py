@@ -8,27 +8,33 @@ from agent.planner import ResearchPlan, Subquestion, SearchQuery
 RQ = "How can research agents support academic literature exploration?"
 PLAN = ResearchPlan(
     research_question=RQ,
-    subquestions=[Subquestion(id="SQ1", question="How does retrieval work?")],
-    search_queries=[SearchQuery(query="academic retrieval agents", subquestion_ids=["SQ1"])],
+    subquestions=[Subquestion(id="subq1", question="How does retrieval work?")],
+    search_queries=[SearchQuery(query="academic retrieval agents", subquestion_ids=["subq1"])],
     reasoning="Test plan",
 )
 PAPERS = [{"publication_id": "W1", "title": "Paper 1", "relevance_score": 4,
-           "key_findings": ["Finding"], "limitations": []}]
+           "abstract": "Finding from the supplied abstract.", "key_findings": ["Finding"], "gaps_by_subquestion": {"subq1": []}}]
 
 
-def test_postloop_assessment_is_synthesis_only(monkeypatch):
+def assessment_result(sufficient):
+    claim = {"text": "W1 supports retrieval.", "citation_ids": ["W1"]}
+    return EvidenceAssessment(claims=[claim], evidence_gaps=[], limitations=[],
+        contradictions=[], recommendations=[], assessment=claim, evidence_sufficient=sufficient)
+
+
+def test_postloop_assessment_checks_abstracts_and_synthesises_once(monkeypatch):
     from agent import assessment_judge as module
-    expected = EvidenceAssessment(
-        synthesised_findings_gaps="W1 supports retrieval; evidence remains limited.",
-        evidence_strengths=["W1 supports retrieval"], evidence_limitations=[],
-        contradictions=[], future_research_directions=["Evaluate more contexts"],
-        justification="Only one retrieved paper", evidence_sufficient=False,
-    )
+    expected = assessment_result(False)
     parse = Mock(return_value=SimpleNamespace(output_parsed=expected))
     monkeypatch.setattr(module.client.responses, "parse", parse)
-    actual = evaluate_assessment(PLAN, PAPERS, {"SQ1": ["W1"]}, {"SQ1": 1}, "operational_limit_reached")
+    actual = evaluate_assessment(PLAN, PAPERS, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
     assert actual == expected
     assert parse.call_count == 1
+    import json
+    context = json.loads(parse.call_args.kwargs['input'][1]['content'])
+    assert context['publications'][0]['abstract'] == PAPERS[0]['abstract']
+    assert context['publications'][0]['key_findings'] == ['Finding']
+    assert 'First compare each provisional finding' in parse.call_args.kwargs['input'][0]['content']
     assert "search_queries" not in actual.model_dump()
     assert actual.evidence_sufficient is False
     assert "search_queries" not in actual.model_dump()
@@ -39,32 +45,58 @@ def test_rejects_inconsistent_coverage(monkeypatch):
     parse = Mock()
     monkeypatch.setattr(module.client.responses, "parse", parse)
     with pytest.raises(ValueError, match="Coverage count inconsistent"):
-        evaluate_assessment(PLAN, PAPERS, {"SQ1": ["W1"]}, {"SQ1": 2}, "coverage_met")
+        evaluate_assessment(PLAN, PAPERS, {"subq1": ["W1"]}, {"subq1": 2}, "coverage_met")
     parse.assert_not_called()
 
 
 def test_rejects_unseen_mapped_paper():
     with pytest.raises(ValueError, match="Unknown mapped publication"):
-        evaluate_assessment(PLAN, PAPERS, {"SQ1": ["W2"]}, {"SQ1": 1}, "operational_limit_reached")
+        evaluate_assessment(PLAN, PAPERS, {"subq1": ["W2"]}, {"subq1": 1}, "operational_limit_reached")
 
 
 def test_rejects_low_relevance_paper():
     papers = [{**PAPERS[0], "relevance_score": 2}]
     with pytest.raises(ValueError, match="screened-relevant"):
-        evaluate_assessment(PLAN, papers, {"SQ1": ["W1"]}, {"SQ1": 1}, "operational_limit_reached")
+        evaluate_assessment(PLAN, papers, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
 
 
 def test_sufficiency_can_be_true_without_changing_execution_status(monkeypatch):
     from agent import assessment_judge as module
-    expected = EvidenceAssessment(
-        synthesised_findings_gaps="Evidence supports a preliminary answer.",
-        evidence_strengths=["Consistent findings"], evidence_limitations=[],
-        contradictions=[], future_research_directions=[],
-        justification="Evidence is adequate for a qualified answer.",
-        evidence_sufficient=True,
-    )
+    expected = assessment_result(True)
     parse = Mock(return_value=SimpleNamespace(output_parsed=expected))
     monkeypatch.setattr(module.client.responses, "parse", parse)
-    result = evaluate_assessment(PLAN, PAPERS, {"SQ1": ["W1"]}, {"SQ1": 1}, "operational_limit_reached")
+    result = evaluate_assessment(PLAN, PAPERS, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
     assert result.evidence_sufficient is True
     assert parse.call_count == 1
+
+
+def test_no_publications_skips_api(monkeypatch):
+    from agent import assessment_judge as module
+    parse = Mock(side_effect=AssertionError('No evidence must not call API'))
+    monkeypatch.setattr(module.client.responses, 'parse', parse)
+    assert evaluate_assessment(PLAN, [], {'subq1': []}, {'subq1': 0}, 'no_new_queries') is None
+    parse.assert_not_called()
+
+
+@pytest.mark.parametrize('abstract', [None, '', '   '])
+def test_missing_abstract_fails_before_api(monkeypatch, abstract):
+    from agent import assessment_judge as module
+    parse = Mock()
+    monkeypatch.setattr(module.client.responses, 'parse', parse)
+    with pytest.raises(ValueError, match='nonempty abstract'):
+        evaluate_assessment(PLAN, [{**PAPERS[0], 'abstract': abstract}],
+                            {'subq1': ['W1']}, {'subq1': 1}, 'coverage_met')
+    parse.assert_not_called()
+
+
+def test_dynamic_schema_restricts_citations_and_is_closed():
+    from agent.baseline_report import synthesis_response_format
+    from openai.lib._pydantic import to_strict_json_schema
+    from tests.api_schema_checks import assert_closed_schema
+    model = synthesis_response_format(PAPERS)
+    assert_closed_schema(to_strict_json_schema(model))
+    payload = assessment_result(False).model_dump()
+    assert model.model_validate(payload).claims[0].citation_ids == ['W1']
+    payload['claims'][0]['citation_ids'] = ['W999']
+    with pytest.raises(ValueError):
+        model.model_validate(payload)

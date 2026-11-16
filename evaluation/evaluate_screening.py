@@ -20,14 +20,14 @@ from evaluation.screening_schema import validate_inputs, validate_result
 
 RESEARCH_QUESTION = "How can intelligent agents improve academic literature exploration?"
 SUBQUESTIONS = [
-    {"id": "SQ1", "question": "How can agents improve scholarly retrieval?"},
-    {"id": "SQ2", "question": "How can agents improve literature screening?"},
+    {"id": "subq1", "question": "How can agents improve scholarly retrieval?"},
+    {"id": "subq2", "question": "How can agents improve literature screening?"},
 ]
 
 
 def publication(pid, title, abstract):
-    associations = {'R1': ['SQ1'], 'S1': ['SQ2'], 'W1': ['SQ1'],
-                    'W2': ['SQ1'], 'M1': ['SQ1', 'SQ2'], 'U1': []}
+    associations = {'R1': ['subq1'], 'S1': ['subq2'], 'W1': ['subq1'],
+                    'W2': ['subq1'], 'M1': ['subq1', 'subq2'], 'U1': []}
     return {'publication_id': pid, 'title': title, 'abstract': abstract,
             'retrieved_for_subquestion_ids': associations[pid]}
 

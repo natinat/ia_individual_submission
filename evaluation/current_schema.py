@@ -58,6 +58,11 @@ def assessment_inputs(research_question, subquestions, publications, mappings):
     if missing:
         raise ValueError('Mapped publication IDs missing from exported evidence: ' + ', '.join(sorted(missing))
                          + '. The workbook evidence may have been truncated by Excel; use complete JSON evidence.')
+    for publication in publications:
+        for field in ('title', 'abstract'):
+            value = publication.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f'Assessment verification requires a nonempty {field} for every publication.')
     normalised = {sid: list(dict.fromkeys(mappings.get(sid, []))) for sid in ids}
     return {
         'plan': plan, 'publications': publications, 'publication_mappings': normalised,

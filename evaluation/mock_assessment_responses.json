@@ -4,11 +4,11 @@
     {
       "name": "stop",
       "publication_mappings": {
-        "SQ1": [
+        "subq1": [
           "P1",
           "P2"
         ],
-        "SQ2": [
+        "subq2": [
           "P3",
           "P4"
         ]
@@ -25,8 +25,8 @@
         "decision": "stop",
         "justification": "All findings fit the existing subquestions; no additional research dimension is justified.",
         "coverage_counts": {
-          "SQ1": 2,
-          "SQ2": 2
+          "subq1": 2,
+          "subq2": 2
         },
         "subquestions_needing_search": [],
         "suggested_search_queries": [],
@@ -41,21 +41,21 @@
     {
       "name": "refine_search",
       "publication_mappings": {
-        "SQ1": [
+        "subq1": [
           "P1",
           "P2"
         ],
-        "SQ2": [
+        "subq2": [
           "P3"
         ]
       },
       "mock_llm_response": {
-        "plan_justification": "The existing research questions cover the available findings; SQ2 needs additional retrieval.",
+        "plan_justification": "The existing research questions cover the available findings; subq2 needs additional retrieval.",
         "search_refinements": [
           {
             "query": "remote work employee wellbeing longitudinal study",
             "subquestion_ids": [
-              "SQ2"
+              "subq2"
             ]
           }
         ],
@@ -66,19 +66,19 @@
       },
       "expected_assessment_result": {
         "decision": "refine_search",
-        "justification": "The existing research questions cover the available findings; SQ2 needs additional retrieval.",
+        "justification": "The existing research questions cover the available findings; subq2 needs additional retrieval.",
         "coverage_counts": {
-          "SQ1": 2,
-          "SQ2": 1
+          "subq1": 2,
+          "subq2": 1
         },
         "subquestions_needing_search": [
-          "SQ2"
+          "subq2"
         ],
         "suggested_search_queries": [
           {
             "query": "remote work employee wellbeing longitudinal study",
             "subquestion_ids": [
-              "SQ2"
+              "subq2"
             ]
           }
         ],
@@ -93,11 +93,11 @@
     {
       "name": "revise_plan",
       "publication_mappings": {
-        "SQ1": [
+        "subq1": [
           "P1",
           "P2"
         ],
-        "SQ2": [
+        "subq2": [
           "P3",
           "P4"
         ]
@@ -116,8 +116,8 @@
         "decision": "revise_plan",
         "justification": "Publication P5 identifies a distinct dimension concerning organisational equity that is not addressed by the existing productivity and wellbeing subquestions.",
         "coverage_counts": {
-          "SQ1": 2,
-          "SQ2": 2
+          "subq1": 2,
+          "subq2": 2
         },
         "subquestions_needing_search": [],
         "suggested_search_queries": [],
@@ -134,21 +134,21 @@
     {
       "name": "combined_revision_and_refinement",
       "publication_mappings": {
-        "SQ1": [
+        "subq1": [
           "P1",
           "P2"
         ],
-        "SQ2": [
+        "subq2": [
           "P3"
         ]
       },
       "mock_llm_response": {
-        "plan_justification": "SQ2 needs more evidence, and P5 supports a new career-progression dimension not covered by the current plan.",
+        "plan_justification": "subq2 needs more evidence, and P5 supports a new career-progression dimension not covered by the current plan.",
         "search_refinements": [
           {
             "query": "remote work employee wellbeing longitudinal study",
             "subquestion_ids": [
-              "SQ2"
+              "subq2"
             ]
           }
         ],
@@ -161,19 +161,19 @@
       },
       "expected_assessment_result": {
         "decision": "revise_plan",
-        "justification": "SQ2 needs more evidence, and P5 supports a new career-progression dimension not covered by the current plan.",
+        "justification": "subq2 needs more evidence, and P5 supports a new career-progression dimension not covered by the current plan.",
         "coverage_counts": {
-          "SQ1": 2,
-          "SQ2": 1
+          "subq1": 2,
+          "subq2": 1
         },
         "subquestions_needing_search": [
-          "SQ2"
+          "subq2"
         ],
         "suggested_search_queries": [
           {
             "query": "remote work employee wellbeing longitudinal study",
             "subquestion_ids": [
-              "SQ2"
+              "subq2"
             ]
           }
         ],

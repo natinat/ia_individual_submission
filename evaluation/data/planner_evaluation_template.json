@@ -40,19 +40,19 @@
         "original_rq": "How can intelligent agents improve academic literature exploration?",
         "mode": "requery",
         "targets": [
-          "SQ2"
+          "subq2"
         ],
         "existing_subquestions": [
           {
-            "id": "SQ1",
+            "id": "subq1",
             "question": "How do agents retrieve scholarly publications?"
           },
           {
-            "id": "SQ2",
+            "id": "subq2",
             "question": "How do agents screen publications for relevance?"
           },
           {
-            "id": "SQ3",
+            "id": "subq3",
             "question": "How do agents help assess collected evidence?"
           }
         ],
@@ -60,7 +60,7 @@
           {
             "query": "agent academic abstract screening",
             "subquestion_ids": [
-              "SQ2"
+              "subq2"
             ]
           }
         ]
@@ -76,20 +76,20 @@
         "original_rq": "How can intelligent agents improve academic literature exploration?",
         "mode": "requery",
         "targets": [
-          "SQ1",
-          "SQ3"
+          "subq1",
+          "subq3"
         ],
         "existing_subquestions": [
           {
-            "id": "SQ1",
+            "id": "subq1",
             "question": "How do agents retrieve scholarly publications?"
           },
           {
-            "id": "SQ2",
+            "id": "subq2",
             "question": "How do agents screen publications for relevance?"
           },
           {
-            "id": "SQ3",
+            "id": "subq3",
             "question": "How do agents help assess collected evidence?"
           }
         ],
@@ -97,8 +97,8 @@
           {
             "query": "agents scholarly retrieval evidence evaluation",
             "subquestion_ids": [
-              "SQ1",
-              "SQ3"
+              "subq1",
+              "subq3"
             ]
           }
         ]
@@ -114,21 +114,21 @@
         "original_rq": "How can intelligent agents improve academic literature exploration?",
         "mode": "requery",
         "targets": [
-          "SQ1",
-          "SQ2",
-          "SQ3"
+          "subq1",
+          "subq2",
+          "subq3"
         ],
         "existing_subquestions": [
           {
-            "id": "SQ1",
+            "id": "subq1",
             "question": "How do agents retrieve scholarly publications?"
           },
           {
-            "id": "SQ2",
+            "id": "subq2",
             "question": "How do agents screen publications for relevance?"
           },
           {
-            "id": "SQ3",
+            "id": "subq3",
             "question": "How do agents help assess collected evidence?"
           }
         ],
@@ -136,9 +136,9 @@
           {
             "query": "intelligent agents literature exploration",
             "subquestion_ids": [
-              "SQ1",
-              "SQ2",
-              "SQ3"
+              "subq1",
+              "subq2",
+              "subq3"
             ]
           }
         ]

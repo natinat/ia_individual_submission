@@ -7,7 +7,7 @@ from agent.openalex_retrieval import retrieve_publications as search_openalex
 from agent.planner import PlannerRequest, SearchQuery, plan_research
 from agent.screening_judge import evaluate_screening_batch
 from agent.report_write import write_report
-from agent.assessment_judge import evaluate_assessment
+from agent.assessment_judge import ASSESSMENT_FORMAT_VERSION, evaluate_assessment
 from agent.planner import ResearchPlan
 from datetime import datetime
 from pathlib import Path
@@ -39,14 +39,23 @@ class ResearchController:
     
     def coverage_counts(self, state):
         """Count distinct relevant publications retrieved for each subquestion."""
-        return {
-            sq["id"]: sum(
-                1 for p in state["publications"]
-                if (p.get("relevance_score") or 0) >= 3
-                and sq["id"] in p.get("retrieved_for_subquestion_ids", [])
-            )
-            for sq in state["plan"].get("subquestions", [])
-        }
+        return {sid: item['relevant_count'] for sid, item in self.retrieval_diagnostics(state).items()}
+
+    def retrieval_diagnostics(self, state):
+        """Describe accumulated unique evidence without treating unscreened as irrelevant."""
+        diagnostics = {}
+        for sq in state['plan'].get('subquestions', []):
+            publications = {p['publication_id']: p for p in state['publications']
+                            if sq['id'] in p.get('retrieved_for_subquestion_ids', [])}
+            retrieved = len(publications)
+            screened = sum(p.get('relevance_score') is not None for p in publications.values())
+            relevant = sum((p.get('relevance_score') or 0) >= 3 for p in publications.values())
+            diagnostics[sq['id']] = {
+                'subquestion_id': sq['id'], 'retrieved_count': retrieved,
+                'relevant_count': relevant, 'screened_count': screened,
+                'relevance_rate': relevant / retrieved if retrieved and screened == retrieved else None,
+            }
+        return diagnostics
 
     def run(self, research_question, state, min_citations=0, year_from=None, year_to=None):
         if type(min_citations) is not int or min_citations < 0:
@@ -89,7 +98,8 @@ class ResearchController:
                 self.deduplicate_publications(state)
                 self.evaluate_screening(state)
 
-                counts = self.coverage_counts(state)
+                diagnostics = self.retrieval_diagnostics(state)
+                counts = {sid: item['relevant_count'] for sid, item in diagnostics.items()}
                 targets = [sqid for sqid, count in counts.items() if count < 2]
                 if not targets:
                     state["execution"]["status"] = "coverage_met"
@@ -111,6 +121,7 @@ class ResearchController:
                         targets=targets,
                         existing_subquestions=state["plan"]["subquestions"],
                         queries_already_run=history,
+                        target_diagnostics=[diagnostics[sid] for sid in targets],
                     ),
                     tracker=self.tracker,
                 )
@@ -136,6 +147,7 @@ class ResearchController:
             state.pop("_new_publications", None)
             state["execution"]["runtime_seconds"] = round(perf_counter() - start_time, 2)
             counts = self.coverage_counts(state)
+            state['retrieval_diagnostics'] = self.retrieval_diagnostics(state)
             state["execution"]["unresolved_subquestion_ids"] = [
                 sqid for sqid, count in counts.items() if count < 2
             ]
@@ -148,6 +160,8 @@ class ResearchController:
         # One post-loop semantic assessment. If budget is exhausted, retain
         # deterministic coverage and report the missing synthesis transparently.
         relevant = [p for p in state["publications"] if (p.get("relevance_score") or 0) >= 3]
+        state['assessment_results'].update(
+            assessment_format_version=ASSESSMENT_FORMAT_VERSION, assessment_status='pending')
         try:
             synthesis = evaluate_assessment(
                 plan=ResearchPlan.model_validate(state["plan"]),
@@ -164,11 +178,23 @@ class ResearchController:
                 execution_status=state["execution"]["status"],
                 tracker=self.tracker,
             )
-            state["assessment_results"].update(synthesis.model_dump())
+            if synthesis is not None:
+                state["assessment_results"].update(synthesis.model_dump(), assessment_status='completed')
+            else:
+                state['assessment_results'].update(
+                    assessment_status='no_evidence', evidence_sufficient=False,
+                    justification='No screened-relevant publications were available for synthesis.')
         except BudgetExceededError:
+            state['assessment_results']['assessment_status'] = 'skipped_budget'
             state["assessment_results"]["justification"] = (
                 "Post-loop assessment skipped: API budget exhausted; coverage counts remain available."
             )
+        except Exception as error:
+            state['assessment_results'].update(
+                assessment_status='failed', failure_type=type(error).__name__,
+                justification='Post-loop assessment failed; no completed synthesis is available.')
+            state['execution']['status'] = 'failed'
+            raise
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         output_path = Path(__file__).resolve().parents[1] / "reports" / f"literature_report_{timestamp}.txt"
         state["draft_report"] = write_report(state, output_path=output_path)

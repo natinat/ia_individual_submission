@@ -15,7 +15,7 @@
     {
       "name": "initial_child_sleep",
       "request": {
-        "original_rq": "What influences sleeping habits in children aged 1\u20133?",
+        "original_rq": "What influences sleeping habits in children aged 1–3?",
         "mode": "initial"
       },
       "review_focus": [
@@ -38,115 +38,66 @@
       "name": "requery_one_target",
       "request": {
         "original_rq": "How can intelligent agents improve academic literature exploration?",
-        "mode": "requery",
-        "targets": [
-          "SQ2"
-        ],
-        "existing_subquestions": [
-          {
-            "id": "SQ1",
-            "question": "How do agents retrieve scholarly publications?"
-          },
-          {
-            "id": "SQ2",
-            "question": "How do agents screen publications for relevance?"
-          },
-          {
-            "id": "SQ3",
-            "question": "How do agents help assess collected evidence?"
-          }
-        ],
-        "queries_already_run": [
-          {
-            "query": "agent academic abstract screening",
-            "subquestion_ids": [
-              "SQ2"
-            ]
-          }
-        ]
+        "mode": "requery"
       },
       "review_focus": [
         "Keep all subquestions unchanged.",
-        "Explore a useful alternative to the previous screening query."
+        "Explore a useful alternative to the previous screening query.",
+        "Targets simulate low coverage at the configured positions in the actual initial_literature plan, not a fixed reference decomposition."
+      ],
+      "depends_on": "initial_literature",
+      "target_positions": [
+        2
       ]
     },
     {
       "name": "requery_multiple_targets",
       "request": {
         "original_rq": "How can intelligent agents improve academic literature exploration?",
-        "mode": "requery",
-        "targets": [
-          "SQ1",
-          "SQ3"
-        ],
-        "existing_subquestions": [
-          {
-            "id": "SQ1",
-            "question": "How do agents retrieve scholarly publications?"
-          },
-          {
-            "id": "SQ2",
-            "question": "How do agents screen publications for relevance?"
-          },
-          {
-            "id": "SQ3",
-            "question": "How do agents help assess collected evidence?"
-          }
-        ],
-        "queries_already_run": [
-          {
-            "query": "agents scholarly retrieval evidence evaluation",
-            "subquestion_ids": [
-              "SQ1",
-              "SQ3"
-            ]
-          }
-        ]
+        "mode": "requery"
       },
       "review_focus": [
         "Address only the two targeted aspects; a shared query is allowed when appropriate.",
-        "Avoid cosmetic variants of the prior query."
+        "Avoid cosmetic variants of the prior query.",
+        "Targets simulate low coverage at the configured positions in the actual initial_literature plan, not a fixed reference decomposition."
+      ],
+      "depends_on": "initial_literature",
+      "target_positions": [
+        1,
+        3
       ]
     },
     {
       "name": "requery_all_targets",
       "request": {
         "original_rq": "How can intelligent agents improve academic literature exploration?",
-        "mode": "requery",
-        "targets": [
-          "SQ1",
-          "SQ2",
-          "SQ3"
-        ],
-        "existing_subquestions": [
-          {
-            "id": "SQ1",
-            "question": "How do agents retrieve scholarly publications?"
-          },
-          {
-            "id": "SQ2",
-            "question": "How do agents screen publications for relevance?"
-          },
-          {
-            "id": "SQ3",
-            "question": "How do agents help assess collected evidence?"
-          }
-        ],
-        "queries_already_run": [
-          {
-            "query": "intelligent agents literature exploration",
-            "subquestion_ids": [
-              "SQ1",
-              "SQ2",
-              "SQ3"
-            ]
-          }
-        ]
+        "mode": "requery"
       },
       "review_focus": [
         "Use meaningful alternatives without changing the research question or subquestions.",
-        "Prefer useful differentiation over repeatedly broad terminology."
-      ]
+        "Prefer useful differentiation over repeatedly broad terminology.",
+        "Targets simulate low coverage at the configured positions in the actual initial_literature plan, not a fixed reference decomposition."
+      ],
+      "depends_on": "initial_literature",
+      "target_positions": "all"
     }
-  ]
+  ],
+  "workbook_requery_targets": {
+    "RUN1_requery": [
+      2
+    ],
+    "RUN2_requery": [
+      1,
+      3
+    ],
+    "RUN3_requery": [
+      4
+    ],
+    "RUN4_requery": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
 }

@@ -7,14 +7,14 @@ from agent import screening_judge as judge
 
 RQ = "How do AI agents support academic literature exploration?"
 SUBQUESTIONS = [
-    {"id": "SQ1", "question": "How do agents retrieve scholarly work?"},
-    {"id": "SQ2", "question": "How do agents filter scholarly work?"},
+    {"id": "subq1", "question": "How do agents retrieve scholarly work?"},
+    {"id": "subq2", "question": "How do agents filter scholarly work?"},
 ]
 PAPERS = [
     {"publication_id": "W1", "title": "Agent search", "abstract": "Agents retrieve scholarly work.",
-     "retrieved_for_subquestion_ids": ["SQ1"]},
+     "retrieved_for_subquestion_ids": ["subq1"]},
     {"publication_id": "W2", "title": "Agent filtering", "abstract": "Agents filter scholarly work.",
-     "retrieved_for_subquestion_ids": ["SQ2"]},
+     "retrieved_for_subquestion_ids": ["subq2"]},
 ]
 
 def item(pid, score=4, findings=None, gaps=None):
@@ -34,13 +34,13 @@ def mock_llm(monkeypatch, *items):
     return parse
 
 def test_valid_batch_extracts_evidence_and_subquestion_gaps(monkeypatch):
-    parse = mock_llm(monkeypatch, item("W1", gaps={"SQ1": ["No comparison with keyword search"]}),
+    parse = mock_llm(monkeypatch, item("W1", gaps={"subq1": ["No comparison with keyword search"]}),
                      item("W2", score=2))
     result = judge.evaluate_screening_batch(RQ, SUBQUESTIONS, PAPERS)
     assert [r.publication_id for r in result.results] == ["W1", "W2"]
     assert result.results[0].key_findings == ["Reported a retrieval method"]
-    assert result.results[0].gaps_by_subquestion == {"SQ1": ["No comparison with keyword search"]}
-    assert result.results[1].gaps_by_subquestion == {"SQ2": []}
+    assert result.results[0].gaps_by_subquestion == {"subq1": ["No comparison with keyword search"]}
+    assert result.results[1].gaps_by_subquestion == {"subq2": []}
     assert result.results[1].relevance_score == 2
     assert "mapped_subquestion_ids" not in result.results[0].model_dump()
     assert parse.call_count == 1
@@ -62,10 +62,10 @@ def test_too_many_findings_rejected(monkeypatch):
 
 @pytest.mark.parametrize("gaps,message", [
     ({}, "Gap subquestion IDs do not match"),
-    ({"SQ2": []}, "Gap subquestion IDs do not match"),
-    ({"SQ1": [], "SQ2": []}, "Gap subquestion IDs do not match"),
-    ({"SQ1": ["one", "two", "three"]}, "Too many gaps"),
-    ({"SQ1": [" "]}, "Empty gap"),
+    ({"subq2": []}, "Gap subquestion IDs do not match"),
+    ({"subq1": [], "subq2": []}, "Gap subquestion IDs do not match"),
+    ({"subq1": ["one", "two", "three"]}, "Too many gaps"),
+    ({"subq1": [" "]}, "Empty gap"),
 ])
 def test_invalid_subquestion_gaps_rejected(monkeypatch, gaps, message):
     mock_llm(monkeypatch, item("W1", gaps=gaps))
@@ -126,8 +126,8 @@ def test_api_gap_entries_convert_to_existing_dictionary(monkeypatch):
             "publication_id": "W1", "relevance_score": 4,
             "relevance_justification": "Relevant", "key_findings": ["Finding"],
             "gaps_by_subquestion": [
-                {"subquestion_id": "SQ1", "gaps": ["No baseline comparison"]},
-                {"subquestion_id": "SQ2", "gaps": []},
+                {"subquestion_id": "subq1", "gaps": ["No baseline comparison"]},
+                {"subquestion_id": "subq2", "gaps": []},
             ],
         }],
     }
@@ -135,18 +135,18 @@ def test_api_gap_entries_convert_to_existing_dictionary(monkeypatch):
         wire_payload = {"results": {f"publication_{i}": item for i, item in enumerate(payload["results"], 1)}}
         return SimpleNamespace(output_parsed=kwargs["text_format"].model_validate_json(json.dumps(wire_payload)))
     monkeypatch.setattr(judge, "client", SimpleNamespace(responses=SimpleNamespace(parse=parse_response)))
-    publications = [{**PAPERS[0], "retrieved_for_subquestion_ids": ["SQ1", "SQ2"]}]
+    publications = [{**PAPERS[0], "retrieved_for_subquestion_ids": ["subq1", "subq2"]}]
     result = judge.evaluate_screening_batch(RQ, SUBQUESTIONS, publications)
     assert isinstance(result, judge.BatchScreeningResult)
     assert result.results[0].gaps_by_subquestion == {
-        "SQ1": ["No baseline comparison"], "SQ2": [],
+        "subq1": ["No baseline comparison"], "subq2": [],
     }
 
 
 @pytest.mark.parametrize("entries,message", [
-    ([{"subquestion_id": "SQ1", "gaps": []}] * 2, "Duplicate gap subquestion IDs"),
+    ([{"subquestion_id": "subq1", "gaps": []}] * 2, "Duplicate gap subquestion IDs"),
     ([], "Gap subquestion IDs do not match"),
-    ([{"subquestion_id": "SQ2", "gaps": []}], "Gap subquestion IDs do not match"),
+    ([{"subquestion_id": "subq2", "gaps": []}], "Gap subquestion IDs do not match"),
 ])
 def test_api_gap_conversion_preserves_id_validation(monkeypatch, entries, message):
     response = judge.BatchScreeningResponse(results=[judge.ScreeningResponseItem(
@@ -174,10 +174,10 @@ def test_api_schema_requires_one_slot_per_publication(monkeypatch):
     assert schema['$defs']['ScreeningPublication2']['properties']['publication_id']['const'] == 'W2'
     entry = {'publication_id': 'W1', 'relevance_score': 4,
              'relevance_justification': 'Relevant', 'key_findings': ['Finding'],
-             'gaps_by_subquestion': [{'subquestion_id': 'SQ1', 'gaps': []}]}
+             'gaps_by_subquestion': [{'subquestion_id': 'subq1', 'gaps': []}]}
     payload = {'results': {'publication_1': entry,
                           'publication_2': {**entry, 'publication_id': 'W2',
-                                            'gaps_by_subquestion': [{'subquestion_id': 'SQ2', 'gaps': []}]}}}
+                                            'gaps_by_subquestion': [{'subquestion_id': 'subq2', 'gaps': []}]}}}
     response = model.model_validate(payload)
     for invalid in [
         {'results': {'publication_1': entry}},
@@ -190,4 +190,4 @@ def test_api_schema_requires_one_slot_per_publication(monkeypatch):
     parse.return_value = SimpleNamespace(output_parsed=response)
     result = judge.evaluate_screening_batch(RQ, SUBQUESTIONS, PAPERS)
     assert [item.publication_id for item in result.results] == ['W1', 'W2']
-    assert result.results[0].gaps_by_subquestion == {'SQ1': []}
+    assert result.results[0].gaps_by_subquestion == {'subq1': []}

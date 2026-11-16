@@ -111,6 +111,9 @@ def test_saves_validated_json_state(harness):
     assert saved["research_question"] == "How do research agents work?"
     assert saved["execution"]["status"] == "coverage_met"
     assert saved["execution"]["api_calls"] == 3
+    from pathlib import Path
+    assert Path(saved['human_review_path']).is_file()
+    assert Path(saved['human_review_path']).name.startswith('human_review_')
 
 
 def test_prints_execution_summary(harness, capsys):
@@ -173,3 +176,85 @@ def test_checkpoint_failure_does_not_mask_original_error(harness, monkeypatch):
     monkeypatch.setattr(entry, '_save_failed_run', cannot_save)
     with pytest.raises(RuntimeError, match='Original failure'):
         invoke(harness)
+
+
+def test_structured_input_preserves_question_and_filters(harness):
+    assert invoke(harness, "--structured-input", "--min-citations", "7",
+                  "--year-from", "2020", "--year-to", "2025") == 0
+    assert harness["parser"] == []
+    call = harness["controller_run"][0]
+    assert call["research_question"] == "Investigate agents since 2020"
+    assert (call["min_citations"], call["year_from"], call["year_to"]) == (7, 2020, 2025)
+
+
+def test_structured_input_defaults(harness):
+    invoke(harness, "--structured-input")
+    assert harness["parser"] == []
+    call = harness["controller_run"][0]
+    assert (call["min_citations"], call["year_from"], call["year_to"]) == (0, None, None)
+
+
+@pytest.mark.parametrize("flags", [
+    ["--min-citations", "0"], ["--year-from", "2020"], ["--year-to", "2025"],
+])
+def test_explicit_filters_require_structured_input(harness, flags):
+    with pytest.raises(ValueError, match="require --structured-input"):
+        invoke(harness, *flags)
+    assert harness["parser"] == harness["controller_init"] == []
+
+
+@pytest.mark.parametrize("flags", [
+    ["--min-citations", "-1"],
+    ["--year-from", "2025", "--year-to", "2020"],
+    ["--year-from", "1799"],
+])
+def test_invalid_structured_filters_do_not_start_controller(harness, flags):
+    with pytest.raises(ValueError):
+        invoke(harness, "--structured-input", *flags)
+    assert harness["parser"] == harness["controller_init"] == []
+    saved = json.loads(next(harness["dir"].glob("failed_research_state_*.json")).read_text())
+    assert saved["failure"]["stage"] == "input_parser"
+
+
+def test_parser_failure_saved_with_runtime(harness, monkeypatch):
+    monkeypatch.setattr(entry, "perf_counter", iter([100.0, 102.5]).__next__)
+
+    def fail(text):
+        raise RuntimeError("Sensitive API response")
+
+    monkeypatch.setattr(entry, "parse_research_input", fail)
+    with pytest.raises(RuntimeError, match="Sensitive API response"):
+        invoke(harness)
+    assert harness["controller_init"] == []
+    path = next(harness["dir"].glob("failed_research_state_*.json"))
+    saved = json.loads(path.read_text())
+    assert saved["failure"] == {"stage": "input_parser", "type": "RuntimeError"}
+    assert saved["state"]["research_question"] == "Investigate agents since 2020"
+    assert saved["state"]["execution"]["runtime_seconds"] == 2.5
+    assert "Sensitive API response" not in path.read_text()
+    assert path.with_suffix(".txt").exists()
+
+
+def test_runtime_includes_parser_and_controller(harness, monkeypatch):
+    clock = {"now": 10.0}
+    monkeypatch.setattr(entry, "perf_counter", lambda: clock["now"])
+    original_parse = entry.parse_research_input
+
+    def timed_parse(text):
+        clock["now"] += 2.0
+        return original_parse(text)
+
+    class TimedController:
+        def __init__(self, **kwargs):
+            pass
+
+        def run(self, **kwargs):
+            clock["now"] += 3.0
+            kwargs["state"]["execution"].update(status="coverage_met", runtime_seconds=3.0)
+            return kwargs["state"]
+
+    monkeypatch.setattr(entry, "parse_research_input", timed_parse)
+    monkeypatch.setattr(entry, "ResearchController", TimedController)
+    invoke(harness)
+    saved = json.loads(next(harness["dir"].glob("research_state_*.json")).read_text())
+    assert saved["execution"]["runtime_seconds"] == 5.0

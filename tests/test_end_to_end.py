@@ -1,5 +1,7 @@
 """Real pipeline and SDK parsing; only HTTP responses are replaced locally."""
 import json
+import csv
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 try:
@@ -12,11 +14,12 @@ from openai import OpenAI
 from pydantic import ValidationError
 
 from agent import assessment_judge, controller, input_parser, main, planner, screening_judge
+from agent.openalex_retrieval import OpenAlexResponseError
 from agent.shared_state import ResearchState
 from tests.api_schema_checks import assert_closed_schema
 
 RQ = 'How do research agents support literature exploration?'
-SQS = [{'id': f'SQ{i}', 'question': f'Aspect {i}?'} for i in range(1, 4)]
+SQS = [{'id': f'subq{i}', 'question': f'Aspect {i}?'} for i in range(1, 4)]
 
 
 @pytest.fixture
@@ -45,13 +48,13 @@ def service(monkeypatch, tmp_path):
         context = json.loads(data['input'][1]['content'])
         if schema['name'] == 'ResearchPlan':
             if context['mode'] == 'initial':
-                queries = [{'query': f'initial {i}', 'subquestion_ids': [f'SQ{i}']} for i in range(1, 4)]
+                queries = [{'query': f'initial {i}', 'subquestion_ids': [f'subq{i}']} for i in range(1, 4)]
             else:
                 settings['requeries'] += 1
                 queries = {f'target_{i}': {'query': f'requery {sq} {settings["requeries"]}', 'subquestion_id': sq}
                            for i, sq in enumerate(context['targets'], 1)}
                 if settings['bad'] == 'unknown_id':
-                    queries['target_1']['subquestion_id'] = 'SQ999'
+                    queries['target_1']['subquestion_id'] = 'subq999'
                 if settings['bad'] == 'duplicate_query':
                     queries['target_1']['query'] = 'initial 2'
             payload = {'research_question': RQ, 'subquestions': SQS, 'search_queries': queries, 'reasoning': 'Synthetic plan'}
@@ -66,15 +69,14 @@ def service(monkeypatch, tmp_path):
             if settings['bad'] == 'duplicate_gap':
                 payload['results'][0]['gaps_by_subquestion'] *= 2
             payload['results'] = {f'publication_{i}': item for i, item in enumerate(payload['results'], 1)}
-        elif schema['name'] == 'EvidenceAssessment':
+        elif schema['name'] == 'BaselineSynthesis':
             assert all('gaps_by_subquestion' in p for p in context['publications'])
-            payload = {
-                'synthesised_findings_gaps': 'Synthetic synthesis of retrieved evidence.',
-                'evidence_strengths': ['Consistent synthetic findings'] if context['publications'] else [],
-                'evidence_limitations': ['Abstracts only'], 'contradictions': [],
-                'future_research_directions': [], 'justification': 'Synthetic evidence only',
-                'evidence_sufficient': False,
-            }
+            assert all(p.get('abstract') for p in context['publications'])
+            ids = [p['publication_id'] for p in context['publications']]
+            claim = {'text': 'Synthetic synthesis of retrieved evidence.', 'citation_ids': ids[:1]}
+            payload = {'claims': [claim], 'evidence_gaps': [], 'limitations': [],
+                       'contradictions': [], 'recommendations': [], 'assessment': claim,
+                       'evidence_sufficient': False}
             if settings['bad'] == 'assessment_field':
                 del payload['evidence_sufficient']
         else:
@@ -106,20 +108,26 @@ def service(monkeypatch, tmp_path):
         ids = []
         if scenario != 'no_results':
             if query.startswith('initial '):
-                sq = 'SQ' + query.split()[-1]
+                sq = 'subq' + query.split()[-1]
                 ids = [sq + '_a', sq + '_b']
-                if sq == 'SQ2' and scenario in ('requery', 'undercovered'):
+                if sq == 'subq2' and scenario in ('requery', 'undercovered'):
                     ids = [sq + '_a']
             else:
                 sq = query.split()[1]
                 ids = [sq + '_a'] if scenario == 'undercovered' else [sq + '_a', sq + '_b']
-        works = [{'id': pid, 'title': f'Synthetic {pid}', 'abstract_inverted_index': {'Synthetic': [0], 'finding': [1]},
+        # Keep synthetic data in the actual OpenAlex ID format so response
+        # validation is exercised without bypassing it in end-to-end tests.
+        work_ids = {f'subq{i}_{suffix}': f'https://openalex.org/W{i}{number}'
+                    for i in range(1, 4) for number, suffix in enumerate(('a', 'b'), 1)}
+        works = [{'id': work_ids[pid], 'title': f'Synthetic {pid}', 'abstract_inverted_index': {'Synthetic': [0], 'finding': [1]},
                   'authorships': [{'author': {'display_name': 'Synthetic Author'}}],
                   'publication_year': 2020, 'doi': f'https://doi.org/offline-{pid}',
                   'type': 'article', 'cited_by_count': 10} for pid in ids]
         response = requests.Response()
         response.status_code = 200
-        response._content = json.dumps({'results': works}).encode()
+        payload = ({'unexpected': 'missing results'} if settings['bad'] == 'openalex_schema'
+                   and query == 'initial 2' else {'results': works})
+        response._content = json.dumps(payload).encode()
         response.request = request
         return response
 
@@ -154,6 +162,16 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
     paths = list(service['reports'].glob('research_state_*.json'))
     assert len(paths) == 1
     state = ResearchState.model_validate_json(paths[0].read_text())
+    review = Path(state.human_review_path)
+    assert review.is_file()
+    with review.open(newline='') as file:
+        review_rows = list(csv.DictReader(file))
+    if state.assessment_results.get('assessment_status') == 'completed':
+        assert review_rows
+        assert all(row['citation_ids'] and 'Synthetic finding' in row['evidence'] for row in review_rows)
+        assert all(row['score'] == '' and row['correct_attribution'] == '' for row in review_rows)
+    else:
+        assert review_rows == []
     assert state.execution.status == status
     assert len(state.search_history) == history
     assert state.draft_report
@@ -162,12 +180,12 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
     assert state.execution.api_calls == len(service['calls']) - 1  # Input parser is not controller-tracked.
     if scenario == 'requery':
         assert len(state.publications) == 6
-        assert all(q.subquestion_ids == ['SQ2'] for q in state.search_history if q.iteration == 2)
+        assert all(q.subquestion_ids == ['subq2'] for q in state.search_history if q.iteration == 2)
     if status == 'coverage_met':
         assert state.assessment_results['evidence_sufficient'] is False
         assert all(p.gaps_by_subquestion for p in state.publications)
     if options in (['--max-api-calls', '1'], ['--max-api-calls', '2'], ['--max-api-calls', '4'], ['--max-tokens', '1']):
-        assert 'EvidenceAssessment' not in service['calls']
+        assert 'BaselineSynthesis' not in service['calls']
     if options == ['--max-api-calls', '2']:
         assert len(state.publications) == 2
         assert all(p.relevance_score is None for p in state.publications)
@@ -181,6 +199,7 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
     ('assessment_field', 'coverage', ValidationError, 'controller'),
     ('invalid_json', 'coverage', ValidationError, 'controller'),
     ('openalex_failure', 'coverage', requests.HTTPError, 'controller'),
+    ('openalex_schema', 'coverage', OpenAlexResponseError, 'controller'),
 ])
 def test_bad_api_responses_fail_with_partial_snapshot(service, bad, scenario, error, stage):
     service.update(bad=bad, scenario=scenario)

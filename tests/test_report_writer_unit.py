@@ -12,19 +12,19 @@ def sample_state():
     return {
         "research_question": "How do research agents support literature exploration?",
         "plan": {"subquestions": [
-            {"id": "SQ1", "question": "How are papers retrieved?"},
-            {"id": "SQ2", "question": "How is evidence assessed?"},
+            {"id": "subq1", "question": "How are papers retrieved?"},
+            {"id": "subq2", "question": "How is evidence assessed?"},
         ]},
         "publications": [
             {"publication_id": "W1", "title": "Paper one", "authors": ["A. Smith"],
              "publication_year": 2024, "doi": "10.1000/example", "relevance_score": 4,
-             "retrieved_for_subquestion_ids": ["SQ1", "SQ2"]},
+             "retrieved_for_subquestion_ids": ["subq1", "subq2"]},
             {"publication_id": "W2", "title": "Paper two", "relevance_score": 3,
-             "retrieved_for_subquestion_ids": ["SQ1"]},
+             "retrieved_for_subquestion_ids": ["subq1"]},
             {"publication_id": "W3", "title": "Irrelevant paper", "relevance_score": 2,
-             "retrieved_for_subquestion_ids": ["SQ2"]},
+             "retrieved_for_subquestion_ids": ["subq2"]},
             {"publication_id": "W4", "title": "Unscreened paper", "relevance_score": None,
-             "retrieved_for_subquestion_ids": ["SQ2"]},
+             "retrieved_for_subquestion_ids": ["subq2"]},
         ],
         "assessment_results": {
             "synthesised_findings_gaps": "Cross-paper synthesis text.",
@@ -41,16 +41,16 @@ def sample_state():
 
 def test_coverage_counts_only_distinct_screened_relevant_retrieved_papers():
     state = sample_state()
-    state["publications"][0]["retrieved_for_subquestion_ids"] += ["SQ1", "SQ1"]
+    state["publications"][0]["retrieved_for_subquestion_ids"] += ["subq1", "subq1"]
     report = write_report(state)
-    assert "**SQ1:** 2 publication(s) — Meets minimum" in report
-    assert "**SQ2:** 1 publication(s) — Below minimum" in report
-    assert "**Unresolved subquestions:** SQ2" in report
+    assert "**subq1:** 2 publication(s) — Meets minimum" in report
+    assert "**subq2:** 1 publication(s) — Below minimum" in report
+    assert "**Unresolved subquestions:** subq2" in report
 
 
 def test_coverage_not_equated_with_evidence_sufficiency():
     state = sample_state()
-    state["publications"][1]["retrieved_for_subquestion_ids"].append("SQ2")
+    state["publications"][1]["retrieved_for_subquestion_ids"].append("subq2")
     state["execution"]["status"] = "coverage_met"
     report = write_report(state)
     assert "Meeting the threshold is not proof of scientific evidence sufficiency" in report
@@ -129,12 +129,57 @@ def test_positive_sufficiency_is_rendered_independently_of_coverage():
     state["assessment_results"]["evidence_sufficient"] = True
     report = write_report(state)
     assert "Sufficient for preliminary research" in report
-    assert "**Unresolved subquestions:** SQ2" in report
+    assert "**Unresolved subquestions:** subq2" in report
 
 
 def test_legacy_mappings_do_not_affect_coverage():
     state = sample_state()
-    state["publication_mappings"] = {"SQ1": [], "SQ2": ["W1", "W2", "W3"]}
+    state["publication_mappings"] = {"subq1": [], "subq2": ["W1", "W2", "W3"]}
     report = write_report(state)
-    assert "**SQ1:** 2 publication(s) — Meets minimum" in report
-    assert "**SQ2:** 1 publication(s) — Below minimum" in report
+    assert "**subq1:** 2 publication(s) — Meets minimum" in report
+    assert "**subq2:** 1 publication(s) — Below minimum" in report
+
+
+def structured_state():
+    state = sample_state()
+    claim = {'text': 'Structured finding', 'citation_ids': ['W1', 'W2']}
+    state['assessment_results'] = {
+        'assessment_format_version': 2, 'assessment_status': 'completed',
+        'claims': [claim], 'evidence_gaps': [], 'limitations': [dict(claim, text='Abstract only')],
+        'contradictions': [], 'recommendations': [dict(claim, text='Study more contexts')],
+        'assessment': dict(claim, text='Qualified overall assessment'), 'evidence_sufficient': False,
+    }
+    return state
+
+
+def test_structured_assessment_renders_claims_citations_and_verdict():
+    report = write_report(structured_state())
+    for text in ('Structured finding [W1, W2]', 'Abstract only', 'Study more contexts',
+                 'Qualified overall assessment', 'Insufficient evidence for a qualified answer',
+                 'model self-check', 'None identified in the supplied evidence.'):
+        assert text in report
+
+
+def test_unavailable_structured_assessment_does_not_imply_empty_findings():
+    for status in ('pending', 'skipped_budget', 'failed', 'no_evidence'):
+        state = structured_state()
+        state['assessment_results'].update(assessment_status=status, justification='Saved explanation')
+        report = write_report(state)
+        assert status in report and 'Saved explanation' in report
+        assert 'Post-loop semantic assessment was not available' in report
+        assert 'None identified' not in report
+        assert 'Structured finding' not in report
+
+
+def test_versioned_legacy_assessment_remains_readable():
+    state = sample_state()
+    state['assessment_results']['assessment_format_version'] = 1
+    report = write_report(state)
+    assert 'Cross-paper synthesis text.' in report
+    assert 'Conflicting definitions' in report
+
+
+def test_unknown_assessment_version_is_explicit():
+    state = structured_state()
+    state['assessment_results']['assessment_format_version'] = 999
+    assert 'Assessment format is unsupported' in write_report(state)

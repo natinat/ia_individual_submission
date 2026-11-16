@@ -15,16 +15,20 @@ from typing import Literal
 
 from dotenv import load_dotenv
 from openai import OpenAI
-from pydantic import BaseModel, ConfigDict, Field, create_model
+from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
+from math import isclose
 
 from agent.api_usage import APIUsageTracker
 
 load_dotenv()
 client = OpenAI()
 
+MIN_SUBQUESTIONS = 2
+MAX_SUBQUESTIONS = 4
+
 
 class Subquestion(BaseModel):
-    id: str
+    id: str = Field(pattern=r'^subq[1-9][0-9]*$')
     question: str
 
 
@@ -40,33 +44,110 @@ class ResearchPlan(BaseModel):
     reasoning: str
 
 
+class SubquestionDiagnostics(BaseModel):
+    """Cumulative unique-publication counts; rates are fractions, not percentages."""
+    model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
+    subquestion_id: str = Field(min_length=1)
+    retrieved_count: int = Field(ge=0, strict=True)
+    relevant_count: int = Field(ge=0, strict=True)
+    screened_count: int = Field(ge=0, strict=True)
+    relevance_rate: float | None = Field(default=None, ge=0, le=1)
+
+    @model_validator(mode='after')
+    def consistent_counts(self):
+        if not self.relevant_count <= self.screened_count <= self.retrieved_count:
+            raise ValueError('Counts must satisfy relevant <= screened <= retrieved.')
+        expected = (self.relevant_count / self.retrieved_count
+                    if self.retrieved_count and self.screened_count == self.retrieved_count else None)
+        if expected is None:
+            if self.relevance_rate is not None:
+                raise ValueError('Relevance rate must be null for empty or incompletely screened retrievals.')
+        elif self.relevance_rate is None or not isclose(self.relevance_rate, expected, abs_tol=1e-9):
+            raise ValueError('Relevance rate must equal relevant_count / retrieved_count.')
+        return self
+
+
 class PlannerRequest(BaseModel):
     original_rq: str
     mode: Literal["initial", "requery"]
     targets: list[str] = Field(default_factory=list)
     existing_subquestions: list[Subquestion] = Field(default_factory=list)
     queries_already_run: list[SearchQuery] = Field(default_factory=list)
+    target_diagnostics: list[SubquestionDiagnostics] = Field(default_factory=list)
+
+    @model_validator(mode='after')
+    def validate_diagnostics(self):
+        if self.mode == 'initial' and self.target_diagnostics:
+            raise ValueError('Initial planning cannot include target diagnostics.')
+        ids = [item.subquestion_id for item in self.target_diagnostics]
+        if ids and (len(ids) != len(set(ids)) or set(ids) != set(self.targets)):
+            raise ValueError('Diagnostics must cover every requery target exactly once.')
+        if ids and not set(ids) <= {sq.id for sq in self.existing_subquestions}:
+            raise ValueError('Diagnostics reference unknown subquestions.')
+        return self
 
 
 PLANNER_SYSTEM_PROMPT = """You plan searches for PRELIMINARY academic literature
 exploration, not a systematic review. The original research question (RQ) is fixed.
 
+SCOPE PRESERVATION — BOTH MODES:
+- Identify the original RQ's defining concepts and explicit restrictions before
+  planning.
+- Preserve their meaning and specificity in every applicable subquestion. Do not
+  omit or weaken restrictions, broaden categories or ranges, or replace a
+  specifically named concept with a broader one.
+- Diversify the angle of investigation while keeping the research scope fixed.
+  Measurement, mechanisms, comparisons and moderators are appropriate only when
+  they contribute to answering the original question. Do not introduce independent
+  outcomes, populations or topics.
+- Before returning an initial plan, check every subquestion against the original
+  question and revise any that drops, weakens or changes a defining concept or
+  restriction. During requery, check the new queries against both the original
+  question and the targeted subquestion; do not revise existing subquestions.
+
 INITIAL mode:
-- Create 3–4 focused, complementary subquestions relevant to the original RQ.
+- Create 2–4 focused, complementary subquestions relevant to the original RQ.
+  Assign IDs subq1, subq2, ... in order, using this exact lowercase prefix.
+  Use as few as needed for adequate coverage. Prefer two when further decomposition
+  would introduce overlap or scope expansion. Each additional subquestion must
+  contribute a distinct, necessary facet. Do not pad the plan to reach four.
 - Produce exactly one search query mapping per subquestion (a query may also map to
   several subquestions). Use concise, scholarly OpenAlex search terminology.
+- In reasoning, briefly explain how each subquestion contributes to answering
+  the original research question.
 
 REQUERY mode:
-- Copy all existing subquestions EXACTLY, preserving IDs and wording.
+- Copy all existing subquestions EXACTLY, preserving IDs, wording and order.
 - Generate exactly one new search query per targeted subquestion ID.
   Shared queries are allowed.
 - Map each new query ONLY to relevant IDs in targets.
-- Use queries_already_run to avoid duplicate searches.
-  Try meaningful alternate terminology, synonyms, or related scholarly concepts.
+- Use queries_already_run to choose a materially different search strategy, not
+  merely reordering or synonym substitution. Change the evidence angle (measurement,
+  mechanism, comparison or study design) or search terminology within the target's
+  existing scope.
+- Search queries need not repeat every restriction verbatim, but must retain the
+  defining subject or exposure and the requested outcome where applicable. Keep
+  specifically named tools, platforms or interventions explicit; do not replace
+  them with broader categories.
+- When retrieval is sparse, simplify restrictive search wording or use established
+  terminology. Any restriction omitted from search wording remains an evidence-
+  eligibility requirement. This does not authorize broadening the research question
+  or treating broader evidence as directly applicable.
+- target_diagnostics, when supplied, counts unique publications associated with
+  each target across iterations. relevant_count means overall-RQ screening score >=3,
+  not proof the paper answers that individual subquestion. screened_count excludes
+  publications not yet screened. relevance_rate is relevant/retrieved (0 to 1),
+  null if none were retrieved or screening is incomplete; null does not mean zero.
+- Use diagnostics as heuristics: few retrieved -> relax a restrictive search term;
+  many retrieved with low relevance -> disambiguate; relevant work but insufficient
+  coverage -> seek another in-scope evidence angle. Coverage requires two relevant
+  publications per target. If diagnostics are absent, do not invent counts or causes.
+- In reasoning, explain the previous strategy -> new strategy for each target and
+  why the change is useful. New words alone do not establish useful novelty.
 - Do not invent or revise subquestions.
 
-In both modes, return the same ResearchPlan schema, including the original
-RQ and existing subquestions exactly.
+In both modes, return the same ResearchPlan schema and the original RQ unchanged.
+In requery mode, also preserve all existing subquestions exactly.
 
 QUERY-TO-SUBQUESTION MAPPING:
 - Every search query MUST include a non-empty subquestion_ids array.
@@ -207,8 +288,8 @@ def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = Non
         raise ValueError("Planner changed the original research question.")
     plan = _canonicalise_query_ids(plan)
     if request.mode == "initial":
-        if not 3 <= len(plan.subquestions) <= 4:
-            raise ValueError("Initial plan must contain 3–4 subquestions.")
+        if not MIN_SUBQUESTIONS <= len(plan.subquestions) <= MAX_SUBQUESTIONS:
+            raise ValueError("Initial plan must contain 2–4 subquestions.")
         _validate_query_mapping(plan.subquestions, plan.search_queries)
     else:
         if plan.subquestions != request.existing_subquestions:

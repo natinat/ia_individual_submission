@@ -47,6 +47,62 @@ def _publication_reference(publication: dict) -> str:
     return "".join(parts)
 
 
+def _render_legacy_assessment(lines: list[str], assessment: dict) -> None:
+    """Render historical unversioned/version-1 assessments without migration."""
+    synthesis = assessment.get("synthesised_findings_gaps")
+    if isinstance(synthesis, str) and synthesis.strip():
+        lines.append(synthesis.strip())
+        if isinstance(assessment.get("evidence_sufficient"), bool):
+            decision = (
+                "Sufficient for preliminary research"
+                if assessment["evidence_sufficient"]
+                else "Insufficient for preliminary research"
+            )
+            lines.extend(["", "### Evidence sufficiency", "", decision])
+        _section_items(lines, "Evidence strengths", assessment.get("evidence_strengths"))
+        _section_items(lines, "Evidence limitations", assessment.get("evidence_limitations"))
+        _section_items(lines, "Contradictions", assessment.get("contradictions"))
+        _section_items(lines, "Future research directions", assessment.get("future_research_directions"))
+        if assessment.get("justification"):
+            lines.extend(["", "### Assessment rationale", "", str(assessment["justification"])])
+    else:
+        lines.append("Post-loop semantic assessment was not available. No cross-publication findings or gaps can be reported.")
+        if assessment.get("justification"):
+            lines.append(f"Reason: {_text(assessment['justification'])}")
+
+
+
+def _render_structured_assessment(lines: list[str], assessment: dict) -> None:
+    """Render only completed version-2 assessments as findings/gaps."""
+    status = assessment.get('assessment_status', 'not_available')
+    lines.append(f'Assessment status: `{status}`')
+    if status != 'completed':
+        lines.extend(['', 'Post-loop semantic assessment was not available. No cross-publication findings or gaps can be reported.',
+                      'Evidence sufficiency: not assessed.' if status != 'no_evidence' else
+                      'Insufficient evidence: no screened-relevant publications were available.'])
+        if assessment.get('justification'):
+            lines.append(f"Reason: {_text(assessment['justification'])}")
+        return
+
+    for heading, field in [('Research findings', 'claims'), ('Evidence gaps', 'evidence_gaps'),
+                           ('Evidence limitations', 'limitations'), ('Contradictions', 'contradictions'),
+                           ('Future research recommendations', 'recommendations')]:
+        lines.extend(['', f'### {heading}', ''])
+        items = assessment.get(field, [])
+        if not items:
+            lines.append('None identified in the supplied evidence.')
+        for item in items:
+            lines.append(f"- {_text(item.get('text'))} [{', '.join(item.get('citation_ids', []))}]")
+    lines.extend(['', '### Evidence sufficiency', ''])
+    verdict = assessment.get('evidence_sufficient')
+    lines.append('Sufficient for a qualified preliminary answer' if verdict is True else
+                 'Insufficient evidence for a qualified answer' if verdict is False else 'Not assessed')
+    overall = assessment.get('assessment')
+    if isinstance(overall, dict):
+        lines.append(f"- {_text(overall.get('text'))} [{', '.join(overall.get('citation_ids', []))}]")
+    lines.extend(['', '> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.'])
+
+
 def write_report(state: dict[str, Any], output_path: str | Path | None = None) -> str:
     """Return a Markdown draft and optionally write it to disk."""
     plan = _as_dict(state.get("plan"))
@@ -101,26 +157,13 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
         lines.append("- **Caveat:** Execution failed; the report may be incomplete.")
 
     lines.extend(["", "## 4. Cross-Publication Evidence Assessment", ""])
-    synthesis = assessment.get("synthesised_findings_gaps")
-    if isinstance(synthesis, str) and synthesis.strip():
-        lines.append(synthesis.strip())
-        if isinstance(assessment.get("evidence_sufficient"), bool):
-            decision = (
-                "Sufficient for preliminary research"
-                if assessment["evidence_sufficient"]
-                else "Insufficient for preliminary research"
-            )
-            lines.extend(["", "### Evidence sufficiency", "", decision])
-        _section_items(lines, "Evidence strengths", assessment.get("evidence_strengths"))
-        _section_items(lines, "Evidence limitations", assessment.get("evidence_limitations"))
-        _section_items(lines, "Contradictions", assessment.get("contradictions"))
-        _section_items(lines, "Future research directions", assessment.get("future_research_directions"))
-        if assessment.get("justification"):
-            lines.extend(["", "### Assessment rationale", "", str(assessment["justification"])])
+    version = assessment.get('assessment_format_version', 1)
+    if version == 1:
+        _render_legacy_assessment(lines, assessment)
+    elif version == 2:
+        _render_structured_assessment(lines, assessment)
     else:
-        lines.append("Post-loop semantic assessment was not available. No cross-publication findings or gaps can be reported.")
-        if assessment.get("justification"):
-            lines.append(f"Reason: {_text(assessment['justification'])}")
+        lines.append('Assessment format is unsupported by this report writer; inspect the saved state.')
 
     lines.extend(["", "## 5. Supporting Publications", ""])
     if relevant:

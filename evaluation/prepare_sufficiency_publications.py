@@ -9,19 +9,19 @@ from agent.openalex_retrieval import retrieve_publications
 
 RESEARCH_QUESTION = 'How does remote working affect employee productivity and wellbeing?'
 SEARCHES = {
-    'SQ1': ('What impact does remote working have on employee productivity?', [
+    'subq1': ('What impact does remote working have on employee productivity?', [
         'remote work employee productivity performance',
         'remote work productivity empirical study',
     ]),
-    'SQ2': ('How does remote working affect employee mental health and wellbeing?', [
+    'subq2': ('How does remote working affect employee mental health and wellbeing?', [
         'remote working employee mental health wellbeing',
         'telework employee burnout psychological wellbeing',
     ]),
-    'SQ3': ('What organisational and individual factors influence the effectiveness of remote working?', [
+    'subq3': ('What organisational and individual factors influence the effectiveness of remote working?', [
         'remote work effectiveness organisational factors autonomy management',
         'remote work managerial support autonomy organisational culture',
     ]),
-    'SQ4': ('How do hybrid working arrangements compare with fully remote working in terms of productivity and wellbeing?', [
+    'subq4': ('How do hybrid working arrangements compare with fully remote working in terms of productivity and wellbeing?', [
         'hybrid work versus fully remote work productivity wellbeing',
         'hybrid work remote work comparative study employee outcomes',
     ]),

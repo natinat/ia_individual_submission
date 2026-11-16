@@ -2,6 +2,7 @@
 
 import csv
 import os
+import re
 import time
 from pathlib import Path
 
@@ -17,6 +18,73 @@ ALLOWED_WORK_TYPES = [
 ]
 MAX_ABSTRACT_WORDS = 300
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+
+
+class OpenAlexResponseError(ValueError):
+    """An HTTP-success response contained invalid publication data."""
+
+
+def _validated_results(response, max_results):
+    """Validate consumed fields without copying API payloads into errors.
+
+    Reject the entire batch on malformed data, rather than silently treating it
+    as no evidence or passing a partial batch to the judges. Optional metadata
+    may be absent/null and unknown API fields are ignored.
+    """
+    try:
+        payload = response.json()
+    except ValueError:
+        raise OpenAlexResponseError('OpenAlex response is not valid JSON.') from None
+    if not isinstance(payload, dict) or not isinstance(payload.get('results'), list):
+        raise OpenAlexResponseError('OpenAlex response must contain a results array.')
+    results = payload['results']
+    if len(results) > max_results:
+        raise OpenAlexResponseError('OpenAlex returned more results than requested.')
+    for index, work in enumerate(results):
+        def invalid(field):
+            raise OpenAlexResponseError(f'OpenAlex result {index}: invalid {field}.')
+
+        if not isinstance(work, dict):
+            invalid('publication record')
+        pid = work.get('id')
+        if not isinstance(pid, str) or not re.fullmatch(r'(?:https?://openalex\.org/)?W[1-9][0-9]*', pid):
+            invalid('id')
+        if not isinstance(work.get('title'), str) or not work['title'].strip():
+            invalid('title')
+        for field in ('doi', 'type'):
+            value = work.get(field)
+            if value is not None and not isinstance(value, str):
+                invalid(field)
+        for field, minimum in (('publication_year', 1), ('cited_by_count', 0)):
+            value = work.get(field)
+            if value is not None and (type(value) is not int or value < minimum):
+                invalid(field)
+        authorships = work.get('authorships')
+        if authorships is not None:
+            if not isinstance(authorships, list):
+                invalid('authorships')
+            for item in authorships:
+                if not isinstance(item, dict):
+                    invalid('authorships')
+                author = item.get('author')
+                if author is not None and (
+                    not isinstance(author, dict) or
+                    (author.get('display_name') is not None and not isinstance(author['display_name'], str))
+                ):
+                    invalid('author')
+        abstract = work.get('abstract_inverted_index')
+        if abstract is not None:
+            if not isinstance(abstract, dict):
+                invalid('abstract_inverted_index')
+            seen = set()
+            for word, positions in abstract.items():
+                if not isinstance(word, str) or not word.strip() or not isinstance(positions, list):
+                    invalid('abstract_inverted_index')
+                for position in positions:
+                    if type(position) is not int or position < 0 or position in seen:
+                        invalid('abstract positions')
+                    seen.add(position)
+    return results
 
 
 def reconstruct_abstract(inverted_index):
@@ -46,11 +114,14 @@ def retrieve_publications(
     tracker=None,
     max_retries=2,
     retry_delay=1.0,
+    retain_missing_abstracts=False,
 ):
     """Retrieve publications; each HTTP attempt is budget-checked and counted if tracker is supplied.
 
     The Controller should pass its APIUsageTracker and must NOT separately count
     the retrieval request. When called standalone, tracker may be omitted.
+    retain_missing_abstracts keeps returned records with empty abstracts for
+    baseline exclusion reporting; the OpenAlex has_abstract filter is unchanged.
     """
     if not isinstance(query, str) or not query.strip():
         raise ValueError("query must be a non-empty string")
@@ -100,22 +171,22 @@ def retrieve_publications(
             time.sleep(retry_delay * (2 ** attempt))
 
     publications = []
-    for work in response.json().get("results", []):
+    for work in _validated_results(response, max_results):
         abstract = truncate_abstract(reconstruct_abstract(work.get("abstract_inverted_index")))
-        if not abstract.strip():
+        if not abstract.strip() and not retain_missing_abstracts:
             continue
         publications.append({
             "publication_id": work.get("id", ""),
             "title": work.get("title", ""),
             "abstract": abstract,
             "authors": "; ".join(
-                item.get("author", {}).get("display_name", "")
-                for item in work.get("authorships", [])
+                (item.get("author") or {}).get("display_name") or ""
+                for item in (work.get("authorships") or [])
             ),
             "publication_year": work.get("publication_year"),
             "doi": work.get("doi") or "",
             "work_type": work.get("type", ""),
-            "cited_by_count": work.get("cited_by_count", 0),
+            "cited_by_count": work.get("cited_by_count") or 0,
         })
     return publications
 

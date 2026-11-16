@@ -11,7 +11,8 @@ import re
 from pathlib import Path
 
 from openpyxl import load_workbook
-from agent.assessment_judge import EvidenceAssessment, evaluate_assessment
+from agent.assessment_judge import ASSESSMENT_FORMAT_VERSION, EvidenceAssessment, evaluate_assessment
+from agent.baseline_report import synthesis_response_format
 from evaluation.current_schema import assessment_inputs, ensure_columns, output_path
 
 TAB = 'Assessment evaluation'
@@ -23,6 +24,8 @@ HEADERS = {
 # The current judge's schema is the source of truth for output field names.
 OUTPUT_HEADERS = ['assessment_' + name for name in EvidenceAssessment.model_fields] + [
     'assessment_coverage_counts', 'assessment_execution_status', 'assessment_input_notes',
+    'assessment_format_version', 'assessment_status',
+    'assessment_error_type',
 ]
 
 
@@ -41,7 +44,16 @@ def structured(value, label, row):
         ) from exc
 
 
-def parse_subquestions(value, row):
+def canonical_id(value, legacy=False):
+    text = str(value)
+    if re.fullmatch(r'subq[1-9]\d*', text):
+        return text
+    if legacy and re.fullmatch(r'(?:sq|subq)[1-9]\d*', text, re.I):
+        return 'subq' + re.search(r'\d+$', text).group()
+    raise ValueError('Subquestion IDs must use subq1 format. Use --legacy-input for historical SQ IDs.')
+
+
+def parse_subquestions(value, row, legacy=False):
     if not value:
         raise ValueError(f"Row {row}: missing subquestions")
     try:
@@ -54,25 +66,25 @@ def parse_subquestions(value, row):
         result = []
         for index, entry in enumerate(data, 1):
             if isinstance(entry, str):
-                match = re.match(r"^(SQ\d+)\s*[:.\-]\s*(.+)$", entry.strip(), re.I)
+                match = re.match(r"^((?:subq|sq)[1-9]\d*)\s*[:.\-]\s*(.+)$", entry.strip(), re.I)
                 if not match:
-                    raise ValueError(f"Row {row}: subquestion {index} needs an SQ ID")
-                result.append((match.group(1).upper(), match.group(2)))
+                    raise ValueError(f"Row {row}: subquestion {index} needs a subq ID")
+                result.append((canonical_id(match.group(1), legacy), match.group(2)))
             else:
-                result.append((str(entry["id"]), str(entry["question"])))
+                result.append((canonical_id(entry["id"], legacy), str(entry["question"])))
         return result
-    # Supports "SQ1: question" or "SQ1. question" per line.
-    parts = re.split(r"\n(?=\s*SQ\d+\s*[:.\-])", str(value).strip(), flags=re.I)
+    # Supports "subq1: question" or "subq1. question" per line.
+    parts = re.split(r"\n(?=\s*(?:subq|sq)[1-9]\d*\s*[:.\-])", str(value).strip(), flags=re.I)
     parsed = []
     for part in parts:
-        match = re.match(r"^\s*(SQ\d+)\s*[:.\-]\s*(.*?)\s*$", part, re.I | re.S)
+        match = re.match(r"^\s*((?:subq|sq)[1-9]\d*)\s*[:.\-]\s*(.*?)\s*$", part, re.I | re.S)
         if not match:
-            raise ValueError(f"Row {row}: cannot parse subquestions. Use JSON or 'SQ1: ...' per line.")
-        parsed.append((match.group(1).upper(), match.group(2).strip()))
+            raise ValueError(f"Row {row}: cannot parse subquestions. Use JSON or 'subq1: ...' per line.")
+        parsed.append((canonical_id(match.group(1), legacy), match.group(2).strip()))
     return parsed
 
 
-def parse_mappings(value, row):
+def parse_mappings(value, row, legacy=False):
     if not value or not str(value).strip():
         return {}
     try:
@@ -80,16 +92,27 @@ def parse_mappings(value, row):
     except (ValueError, TypeError):
         data = None
     if isinstance(data, dict):
-        return {str(k): [str(x) for x in v] for k, v in data.items()}
-    # Supports "SQ1: S001, S002" on separate lines.
+        result = {}
+        for key, values in data.items():
+            sid = canonical_id(key, legacy)
+            if sid in result:
+                raise ValueError('Duplicate mapping after legacy ID conversion')
+            if not isinstance(values, list):
+                raise ValueError('Publication mapping values must be lists')
+            result[sid] = [str(x) for x in values]
+        return result
+    # Supports "subq1: S001, S002" on separate lines.
     result = {}
     for line in str(value).splitlines():
         if not line.strip():
             continue
-        match = re.match(r"^\s*(SQ\d+)\s*[:=]\s*(.*)$", line, re.I)
+        match = re.match(r"^\s*((?:subq|sq)[1-9]\d*)\s*[:=]\s*(.*)$", line, re.I)
         if not match:
             raise ValueError(f"Row {row}: cannot parse mappings: {line[:100]!r}")
-        result[match.group(1).upper()] = re.findall(r"\bS\d+\b", match.group(2), re.I)
+        sid = canonical_id(match.group(1), legacy)
+        if sid in result:
+            raise ValueError('Duplicate publication mapping')
+        result[sid] = re.findall(r"\bS\d+\b", match.group(2), re.I)
     return result
 
 
@@ -129,6 +152,7 @@ def parse_publications(value, row, legacy=False):
         publications.append({
             "publication_id": pid.upper(),
             "title": title.strip(),
+            "abstract": abstract,
             "source_url": url.strip(),
             "key_findings": [findings] if findings else ([abstract] if abstract else []),
             "limitations": [limitations] if limitations else [],
@@ -206,9 +230,9 @@ def main(argv=None):
             try:
                 inputs = prepare_scenario(
                     str(value(row, 'research_question') or '').strip(),
-                    parse_subquestions(value(row, 'subquestions'), row),
+                    parse_subquestions(value(row, 'subquestions'), row, args.legacy_input),
                     parse_publications(value(row, 'evidence'), row, args.legacy_input),
-                    parse_mappings(value(row, 'mappings'), row), row,
+                    parse_mappings(value(row, 'mappings'), row, args.legacy_input), row,
                 )
                 status = ws.cell(row, columns['execution_status']).value if 'execution_status' in columns else args.execution_status
                 if not isinstance(status, str) or not status.strip():
@@ -228,23 +252,46 @@ def main(argv=None):
                 notes = ['Supplied scenario associations provide coverage context; controller action labels are not evaluated.']
                 legacy = [p for p in inputs['publications'] if p.get('evaluation_input_source')]
                 if legacy:
-                    notes.append('Explicit legacy adapter: pre-screened prose assigned relevance 4; study limitations are not relabelled as SQ gaps.')
+                    notes.append('Explicit legacy adapter: pre-screened prose assigned relevance 4; study limitations are not relabelled as subquestion gaps.')
                 if any(p.get('evaluation_input_source') == 'legacy_abstract_fallback' for p in legacy):
                     notes.append('Legacy abstract fallback used where explicit findings were absent.')
-                result = evaluate_assessment(**inputs, execution_status=status)
+                result = (evaluate_assessment(**inputs, execution_status=status)
+                          if inputs['publications'] else None)
                 # Validate before writing cells, so incomplete results cannot mark a row successful.
-                result = EvidenceAssessment.model_validate(result.model_dump())
-                values = {'assessment_' + key: item for key, item in result.model_dump().items()}
+                if result is None:
+                    if inputs['publications']:
+                        raise ValueError('Assessment returned no result for nonempty evidence')
+                    values = {'assessment_' + key: None for key in EvidenceAssessment.model_fields}
+                    values['assessment_evidence_sufficient'] = False
+                else:
+                    result = synthesis_response_format(inputs['publications']).model_validate(result.model_dump())
+                    values = {'assessment_' + key: item for key, item in result.model_dump().items()}
                 values.update(assessment_coverage_counts=inputs['coverage_counts'],
-                              assessment_execution_status=status, assessment_input_notes=' '.join(notes))
+                              assessment_execution_status=status, assessment_input_notes=' '.join(notes),
+                              assessment_format_version=ASSESSMENT_FORMAT_VERSION,
+                              assessment_status='no_evidence' if result is None else 'completed',
+                              assessment_error_type=None)
                 for header, item in values.items():
-                    ws.cell(row, outcols[header], json.dumps(item, ensure_ascii=False) if isinstance(item, (list, dict)) else item)
+                    ws.cell(row, outcols[header]).value = json.dumps(item, ensure_ascii=False) if isinstance(item, (list, dict)) else item
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 wb.save(destination)
-                print(f'Row {row}: evidence_sufficient={result.evidence_sufficient}; saved {destination}')
+                print(f"Row {row}: status={values['assessment_status']}; saved {destination}")
             except Exception as error:
                 failures += 1
-                print(f'ERROR row {row}: {error}')
+                # Do not leave previous predictions looking current after a failure.
+                for field in EvidenceAssessment.model_fields:
+                    ws.cell(row, outcols['assessment_' + field]).value = None
+                for header, item in {
+                    'assessment_format_version': ASSESSMENT_FORMAT_VERSION,
+                    'assessment_status': 'failed', 'assessment_error_type': type(error).__name__,
+                    'assessment_coverage_counts': json.dumps(inputs['coverage_counts']),
+                    'assessment_execution_status': status,
+                    'assessment_input_notes': ' '.join(notes),
+                }.items():
+                    ws.cell(row, outcols[header]).value = item
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                wb.save(destination)
+                print(f'ERROR row {row}: {type(error).__name__}; failed row saved to {destination}')
         return int(bool(failures))
     finally:
         wb.close()

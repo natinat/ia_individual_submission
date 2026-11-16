@@ -73,11 +73,13 @@ class ResearchState(BaseModel):
     assessment_results: dict[str, Any] = Field(
         default_factory=dict
     )
+    retrieval_diagnostics: dict[str, dict[str, Any]] = Field(default_factory=dict)
 
     # Reporting and verification
     draft_report: str | None = None
     verification_results: dict[str, Any] | None = None
     final_report: str | None = None
+    human_review_path: str | None = None
 
     # Execution tracking
     execution: ExecutionState = Field(
