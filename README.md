@@ -4,6 +4,25 @@ University of Essex Intelligent Agents (IA_PCOM7E), Group B: an LLM-powered agen
 
 The controller coordinates input parsing, research planning, OpenAlex retrieval, screening and subquestion mapping, coverage and assessment, controlled search/plan revision, and report writing. Reports contain the evidence and execution record. Prompts, decision rules, API models and execution limits are defined in the source.
 
+## Provenance and individual development
+
+This codebase began as the group submission of Group B, a group of four members, for the University of Essex Intelligent Agents module (IA_PCOM7E).
+
+The repository owner was the primary author of the code: 7 of the 8 commits up to the tag were authored by the repository owner, and the initial commit by another group member. The other members contributed to the design, evaluation and report, largely outside git. [CONFIRM: that this general wording describes the other members' contributions accurately.]
+
+The history up to and including the tag [`group-submission`](https://github.com/natinat/ia_individual_submission/tree/group-submission) (commit `32caa6e`) is the group work. Everything after that tag is the repository owner's individual development. It is listed in [CHANGELOG.md](CHANGELOG.md) and can be viewed as a diff at [group-submission...main](https://github.com/natinat/ia_individual_submission/compare/group-submission...main).
+
+## Development records
+
+- [CHANGELOG.md](CHANGELOG.md): every change since the group submission.
+- [docs/decisions/](docs/decisions/README.md): Architecture Decision Records for significant design decisions.
+- [docs/remediation_log.md](docs/remediation_log.md): issues found in testing, review and feedback, with cause, fix and verification.
+- [evidence/](evidence/README.md): committed test, run and comparison outputs, named by date and commit.
+
+## Use of AI tools
+
+[TO COMPLETE: per the course's AI-use guidance]
+
 ## Repository structure
 
 ```text
