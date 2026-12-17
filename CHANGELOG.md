@@ -26,6 +26,7 @@ for provenance.
 - `.env.example` now states that it must only contain placeholder values.
 - `CLAUDE.md`: pull request conventions (PR number recorded before handing a PR over
   for merging), and the R-008 and R-010 remediation entries marked Fixed.
+  ([PR #3](https://github.com/natinat/ia_individual_submission/pull/3))
 
 ### Fixed
 
