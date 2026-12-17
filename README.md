@@ -46,6 +46,8 @@ archive/                  Superseded implementations retained for reference
 reports/                  Generated reports and agent state (Git-ignored)
 README.md
 requirements.txt
+requirements-lock.txt
+.python-version
 .gitignore
 .env.example
 ```
@@ -54,20 +56,25 @@ requirements.txt
 
 ## Setup
 
-Use Python 3.10+ (3.11 or 3.12 recommended). From the repository root:
+Python 3.10 or newer is required; the project is tested on Python 3.12 (`.python-version`). From the repository root:
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
+python --version            # must show 3.10 or newer
 python -m pip install -r requirements.txt
 cp .env.example .env
 ```
+
+On macOS, plain `python3` may be Apple's Python 3.9, which is too old. Name the interpreter explicitly as above (for example Homebrew's `python3.12`). The `agent` package stops with a clear error on Python older than 3.10.
+
+`requirements.txt` lists the direct dependencies with minimum versions. `requirements-lock.txt` records the exact versions from a passing test run (macOS arm64, Python 3.12.16); for exact reproduction, install it with `python -m pip install -r requirements-lock.txt` instead.
 
 On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` and copy with `Copy-Item .env.example .env`.
 
 Set your own `OPENAI_API_KEY` in the root `.env`; `OPENALEX_API_KEY` is optional. Never commit real credentials. The agent loads the root `.env` through python-dotenv. Components that instantiate OpenAI clients during import require an API key even for some offline commands; a dummy key is sufficient when all API operations are mocked. The legacy relevance evaluator expects `OPENAI_API_KEY` in the process environment.
 
-Dependencies include the OpenAI SDK, Pydantic, python-dotenv, requests, scikit-learn and openpyxl (workbook evaluations). No dependency installation is needed if your environment already has them.
+Dependencies include the OpenAI SDK, Pydantic, python-dotenv, requests, scikit-learn, openpyxl (workbook evaluations) and pytest (offline tests). No dependency installation is needed if your environment already has them.
 
 ## Run the agent
 

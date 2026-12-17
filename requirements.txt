@@ -1,5 +1,5 @@
 # Intelligent Agents research project
-# Recommended Python: 3.11 or 3.12
+# Python 3.10+ required; tested on 3.12 (see requirements-lock.txt for exact versions)
 # openai 3.x is the version tested (offline tests only so far; see R-008)
 openai>=3.0,<4
 pydantic>=2.0,<3.0
