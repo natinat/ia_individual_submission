@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to this project are recorded in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Entries under **Unreleased** are individual development after the Group B
+submission; see the [README](README.md#provenance-and-individual-development)
+for provenance.
+
+## [Unreleased]
+
+### Added
+
+- Change-tracking and development records: this changelog, Architecture
+  Decision Records in `docs/decisions/` (ADR-001), a remediation log in
+  `docs/remediation_log.md`, a committed `evidence/` folder with baseline test
+  output for the `group-submission` tag (325 passed), a pull request template,
+  `CLAUDE.md` working conventions, and README sections on provenance and
+  development records.
+
+### Changed
+
+- `.gitignore` keeps log files under `evidence/` tracked
+  (`!evidence/**/*.log`), so that test and run outputs can be cited. The
+  `reports/` folder and `.env*` files stay ignored.
+- `.env.example` now states that it must only contain placeholder values.
+
+## [group-submission]
+
+Group B baseline: the code as submitted for the group assignment, and the
+starting point of individual development
+([tag `group-submission`](https://github.com/natinat/ia_individual_submission/tree/group-submission)).
+
+[Unreleased]: https://github.com/natinat/ia_individual_submission/compare/group-submission...main
+[group-submission]: https://github.com/natinat/ia_individual_submission/tree/group-submission
