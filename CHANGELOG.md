@@ -24,17 +24,20 @@ for provenance.
   (`!evidence/**/*.log`), so that test and run outputs can be cited. The
   `reports/` folder and `.env*` files stay ignored.
 - `.env.example` now states that it must only contain placeholder values.
+- `CLAUDE.md`: pull request conventions (PR number recorded before handing a PR over
+  for merging), and the R-008 and R-010 remediation entries marked Fixed.
+  ([PR #3](https://github.com/natinat/ia_individual_submission/pull/3))
 
 ### Fixed
 
 - R-008: `requirements.txt` now lists pytest and bounds the OpenAI SDK to the
   tested major version (`openai>=3.0,<4`), and `requirements-lock.txt`
   records the exact package versions from a passing test run (Python 3.12.16,
-  macOS arm64) for exact reproduction.
+  macOS arm64) for exact reproduction. ([PR #2](https://github.com/natinat/ia_individual_submission/pull/2))
 - R-010: the Python version requirement is stated consistently (3.10+
   required, 3.12 tested) and enforced: `agent/__init__.py` raises a clear
   error on Python older than 3.10, `.python-version` names 3.12, and the
-  README setup creates the environment with `python3.12`.
+  README setup creates the environment with `python3.12`. ([PR #2](https://github.com/natinat/ia_individual_submission/pull/2))
 
 ## [group-submission]
 

@@ -12,6 +12,20 @@ development traceable. See `docs/decisions/ADR-001-change-tracking.md`.
 - Never rewrite history: no rebasing pushed commits, no force push, and no
   amending pushed commits.
 
+## Pull requests
+
+- Open the PR before the final documentation commit, and in that commit put
+  the PR number into `docs/remediation_log.md` and `CHANGELOG.md`. Then hand
+  the PR to the user to merge. Never leave PR placeholders for after the merge.
+- The user merges PRs on GitHub. Do not say a PR is ready to merge until its
+  final commit has been pushed.
+- To find a PR number, use the GitHub API with `state=all` (the default lists
+  only open PRs), for example
+  `curl -s "https://api.github.com/repos/natinat/ia_individual_submission/pulls?head=natinat:<branch>&state=all"`,
+  or `gh` if it is installed, or the merge commit message on `origin/main`
+  ("Merge pull request #N from ..."). `git ls-remote origin 'refs/pull/*'`
+  also lists PR numbers with their head commits.
+
 ## Records to update with every change
 
 - `CHANGELOG.md`: add an entry under `## [Unreleased]` for every change.
