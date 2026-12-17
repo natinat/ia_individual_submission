@@ -229,3 +229,8 @@ __marimo__/
 *.swp
 *.swo
 *~
+
+# Development evidence: log files under evidence/ are deliberately tracked so that
+# test and run outputs can be cited in the assignment (see ADR-001). This does not
+# un-ignore reports/ or any .env* file.
+!evidence/**/*.log
