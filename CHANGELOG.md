@@ -25,6 +25,17 @@ for provenance.
   `reports/` folder and `.env*` files stay ignored.
 - `.env.example` now states that it must only contain placeholder values.
 
+### Fixed
+
+- R-008: `requirements.txt` now lists pytest and bounds the OpenAI SDK to the
+  tested major version (`openai>=3.0,<4`), and `requirements-lock.txt`
+  records the exact package versions from a passing test run (Python 3.12.16,
+  macOS arm64) for exact reproduction.
+- R-010: the Python version requirement is stated consistently (3.10+
+  required, 3.12 tested) and enforced: `agent/__init__.py` raises a clear
+  error on Python older than 3.10, `.python-version` names 3.12, and the
+  README setup creates the environment with `python3.12`.
+
 ## [group-submission]
 
 Group B baseline: the code as submitted for the group assignment, and the
