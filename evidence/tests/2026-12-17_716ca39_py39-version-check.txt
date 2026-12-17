@@ -1,0 +1,14 @@
+$ /usr/bin/python3 --version
+Python 3.9.6
+[exit status: 0]
+
+$ /usr/bin/python3 -c 'import agent.controller'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "~/ia_individual_submission/agent/__init__.py", line 27, in <module>
+    _check_python_version()
+  File "~/ia_individual_submission/agent/__init__.py", line 18, in _check_python_version
+    raise RuntimeError(
+RuntimeError: This project requires Python 3.10 or newer (tested on 3.12); the current interpreter is Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3). Recreate the virtual environment with a newer interpreter, for example `python3.12 -m venv .venv`, and check `python --version`.
+[exit status: 1]
+

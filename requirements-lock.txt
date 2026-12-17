@@ -1,0 +1,38 @@
+# Exact package versions from a passing test run (see evidence/tests/2026-12-17_51db472_pytest.txt).
+# Tested on macOS arm64 with Python 3.12.16, on 2026-12-17.
+# For exact reproduction: python -m pip install -r requirements-lock.txt
+# Other platforms or Python versions may need requirements.txt instead (minimum versions).
+# Regenerate with: python -m pip freeze > requirements-lock.txt (then restore this header).
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+cloudpickle==3.1.3
+et_xmlfile==2.0.0
+h11==0.16.0
+httpcore2==2.18.1
+httpx2==2.18.1
+idna==3.22
+iniconfig==2.3.1
+jiter==0.21.0
+joblib==1.6.0
+narwhals==2.31.0
+numpy==2.5.5
+openai==3.72.0
+openpyxl==3.1.5
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+pytest==9.2.0
+python-dotenv==1.2.4
+requests==2.34.2
+scikit-learn==1.10.0
+scipy==1.18.1
+sniffio==1.3.1
+threadpoolctl==3.8.0
+truststore==0.10.5
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+urllib3==2.8.1

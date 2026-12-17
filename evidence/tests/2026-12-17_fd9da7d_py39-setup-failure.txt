@@ -1,0 +1,22 @@
+$ .venv/bin/python --version
+Python 3.9.6
+[exit status: 0]
+
+$ .venv/bin/python -m pytest -q tests
+~/ia_individual_submission/.venv/bin/python: No module named pytest
+[exit status: 1]
+
+$ .venv/bin/python -c 'import agent.controller'
+~/ia_individual_submission/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "~/ia_individual_submission/agent/controller.py", line 7, in <module>
+    from agent.planner import PlannerRequest, SearchQuery, plan_research
+  File "~/ia_individual_submission/agent/planner.py", line 47, in <module>
+    class SubquestionDiagnostics(BaseModel):
+  File "~/ia_individual_submission/agent/planner.py", line 54, in SubquestionDiagnostics
+    relevance_rate: float | None = Field(default=None, ge=0, le=1)
+TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'
+[exit status: 1]
+

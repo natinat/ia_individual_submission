@@ -27,8 +27,10 @@ point to an ADR, e.g. `# See ADR-003`.
 
 ## Testing and evidence
 
-- Run `python -m pytest -q tests` before proposing a commit, and report the
-  actual result.
+- Run `.venv/bin/python -m pytest -q tests` before proposing a commit, and
+  report the actual result. The `.venv` must be Python 3.10+ (3.12 tested;
+  check with `.venv/bin/python --version`). On macOS, a `.venv` built from
+  plain `python3` may be Apple's 3.9, which cannot import the code (R-010).
 - When a change is merged, save the test output to `evidence/tests/` as
   `<YYYY-MM-DD>_<short-sha>_pytest.txt` (and `.xml` via `--junitxml`). Follow
   `evidence/README.md`.
