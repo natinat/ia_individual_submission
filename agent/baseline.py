@@ -7,10 +7,11 @@ import subprocess
 from pathlib import Path
 
 from openai import OpenAI
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, APIUsageTracker, BudgetExceededError, UsageLimits,
-                             call_llm, summarise_ledger)
+from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, FINAL_CALL_MAX_OUTPUT_TOKENS, APIUsageTracker,
+                             BudgetExceededError, IncompleteResponseError, UsageLimits, call_llm,
+                             request_bytes, require_complete, summarise_ledger)
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
@@ -42,7 +43,7 @@ class BaselineConfig(BaseModel):
     # has no iterations.
     max_api_calls: int = Field(default=DEFAULT_LIMITS.max_api_calls, ge=2)
     max_tokens: int = Field(default=DEFAULT_LIMITS.max_tokens, ge=1)
-    max_output_tokens: int = Field(default=2000, ge=16)
+    max_output_tokens: int = Field(default=FINAL_CALL_MAX_OUTPUT_TOKENS, ge=1)
     min_citations: int = Field(default=0, ge=0)
     year_from: int | None = Field(default=None, ge=1, le=9999)
     year_to: int | None = Field(default=None, ge=1, le=9999)
@@ -95,31 +96,41 @@ def synthesize_state(state, destination, config, client_factory=None):
     if execution["api_calls"] >= config.max_api_calls:
         execution["status"] = "request_limit_reached"
         return
-    # Conservative preflight estimate, NOT a provider/account spending cap.
-    estimate = len(json.dumps(request_input, ensure_ascii=False).encode()) + len(json.dumps(response_format.model_json_schema()).encode()) + 1024
-    execution["estimated_input_tokens_upper"] = estimate
-    output_limit = min(config.max_output_tokens, config.max_tokens - execution["tokens_used"] - estimate)
-    if output_limit < 16:
+    tracker = APIUsageTracker(execution, UsageLimits(max_api_calls=config.max_api_calls,
+                                                    max_tokens=config.max_tokens))
+    output_limit = config.max_output_tokens
+    # Same estimator as the adaptive assessment. The baseline makes no LLM call
+    # before synthesis, so this is always the raw byte bound (ADR-002).
+    estimate = tracker.estimate("baseline_synthesis", request_bytes(request_input, response_format),
+                                output_limit)
+    execution["estimated_synthesis_tokens"] = estimate
+    remaining = config.max_tokens - execution["tokens_used"]
+    if estimate > remaining:
+        # Skip rather than shrink the output limit: a synthesis cut short to fit
+        # is not comparable with the adaptive workflow's (ADR-002).
         execution["status"] = "token_preflight_limit_reached"
+        execution["status_reason"] = (
+            f"synthesis needs up to {estimate} tokens including the full {output_limit}-token "
+            f"output allowance; {remaining} remain within --max-tokens")
         return
     (destination / "synthesis_request.json").write_text(json.dumps({
         "model": config.model, "input": request_input, "max_output_tokens": output_limit,
         "temperature": 0, "schema": response_format.model_json_schema(),
     }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tracker = APIUsageTracker(execution, UsageLimits(max_api_calls=config.max_api_calls,
-                                                    max_tokens=config.max_tokens))
     try:
         with client_factory(max_retries=0, timeout=60) as client:
             # The ledger records the attempt even if it fails, so failures still count.
             response = call_llm(tracker, "baseline_synthesis", client.responses.parse,
                                 model=config.model, input=request_input, text_format=response_format,
-                                estimated_tokens=estimate + output_limit,
+                                estimated_tokens=estimate,
                                 temperature=0, max_output_tokens=output_limit)
+    except ValidationError as error:
+        # The SDK raises while parsing truncated or malformed output.
+        raise IncompleteResponseError(
+            f"response could not be parsed ({error.error_count()} validation error(s))") from error
     finally:
         derive_totals(execution)
-    if response.output_parsed is None:
-        raise ValueError("Synthesis returned no parsed result")
-    state["synthesis"] = response.output_parsed.model_dump()
+    state["synthesis"] = require_complete(response).model_dump()
     if execution["tokens_used"] > config.max_tokens:
         execution["status"] = "token_limit_exceeded"
     elif execution["status"] == "running":
@@ -186,6 +197,8 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
     except Exception as exc:
         execution["status"] = "failed"
         state["failure"] = {"stage": stage, "type": type(exc).__name__}
+        if isinstance(exc, IncompleteResponseError):
+            state["failure"]["reason"] = exc.reason
     except KeyboardInterrupt:
         execution["status"] = "interrupted"
         raise
@@ -215,7 +228,8 @@ def main(argv=None):
     status = state["execution"]["status"]
     print(f"Baseline status: {status}. Outputs: {destination}. Human review required.")
     if state.get("failure"):
-        print(f"Failure: {state['failure']['stage']} / {state['failure']['type']}")
+        print(f"Failure: {state['failure']['stage']} / {state['failure']['type']}"
+              + (f" ({state['failure']['reason']})" if state["failure"].get("reason") else ""))
     if not state["verification"]["mechanical_checks_passed"]:
         return 1
     return 0 if status in ("completed", "no_evidence") else 1

@@ -31,7 +31,7 @@ def services(monkeypatch):
             'contradictions': [], 'recommendations': [],
             'evidence_sufficient': True, 'assessment': claim,
         })
-        return SimpleNamespace(output_parsed=parsed, usage=SimpleNamespace(
+        return SimpleNamespace(output_parsed=parsed, status='completed', usage=SimpleNamespace(
             input_tokens=100, output_tokens=50, total_tokens=150))
 
     client = Mock()

@@ -10,7 +10,8 @@ from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 
-from agent.api_usage import DEFAULT_LIMITS, APIUsageTracker, UsageLimits, cost_line
+from agent.api_usage import (DEFAULT_LIMITS, FINAL_CALL_MAX_OUTPUT_TOKENS, APIUsageTracker, UsageLimits,
+                             cost_line, estimate_check_line)
 from agent.controller import ResearchController
 from agent.input_parser import ResearchInput, parse_research_input
 from agent.shared_state import ResearchState
@@ -40,6 +41,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-api-calls", type=int, default=DEFAULT_LIMITS.max_api_calls)
     parser.add_argument("--max-tokens", type=int, default=DEFAULT_LIMITS.max_tokens)
     parser.add_argument("--max-results-per-query", type=int, default=DEFAULT_LIMITS.max_results_per_query)
+    # Output cap for the final assessment; one value shared with the baseline synthesis (ADR-002).
+    parser.add_argument("--max-output-tokens", type=int, default=FINAL_CALL_MAX_OUTPUT_TOKENS)
     parser.add_argument("--structured-input", action="store_true",
                         help="Use the exact question and explicit filters without the LLM input parser.")
     parser.add_argument("--min-citations", type=int, default=None)
@@ -51,7 +54,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
-    for name in ("max_iterations", "max_api_calls", "max_tokens", "max_results_per_query"):
+    for name in ("max_iterations", "max_api_calls", "max_tokens", "max_results_per_query", "max_output_tokens"):
         if getattr(args, name) < 1:
             raise ValueError(f"--{name.replace('_', '-')} must be at least 1")
     if not args.structured_input and any(
@@ -96,6 +99,7 @@ def main(argv=None) -> int:
             max_api_calls=args.max_api_calls,
             max_tokens=args.max_tokens,
             max_results_per_query=args.max_results_per_query,
+            final_max_output_tokens=args.max_output_tokens,
         )
         result = controller.run(
             research_question=parsed.research_question,
@@ -134,6 +138,12 @@ def main(argv=None) -> int:
     print(f"Tokens used: {execution.tokens_used}/{args.max_tokens}")
     print(f"API latency: {execution.api_latency_seconds:.2f}s of {execution.runtime_seconds:.2f}s runtime")
     print(cost_line(execution.usage_summary))
+    print(estimate_check_line(execution.usage_summary))
+    reserve = validated.budget_reserve
+    if reserve.reserve_enabled is False:
+        print("Assessment reserve: not kept (budget below the start-up minimum)")
+    elif reserve.reserve_enabled:
+        print("Assessment reserve: kept" + ("; it stopped further searching" if reserve.stopped_retrieval else ""))
     print(f"Publications: {len(validated.publications)}")
     print(f"Unresolved subquestions: {', '.join(execution.unresolved_subquestion_ids) or 'None'}")
     print(f"State JSON: {state_path.resolve()}")

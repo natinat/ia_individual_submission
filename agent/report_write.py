@@ -105,6 +105,25 @@ def _render_structured_assessment(lines: list[str], assessment: dict) -> None:
     lines.extend(['', '> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.'])
 
 
+def _budget_lines(budget: dict) -> list[str]:
+    """Plain-language account of the assessment reserve (ADR-002)."""
+    lines = []
+    for warning in budget.get("warnings", []):
+        lines.append(f"- **Budget warning:** {_text(warning)}")
+    if budget.get("reserve_enabled"):
+        lines.append("- **Assessment reserve:** before each search, the agent checked that screening its "
+                     "results and the final assessment would still fit in the remaining budget."
+                     + (" This check stopped further searching." if budget.get("stopped_retrieval") else ""))
+    if budget.get("assessment_estimate_tokens") is not None:
+        actual = budget.get("assessment_actual_tokens")
+        used = "not called" if actual is None else (
+            f"{actual} tokens used" + (" (estimated; usage was not reported)" if budget.get("assessment_usage_estimated") else ""))
+        lines.append(f"- **Final assessment budget:** estimated {budget['assessment_estimate_tokens']} tokens; {used}.")
+    if lines:
+        lines.append("- Limits are application safeguards, not provider or account spending caps.")
+    return lines
+
+
 def write_report(state: dict[str, Any], output_path: str | Path | None = None) -> str:
     """Return a Markdown draft and optionally write it to disk."""
     plan = _as_dict(state.get("plan"))
@@ -157,6 +176,10 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
         lines.append("- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.")
     elif status == "failed":
         lines.append("- **Caveat:** Execution failed; the report may be incomplete.")
+    elif status == "stopped_for_assessment_reserve":
+        lines.append("- **Caveat:** Searching stopped early to keep enough budget for the final assessment; "
+                     "further searches might have found more evidence.")
+    lines.extend(_budget_lines(_as_dict(state.get("budget_reserve"))))
 
     lines.extend(["", "### API usage by component", ""])
     lines.extend(usage_report_lines(execution.get("usage_summary")))

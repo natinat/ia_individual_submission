@@ -66,9 +66,26 @@ class ExecutionState(BaseModel):
         "evidence_sufficient",
         "coverage_met",
         "operational_limit_reached",
+        # The reserve stopped searching so the final assessment stays affordable (ADR-002).
+        "stopped_for_assessment_reserve",
         "no_new_queries",
         "failed",
     ] = "not_started"
+
+
+class BudgetReserve(BaseModel):
+    """What the assessment reserve decided and why (ADR-002, R-001)."""
+    reserve_enabled: bool | None = None
+    startup_estimate_tokens: int | None = None
+    startup_estimate_calls: int | None = None
+    warnings: list[str] = Field(default_factory=list)
+    # One entry per reserve check: the step, what it needed, what remained, the decision.
+    checks: list[dict[str, Any]] = Field(default_factory=list)
+    stopped_retrieval: bool = False
+    final_max_output_tokens: int | None = None
+    assessment_estimate_tokens: int | None = None
+    assessment_actual_tokens: int | None = None
+    assessment_usage_estimated: bool | None = None
 
 
 class ResearchState(BaseModel):
@@ -99,6 +116,7 @@ class ResearchState(BaseModel):
         default_factory=dict
     )
     retrieval_diagnostics: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    budget_reserve: BudgetReserve = Field(default_factory=BudgetReserve)
 
     # Reporting and verification
     draft_report: str | None = None

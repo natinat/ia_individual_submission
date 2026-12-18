@@ -7,7 +7,13 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from agent.api_usage import DEFAULT_LIMITS
+from agent import api_usage
+from agent.api_usage import DEFAULT_LIMITS, FINAL_CALL_MAX_OUTPUT_TOKENS
+
+# Estimator settings recorded with each comparison, so results can be traced (ADR-002).
+RESERVE_SETTINGS = {name.lower(): getattr(api_usage, name) for name in (
+    'PLANNER_OUTPUT_ALLOWANCE', 'SCREENING_OUTPUT_ALLOWANCE', 'FRAMING_MARGIN_BYTES',
+    'ESTIMATE_SAFETY_FACTOR', 'DEFAULT_ASSESSMENT_PUBLICATION_BYTES', 'DEFAULT_SCREENING_PUBLICATION_BYTES')}
 from agent.baseline import BaselineConfig, implementation_version, run_baseline
 from agent.fixed_search import prepare_queries
 from agent.input_parser import ResearchInput
@@ -38,7 +44,9 @@ def build_parser():
     parser.add_argument('--query', action='append', help='Repeat for predefined baseline queries.')
     parser.add_argument('--max-queries', type=int, default=4, help='Baseline only.')
     parser.add_argument('--max-selected', type=int, default=8, help='Baseline only.')
-    parser.add_argument('--max-output-tokens', type=int, default=2000, help='Baseline synthesis only.')
+    # One output cap for both workflows' final call (ADR-002), recorded in the manifest.
+    parser.add_argument('--max-output-tokens', type=int, default=FINAL_CALL_MAX_OUTPUT_TOKENS,
+                        help='Final-call output cap for both workflows.')
     return parser
 
 
@@ -97,11 +105,13 @@ def main(argv=None):
     manifest_path = destination / 'comparison.json'
     adaptive_dir, baseline_dir = destination / 'adaptive', destination / 'baseline'
     shared = {**request.model_dump(), 'max_api_calls': args.max_api_calls,
-              'max_tokens': args.max_tokens, 'max_results_per_query': args.max_results_per_query}
+              'max_tokens': args.max_tokens, 'max_results_per_query': args.max_results_per_query,
+              'max_output_tokens': args.max_output_tokens}
     manifest = {
         'schema_version': 1, 'started_at': datetime.now(timezone.utc).isoformat(),
         'implementation_version': implementation_version(), 'shared_inputs': shared,
-        'adaptive_settings': {'max_iterations': args.max_iterations, 'structured_input': True},
+        'adaptive_settings': {'max_iterations': args.max_iterations, 'structured_input': True,
+                              'assessment_reserve': RESERVE_SETTINGS},
         'baseline_settings': {**config.model_dump(), 'queries': queries},
         'comparison_scope': 'Complete workflows; evidence selection and synthesis differ.',
         'runs': {'adaptive': {'status': 'pending'}, 'baseline': {'status': 'pending'}},
@@ -110,7 +120,7 @@ def main(argv=None):
     adaptive_args = ['--structured-input', '--question', request.research_question,
                      '--reports-dir', str(adaptive_dir), '--max-iterations', str(args.max_iterations)]
     for name in ('min_citations', 'year_from', 'year_to', 'max_api_calls',
-                 'max_tokens', 'max_results_per_query'):
+                 'max_tokens', 'max_results_per_query', 'max_output_tokens'):
         if shared[name] is not None:
             adaptive_args.extend(['--' + name.replace('_', '-'), str(shared[name])])
 

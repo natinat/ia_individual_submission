@@ -141,6 +141,7 @@ def evaluate_screening_batch(
     subquestions: list[dict],
     publications: list[dict],
     tracker: APIUsageTracker | None = None,
+    estimated_tokens: int | None = None,
 ) -> BatchScreeningResult:
     """Screen one batch of publication dicts with publication_id/title/abstract.
 
@@ -159,7 +160,8 @@ def evaluate_screening_batch(
 
     messages, text_format = build_screening_request(research_question, subquestions, publications)
     response = call_llm(tracker, "screening", client.responses.parse, model=SCREENING_MODEL,
-                        input=messages, text_format=text_format, temperature=0)
+                        input=messages, text_format=text_format,
+                        estimated_tokens=estimated_tokens, temperature=0)
 
     result = response.output_parsed
     if result is None:

@@ -66,14 +66,17 @@ def test_parser_defaults():
 
 def test_custom_limits_passed_to_controller(harness):
     assert invoke(harness, "--max-iterations", "3", "--max-api-calls", "12",
-                  "--max-tokens", "8000", "--max-results-per-query", "2") == 0
+                  "--max-tokens", "8000", "--max-results-per-query", "2",
+                  "--max-output-tokens", "3000") == 0
     assert harness["controller_init"] == [{
         "max_iterations": 3, "max_api_calls": 12,
         "max_tokens": 8000, "max_results_per_query": 2,
+        "final_max_output_tokens": 3000,
     }]
 
 
-@pytest.mark.parametrize("flag", ["--max-iterations", "--max-api-calls", "--max-tokens", "--max-results-per-query"])
+@pytest.mark.parametrize("flag", ["--max-iterations", "--max-api-calls", "--max-tokens", "--max-results-per-query",
+                                  "--max-output-tokens"])
 def test_nonpositive_limits_rejected_before_any_calls(harness, flag):
     with pytest.raises(ValueError, match="must be at least 1"):
         invoke(harness, flag, "0")

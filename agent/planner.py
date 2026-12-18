@@ -264,7 +264,8 @@ def build_planner_request(request: PlannerRequest):
     return messages, ResearchPlan if request.mode == 'initial' else _requery_response_format(request)
 
 
-def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = None) -> ResearchPlan:
+def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = None,
+                  estimated_tokens: int | None = None) -> ResearchPlan:
     """Use one LLM interface and one output schema for initial and requery."""
     if not request.original_rq.strip():
         raise ValueError("Research question cannot be empty.")
@@ -282,7 +283,7 @@ def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = Non
     response = call_llm(
         tracker, "planner_initial" if request.mode == "initial" else "planner_requery",
         client.responses.parse, model=PLANNER_MODEL, input=messages, text_format=text_format,
-        temperature=0,
+        estimated_tokens=estimated_tokens, temperature=0,
     )
     plan = response.output_parsed
     if plan is None:

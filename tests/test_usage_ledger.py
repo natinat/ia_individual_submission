@@ -8,7 +8,8 @@ import pytest
 
 from agent import api_usage, input_parser
 from agent import openalex_retrieval as retrieval
-from agent.api_usage import APIUsageTracker, UsageLimits, call_llm, record_tokens, summarise_ledger
+from agent.api_usage import (APIUsageTracker, UsageLimits, call_llm, estimate_check_line, record_tokens,
+                             summarise_ledger, usage_report_lines)
 from tests.test_budget_reserve_scenario import run_scenario
 
 LLM_COMPONENTS = ('planner_initial', 'planner_requery', 'screening', 'assessment', 'baseline_synthesis')
@@ -151,3 +152,22 @@ def test_cost_uses_cached_rate_and_records_price_source():
         'source': 'https://developers.openai.com/api/docs/models/gpt-4o-mini', 'checked': '2026-12-17'}
     line = api_usage.cost_line(summary)
     assert 'checked 2026-12-17' in line and 'not a billing figure' in line
+
+
+def test_estimate_check_compares_estimates_with_reported_usage():
+    execution = {'api_calls': 0, 'tokens_used': 0}
+    tracker = APIUsageTracker(execution, UsageLimits())
+    usage = lambda total: SimpleNamespace(input_tokens=total - 10, output_tokens=10, total_tokens=total)
+    tracker.record('screening', usage=usage(80), estimated_tokens=100)
+    tracker.record('screening', usage=usage(120), estimated_tokens=100)
+    # The estimate stands in for unreported usage, so it cannot test the estimator.
+    tracker.record('screening', status='APITimeoutError', usage=None, estimated_tokens=100, usage_estimated=True)
+    tracker.record('openalex')
+    check = execution['usage_summary']['components']['screening']['estimate_check']
+    assert check == {'calls': 2, 'estimated_tokens': 200, 'actual_tokens': 200,
+                     'exceeded_calls': 1, 'max_actual_to_estimate': 1.2}
+    # OpenAlex requests have no token estimate, so they are not in the check.
+    assert execution['usage_summary']['components']['openalex']['estimate_check']['calls'] == 0
+    assert estimate_check_line(execution['usage_summary']) == (
+        'Estimate check: actual tokens exceeded the estimate in 1 of 2 calls (largest actual/estimate 1.2).')
+    assert '| screening | 2 | 200 | 200 | 1 | 1.2 |' in usage_report_lines(execution['usage_summary'])

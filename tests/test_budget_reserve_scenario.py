@@ -61,13 +61,23 @@ def _usage(body, component, outputs=1):
             'total_tokens': input_tokens + output_tokens}
 
 
-def run_scenario(directory, options=OPTIONS):
-    """Run the adaptive entry point offline; return a summary of the saved state."""
+def run_scenario(directory, options=OPTIONS, assessment='completed', capture=None):
+    """Run the adaptive entry point offline; return a summary of the saved state.
+
+    assessment: 'completed', or 'incomplete' (valid JSON, but the response
+    status is incomplete) or 'truncated' (output cut off mid-JSON), the two
+    shapes of a response that hit max_output_tokens (see the SDK probe in
+    evidence/tests/2026-12-17_a90531c_sdk-incomplete-probe.txt), or
+    'server_error' (HTTP 500, an API error that must still propagate).
+    capture: an optional dict that receives the request bodies and the state.
+    """
     directory = Path(directory)
     counter = {'requery': 0, 'work': 0}
+    requests_seen = []
 
     def respond(request):
         data = json.loads(request.content)
+        requests_seen.append(data)
         assert request.url.path.endswith('/responses')
         name = data['text']['format']['name']
         context = json.loads(data['input'][1]['content'])
@@ -101,11 +111,18 @@ def run_scenario(directory, options=OPTIONS):
                        'recommendations': [], 'assessment': claim, 'evidence_sufficient': False}
         else:
             raise AssertionError(f'Unexpected schema: {name}')
+        if name == 'BaselineSynthesis' and assessment == 'server_error':
+            return httpx.Response(500, json={'error': {'message': 'Scenario server error', 'type': 'server_error'}})
+        text, status, details = json.dumps(payload), 'completed', None
+        if name == 'BaselineSynthesis' and assessment != 'completed':
+            status, details = 'incomplete', {'reason': 'max_output_tokens'}
+            if assessment == 'truncated':
+                text = text[:len(text) // 2]
         return httpx.Response(200, json={
-            'id': 'resp-scenario', 'object': 'response', 'created_at': 0, 'status': 'completed',
-            'model': data['model'], 'error': None, 'incomplete_details': None,
-            'output': [{'id': 'msg', 'type': 'message', 'status': 'completed', 'role': 'assistant',
-                        'content': [{'type': 'output_text', 'text': json.dumps(payload), 'annotations': []}]}],
+            'id': 'resp-scenario', 'object': 'response', 'created_at': 0, 'status': status,
+            'model': data['model'], 'error': None, 'incomplete_details': details,
+            'output': [{'id': 'msg', 'type': 'message', 'status': status, 'role': 'assistant',
+                        'content': [{'type': 'output_text', 'text': text, 'annotations': []}]}],
             'usage': _usage(request.content, component, outputs),
         })
 
@@ -148,6 +165,8 @@ def run_scenario(directory, options=OPTIONS):
     state = ResearchState.model_validate_json(
         next((directory / 'reports').glob('research_state_*.json')).read_text())
     execution = state.execution
+    if capture is not None:
+        capture.update(requests=requests_seen, state=state)
     return {
         'exit_code': exit_code,
         'execution_status': execution.status,
@@ -161,6 +180,14 @@ def run_scenario(directory, options=OPTIONS):
         'max_tokens': MAX_TOKENS,
         'options': list(options),
     }
+
+
+def test_tight_budget_reserves_assessment(tmp_path):
+    summary = run_scenario(tmp_path)
+    # ADR-002: the reserve stops searching early enough for the assessment to complete.
+    assert summary['execution_status'] == 'stopped_for_assessment_reserve'
+    assert summary['assessment_status'] == 'completed'
+    assert summary['tokens_used'] <= MAX_TOKENS
 
 
 if __name__ == '__main__':

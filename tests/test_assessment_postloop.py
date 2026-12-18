@@ -25,7 +25,7 @@ def assessment_result(sufficient):
 def test_postloop_assessment_checks_abstracts_and_synthesises_once(monkeypatch):
     from agent import assessment_judge as module
     expected = assessment_result(False)
-    parse = Mock(return_value=SimpleNamespace(output_parsed=expected))
+    parse = Mock(return_value=SimpleNamespace(output_parsed=expected, status="completed"))
     monkeypatch.setattr(module.client.responses, "parse", parse)
     actual = evaluate_assessment(PLAN, PAPERS, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
     assert actual == expected
@@ -63,7 +63,7 @@ def test_rejects_low_relevance_paper():
 def test_sufficiency_can_be_true_without_changing_execution_status(monkeypatch):
     from agent import assessment_judge as module
     expected = assessment_result(True)
-    parse = Mock(return_value=SimpleNamespace(output_parsed=expected))
+    parse = Mock(return_value=SimpleNamespace(output_parsed=expected, status="completed"))
     monkeypatch.setattr(module.client.responses, "parse", parse)
     result = evaluate_assessment(PLAN, PAPERS, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
     assert result.evidence_sufficient is True

@@ -1,6 +1,7 @@
 # Centralised API usage tracking for the research agent and the baseline.
 
 import json
+import math
 from dataclasses import dataclass
 from time import perf_counter
 
@@ -23,6 +24,71 @@ class UsageLimits:
 
 
 DEFAULT_LIMITS = UsageLimits()
+
+
+class IncompleteResponseError(Exception):
+    """A final-call response that must not be used (truncated, incomplete or invalid)."""
+
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
+
+
+# Estimation settings (ADR-002). Named so ADR-003 (model change) can revisit them.
+# The final call (adaptive assessment or baseline synthesis) is also capped at
+# this output size; one shared value keeps both systems' final calls alike.
+FINAL_CALL_MAX_OUTPUT_TOKENS = 4000
+# Planner and screening outputs are not capped, so these are allowances only:
+# a call that exceeds its allowance is the remaining soft-limit risk.
+PLANNER_OUTPUT_ALLOWANCE = 1500
+SCREENING_OUTPUT_ALLOWANCE = 2000
+# Message framing that is not part of the serialised request.
+FRAMING_MARGIN_BYTES = 1024
+# Calibrated estimates multiply the largest observed tokens-per-byte ratio by
+# this factor; it is the safety margin for a call whose ratio is higher than
+# any seen so far (calibrated estimates are not guaranteed bounds).
+ESTIMATE_SAFETY_FACTOR = 1.5
+# Size assumed for a publication not yet seen, before any is screened: a
+# 300-word abstract plus title, findings and gaps (assessment), or plus title
+# and subquestions (screening).
+DEFAULT_ASSESSMENT_PUBLICATION_BYTES = 4000
+DEFAULT_SCREENING_PUBLICATION_BYTES = 3000
+# Calls with the same kind of content share a ratio: screening, assessment and
+# baseline synthesis all send titles and abstracts.
+RATIO_KIND = {"planner_initial": "planner", "planner_requery": "planner",
+              "screening": "evidence", "assessment": "evidence", "baseline_synthesis": "evidence"}
+
+
+def estimate_tokens(size, output_allowance, ratio=None):
+    """Estimated total tokens for one LLM call (ADR-002).
+
+    Without an observed ratio, the request bytes are used as tokens. That is a
+    guaranteed upper bound for byte-level BPE tokenizers, because every token
+    encodes at least one byte; English text averages about 3-4 bytes per token,
+    so it over-estimates several-fold. With a ratio, the estimate is calibrated
+    (bytes x ratio x safety factor) and is no longer guaranteed. Output is
+    always counted at its full allowance.
+    """
+    input_bytes = size + FRAMING_MARGIN_BYTES
+    if ratio is None:
+        return input_bytes + output_allowance
+    return math.ceil(input_bytes * ratio * ESTIMATE_SAFETY_FACTOR) + output_allowance
+
+
+def require_complete(response):
+    """Reject a final-call response unless it is complete and parsed (ADR-002).
+
+    The SDK can return output_parsed for an 'incomplete' response whose cut-off
+    text happens to be valid JSON (see the SDK probe evidence), so the status
+    is checked explicitly.
+    """
+    status = getattr(response, "status", None)
+    if status != "completed":
+        reason = _get(response, "incomplete_details", "reason")
+        raise IncompleteResponseError(f"response status {status!r}" + (f" ({reason})" if reason else ""))
+    if getattr(response, "output_parsed", None) is None:
+        raise IncompleteResponseError("response contained no parsed result")
+    return response.output_parsed
 
 
 # One price table shared by both workflows, so their costs are comparable (R-012).
@@ -111,6 +177,8 @@ def summarise_ledger(ledger):
             "budgeted": record.get("budgeted", True), "calls": 0, "total_tokens": 0,
             **{field: None for field in TOKEN_FIELDS}, "latency_seconds": 0.0,
             "estimated_cost_usd": None, "cost_complete": True, "usage_estimated_calls": 0,
+            "estimate_check": {"calls": 0, "estimated_tokens": 0, "actual_tokens": 0,
+                               "exceeded_calls": 0, "max_actual_to_estimate": None},
         })
         item["calls"] += 1
         item["total_tokens"] += record_tokens(record)
@@ -119,6 +187,17 @@ def summarise_ledger(ledger):
                 item[field] = (item[field] or 0) + record[field]
         item["latency_seconds"] = round(item["latency_seconds"] + (record.get("latency_seconds") or 0.0), 6)
         item["usage_estimated_calls"] += bool(record.get("usage_estimated"))
+        # Only calls with an estimate and reported usage can test the estimator;
+        # a stand-in estimate compared with itself would hide misses (ADR-002).
+        if record.get("estimated_tokens") and not record.get("usage_estimated") \
+                and record.get("total_tokens") is not None:
+            check, actual = item["estimate_check"], record["total_tokens"]
+            check["calls"] += 1
+            check["estimated_tokens"] += record["estimated_tokens"]
+            check["actual_tokens"] += actual
+            check["exceeded_calls"] += actual > record["estimated_tokens"]
+            ratio = round(actual / record["estimated_tokens"], 4)
+            check["max_actual_to_estimate"] = max(ratio, check["max_actual_to_estimate"] or 0)
         if record.get("model") is not None:
             cost = record_cost(record)
             if cost is None:
@@ -180,7 +259,37 @@ def usage_report_lines(summary):
                      f"{unbudgeted['total_tokens']} tokens, estimated cost USD {money(unbudgeted['estimated_cost_usd'])}.")
     lines.append(f"- {cost_line(summary)}")
     lines.append("- Missing usage figures are shown as n/a, not zero.")
+    lines.extend(estimate_check_lines(summary))
     return lines
+
+
+def estimate_check_lines(summary):
+    """Estimated versus actual tokens per component: the trial-run check (ADR-002)."""
+    rows = [(name, summary["components"][name]["estimate_check"]) for name in COMPONENTS
+            if name in summary["components"]
+            and summary["components"][name].get("estimate_check", {}).get("calls")]
+    if not rows:
+        return []
+    lines = ["", "| Component | Calls with estimate | Estimated tokens | Actual tokens | Exceeded | Max actual/estimate |",
+             "|---|---|---|---|---|---|"]
+    for name, check in rows:
+        lines.append(f"| {name} | {check['calls']} | {check['estimated_tokens']} | {check['actual_tokens']} | "
+                     f"{check['exceeded_calls']} | {check['max_actual_to_estimate']} |")
+    lines.append(f"- {estimate_check_line(summary)}")
+    return lines
+
+
+def estimate_check_line(summary):
+    """One-line verdict: did any actual usage exceed its estimate?"""
+    checks = [item["estimate_check"] for item in (summary or {}).get("components", {}).values()
+              if item.get("estimate_check", {}).get("calls")]
+    if not checks:
+        return "Estimate check: no estimated calls with reported usage."
+    calls = sum(c["calls"] for c in checks)
+    exceeded = sum(c["exceeded_calls"] for c in checks)
+    worst = max(c["max_actual_to_estimate"] for c in checks)
+    return (f"Estimate check: actual tokens exceeded the estimate in {exceeded} of {calls} calls "
+            f"(largest actual/estimate {worst}).")
 
 
 class APIUsageTracker:
@@ -233,6 +342,27 @@ class APIUsageTracker:
         self.execution["api_latency_seconds"] = round(
             sum(r.get("latency_seconds") or 0.0 for r in self.ledger), 6)
         self.execution["usage_summary"] = summarise_ledger(self.ledger)
+
+    def observed_ratio(self, component):
+        """Largest observed input-tokens-per-request-byte ratio, read from the ledger.
+
+        Uses calls with the same kind of content when there are any, otherwise
+        any observed LLM call; None before any call has been observed.
+        """
+        ratios = {}
+        for r in self.ledger:
+            kind = RATIO_KIND.get(r["component"])
+            if (kind and r.get("input_tokens") is not None and r.get("request_bytes")
+                    and not r.get("usage_estimated")):
+                ratio = r["input_tokens"] / (r["request_bytes"] + FRAMING_MARGIN_BYTES)
+                ratios[kind] = max(ratios.get(kind, 0.0), ratio)
+        kind = RATIO_KIND.get(component)
+        if kind in ratios:
+            return ratios[kind]
+        return max(ratios.values()) if ratios else None
+
+    def estimate(self, component, size, output_allowance):
+        return estimate_tokens(size, output_allowance, self.observed_ratio(component))
 
     def record_openalex_call(self):
         """Record one OpenAlex request without timing (kept for simple callers)."""
