@@ -7,6 +7,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from agent.api_usage import DEFAULT_LIMITS
 from agent.baseline import BaselineConfig, implementation_version, run_baseline
 from agent.fixed_search import prepare_queries
 from agent.input_parser import ResearchInput
@@ -28,10 +29,12 @@ def build_parser():
     parser.add_argument('--min-citations', type=int, default=0)
     parser.add_argument('--year-from', type=int)
     parser.add_argument('--year-to', type=int)
-    parser.add_argument('--max-api-calls', type=int, default=20, help='Allowance per workflow.')
-    parser.add_argument('--max-tokens', type=int, default=15000, help='Allowance per workflow.')
-    parser.add_argument('--max-results-per-query', type=int, default=3)
-    parser.add_argument('--max-iterations', type=int, default=1, help='Adaptive only.')
+    # Defaults come from the single source in agent/api_usage.py (R-009); the
+    # manifest still records every limit explicitly.
+    parser.add_argument('--max-api-calls', type=int, default=DEFAULT_LIMITS.max_api_calls, help='Allowance per workflow.')
+    parser.add_argument('--max-tokens', type=int, default=DEFAULT_LIMITS.max_tokens, help='Allowance per workflow.')
+    parser.add_argument('--max-results-per-query', type=int, default=DEFAULT_LIMITS.max_results_per_query)
+    parser.add_argument('--max-iterations', type=int, default=DEFAULT_LIMITS.max_iterations, help='Adaptive only.')
     parser.add_argument('--query', action='append', help='Repeat for predefined baseline queries.')
     parser.add_argument('--max-queries', type=int, default=4, help='Baseline only.')
     parser.add_argument('--max-selected', type=int, default=8, help='Baseline only.')

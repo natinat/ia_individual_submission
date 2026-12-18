@@ -10,12 +10,19 @@ class BudgetExceededError(Exception):
     pass
 
 
-@dataclass
+@dataclass(frozen=True)
 class UsageLimits:
-    max_iterations: int = 2
-    max_api_calls: int = 20
-    max_tokens: int = 15000
+    # The single source of default limits for every entry point (R-009). Values
+    # are sized for the planned experiment; evaluation/simulate_budget.py shows
+    # that 100,000 tokens lets the default 3 iterations complete (ADR-002).
+    # Limits are application safeguards, not provider or account spending caps.
+    max_iterations: int = 3
+    max_api_calls: int = 40
+    max_tokens: int = 100_000
     max_results_per_query: int = 3
+
+
+DEFAULT_LIMITS = UsageLimits()
 
 
 # One price table shared by both workflows, so their costs are comparable (R-012).

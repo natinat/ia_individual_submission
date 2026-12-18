@@ -61,7 +61,7 @@ def invoke(harness, *args):
 
 def test_parser_defaults():
     args = entry.build_parser().parse_args([])
-    assert (args.max_iterations, args.max_api_calls, args.max_tokens, args.max_results_per_query) == (1, 20, 15000, 3)
+    assert (args.max_iterations, args.max_api_calls, args.max_tokens, args.max_results_per_query) == (3, 40, 100000, 3)
 
 
 def test_custom_limits_passed_to_controller(harness):
@@ -120,8 +120,8 @@ def test_prints_execution_summary(harness, capsys):
     invoke(harness)
     output = capsys.readouterr().out
     assert "Status: coverage_met" in output
-    assert "API calls: 3/20" in output
-    assert "Tokens used: 250/15000" in output
+    assert "API calls: 3/40" in output
+    assert "Tokens used: 250/100000" in output
     assert "Unresolved subquestions: None" in output
 
 

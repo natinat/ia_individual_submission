@@ -2,7 +2,7 @@
 
 import copy
 
-from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
+from agent.api_usage import DEFAULT_LIMITS, APIUsageTracker, BudgetExceededError, UsageLimits
 from agent.openalex_retrieval import retrieve_publications as search_openalex
 from agent.planner import PlannerRequest, SearchQuery, plan_research
 from agent.screening_judge import evaluate_screening_batch
@@ -18,10 +18,10 @@ from time import perf_counter
 class ResearchController:
     def __init__(
         self,
-        max_iterations=2,
-        max_api_calls=20,
-        max_tokens=15000,
-        max_results_per_query=3,
+        max_iterations=DEFAULT_LIMITS.max_iterations,
+        max_api_calls=DEFAULT_LIMITS.max_api_calls,
+        max_tokens=DEFAULT_LIMITS.max_tokens,
+        max_results_per_query=DEFAULT_LIMITS.max_results_per_query,
     ):
         self.max_iterations = max_iterations
         self.max_api_calls = max_api_calls

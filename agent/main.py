@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 
-from agent.api_usage import APIUsageTracker, UsageLimits, cost_line
+from agent.api_usage import DEFAULT_LIMITS, APIUsageTracker, UsageLimits, cost_line
 from agent.controller import ResearchController
 from agent.input_parser import ResearchInput, parse_research_input
 from agent.shared_state import ResearchState
@@ -35,10 +35,11 @@ def _save_failed_run(state: dict, reports_dir: Path, stage: str, error: Exceptio
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run a preliminary academic literature search.")
     parser.add_argument("--question", help="Research request, including optional publication filters.")
-    parser.add_argument("--max-iterations", type=int, default=1)
-    parser.add_argument("--max-api-calls", type=int, default=20)
-    parser.add_argument("--max-tokens", type=int, default=15000)
-    parser.add_argument("--max-results-per-query", type=int, default=3)
+    # Defaults come from the single source in agent/api_usage.py (R-009).
+    parser.add_argument("--max-iterations", type=int, default=DEFAULT_LIMITS.max_iterations)
+    parser.add_argument("--max-api-calls", type=int, default=DEFAULT_LIMITS.max_api_calls)
+    parser.add_argument("--max-tokens", type=int, default=DEFAULT_LIMITS.max_tokens)
+    parser.add_argument("--max-results-per-query", type=int, default=DEFAULT_LIMITS.max_results_per_query)
     parser.add_argument("--structured-input", action="store_true",
                         help="Use the exact question and explicit filters without the LLM input parser.")
     parser.add_argument("--min-citations", type=int, default=None)

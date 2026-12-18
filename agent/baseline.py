@@ -9,7 +9,7 @@ from pathlib import Path
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from agent.api_usage import (COST_NOTE, APIUsageTracker, BudgetExceededError, UsageLimits,
+from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, APIUsageTracker, BudgetExceededError, UsageLimits,
                              call_llm, summarise_ledger)
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
@@ -38,8 +38,10 @@ class BaselineConfig(BaseModel):
     max_queries: int = Field(default=4, ge=1, le=20)
     max_results_per_query: int = Field(default=20, ge=1, le=100)
     max_selected: int = Field(default=8, ge=1, le=8)
-    max_api_calls: int = Field(default=20, ge=2)
-    max_tokens: int = Field(default=60000, ge=1)
+    # Same call and token defaults as the adaptive agent (R-009); the baseline
+    # has no iterations.
+    max_api_calls: int = Field(default=DEFAULT_LIMITS.max_api_calls, ge=2)
+    max_tokens: int = Field(default=DEFAULT_LIMITS.max_tokens, ge=1)
     max_output_tokens: int = Field(default=2000, ge=16)
     min_citations: int = Field(default=0, ge=0)
     year_from: int | None = Field(default=None, ge=1, le=9999)
