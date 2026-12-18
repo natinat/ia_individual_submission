@@ -1,5 +1,14 @@
 # Judge evaluations
 
+## Human annotations
+
+The human labels for the screening and planner evaluations are in
+[`data/human_annotations/`](data/human_annotations/README.md). They are
+group-phase work, anonymised (reviewer `R1`). That README describes each
+file, its scale and rubric, and the labelling protocol.
+
+## Workbooks and commands
+
 Use `evaluation/data/assessment_evaluation_template_v2.xlsx` for new assessment evaluations. The original template remains preserved. The new workbook has blank scenario rows, current format-2 output columns, a synthetic example containing abstracts, and human-review guidance for abstract grounding, citation support and gap/limitation distinctions. Human scores remain blank; no quality scores are assigned automatically.
 
 ```bash

@@ -234,3 +234,8 @@ __marimo__/
 # test and run outputs can be cited in the assignment (see ADR-001). This does not
 # un-ignore reports/ or any .env* file.
 !evidence/**/*.log
+
+# Raw annotation exports may contain personal data (reviewer names, account
+# metadata). Only anonymised copies under evaluation/data/human_annotations/
+# are committed; nothing from annotations_inbox/ is (R-013).
+/annotations_inbox/
