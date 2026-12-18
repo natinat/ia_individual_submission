@@ -18,7 +18,7 @@ from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
 from math import isclose
 
-from agent.api_usage import APIUsageTracker
+from agent.api_usage import APIUsageTracker, call_llm
 
 load_dotenv()
 client = OpenAI()
@@ -252,7 +252,20 @@ def _validate_query_mapping(
         raise ValueError(f"Exactly one query mapping required per target: {counts}")
 
 
-def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = None) -> ResearchPlan:
+PLANNER_MODEL = "gpt-4o-mini"
+
+
+def build_planner_request(request: PlannerRequest):
+    """The exact planner input and response format; also used for budget estimates."""
+    messages = [
+        {"role": "system", "content": PLANNER_SYSTEM_PROMPT},
+        {"role": "user", "content": json.dumps(request.model_dump(), ensure_ascii=False)},
+    ]
+    return messages, ResearchPlan if request.mode == 'initial' else _requery_response_format(request)
+
+
+def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = None,
+                  estimated_tokens: int | None = None) -> ResearchPlan:
     """Use one LLM interface and one output schema for initial and requery."""
     if not request.original_rq.strip():
         raise ValueError("Research question cannot be empty.")
@@ -266,19 +279,12 @@ def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = Non
         valid_ids = {sq.id for sq in request.existing_subquestions}
         if len(request.targets) != len(set(request.targets)) or not set(request.targets) <= valid_ids:
             raise ValueError("Requery targets must be unique existing subquestion IDs.")
-    if tracker is not None:
-        tracker.check_budget()
-    response = client.responses.parse(
-        model="gpt-4o-mini",
-        input=[
-            {"role": "system", "content": PLANNER_SYSTEM_PROMPT},
-            {"role": "user", "content": json.dumps(request.model_dump(), ensure_ascii=False)},
-        ],
-        text_format=ResearchPlan if request.mode == 'initial' else _requery_response_format(request),
-        temperature=0,
+    messages, text_format = build_planner_request(request)
+    response = call_llm(
+        tracker, "planner_initial" if request.mode == "initial" else "planner_requery",
+        client.responses.parse, model=PLANNER_MODEL, input=messages, text_format=text_format,
+        estimated_tokens=estimated_tokens, temperature=0,
     )
-    if tracker is not None:
-        tracker.record_openai_response(response)
     plan = response.output_parsed
     if plan is None:
         raise ValueError("Planner returned no structured research plan.")

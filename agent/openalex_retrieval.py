@@ -155,13 +155,21 @@ def retrieve_publications(
     for attempt in range(max_retries + 1):
         if tracker is not None:
             tracker.check_budget()
-            tracker.record_openalex_call()  # Count attempted requests, including failures.
+        # Every attempt, failed ones included, is one ledger record (R-012).
+        started = time.perf_counter()
         try:
             response = requests.get(OPENALEX_URL, params=params, timeout=30)
-        except (requests.Timeout, requests.ConnectionError):
+        except (requests.Timeout, requests.ConnectionError) as error:
+            if tracker is not None:
+                tracker.record("openalex", attempt=attempt + 1, status=type(error).__name__,
+                               latency_seconds=time.perf_counter() - started)
             if attempt >= max_retries:
                 raise
         else:
+            if tracker is not None:
+                tracker.record("openalex", attempt=attempt + 1,
+                               status="ok" if response.status_code < 400 else f"http_{response.status_code}",
+                               latency_seconds=time.perf_counter() - started)
             if response.status_code not in RETRYABLE_STATUS_CODES:
                 response.raise_for_status()
                 break

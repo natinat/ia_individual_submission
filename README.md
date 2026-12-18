@@ -96,9 +96,11 @@ For an exact question with explicit filters, skip the LLM input parser using:
 python -m agent.main --structured-input --question "How do bedtime routines affect children's sleep?" --min-citations 5 --year-from 2015 --year-to 2026
 ```
 
-The filter flags require `--structured-input`; omitted filters mean zero minimum citations and unrestricted years. This mode still runs the normal planner, retrieval, screening and assessment workflow, including their API calls. Natural-language parsing remains the default. Saved state runtime includes input parsing and controller execution, excluding time waiting for interactive input. Parser API usage remains outside the controller's request/token counters.
+The filter flags require `--structured-input`; omitted filters mean zero minimum citations and unrestricted years. This mode still runs the normal planner, retrieval, screening and assessment workflow, including their API calls. Natural-language parsing remains the default. Saved state runtime includes input parsing and controller execution, excluding time waiting for interactive input. Parser API usage remains outside the controller's request/token counters; it is recorded in the usage ledger and reported on a separate line (R-011).
 
-Review the CLI limits before a live run. Defaults in `agent/main.py` are `max_iterations=1`, `max_api_calls=20`, `max_tokens=15000`, and `max_results_per_query=3`. Override them with `--max-iterations`, `--max-api-calls`, `--max-tokens`, and `--max-results-per-query`. These are application safeguards checked between requests, not hard account spending limits; changing them can change cost and completeness. OpenAI calls require available API credits, and retrieval requires internet access.
+Review the CLI limits before a live run. The defaults come from one place (`DEFAULT_LIMITS` in `agent/api_usage.py`) and are the same for every entry point: `max_iterations=3`, `max_api_calls=40`, `max_tokens=100000` and `max_results_per_query=3`. Override them with `--max-iterations`, `--max-api-calls`, `--max-tokens` and `--max-results-per-query`. `--max-output-tokens` (default 4,000) caps the output of the final assessment call. These limits are application safeguards checked between requests, not provider or account spending caps; changing them can change cost and completeness. OpenAI calls require available API credits, and retrieval requires internet access.
+
+**Assessment reserve.** The agent keeps enough budget for its final assessment (ADR-002). Before each search and each requery, it estimates the cost of that step, of screening its results and of the assessment afterwards, and stops searching if they would not all fit. Such a run ends with the status `stopped_for_assessment_reserve` (separate from `operational_limit_reached`), and the assessment still runs. Estimates start from a conservative byte count and then use the tokens per byte observed in the run. If the budget is too small for even one search with screening and the assessment, the run continues without the reserve, as before, and the state and report carry a warning. An incomplete or unparseable assessment response is recorded as `failed` with the reason; no partial result is used. Each report lists API usage by component (calls, tokens, latency and an estimated cost from list prices, not a billing figure) and an estimate check (estimated against actual tokens per component).
 
 The controller saves timestamped `reports/literature_report_*.txt` files. The entry point saves validated final state as `reports/research_state_<timestamp>.json`. Use `--reports-dir PATH` to change the entry point's state/snapshot output directory; the controller's normal report directory remains repository-root `reports/`.
 
@@ -129,7 +131,7 @@ python -m evaluation.run_comparison \
   --output-dir reports/comparison_01
 ```
 
-This command makes live API calls for both systems. It runs the adaptive agent first using structured input, then the baseline, without changing their judges. Defaults are 20 API calls, 15,000 tokens and 3 results per query **per workflow**, plus one adaptive iteration. Pass `--max-iterations 2` to allow adaptive requery. Other shared settings are `--min-citations`, `--year-from`, `--year-to`, `--max-api-calls`, `--max-tokens` and `--max-results-per-query`. Baseline-only options include repeated `--query`, `--max-queries`, `--max-selected` and `--max-output-tokens`.
+This command makes live API calls for both systems. It runs the adaptive agent first using structured input, then the baseline, without changing their judges. Defaults are the shared ones above: 40 API calls, 100,000 tokens and 3 results per query **per workflow**, plus 3 adaptive iterations (the baseline has no iterations). Pass `--max-iterations 1` to disable adaptive requery. Other shared settings are `--min-citations`, `--year-from`, `--year-to`, `--max-api-calls`, `--max-tokens`, `--max-results-per-query` and `--max-output-tokens` (the final-call output allowance for both workflows, default 4,000). `comparison.json` records every limit and a per-component usage summary for each workflow. Baseline-only options include repeated `--query`, `--max-queries` and `--max-selected`.
 
 Choose a new output directory for every comparison. `comparison.json` records the shared inputs, individual settings, code fingerprint, run statuses, usage and output paths; it is saved before running and updated after each workflow. Adaptive states and a copy of its completed draft report (`report.txt`) go under `adaptive/`; baseline artifacts go under `baseline/`. The controller also continues writing its normal report in root `reports/`. If the adaptive workflow raises an exception, the runner records its type and any saved failure snapshot, then still attempts the baseline. Ctrl+C stops the comparison and skips any workflow not yet started. Exit status is 1 for a failed workflow or incomplete baseline and 130 for interruption. Adaptive operational limits remain normal controller outcomes; check the manifest and assessment to judge completeness. The runner does not calculate quality metrics or make the two evidence-selection/synthesis methods identical.
 
@@ -143,17 +145,19 @@ research_question="How does generative AI affect critical thinking among undergr
 python -m agent.main \
   --structured-input --question "$research_question" \
   --min-citations 0 --year-from 2020 --year-to 2026 \
-  --max-results-per-query 3 --max-api-calls 20 --max-tokens 15000 \
+  --max-results-per-query 3 --max-api-calls 40 --max-tokens 100000 \
+  --max-output-tokens 4000 \
   --reports-dir reports/comparison_01/adaptive
 
 python -m agent.baseline \
   --question "$research_question" \
   --min-citations 0 --year-from 2020 --year-to 2026 \
-  --max-results-per-query 3 --max-api-calls 20 --max-tokens 15000 \
+  --max-results-per-query 3 --max-api-calls 40 --max-tokens 100000 \
+  --max-output-tokens 4000 \
   --output-dir reports/comparison_01/baseline
 ```
 
-Both commands make live API calls and may incur charges. The limits above are explicit comparison settings, not changes to either system's defaults or hard spending caps. Equal limits do not imply equal actual usage. The baseline reserves one request for synthesis and checks an estimated input-token allowance before synthesis; it may stop without a synthesis if the token budget is too small. Inspect the saved status and failure metadata before interpreting any report.
+Both commands make live API calls and may incur charges. The limits above are explicit comparison settings, not changes to either system's defaults or hard spending caps. Equal limits do not imply equal actual usage. Both systems reserve budget for their final call in the same way (ADR-002). The baseline reserves one request for synthesis and estimates its cost, including the full output allowance, before the call. If the estimate does not fit, it skips synthesis with the status `token_preflight_limit_reached` and a reason, rather than shrinking the output limit. Inspect the saved status and failure metadata before interpreting any report.
 
 Without `--query`, the baseline searches using the question as its single query. To supply several predefined searches, repeat `--query "search text"` (up to `--max-queries`, default four). That option limits supplied queries; it does not generate queries. Choose and record fixed queries before inspecting the adaptive results if comparing independent systems.
 

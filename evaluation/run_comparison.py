@@ -7,6 +7,13 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from agent import api_usage
+from agent.api_usage import DEFAULT_LIMITS, FINAL_CALL_MAX_OUTPUT_TOKENS
+
+# Estimator settings recorded with each comparison, so results can be traced (ADR-002).
+RESERVE_SETTINGS = {name.lower(): getattr(api_usage, name) for name in (
+    'PLANNER_OUTPUT_ALLOWANCE', 'SCREENING_OUTPUT_ALLOWANCE', 'FRAMING_MARGIN_BYTES',
+    'ESTIMATE_SAFETY_FACTOR', 'DEFAULT_ASSESSMENT_PUBLICATION_BYTES', 'DEFAULT_SCREENING_PUBLICATION_BYTES')}
 from agent.baseline import BaselineConfig, implementation_version, run_baseline
 from agent.fixed_search import prepare_queries
 from agent.input_parser import ResearchInput
@@ -28,14 +35,18 @@ def build_parser():
     parser.add_argument('--min-citations', type=int, default=0)
     parser.add_argument('--year-from', type=int)
     parser.add_argument('--year-to', type=int)
-    parser.add_argument('--max-api-calls', type=int, default=20, help='Allowance per workflow.')
-    parser.add_argument('--max-tokens', type=int, default=15000, help='Allowance per workflow.')
-    parser.add_argument('--max-results-per-query', type=int, default=3)
-    parser.add_argument('--max-iterations', type=int, default=1, help='Adaptive only.')
+    # Defaults come from the single source in agent/api_usage.py (R-009); the
+    # manifest still records every limit explicitly.
+    parser.add_argument('--max-api-calls', type=int, default=DEFAULT_LIMITS.max_api_calls, help='Allowance per workflow.')
+    parser.add_argument('--max-tokens', type=int, default=DEFAULT_LIMITS.max_tokens, help='Allowance per workflow.')
+    parser.add_argument('--max-results-per-query', type=int, default=DEFAULT_LIMITS.max_results_per_query)
+    parser.add_argument('--max-iterations', type=int, default=DEFAULT_LIMITS.max_iterations, help='Adaptive only.')
     parser.add_argument('--query', action='append', help='Repeat for predefined baseline queries.')
     parser.add_argument('--max-queries', type=int, default=4, help='Baseline only.')
     parser.add_argument('--max-selected', type=int, default=8, help='Baseline only.')
-    parser.add_argument('--max-output-tokens', type=int, default=2000, help='Baseline synthesis only.')
+    # One output cap for both workflows' final call (ADR-002), recorded in the manifest.
+    parser.add_argument('--max-output-tokens', type=int, default=FINAL_CALL_MAX_OUTPUT_TOKENS,
+                        help='Final-call output cap for both workflows.')
     return parser
 
 
@@ -51,7 +62,9 @@ def _adaptive_outputs(directory):
     payload = json.loads(state_path.read_text(encoding='utf-8'))
     state = payload.get('state', payload)
     result = {'status': state.get('execution', {}).get('status', 'unknown'),
-              'execution': state.get('execution', {}), 'state_path': str(state_path)}
+              'execution': state.get('execution', {}), 'state_path': str(state_path),
+              # Per-component usage from the shared ledger, so both workflows compare like for like (R-012).
+              'usage_summary': state.get('execution', {}).get('usage_summary', {})}
     if payload.get('failure'):
         result['failure'] = payload['failure']
     if state.get('draft_report'):
@@ -92,11 +105,13 @@ def main(argv=None):
     manifest_path = destination / 'comparison.json'
     adaptive_dir, baseline_dir = destination / 'adaptive', destination / 'baseline'
     shared = {**request.model_dump(), 'max_api_calls': args.max_api_calls,
-              'max_tokens': args.max_tokens, 'max_results_per_query': args.max_results_per_query}
+              'max_tokens': args.max_tokens, 'max_results_per_query': args.max_results_per_query,
+              'max_output_tokens': args.max_output_tokens}
     manifest = {
         'schema_version': 1, 'started_at': datetime.now(timezone.utc).isoformat(),
         'implementation_version': implementation_version(), 'shared_inputs': shared,
-        'adaptive_settings': {'max_iterations': args.max_iterations, 'structured_input': True},
+        'adaptive_settings': {'max_iterations': args.max_iterations, 'structured_input': True,
+                              'assessment_reserve': RESERVE_SETTINGS},
         'baseline_settings': {**config.model_dump(), 'queries': queries},
         'comparison_scope': 'Complete workflows; evidence selection and synthesis differ.',
         'runs': {'adaptive': {'status': 'pending'}, 'baseline': {'status': 'pending'}},
@@ -105,7 +120,7 @@ def main(argv=None):
     adaptive_args = ['--structured-input', '--question', request.research_question,
                      '--reports-dir', str(adaptive_dir), '--max-iterations', str(args.max_iterations)]
     for name in ('min_citations', 'year_from', 'year_to', 'max_api_calls',
-                 'max_tokens', 'max_results_per_query'):
+                 'max_tokens', 'max_results_per_query', 'max_output_tokens'):
         if shared[name] is not None:
             adaptive_args.extend(['--' + name.replace('_', '-'), str(shared[name])])
 
@@ -125,6 +140,7 @@ def main(argv=None):
                     state = run_baseline(request.research_question, baseline_dir,
                                          queries=queries, config=config)
                     record.update(status=state['execution']['status'], execution=state['execution'],
+                                  usage_summary=state['execution'].get('usage_summary', {}),
                                   state_path=str(baseline_dir / 'state.json'),
                                   report_path=str(baseline_dir / 'report.md'))
                     record['exit_code'] = 0 if (

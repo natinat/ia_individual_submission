@@ -2,9 +2,12 @@
 #interpret user research requests into structured input for the research agent.
 import os
 from datetime import date
+from time import perf_counter
 from typing import Optional
 
 from openai import OpenAI
+
+from agent.api_usage import request_bytes
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -74,7 +77,8 @@ Rules:
 
 def parse_research_input(
     user_request: str,
-    model: str = "gpt-4o-mini"
+    model: str = "gpt-4o-mini",
+    tracker=None,
 ) -> ResearchInput:
     """Convert a natural-language research request into structured input."""
 
@@ -83,21 +87,36 @@ def parse_research_input(
 
     client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 
-    response = client.beta.chat.completions.parse(
-        model=model,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {
-                "role": "user",
-                "content": (
-                    f"Current year: {date.today().year}\n"
-                    f"Research request:\n{user_request}"
-                ),
-            },
-        ],
-        response_format=ResearchInput,
-        temperature=0,
-    )
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": (
+                f"Current year: {date.today().year}\n"
+                f"Research request:\n{user_request}"
+            ),
+        },
+    ]
+    # Recorded in the usage ledger but not budgeted: it runs before the
+    # controller's limits apply (R-011, open). The ledger keeps its cost visible.
+    started = perf_counter()
+    try:
+        response = client.beta.chat.completions.parse(
+            model=model,
+            messages=messages,
+            response_format=ResearchInput,
+            temperature=0,
+        )
+    except Exception as error:
+        if tracker is not None:
+            tracker.record("input_parser", model=model, status=type(error).__name__,
+                           latency_seconds=perf_counter() - started,
+                           request_bytes=request_bytes(messages, ResearchInput), budgeted=False)
+        raise
+    if tracker is not None:
+        tracker.record("input_parser", model=model, latency_seconds=perf_counter() - started,
+                       usage=getattr(response, "usage", None),
+                       request_bytes=request_bytes(messages, ResearchInput), budgeted=False)
 
     message = response.choices[0].message
 

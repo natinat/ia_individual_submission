@@ -25,7 +25,7 @@ from agent.shared_state import ResearchState
 def harness(monkeypatch, tmp_path):
     calls = {"parser": [], "controller_init": [], "controller_run": []}
 
-    def parse(text):
+    def parse(text, **kwargs):
         calls["parser"].append(text)
         return SimpleNamespace(
             research_question="How do research agents work?",
@@ -61,19 +61,22 @@ def invoke(harness, *args):
 
 def test_parser_defaults():
     args = entry.build_parser().parse_args([])
-    assert (args.max_iterations, args.max_api_calls, args.max_tokens, args.max_results_per_query) == (1, 20, 15000, 3)
+    assert (args.max_iterations, args.max_api_calls, args.max_tokens, args.max_results_per_query) == (3, 40, 100000, 3)
 
 
 def test_custom_limits_passed_to_controller(harness):
     assert invoke(harness, "--max-iterations", "3", "--max-api-calls", "12",
-                  "--max-tokens", "8000", "--max-results-per-query", "2") == 0
+                  "--max-tokens", "8000", "--max-results-per-query", "2",
+                  "--max-output-tokens", "3000") == 0
     assert harness["controller_init"] == [{
         "max_iterations": 3, "max_api_calls": 12,
         "max_tokens": 8000, "max_results_per_query": 2,
+        "final_max_output_tokens": 3000,
     }]
 
 
-@pytest.mark.parametrize("flag", ["--max-iterations", "--max-api-calls", "--max-tokens", "--max-results-per-query"])
+@pytest.mark.parametrize("flag", ["--max-iterations", "--max-api-calls", "--max-tokens", "--max-results-per-query",
+                                  "--max-output-tokens"])
 def test_nonpositive_limits_rejected_before_any_calls(harness, flag):
     with pytest.raises(ValueError, match="must be at least 1"):
         invoke(harness, flag, "0")
@@ -120,8 +123,8 @@ def test_prints_execution_summary(harness, capsys):
     invoke(harness)
     output = capsys.readouterr().out
     assert "Status: coverage_met" in output
-    assert "API calls: 3/20" in output
-    assert "Tokens used: 250/15000" in output
+    assert "API calls: 3/40" in output
+    assert "Tokens used: 250/100000" in output
     assert "Unresolved subquestions: None" in output
 
 
@@ -219,7 +222,7 @@ def test_invalid_structured_filters_do_not_start_controller(harness, flags):
 def test_parser_failure_saved_with_runtime(harness, monkeypatch):
     monkeypatch.setattr(entry, "perf_counter", iter([100.0, 102.5]).__next__)
 
-    def fail(text):
+    def fail(text, **kwargs):
         raise RuntimeError("Sensitive API response")
 
     monkeypatch.setattr(entry, "parse_research_input", fail)
@@ -240,9 +243,9 @@ def test_runtime_includes_parser_and_controller(harness, monkeypatch):
     monkeypatch.setattr(entry, "perf_counter", lambda: clock["now"])
     original_parse = entry.parse_research_input
 
-    def timed_parse(text):
+    def timed_parse(text, **kwargs):
         clock["now"] += 2.0
-        return original_parse(text)
+        return original_parse(text, **kwargs)
 
     class TimedController:
         def __init__(self, **kwargs):

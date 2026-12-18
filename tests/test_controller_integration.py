@@ -50,7 +50,7 @@ def screening(*, publications, **kwargs):
 def harness(monkeypatch, tmp_path):
     calls = {'planner': [], 'retrieval': [], 'assessment': []}
 
-    def plan(request, tracker=None):
+    def plan(request, tracker=None, **kwargs):
         calls['planner'].append(request)
         if request.mode == 'initial':
             return INITIAL

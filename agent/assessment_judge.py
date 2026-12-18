@@ -5,11 +5,15 @@ Uses the baseline's structured output contract, without a second extraction API 
 import json
 from dotenv import load_dotenv
 from openai import OpenAI
-from agent.api_usage import APIUsageTracker
+from pydantic import ValidationError
+
+from agent.api_usage import (FINAL_CALL_MAX_OUTPUT_TOKENS, APIUsageTracker, IncompleteResponseError,
+                             call_llm, require_complete)
 from agent.planner import ResearchPlan
 from agent.baseline_report import BaselineSynthesis, SYNTHESIS_INSTRUCTIONS, synthesis_response_format
 
 ASSESSMENT_FORMAT_VERSION = 2
+ASSESSMENT_MODEL = "gpt-4o-mini"
 # Stable import name, now representing the version-2 output contract.
 EvidenceAssessment = BaselineSynthesis
 
@@ -45,6 +49,40 @@ ADAPTIVE WORKFLOW — VERIFICATION AND SYNTHESIS IN ONE RESPONSE:
 """
 
 
+def assessment_publication_entry(p: dict) -> dict:
+    """One publication as the assessment request carries it."""
+    return {
+        "publication_id": p["publication_id"],
+        "title": p.get("title"),
+        "abstract": p.get("abstract"),
+        "key_findings": p.get("key_findings", []),
+        "gaps_by_subquestion": p.get("gaps_by_subquestion", {}),
+        "relevance_score": p.get("relevance_score"),
+        "retrieved_for_subquestion_ids": p.get("retrieved_for_subquestion_ids", []),
+    }
+
+
+def assessment_messages(plan: ResearchPlan, publications: list[dict],
+                        coverage_counts: dict[str, int], execution_status: str):
+    """The exact assessment input and response format.
+
+    Both the budget estimator and the real call use this function, so the
+    estimate is always of the request actually sent (ADR-002).
+    """
+    context = {
+        "research_question": plan.research_question,
+        "subquestions": [sq.model_dump() for sq in plan.subquestions],
+        "coverage_counts": coverage_counts,
+        "execution_status": execution_status,
+        "publications": [assessment_publication_entry(p) for p in publications],
+    }
+    messages = [
+        {"role": "system", "content": ADAPTIVE_ASSESSMENT_INSTRUCTIONS},
+        {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
+    ]
+    return messages, synthesis_response_format(publications)
+
+
 def evaluate_assessment(
     plan: ResearchPlan,
     publications: list[dict],
@@ -52,8 +90,14 @@ def evaluate_assessment(
     coverage_counts: dict[str, int],
     execution_status: str,
     tracker: APIUsageTracker | None = None,
+    max_output_tokens: int = FINAL_CALL_MAX_OUTPUT_TOKENS,
+    estimated_tokens: int | None = None,
 ) -> EvidenceAssessment | None:
-    """One final LLM call; screened extracts are checked against their abstracts."""
+    """One final LLM call; screened extracts are checked against their abstracts.
+
+    Raises IncompleteResponseError for a truncated, incomplete or invalid
+    response: a partial assessment is never returned (ADR-002).
+    """
     sqids = [sq.id for sq in plan.subquestions]
     if len(sqids) != len(set(sqids)):
         raise ValueError("Duplicate subquestion IDs")
@@ -81,37 +125,15 @@ def evaluate_assessment(
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f'Assessment verification requires a nonempty {field} for every publication.')
 
-    context = {
-        "research_question": plan.research_question,
-        "subquestions": [sq.model_dump() for sq in plan.subquestions],
-        "coverage_counts": coverage_counts,
-        "execution_status": execution_status,
-        "publications": [
-            {
-                "publication_id": p["publication_id"],
-                "title": p.get("title"),
-                "abstract": p.get("abstract"),
-                "key_findings": p.get("key_findings", []),
-                "gaps_by_subquestion": p.get("gaps_by_subquestion", {}),
-                "relevance_score": p.get("relevance_score"),
-                "retrieved_for_subquestion_ids": p.get("retrieved_for_subquestion_ids", []),
-            }
-            for p in publications
-        ],
-    }
-    if tracker is not None:
-        tracker.check_budget()
-    response = client.responses.parse(
-        model="gpt-4o-mini",
-        input=[
-            {"role": "system", "content": ADAPTIVE_ASSESSMENT_INSTRUCTIONS},
-            {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
-        ],
-        text_format=synthesis_response_format(publications),
-        temperature=0,
-    )
-    if tracker is not None:
-        tracker.record_openai_response(response)
-    if response.output_parsed is None:
-        raise ValueError("Assessment Judge returned no parsed result")
-    return response.output_parsed
+    messages, text_format = assessment_messages(plan, publications, coverage_counts, execution_status)
+    try:
+        response = call_llm(
+            tracker, "assessment", client.responses.parse, model=ASSESSMENT_MODEL,
+            input=messages, text_format=text_format, estimated_tokens=estimated_tokens,
+            temperature=0, max_output_tokens=max_output_tokens,
+        )
+    except ValidationError as error:
+        # The SDK raises while parsing truncated or malformed output.
+        raise IncompleteResponseError(
+            f"response could not be parsed ({error.error_count()} validation error(s))") from error
+    return require_complete(response)

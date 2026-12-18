@@ -152,7 +152,10 @@ def invoke(service, *options):
     ('undercovered', ['--max-iterations', '1'], 'operational_limit_reached', 3),
     ('coverage', ['--max-api-calls', '1'], 'operational_limit_reached', 0),
     ('coverage', ['--max-api-calls', '2'], 'operational_limit_reached', 1),
-    ('coverage', ['--max-api-calls', '4'], 'operational_limit_reached', 3),
+    # ADR-002: 4 calls cover planning, one search with screening and the
+    # assessment, so the reserve stops searching after one query and the
+    # assessment runs (previously: 3 searches, then the assessment was skipped).
+    ('coverage', ['--max-api-calls', '4'], 'stopped_for_assessment_reserve', 1),
     ('coverage', ['--max-tokens', '1'], 'operational_limit_reached', 0),
     ('no_results', ['--max-iterations', '2'], 'operational_limit_reached', 6),
 ])
@@ -184,8 +187,17 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
     if status == 'coverage_met':
         assert state.assessment_results['evidence_sufficient'] is False
         assert all(p.gaps_by_subquestion for p in state.publications)
-    if options in (['--max-api-calls', '1'], ['--max-api-calls', '2'], ['--max-api-calls', '4'], ['--max-tokens', '1']):
+    if options in (['--max-api-calls', '1'], ['--max-api-calls', '2'], ['--max-tokens', '1']):
         assert 'BaselineSynthesis' not in service['calls']
+        # Below the start-up minimum: no reserve, as before, but now with a warning.
+        assert state.budget_reserve.reserve_enabled is False
+        assert 'below the estimated minimum' in state.budget_reserve.warnings[0]
+        assert 'below the estimated minimum' in state.draft_report
+    if options == ['--max-api-calls', '4']:
+        assert 'BaselineSynthesis' in service['calls']
+        assert state.assessment_results['assessment_status'] == 'completed'
+        assert state.budget_reserve.reserve_enabled and state.budget_reserve.stopped_retrieval
+        assert state.execution.api_calls == 4
     if options == ['--max-api-calls', '2']:
         assert len(state.publications) == 2
         assert all(p.relevance_score is None for p in state.publications)
@@ -196,7 +208,6 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
     ('duplicate_query', 'requery', ValueError, 'controller'),
     ('missing_field', 'coverage', ValidationError, 'controller'),
     ('duplicate_gap', 'coverage', ValueError, 'controller'),
-    ('assessment_field', 'coverage', ValidationError, 'controller'),
     ('invalid_json', 'coverage', ValidationError, 'controller'),
     ('openalex_failure', 'coverage', requests.HTTPError, 'controller'),
     ('openalex_schema', 'coverage', OpenAlexResponseError, 'controller'),
@@ -215,9 +226,27 @@ def test_bad_api_responses_fail_with_partial_snapshot(service, bad, scenario, er
     if bad != 'invalid_json':
         assert saved['state']['publications']
         assert saved['state']['search_history']
-    if bad in ('unknown_id', 'duplicate_query', 'assessment_field'):
+    if bad in ('unknown_id', 'duplicate_query'):
         assert saved['state']['publications'][0]['key_findings']
     assert paths[0].with_suffix('.txt').exists()
+
+
+def test_invalid_assessment_response_is_a_handled_failure(service):
+    # ADR-002 decision 6: an invalid assessment response no longer aborts the
+    # run (it used to raise ValidationError). It is recorded as failed with the
+    # reason, no partial result is used, and the report is still written.
+    service.update(bad='assessment_field', scenario='coverage')
+    assert invoke(service) == 0
+    state = ResearchState.model_validate_json(next(service['reports'].glob('research_state_*.json')).read_text())
+    results = state.assessment_results
+    assert results['assessment_status'] == 'failed'
+    assert results['failure_type'] == 'IncompleteResponseError'
+    assert 'could not be parsed' in results['failure_reason']
+    assert 'claims' not in results
+    assert state.publications[0].key_findings
+    assert 'incomplete or invalid' in state.draft_report
+    assessment_calls = [r for r in state.execution.usage_ledger if r.component == 'assessment']
+    assert [r.status for r in assessment_calls] == ['ValidationError']
 
 
 def test_network_guard_blocks_accidental_connections():

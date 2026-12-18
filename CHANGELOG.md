@@ -11,6 +11,23 @@ for provenance.
 
 ### Added
 
+- Assessment budget reserve (ADR-002): the new execution status
+  `stopped_for_assessment_reserve`, a start-up budget warning in the state and
+  the report, and a shared `--max-output-tokens` setting (default 4,000) for
+  the final call in `agent.main`, `agent.baseline` and
+  `evaluation/run_comparison.py`.
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
+- Per-component API usage in the state, both reports and `comparison.json`:
+  calls, tokens, latency, an estimated cost from list prices (with the price
+  source and check date), and an estimate check of estimated against actual
+  tokens, printed after each adaptive run.
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
+- `evaluation/simulate_budget.py`: an offline simulation of token use that
+  justifies the default token limit.
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
+- `docs/references.md`: every cited source in UoEO Harvard format, with
+  where it is cited; `CLAUDE.md` gains a References rule.
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
 - Added group-phase human annotations (created before `group-submission`) that
   were previously missing from the repository: anonymised screening and planner
   workbooks in `evaluation/data/human_annotations/`, with a
@@ -25,6 +42,28 @@ for provenance.
 
 ### Changed
 
+- Default limits are the same for every entry point: 3 iterations, 40 API
+  calls, 100,000 tokens and 3 results per query (previously 1 iteration,
+  20 calls and 15,000 tokens in `agent/main.py`, with other values elsewhere).
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
+- Baseline: synthesis uses the shared estimator, sends the full 4,000-token
+  output allowance and checks the response is complete. If the allowance does
+  not fit, synthesis is skipped (`token_preflight_limit_reached`, with a
+  reason) instead of running with a shrunken output limit. Baseline results
+  from before this change are not directly comparable under tight budgets.
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
+- Baseline: the `--input-usd-per-million`, `--output-usd-per-million` and
+  `--retrieval-usd-per-call` options are removed; cost comes from one shared
+  price setting per model.
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
+- An incomplete or unparseable assessment response is now a recorded failure
+  (`assessment_status = failed`, with the reason) and the report is still
+  written; previously it raised.
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
+- `CLAUDE.md`: the pre-commit secret check scans only added lines, allows test
+  placeholders with the documented `offline-test-` prefix, and must block the
+  commit on any match.
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
 - R-013 remediation entry marked Fixed, with post-merge test evidence
   (`evidence/tests/2026-12-18_06f3638_pytest.txt`, 330 passed).
   ([PR #5](https://github.com/natinat/ia_individual_submission/pull/5))
@@ -38,6 +77,20 @@ for provenance.
 
 ### Fixed
 
+- R-001: the adaptive agent reserves budget for its final assessment, so a
+  run that collects relevant evidence no longer ends with the assessment
+  skipped for lack of budget (ADR-002).
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
+- R-009: default limits were defined in several places with inconsistent
+  values; there is now one source (`DEFAULT_LIMITS` in `agent/api_usage.py`).
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
+- R-012: API usage was recorded only as run totals; a per-call usage ledger
+  shared by both systems now records every attempt, and the totals are
+  derived from it.
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
+- R-014: the pre-commit secret check's failure could be hidden by a pipe; the
+  check and its rule are corrected.
+  ([PR #6](https://github.com/natinat/ia_individual_submission/pull/6))
 - R-008: `requirements.txt` now lists pytest and bounds the OpenAI SDK to the
   tested major version (`openai>=3.0,<4`), and `requirements-lock.txt`
   records the exact package versions from a passing test run (Python 3.12.16,

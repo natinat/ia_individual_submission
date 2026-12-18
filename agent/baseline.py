@@ -7,9 +7,11 @@ import subprocess
 from pathlib import Path
 
 from openai import OpenAI
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
+from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, FINAL_CALL_MAX_OUTPUT_TOKENS, APIUsageTracker,
+                             BudgetExceededError, IncompleteResponseError, UsageLimits, call_llm,
+                             request_bytes, require_complete, summarise_ledger)
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
@@ -37,15 +39,14 @@ class BaselineConfig(BaseModel):
     max_queries: int = Field(default=4, ge=1, le=20)
     max_results_per_query: int = Field(default=20, ge=1, le=100)
     max_selected: int = Field(default=8, ge=1, le=8)
-    max_api_calls: int = Field(default=20, ge=2)
-    max_tokens: int = Field(default=60000, ge=1)
-    max_output_tokens: int = Field(default=2000, ge=16)
+    # Same call and token defaults as the adaptive agent (R-009); the baseline
+    # has no iterations.
+    max_api_calls: int = Field(default=DEFAULT_LIMITS.max_api_calls, ge=2)
+    max_tokens: int = Field(default=DEFAULT_LIMITS.max_tokens, ge=1)
+    max_output_tokens: int = Field(default=FINAL_CALL_MAX_OUTPUT_TOKENS, ge=1)
     min_citations: int = Field(default=0, ge=0)
     year_from: int | None = Field(default=None, ge=1, le=9999)
     year_to: int | None = Field(default=None, ge=1, le=9999)
-    input_usd_per_million: float | None = Field(default=None, ge=0)
-    output_usd_per_million: float | None = Field(default=None, ge=0)
-    retrieval_usd_per_call: float | None = Field(default=None, ge=0)
 
     @model_validator(mode="after")
     def validate_settings(self):
@@ -56,19 +57,27 @@ class BaselineConfig(BaseModel):
         return self
 
 
-def estimate_cost(execution, config):
-    """Estimate from explicitly supplied rates; unknown is never reported as zero."""
-    llm = None
-    if execution["api_calls"] == execution["retrieval_calls"]:
-        llm = 0.0
-    elif execution["usage_complete"] and config.input_usd_per_million is not None and config.output_usd_per_million is not None:
-        llm = (execution["input_tokens"] * config.input_usd_per_million +
-               execution["output_tokens"] * config.output_usd_per_million) / 1_000_000
-    retrieval = (execution["retrieval_calls"] * config.retrieval_usd_per_call
-                 if config.retrieval_usd_per_call is not None else None)
-    return {"currency": "USD", "kind": "estimate_from_user_supplied_rates",
-            "llm": llm, "retrieval": retrieval,
-            "total": llm + retrieval if llm is not None and retrieval is not None else None}
+def derive_totals(execution):
+    """Baseline counters derived from the shared usage ledger (R-012)."""
+    ledger = execution.get("usage_ledger", [])
+    synthesis = [r for r in ledger if r["component"] == "baseline_synthesis"]
+    execution.update(
+        retrieval_calls=sum(r["component"] == "openalex" for r in ledger),
+        synthesis_calls=len(synthesis),
+        input_tokens=sum(r.get("input_tokens") or 0 for r in synthesis),
+        output_tokens=sum(r.get("output_tokens") or 0 for r in synthesis),
+        usage_complete=all(r.get("input_tokens") is not None and r.get("output_tokens") is not None
+                           and not r.get("usage_estimated") for r in synthesis))
+
+
+def estimate_cost(execution):
+    """List-price estimate from the shared price table; unknown is never reported as zero."""
+    summary = execution.get("usage_summary") or summarise_ledger(execution.get("usage_ledger", []))
+    llm_records = [r for r in execution.get("usage_ledger", []) if r.get("model")]
+    total = summary["run_total"]
+    llm = 0.0 if not llm_records else (total["estimated_cost_usd"] if total["cost_complete"] else None)
+    return {"currency": "USD", "kind": "estimate_from_list_prices", "llm": llm,
+            "retrieval": None, "total": llm, "prices": summary["prices"], "note": COST_NOTE}
 
 
 def synthesize_state(state, destination, config, client_factory=None):
@@ -87,34 +96,41 @@ def synthesize_state(state, destination, config, client_factory=None):
     if execution["api_calls"] >= config.max_api_calls:
         execution["status"] = "request_limit_reached"
         return
-    # Conservative preflight estimate, NOT a provider/account spending cap.
-    estimate = len(json.dumps(request_input, ensure_ascii=False).encode()) + len(json.dumps(response_format.model_json_schema()).encode()) + 1024
-    execution["estimated_input_tokens_upper"] = estimate
-    output_limit = min(config.max_output_tokens, config.max_tokens - execution["tokens_used"] - estimate)
-    if output_limit < 16:
+    tracker = APIUsageTracker(execution, UsageLimits(max_api_calls=config.max_api_calls,
+                                                    max_tokens=config.max_tokens))
+    output_limit = config.max_output_tokens
+    # Same estimator as the adaptive assessment. The baseline makes no LLM call
+    # before synthesis, so this is always the raw byte bound (ADR-002).
+    estimate = tracker.estimate("baseline_synthesis", request_bytes(request_input, response_format),
+                                output_limit)
+    execution["estimated_synthesis_tokens"] = estimate
+    remaining = config.max_tokens - execution["tokens_used"]
+    if estimate > remaining:
+        # Skip rather than shrink the output limit: a synthesis cut short to fit
+        # is not comparable with the adaptive workflow's (ADR-002).
         execution["status"] = "token_preflight_limit_reached"
+        execution["status_reason"] = (
+            f"synthesis needs up to {estimate} tokens including the full {output_limit}-token "
+            f"output allowance; {remaining} remain within --max-tokens")
         return
     (destination / "synthesis_request.json").write_text(json.dumps({
         "model": config.model, "input": request_input, "max_output_tokens": output_limit,
         "temperature": 0, "schema": response_format.model_json_schema(),
     }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    with client_factory(max_retries=0, timeout=60) as client:
-        execution["synthesis_calls"] = 1
-        execution["api_calls"] += 1  # Failed requests still count.
-        previous_usage_complete = execution.get("usage_complete", True)
-        execution["usage_complete"] = False
-        response = client.responses.parse(model=config.model, input=request_input,
-                                          text_format=response_format, temperature=0,
-                                          max_output_tokens=output_limit)
-    usage = response.usage
-    if usage is not None:
-        execution.update(input_tokens=execution.get("input_tokens", 0) + usage.input_tokens,
-                         output_tokens=execution.get("output_tokens", 0) + usage.output_tokens,
-                         tokens_used=execution["tokens_used"] + usage.total_tokens,
-                         usage_complete=previous_usage_complete)
-    if response.output_parsed is None:
-        raise ValueError("Synthesis returned no parsed result")
-    state["synthesis"] = response.output_parsed.model_dump()
+    try:
+        with client_factory(max_retries=0, timeout=60) as client:
+            # The ledger records the attempt even if it fails, so failures still count.
+            response = call_llm(tracker, "baseline_synthesis", client.responses.parse,
+                                model=config.model, input=request_input, text_format=response_format,
+                                estimated_tokens=estimate,
+                                temperature=0, max_output_tokens=output_limit)
+    except ValidationError as error:
+        # The SDK raises while parsing truncated or malformed output.
+        raise IncompleteResponseError(
+            f"response could not be parsed ({error.error_count()} validation error(s))") from error
+    finally:
+        derive_totals(execution)
+    state["synthesis"] = require_complete(response).model_dump()
     if execution["tokens_used"] > config.max_tokens:
         execution["status"] = "token_limit_exceeded"
     elif execution["status"] == "running":
@@ -167,7 +183,7 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
                 raise
             finally:
                 record["attempts"] = execution["api_calls"] - attempts_before
-                execution["retrieval_calls"] = execution["api_calls"]
+                derive_totals(execution)
                 state["publications"], state["selected_publications"], state["excluded"] = select_publications(batches, config.max_selected)
                 save_outputs(state, destination)
 
@@ -181,12 +197,15 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
     except Exception as exc:
         execution["status"] = "failed"
         state["failure"] = {"stage": stage, "type": type(exc).__name__}
+        if isinstance(exc, IncompleteResponseError):
+            state["failure"]["reason"] = exc.reason
     except KeyboardInterrupt:
         execution["status"] = "interrupted"
         raise
     finally:
         execution["runtime_seconds"] = round(time.perf_counter() - started, 6)
-        execution["estimated_cost"] = estimate_cost(execution, config)
+        derive_totals(execution)
+        execution["estimated_cost"] = estimate_cost(execution)
         save_outputs(state, destination)
     return state
 
@@ -199,8 +218,6 @@ def main(argv=None):
     parser.add_argument("--model", default="gpt-4o-mini")
     for name in ("max_queries", "max_results_per_query", "max_selected", "max_api_calls", "max_tokens", "max_output_tokens", "min_citations", "year_from", "year_to"):
         parser.add_argument("--" + name.replace("_", "-"), type=int, default=BaselineConfig.model_fields[name].default)
-    for name in ("input_usd_per_million", "output_usd_per_million", "retrieval_usd_per_call"):
-        parser.add_argument("--" + name.replace("_", "-"), type=float)
     args = vars(parser.parse_args(argv))
     question, queries, destination = args.pop("question"), args.pop("query"), args.pop("output_dir")
     try:
@@ -211,7 +228,8 @@ def main(argv=None):
     status = state["execution"]["status"]
     print(f"Baseline status: {status}. Outputs: {destination}. Human review required.")
     if state.get("failure"):
-        print(f"Failure: {state['failure']['stage']} / {state['failure']['type']}")
+        print(f"Failure: {state['failure']['stage']} / {state['failure']['type']}"
+              + (f" ({state['failure']['reason']})" if state["failure"].get("reason") else ""))
     if not state["verification"]["mechanical_checks_passed"]:
         return 1
     return 0 if status in ("completed", "no_evidence") else 1

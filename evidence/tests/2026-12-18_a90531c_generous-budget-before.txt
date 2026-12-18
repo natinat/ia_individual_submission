@@ -1,0 +1,30 @@
+# Before evidence for R-001 / ADR-002: generous-budget regression scenarios on the unchanged code.
+# Commit: a90531c828c3ce59761a1fdfb2a27dbebf1007eb (probe file added to tests/ in a temporary worktree only; not committed)
+# Python: Python 3.12.16; openai 3.72.0
+# Offline: real SDK over mocked HTTP (tests/test_end_to_end.py fixture); no network, no paid calls.
+#
+# Probe source (tests/test_zz_generous_budget_probe.py):
+#   """Generous-budget regression probe (R-001, ADR-002): print each scenario's outcome."""
+#   import pytest
+#   from agent.shared_state import ResearchState
+#   from tests.test_end_to_end import invoke, service  # noqa: F401  (pytest fixture)
+#   
+#   
+#   @pytest.mark.parametrize('scenario,options', [
+#       ('coverage', []), ('requery', ['--max-iterations', '2']),
+#       ('undercovered', ['--max-iterations', '1']), ('no_results', ['--max-iterations', '2'])])
+#   def test_probe(service, scenario, options):
+#       service['scenario'] = scenario
+#       invoke(service, *options)
+#       state = ResearchState.model_validate_json(next(service['reports'].glob('research_state_*.json')).read_text())
+#       print(f"\nOUTCOME scenario={scenario} options={options} status={state.execution.status} "
+#             f"assessment={state.assessment_results.get('assessment_status')} searches={len(state.search_history)} "
+#             f"publications={len(state.publications)} api_calls={state.execution.api_calls} "
+#             f"llm_calls={[c for c in service['calls'] if not c.startswith('OpenAlex')]}")
+
+$ .venv/bin/python -m pytest -q -s -p no:cacheprovider tests/test_zz_generous_budget_probe.py
+OUTCOME scenario=coverage options=[] status=coverage_met assessment=completed searches=3 publications=6 api_calls=7 llm_calls=['ResearchInput', 'ResearchPlan', 'BatchScreeningResponse', 'BatchScreeningResponse', 'BaselineSynthesis']
+OUTCOME scenario=requery options=['--max-iterations', '2'] status=coverage_met assessment=completed searches=4 publications=6 api_calls=10 llm_calls=['ResearchInput', 'ResearchPlan', 'BatchScreeningResponse', 'BatchScreeningResponse', 'ResearchPlan', 'BatchScreeningResponse', 'BaselineSynthesis']
+OUTCOME scenario=undercovered options=['--max-iterations', '1'] status=operational_limit_reached assessment=completed searches=3 publications=5 api_calls=7 llm_calls=['ResearchInput', 'ResearchPlan', 'BatchScreeningResponse', 'BatchScreeningResponse', 'BaselineSynthesis']
+OUTCOME scenario=no_results options=['--max-iterations', '2'] status=operational_limit_reached assessment=no_evidence searches=6 publications=0 api_calls=8 llm_calls=['ResearchInput', 'ResearchPlan', 'ResearchPlan']
+4 passed in 0.64s

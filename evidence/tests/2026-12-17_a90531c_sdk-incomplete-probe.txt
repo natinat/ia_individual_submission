@@ -1,0 +1,9 @@
+# Offline probe: how openai responses.parse handles incomplete (truncated) responses. No network: mocked HTTP.
+# Commit: a90531c828c3ce59761a1fdfb2a27dbebf1007eb; Python 3.12.16; openai 3.72.0
+
+$ .venv/bin/python -I probe.py
+truncated JSON, incomplete: RAISED ValidationError: 1 validation error for Out
+  Invalid JSON: EOF while parsing a string at line 1 column 19 
+valid JSON, but status incomplete: returned; status=incomplete incomplete=IncompleteDetails(reason='max_output_tokens') parsed=claims=['a'] ok=True
+valid JSON, completed: returned; status=completed incomplete=None parsed=claims=['a'] ok=True
+[exit status: 0]

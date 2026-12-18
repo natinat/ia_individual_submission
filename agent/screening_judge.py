@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel, create_model
 
-from agent.api_usage import APIUsageTracker
+from agent.api_usage import APIUsageTracker, call_llm
 
 load_dotenv()
 client = OpenAI()
@@ -109,11 +109,39 @@ The judge must return one gap list per supplied subquestion ID, using [] when no
 """
 
 
+SCREENING_MODEL = "gpt-4o-mini"
+
+
+def build_screening_request(research_question, subquestions, publications):
+    """The exact screening input and response format; also used for budget estimates."""
+    context = {
+        "research_question": research_question,
+        "publications": [
+            {
+                "publication_id": p["publication_id"],
+                "title": p["title"],
+                "abstract": p["abstract"],
+                "subquestions": [
+                    sq for sq in subquestions
+                    if sq["id"] in p.get("retrieved_for_subquestion_ids", [])
+                ],
+            }
+            for p in publications
+        ],
+    }
+    messages = [
+        {"role": "system", "content": SCREENING_INSTRUCTIONS},
+        {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
+    ]
+    return messages, _batch_response_format([p["publication_id"] for p in publications])
+
+
 def evaluate_screening_batch(
     research_question: str,
     subquestions: list[dict],
     publications: list[dict],
     tracker: APIUsageTracker | None = None,
+    estimated_tokens: int | None = None,
 ) -> BatchScreeningResult:
     """Screen one batch of publication dicts with publication_id/title/abstract.
 
@@ -130,37 +158,10 @@ def evaluate_screening_batch(
     if len(valid_sq_ids) != len(set(valid_sq_ids)):
         raise ValueError("Duplicate subquestion IDs in input")
 
-    context = {
-        "research_question": research_question,
-        "publications": [
-            {
-                "publication_id": p["publication_id"],
-                "title": p["title"],
-                "abstract": p["abstract"],
-                "subquestions": [
-                    sq for sq in subquestions
-                    if sq["id"] in p.get("retrieved_for_subquestion_ids", [])
-                ],
-            }
-            for p in publications
-        ],
-    }
-
-    if tracker is not None:
-        tracker.check_budget()
-
-    response = client.responses.parse(
-        model="gpt-4o-mini",
-        input=[
-            {"role": "system", "content": SCREENING_INSTRUCTIONS},
-            {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
-        ],
-        text_format=_batch_response_format(expected_ids),
-        temperature=0,
-    )
-
-    if tracker is not None:
-        tracker.record_openai_response(response)
+    messages, text_format = build_screening_request(research_question, subquestions, publications)
+    response = call_llm(tracker, "screening", client.responses.parse, model=SCREENING_MODEL,
+                        input=messages, text_format=text_format,
+                        estimated_tokens=estimated_tokens, temperature=0)
 
     result = response.output_parsed
     if result is None:

@@ -61,13 +61,31 @@ point to an ADR, e.g. `# See ADR-003`.
 
 ## Secrets: check before every commit
 
-Before every commit, run:
+Before every commit, run this check as a step of its own:
 
 ```bash
-git diff --cached | grep -nE "sk-[A-Za-z0-9_-]{10,}|hf_[A-Za-z0-9]{10,}|api[_-]?key\s*=\s*\S{8,}"
+if git diff --cached -U0 | grep '^+' | grep -v '^+++' \
+    | sed -E "s/(api[_-]?key[[:space:]]*=[[:space:]]*)['\"]offline-test-[A-Za-z0-9_-]*['\"]/\1''/g; s/['\"]offline-test-[A-Za-z0-9_-]*['\"]/''/g" \
+    | grep -nE 'sk-[A-Za-z0-9_-]{10,}|hf_[A-Za-z0-9]{10,}|api[_-]?key\s*=\s*\S{8,}'; then
+  echo "Secret check matched: do not commit." >&2
+  false
+fi
 ```
 
-If it matches anything, **stop**: do not commit, and tell the user. Also:
+If it matches anything, **stop**: do not commit, and tell the user.
+
+- **The check must block the commit.** Run it on its own, and commit only if
+  it exits with status 0. Never pipe its output through another command
+  (`tail`, `head`, `grep -c`) or follow it with `;`, because that hides its
+  exit status. That is how a commit once went through despite a match (R-014).
+- **Added lines only.** It scans the lines the commit adds. Context lines are
+  not part of the commit's changes.
+- **Test placeholders.** A fake key in tests must start with `offline-test-`
+  (for example `'offline-test-key'`). The check removes quoted values with
+  that prefix before matching. Every other match blocks, including a
+  real-looking key on the same line as a placeholder.
+
+Also:
 
 - Stage files by name. Do not use `git add -A`, `git add .` or `git commit -a`.
 - `.env.example` must only ever contain placeholder values. Real keys belong
@@ -84,6 +102,22 @@ repository owner" and to others by role (for example "another group member").
 Existing git author metadata is left as it is: history is never rewritten.
 Exemption: published authors in research data (for example `evaluation/data/`)
 and in cited references.
+
+## References
+
+- Every academic or technical source cited in repository files is listed in
+  `docs/references.md`, in UoEO Harvard format (Cite Them Right), with a
+  "Cited in" column giving the file and section. The file has no verification
+  columns or marks.
+- A reference with a DOI gives it as `https://doi.org/<DOI>` and has no access
+  date. Only web pages without a DOI end with "(Accessed: <date>)".
+- Whenever a reference is added or changed, list it in the summary at the next
+  STOP: the full reference, where it is cited, and what was checked (for
+  example, the DOI resolves, the title and year match), so that the repository
+  owner can review it before it is committed.
+- Never invent a source, a page number or a DOI. If a detail cannot be
+  confirmed, say so at the STOP and leave it out of the file, rather than
+  marking it in the text.
 
 ## Do not touch
 

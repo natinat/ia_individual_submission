@@ -1,0 +1,63 @@
+# Before evidence for R-001 / ADR-002: tight-token-budget scenario on unchanged code.
+# Commit: a90531c828c3ce59761a1fdfb2a27dbebf1007eb (agent/ and evaluation/ unchanged; scenario module tests/test_budget_reserve_scenario.py not yet committed)
+# Python: Python 3.12.16; openai 3.72.0
+
+$ .venv/bin/python -m tests.test_budget_reserve_scenario
+Welcome to the Academic Research Agent!
+
+Interpreted research request:
+{
+  "research_question": "How do research agents support literature exploration?",
+  "min_citations": 0,
+  "year_from": null,
+  "year_to": null
+}
+
+Execution summary
+Status: operational_limit_reached
+Iterations: 9/12
+API calls: 39/200
+Tokens used: 83504/80000
+Publications: 55
+Unresolved subquestions: subq3
+State JSON: /private/var/folders/ld/g4t6rkpx7rz879sxqyfdvjmc0000gn/T/tmpo5zgxarl/reports/research_state_20261217_234745_422310.json
+Human review CSV: /private/var/folders/ld/g4t6rkpx7rz879sxqyfdvjmc0000gn/T/tmpo5zgxarl/reports/human_review_20261217_234745_422310.csv (0 items)
+Literature report: saved by the Controller in the reports directory
+{
+  "exit_code": 0,
+  "execution_status": "operational_limit_reached",
+  "assessment_status": "skipped_budget",
+  "iterations": 9,
+  "queries_run": 11,
+  "publications": 55,
+  "relevant_publications": 10,
+  "api_calls": 39,
+  "tokens_used": 83504,
+  "max_tokens": 80000,
+  "options": [
+    "--max-iterations",
+    "12",
+    "--max-api-calls",
+    "200",
+    "--max-tokens",
+    "80000",
+    "--max-results-per-query",
+    "5"
+  ]
+}
+[exit status: 0]
+
+$ .venv/bin/python -m pytest -q --tb=line -p no:cacheprovider tests/test_budget_reserve_scenario.py   # asserts the NEW behaviour, so it is expected to fail here
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert 'operational_limit_reached' == 'stopped_for_...sment_reserve'
+      
+      - stopped_for_assessment_reserve
+      + operational_limit_reached
+----------------------------- Captured stdout call -----------------------------
+
+
+~/ia_individual_submission/tests/test_budget_reserve_scenario.py:169: AssertionError: assert 'operational_limit_reached' == 'stopped_for_...sment_reserve'
+=========================== short test summary info ============================
+FAILED tests/test_budget_reserve_scenario.py::test_tight_budget_reserves_assessment
+1 failed in 0.42s
