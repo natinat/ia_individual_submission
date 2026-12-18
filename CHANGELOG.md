@@ -15,7 +15,7 @@ for provenance.
   were previously missing from the repository: anonymised screening and planner
   workbooks in `evaluation/data/human_annotations/`, with a
   README covering provenance, rubrics and protocol (R-013). `.gitignore` excludes
-  the raw exports in `annotations_inbox/`.
+  the raw exports in `annotations_inbox/`. ([PR #4](https://github.com/natinat/ia_individual_submission/pull/4))
 - Change-tracking and development records: this changelog, Architecture
   Decision Records in `docs/decisions/` (ADR-001), a remediation log in
   `docs/remediation_log.md`, a committed `evidence/` folder with baseline test
