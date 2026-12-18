@@ -11,6 +11,11 @@ for provenance.
 
 ### Added
 
+- Added group-phase human annotations (created before `group-submission`) that
+  were previously missing from the repository: anonymised screening and planner
+  workbooks in `evaluation/data/human_annotations/`, with a
+  README covering provenance, rubrics and protocol (R-013). `.gitignore` excludes
+  the raw exports in `annotations_inbox/`. ([PR #4](https://github.com/natinat/ia_individual_submission/pull/4))
 - Change-tracking and development records: this changelog, Architecture
   Decision Records in `docs/decisions/` (ADR-001), a remediation log in
   `docs/remediation_log.md`, a committed `evidence/` folder with baseline test
@@ -20,6 +25,9 @@ for provenance.
 
 ### Changed
 
+- R-013 remediation entry marked Fixed, with post-merge test evidence
+  (`evidence/tests/2026-12-18_06f3638_pytest.txt`, 330 passed).
+  ([PR #5](https://github.com/natinat/ia_individual_submission/pull/5))
 - `.gitignore` keeps log files under `evidence/` tracked
   (`!evidence/**/*.log`), so that test and run outputs can be cited. The
   `reports/` folder and `.env*` files stay ignored.
