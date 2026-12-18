@@ -103,6 +103,22 @@ Existing git author metadata is left as it is: history is never rewritten.
 Exemption: published authors in research data (for example `evaluation/data/`)
 and in cited references.
 
+## References
+
+- Every academic or technical source cited in repository files is listed in
+  `docs/references.md`, in UoEO Harvard format (Cite Them Right), with a
+  "Cited in" column giving the file and section. The file has no verification
+  columns or marks.
+- A reference with a DOI gives it as `https://doi.org/<DOI>` and has no access
+  date. Only web pages without a DOI end with "(Accessed: <date>)".
+- Whenever a reference is added or changed, list it in the summary at the next
+  STOP: the full reference, where it is cited, and what was checked (for
+  example, the DOI resolves, the title and year match), so that the repository
+  owner can review it before it is committed.
+- Never invent a source, a page number or a DOI. If a detail cannot be
+  confirmed, say so at the STOP and leave it out of the file, rather than
+  marking it in the text.
+
 ## Do not touch
 
 - Never edit code under `archive/`. It is kept for reference only.

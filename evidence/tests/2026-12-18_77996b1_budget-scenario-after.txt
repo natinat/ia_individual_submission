@@ -1,0 +1,57 @@
+# After evidence for R-001 / ADR-002: the same tight-token-budget scenario on the changed code.
+# Commit: 77996b166c2687f582977fd93f8712bf8a5a739a (exported tree, run with the repository .venv)
+# Python: Python 3.12.16; openai 3.72.0
+# Run as a module (outside pytest), so the environment sets the OpenAI key to the offline test
+# placeholder used by tests/conftest.py (the export has no .env). No network, no paid calls.
+
+$ .venv/bin/python -m tests.test_budget_reserve_scenario
+Welcome to the Academic Research Agent!
+
+Interpreted research request:
+{
+  "research_question": "How do research agents support literature exploration?",
+  "min_citations": 0,
+  "year_from": null,
+  "year_to": null
+}
+
+Execution summary
+Status: stopped_for_assessment_reserve
+Iterations: 4/12
+API calls: 21/200
+Tokens used: 53028/80000
+API latency: 0.08s of 0.18s runtime
+Estimated LLM cost: $0.0114. Prices: gpt-4o-mini: https://developers.openai.com/api/docs/models/gpt-4o-mini (checked 2026-12-17). Estimated from list prices (see source and check date); not a billing figure. OpenAlex requests are not priced.
+Estimate check: actual tokens exceeded the estimate in 0 of 15 calls (largest actual/estimate 0.6265).
+Assessment reserve: kept; it stopped further searching
+Publications: 30
+Unresolved subquestions: subq3
+State JSON: /private/var/folders/ld/g4t6rkpx7rz879sxqyfdvjmc0000gn/T/tmp4v1q0s7e/reports/research_state_20261218_091413_785963.json
+Human review CSV: /private/var/folders/ld/g4t6rkpx7rz879sxqyfdvjmc0000gn/T/tmp4v1q0s7e/reports/human_review_20261218_091413_785963.csv (2 items)
+Literature report: saved by the Controller in the reports directory
+{
+  "exit_code": 0,
+  "execution_status": "stopped_for_assessment_reserve",
+  "assessment_status": "completed",
+  "iterations": 4,
+  "queries_run": 6,
+  "publications": 30,
+  "relevant_publications": 10,
+  "api_calls": 21,
+  "tokens_used": 53028,
+  "max_tokens": 80000,
+  "options": [
+    "--max-iterations",
+    "12",
+    "--max-api-calls",
+    "200",
+    "--max-tokens",
+    "80000",
+    "--max-results-per-query",
+    "5"
+  ]
+}
+
+$ .venv/bin/python -m pytest -q --tb=line -p no:cacheprovider tests/test_budget_reserve_scenario.py
+.                                                                        [100%]
+1 passed in 0.41s

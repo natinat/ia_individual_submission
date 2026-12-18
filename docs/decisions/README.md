@@ -30,6 +30,7 @@ from [template.md](template.md).
 | ID | Title | Status | Date |
 |----|-------|--------|------|
 | [ADR-001](ADR-001-change-tracking.md) | Change tracking and development records | Accepted | 2026-12-17 |
+| [ADR-002](ADR-002-assessment-budget-reserve.md) | Reserve budget for the final assessment | Accepted | 2026-12-18 |
 
 ## References
 

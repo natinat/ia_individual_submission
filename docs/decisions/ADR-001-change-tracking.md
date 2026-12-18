@@ -70,7 +70,7 @@ git-ignored `reports/` folder, so they were not kept as evidence (R-003).
 
 ## References
 
-Keep a Changelog (no date) *Keep a Changelog 1.1.0*. Available at:
+Lacan, O. (no date) *Keep a Changelog 1.1.0*. Available at:
 https://keepachangelog.com/en/1.1.0/ (Accessed: 17 December 2026).
 
 Nygard, M. (2011) *Documenting architecture decisions*. Available at:
