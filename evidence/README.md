@@ -22,6 +22,10 @@ ADR-001).
 - `short-sha`: the seven-character hash of the **commit** the code ran on
   (`git rev-parse --short HEAD`). For a tag use `git rev-parse --short '<tag>^{commit}'`,
   because a plain `git rev-parse` on an annotated tag gives the tag object's hash.
+  For a pull request's test evidence, this is the PR's final documentation
+  commit; the evidence is committed after it, as the PR's last commit,
+  adding files under `evidence/` only (see the Pull requests rule in
+  `CLAUDE.md`).
 - `kind`: what the file is, such as `pytest`, `run`, `comparison` or
   `screening-eval`.
 

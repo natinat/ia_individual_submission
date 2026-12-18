@@ -45,6 +45,14 @@ for provenance.
 - Remediation log: the "Fixed in branch" status is removed. A PR's final
   documentation commit sets its entries to Fixed with the PR number, before
   the merge (`CLAUDE.md` Pull requests rule). R-003 marked Fixed (PR #1).
+- `CLAUDE.md` and `evidence/README.md`: test evidence is produced before
+  hand-over instead of after the merge. The full suite runs on the PR's
+  final documentation commit, and the evidence is the PR's last commit,
+  adding files under `evidence/` only. If `main` moves before the merge, it
+  is merged in again and the evidence replaced.
+- `evaluation/data/human_annotations/README.md`: the R2 definition and the
+  sentence about R2's separate planner sheet are removed, since no included
+  file contains R2's scores.
   A new test checks that every row of the log table has 8 cells, unique IDs
   and a defined status.
 - R-001, R-009, R-012 and R-014 remediation entries marked Fixed, with
