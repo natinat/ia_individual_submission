@@ -42,6 +42,11 @@ for provenance.
 
 ### Changed
 
+- Remediation log: the "Fixed in branch" status is removed. A PR's final
+  documentation commit sets its entries to Fixed with the PR number, before
+  the merge (`CLAUDE.md` Pull requests rule). R-003 marked Fixed (PR #1).
+  A new test checks that every row of the log table has 8 cells, unique IDs
+  and a defined status.
 - R-001, R-009, R-012 and R-014 remediation entries marked Fixed, with
   post-merge test evidence (`evidence/tests/2026-12-18_c273adb_pytest.txt`,
   369 passed). ([PR #7](https://github.com/natinat/ia_individual_submission/pull/7))

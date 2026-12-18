@@ -14,9 +14,12 @@ development traceable. See `docs/decisions/ADR-001-change-tracking.md`.
 
 ## Pull requests
 
-- Open the PR before the final documentation commit, and in that commit put
-  the PR number into `docs/remediation_log.md` and `CHANGELOG.md`. Then hand
-  the PR to the user to merge. Never leave PR placeholders for after the merge.
+- Open the PR before the final documentation commit. In that commit, put the
+  PR number into `docs/remediation_log.md` and `CHANGELOG.md`, and set the
+  remediation entries the PR fixes to **Fixed** (there is no "Fixed in
+  branch" status). Then hand the PR to the user to merge. Never leave PR
+  placeholders or status updates for after the merge: no follow-up PR is
+  needed to record a merge.
 - The user merges PRs on GitHub. Do not say a PR is ready to merge until its
   final commit has been pushed.
 - To find a PR number, use the GitHub API with `state=all` (the default lists
