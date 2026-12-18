@@ -44,7 +44,7 @@ for provenance.
 
 - R-001, R-009, R-012 and R-014 remediation entries marked Fixed, with
   post-merge test evidence (`evidence/tests/2026-12-18_c273adb_pytest.txt`,
-  369 passed).
+  369 passed). ([PR #7](https://github.com/natinat/ia_individual_submission/pull/7))
 - Default limits are the same for every entry point: 3 iterations, 40 API
   calls, 100,000 tokens and 3 results per query (previously 1 iteration,
   20 calls and 15,000 tokens in `agent/main.py`, with other values elsewhere).
