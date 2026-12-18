@@ -6,6 +6,8 @@ The report remains an unverified draft until claim-to-source checking.
 from pathlib import Path
 from typing import Any
 
+from agent.api_usage import usage_report_lines
+
 MIN_MAPPED_PUBLICATIONS = 2
 
 
@@ -155,6 +157,9 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
         lines.append("- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.")
     elif status == "failed":
         lines.append("- **Caveat:** Execution failed; the report may be incomplete.")
+
+    lines.extend(["", "### API usage by component", ""])
+    lines.extend(usage_report_lines(execution.get("usage_summary")))
 
     lines.extend(["", "## 4. Cross-Publication Evidence Assessment", ""])
     version = assessment.get('assessment_format_version', 1)

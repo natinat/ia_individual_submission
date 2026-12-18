@@ -51,7 +51,9 @@ def _adaptive_outputs(directory):
     payload = json.loads(state_path.read_text(encoding='utf-8'))
     state = payload.get('state', payload)
     result = {'status': state.get('execution', {}).get('status', 'unknown'),
-              'execution': state.get('execution', {}), 'state_path': str(state_path)}
+              'execution': state.get('execution', {}), 'state_path': str(state_path),
+              # Per-component usage from the shared ledger, so both workflows compare like for like (R-012).
+              'usage_summary': state.get('execution', {}).get('usage_summary', {})}
     if payload.get('failure'):
         result['failure'] = payload['failure']
     if state.get('draft_report'):
@@ -125,6 +127,7 @@ def main(argv=None):
                     state = run_baseline(request.research_question, baseline_dir,
                                          queries=queries, config=config)
                     record.update(status=state['execution']['status'], execution=state['execution'],
+                                  usage_summary=state['execution'].get('usage_summary', {}),
                                   state_path=str(baseline_dir / 'state.json'),
                                   report_path=str(baseline_dir / 'report.md'))
                     record['exit_code'] = 0 if (

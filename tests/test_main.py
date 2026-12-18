@@ -25,7 +25,7 @@ from agent.shared_state import ResearchState
 def harness(monkeypatch, tmp_path):
     calls = {"parser": [], "controller_init": [], "controller_run": []}
 
-    def parse(text):
+    def parse(text, **kwargs):
         calls["parser"].append(text)
         return SimpleNamespace(
             research_question="How do research agents work?",
@@ -219,7 +219,7 @@ def test_invalid_structured_filters_do_not_start_controller(harness, flags):
 def test_parser_failure_saved_with_runtime(harness, monkeypatch):
     monkeypatch.setattr(entry, "perf_counter", iter([100.0, 102.5]).__next__)
 
-    def fail(text):
+    def fail(text, **kwargs):
         raise RuntimeError("Sensitive API response")
 
     monkeypatch.setattr(entry, "parse_research_input", fail)
@@ -240,9 +240,9 @@ def test_runtime_includes_parser_and_controller(harness, monkeypatch):
     monkeypatch.setattr(entry, "perf_counter", lambda: clock["now"])
     original_parse = entry.parse_research_input
 
-    def timed_parse(text):
+    def timed_parse(text, **kwargs):
         clock["now"] += 2.0
-        return original_parse(text)
+        return original_parse(text, **kwargs)
 
     class TimedController:
         def __init__(self, **kwargs):

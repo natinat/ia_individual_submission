@@ -7,6 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, create_model
 
+from agent.api_usage import usage_report_lines
 from agent.fixed_search import work_id, normal_doi
 
 
@@ -121,6 +122,7 @@ def render_report(state):
                   f"- Selected publications: {len(state['selected_publications'])}",
                   "- Scored coverage and relevance: pending review against predefined original-question requirements.",
                   "- Evidence labels: metadata and abstract evidence; support unverified.",
+                  "", "### API usage by component", "", *usage_report_lines(state["execution"].get("usage_summary")), "",
                   "", "## 5. Research Assessment", "",
                   "Citation checks establish identifier membership only. Claim support, evidence gaps and limitations require independent review."])
     # Operational counts remain separate from scored original-question coverage.

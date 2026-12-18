@@ -9,7 +9,8 @@ from pathlib import Path
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
+from agent.api_usage import (COST_NOTE, APIUsageTracker, BudgetExceededError, UsageLimits,
+                             call_llm, summarise_ledger)
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
@@ -43,9 +44,6 @@ class BaselineConfig(BaseModel):
     min_citations: int = Field(default=0, ge=0)
     year_from: int | None = Field(default=None, ge=1, le=9999)
     year_to: int | None = Field(default=None, ge=1, le=9999)
-    input_usd_per_million: float | None = Field(default=None, ge=0)
-    output_usd_per_million: float | None = Field(default=None, ge=0)
-    retrieval_usd_per_call: float | None = Field(default=None, ge=0)
 
     @model_validator(mode="after")
     def validate_settings(self):
@@ -56,19 +54,27 @@ class BaselineConfig(BaseModel):
         return self
 
 
-def estimate_cost(execution, config):
-    """Estimate from explicitly supplied rates; unknown is never reported as zero."""
-    llm = None
-    if execution["api_calls"] == execution["retrieval_calls"]:
-        llm = 0.0
-    elif execution["usage_complete"] and config.input_usd_per_million is not None and config.output_usd_per_million is not None:
-        llm = (execution["input_tokens"] * config.input_usd_per_million +
-               execution["output_tokens"] * config.output_usd_per_million) / 1_000_000
-    retrieval = (execution["retrieval_calls"] * config.retrieval_usd_per_call
-                 if config.retrieval_usd_per_call is not None else None)
-    return {"currency": "USD", "kind": "estimate_from_user_supplied_rates",
-            "llm": llm, "retrieval": retrieval,
-            "total": llm + retrieval if llm is not None and retrieval is not None else None}
+def derive_totals(execution):
+    """Baseline counters derived from the shared usage ledger (R-012)."""
+    ledger = execution.get("usage_ledger", [])
+    synthesis = [r for r in ledger if r["component"] == "baseline_synthesis"]
+    execution.update(
+        retrieval_calls=sum(r["component"] == "openalex" for r in ledger),
+        synthesis_calls=len(synthesis),
+        input_tokens=sum(r.get("input_tokens") or 0 for r in synthesis),
+        output_tokens=sum(r.get("output_tokens") or 0 for r in synthesis),
+        usage_complete=all(r.get("input_tokens") is not None and r.get("output_tokens") is not None
+                           and not r.get("usage_estimated") for r in synthesis))
+
+
+def estimate_cost(execution):
+    """List-price estimate from the shared price table; unknown is never reported as zero."""
+    summary = execution.get("usage_summary") or summarise_ledger(execution.get("usage_ledger", []))
+    llm_records = [r for r in execution.get("usage_ledger", []) if r.get("model")]
+    total = summary["run_total"]
+    llm = 0.0 if not llm_records else (total["estimated_cost_usd"] if total["cost_complete"] else None)
+    return {"currency": "USD", "kind": "estimate_from_list_prices", "llm": llm,
+            "retrieval": None, "total": llm, "prices": summary["prices"], "note": COST_NOTE}
 
 
 def synthesize_state(state, destination, config, client_factory=None):
@@ -98,20 +104,17 @@ def synthesize_state(state, destination, config, client_factory=None):
         "model": config.model, "input": request_input, "max_output_tokens": output_limit,
         "temperature": 0, "schema": response_format.model_json_schema(),
     }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    with client_factory(max_retries=0, timeout=60) as client:
-        execution["synthesis_calls"] = 1
-        execution["api_calls"] += 1  # Failed requests still count.
-        previous_usage_complete = execution.get("usage_complete", True)
-        execution["usage_complete"] = False
-        response = client.responses.parse(model=config.model, input=request_input,
-                                          text_format=response_format, temperature=0,
-                                          max_output_tokens=output_limit)
-    usage = response.usage
-    if usage is not None:
-        execution.update(input_tokens=execution.get("input_tokens", 0) + usage.input_tokens,
-                         output_tokens=execution.get("output_tokens", 0) + usage.output_tokens,
-                         tokens_used=execution["tokens_used"] + usage.total_tokens,
-                         usage_complete=previous_usage_complete)
+    tracker = APIUsageTracker(execution, UsageLimits(max_api_calls=config.max_api_calls,
+                                                    max_tokens=config.max_tokens))
+    try:
+        with client_factory(max_retries=0, timeout=60) as client:
+            # The ledger records the attempt even if it fails, so failures still count.
+            response = call_llm(tracker, "baseline_synthesis", client.responses.parse,
+                                model=config.model, input=request_input, text_format=response_format,
+                                estimated_tokens=estimate + output_limit,
+                                temperature=0, max_output_tokens=output_limit)
+    finally:
+        derive_totals(execution)
     if response.output_parsed is None:
         raise ValueError("Synthesis returned no parsed result")
     state["synthesis"] = response.output_parsed.model_dump()
@@ -167,7 +170,7 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
                 raise
             finally:
                 record["attempts"] = execution["api_calls"] - attempts_before
-                execution["retrieval_calls"] = execution["api_calls"]
+                derive_totals(execution)
                 state["publications"], state["selected_publications"], state["excluded"] = select_publications(batches, config.max_selected)
                 save_outputs(state, destination)
 
@@ -186,7 +189,8 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
         raise
     finally:
         execution["runtime_seconds"] = round(time.perf_counter() - started, 6)
-        execution["estimated_cost"] = estimate_cost(execution, config)
+        derive_totals(execution)
+        execution["estimated_cost"] = estimate_cost(execution)
         save_outputs(state, destination)
     return state
 
@@ -199,8 +203,6 @@ def main(argv=None):
     parser.add_argument("--model", default="gpt-4o-mini")
     for name in ("max_queries", "max_results_per_query", "max_selected", "max_api_calls", "max_tokens", "max_output_tokens", "min_citations", "year_from", "year_to"):
         parser.add_argument("--" + name.replace("_", "-"), type=int, default=BaselineConfig.model_fields[name].default)
-    for name in ("input_usd_per_million", "output_usd_per_million", "retrieval_usd_per_call"):
-        parser.add_argument("--" + name.replace("_", "-"), type=float)
     args = vars(parser.parse_args(argv))
     question, queries, destination = args.pop("question"), args.pop("query"), args.pop("output_dir")
     try:

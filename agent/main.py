@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 
+from agent.api_usage import APIUsageTracker, UsageLimits, cost_line
 from agent.controller import ResearchController
 from agent.input_parser import ResearchInput, parse_research_input
 from agent.shared_state import ResearchState
@@ -80,7 +81,10 @@ def main(argv=None) -> int:
                 year_to=args.year_to,
             )
         else:
-            parsed = parse_research_input(user_request.strip())
+            # The parser's call is recorded (unbudgeted) in the same ledger as
+            # the controller's calls, so a run's total cost stays complete (R-011).
+            parsed = parse_research_input(
+                user_request.strip(), tracker=APIUsageTracker(state["execution"], UsageLimits()))
         state["research_question"] = parsed.research_question
         print("\nInterpreted research request:")
         print(parsed.model_dump_json(indent=2))
@@ -127,6 +131,8 @@ def main(argv=None) -> int:
     print(f"Iterations: {execution.iteration}/{args.max_iterations}")
     print(f"API calls: {execution.api_calls}/{args.max_api_calls}")
     print(f"Tokens used: {execution.tokens_used}/{args.max_tokens}")
+    print(f"API latency: {execution.api_latency_seconds:.2f}s of {execution.runtime_seconds:.2f}s runtime")
+    print(cost_line(execution.usage_summary))
     print(f"Publications: {len(validated.publications)}")
     print(f"Unresolved subquestions: {', '.join(execution.unresolved_subquestion_ids) or 'None'}")
     print(f"State JSON: {state_path.resolve()}")

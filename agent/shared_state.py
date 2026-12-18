@@ -28,11 +28,36 @@ class Publication(BaseModel):
     retrieved_for_subquestion_ids: list[str] = Field(default_factory=list)
 
 
+class UsageRecord(BaseModel):
+    """One API attempt (R-012). Token fields are None when the SDK did not report them."""
+    component: str
+    iteration: int | None = None
+    model: str | None = None
+    attempt: int = 1
+    status: str = "ok"
+    reason: str | None = None
+    latency_seconds: float | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    total_tokens: int | None = None
+    cached_input_tokens: int | None = None
+    reasoning_tokens: int | None = None
+    request_bytes: int | None = None
+    estimated_tokens: int | None = None
+    budgeted: bool = True
+    usage_estimated: bool = False
+
+
 class ExecutionState(BaseModel):
     iteration: int = 0
+    # api_calls, tokens_used and api_latency_seconds are derived from usage_ledger
+    # by APIUsageTracker; the names are kept so saved states stay compatible.
     api_calls: int = 0
     tokens_used: int = 0
     runtime_seconds: float = 0.0
+    api_latency_seconds: float = 0.0
+    usage_ledger: list[UsageRecord] = Field(default_factory=list)
+    usage_summary: dict[str, Any] = Field(default_factory=dict)
     unresolved_subquestion_ids: list[str] = Field(default_factory=list)
 
     status: Literal[

@@ -5,7 +5,7 @@ Uses the baseline's structured output contract, without a second extraction API 
 import json
 from dotenv import load_dotenv
 from openai import OpenAI
-from agent.api_usage import APIUsageTracker
+from agent.api_usage import APIUsageTracker, call_llm
 from agent.planner import ResearchPlan
 from agent.baseline_report import BaselineSynthesis, SYNTHESIS_INSTRUCTIONS, synthesis_response_format
 
@@ -99,10 +99,8 @@ def evaluate_assessment(
             for p in publications
         ],
     }
-    if tracker is not None:
-        tracker.check_budget()
-    response = client.responses.parse(
-        model="gpt-4o-mini",
+    response = call_llm(
+        tracker, "assessment", client.responses.parse, model="gpt-4o-mini",
         input=[
             {"role": "system", "content": ADAPTIVE_ASSESSMENT_INSTRUCTIONS},
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
@@ -110,8 +108,6 @@ def evaluate_assessment(
         text_format=synthesis_response_format(publications),
         temperature=0,
     )
-    if tracker is not None:
-        tracker.record_openai_response(response)
     if response.output_parsed is None:
         raise ValueError("Assessment Judge returned no parsed result")
     return response.output_parsed
