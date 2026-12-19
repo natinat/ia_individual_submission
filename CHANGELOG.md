@@ -77,6 +77,13 @@ for provenance.
 
 ### Changed
 
+- Wording-based checks on the generated text propose candidate flags for
+  human confirmation (ADR-004): each has a stable ID and the status
+  `candidate`, is worded "Possible inconsistency, for review" in `report.md`
+  and `report.html`, and is counted as `candidate_flags` and
+  `candidate_flags_by_kind` in `verification.json` (formerly
+  `consistency_flags` and `consistency_flags_by_kind`). Only confirmed flags
+  count in experiment results; the confirmation step is defined in ADR-003.
 - Author comparison with Crossref (ADR-004): the first author's surname
   decides. A co-author list that differs is recorded as an informational note
   (`author_list_differs`), shown next to the reference in both reports and
@@ -179,6 +186,11 @@ for provenance.
 
 ### Fixed
 
+- The sufficiency-wording check reads only wording about the answer or the
+  evidence as a whole, so "do not support causal conclusions" no longer
+  raises a flag, and "supports a qualified, preliminary answer" is matched
+  with or without the comma; golden examples in both directions bound it
+  (R-020).
 - The adaptive workflow keeps each publication's venue, so the verifier
   compares the same fields with Crossref in both systems (R-017, ADR-004).
   ([PR #11](https://github.com/natinat/ia_individual_submission/pull/11))
