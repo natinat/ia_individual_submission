@@ -19,6 +19,8 @@ class Publication(BaseModel):
     authors: list[str] = Field(default_factory=list)
     publication_year: int | None = None
     doi: str | None = None
+    # Kept for the verifier's venue comparison with Crossref, as in the baseline (ADR-004, R-017).
+    venue: str | None = None
     work_type: str | None = None
     cited_by_count: int | None = None
     relevance_score: int | None = None
@@ -50,6 +52,8 @@ class UsageRecord(BaseModel):
 
 class ExecutionState(BaseModel):
     iteration: int = 0
+    # Recorded so the report can say "after 2 of 3 iterations" from the state alone.
+    max_iterations: int | None = None
     # api_calls, tokens_used and api_latency_seconds are derived from usage_ledger
     # by APIUsageTracker; the names are kept so saved states stay compatible.
     api_calls: int = 0

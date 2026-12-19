@@ -182,6 +182,7 @@ class ResearchController:
         start_time = perf_counter()
         state["research_question"] = research_question
         state["execution"]["status"] = "running"
+        state["execution"]["max_iterations"] = self.max_iterations
         self.tracker = APIUsageTracker(
             state["execution"],
             UsageLimits(max_api_calls=self.max_api_calls, max_tokens=self.max_tokens),
@@ -473,6 +474,7 @@ class ResearchController:
                     "authors": authors,
                     "publication_year": publication.get("publication_year"),
                     "doi": publication.get("doi") or None,
+                    "venue": publication.get("venue") or None,
                     "work_type": publication.get("work_type"),
                     "cited_by_count": publication.get("cited_by_count"),
                     "relevance_score": None,

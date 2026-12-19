@@ -157,26 +157,33 @@ def _budget_lines(budget: dict) -> list[str]:
     return lines
 
 
+def relevant_publications(state: dict[str, Any]) -> dict[str, dict]:
+    """Screened-relevant publications (score 3 or more), by ID, in state order."""
+    return {p["publication_id"]: p for p in state.get("publications", [])
+            if isinstance(p, dict) and p.get("publication_id") and (p.get("relevance_score") or 0) >= 3}
+
+
+def coverage_counts(state: dict[str, Any]) -> dict[str, int]:
+    """Distinct relevant publications retrieved for each subquestion.
+
+    Shared by report.md and report.html, so both show the same figures.
+    Retrieval association does not establish evidence support.
+    """
+    relevant = relevant_publications(state)
+    subquestions = [sq for sq in _as_dict(state.get("plan")).get("subquestions", []) if isinstance(sq, dict)]
+    return {sq["id"]: sum(1 for p in relevant.values() if sq["id"] in p.get("retrieved_for_subquestion_ids", []))
+            for sq in subquestions if sq.get("id")}
+
+
 def write_report(state: dict[str, Any], output_path: str | Path | None = None) -> str:
     """Return a Markdown draft and optionally write it to disk."""
     plan = _as_dict(state.get("plan"))
     subquestions = [sq for sq in plan.get("subquestions", []) if isinstance(sq, dict)]
-    publications = [p for p in state.get("publications", []) if isinstance(p, dict)]
     assessment = _as_dict(state.get("assessment_results"))
     execution = _as_dict(state.get("execution"))
     status = execution.get("status", "not_started")
-    relevant = {p["publication_id"]: p for p in publications
-                if p.get("publication_id") and (p.get("relevance_score") or 0) >= 3}
-
-    # Operational coverage counts distinct relevant publications retrieved for each
-    # subquestion. Retrieval association does not establish evidence support.
-    counts = {
-        sq["id"]: sum(
-            1 for p in relevant.values()
-            if sq["id"] in p.get("retrieved_for_subquestion_ids", [])
-        )
-        for sq in subquestions if sq.get("id")
-    }
+    relevant = relevant_publications(state)
+    counts = coverage_counts(state)
     unresolved = [sqid for sqid, count in counts.items() if count < MIN_MAPPED_PUBLICATIONS]
 
     lines = [

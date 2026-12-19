@@ -40,15 +40,31 @@ def resources_used(execution):
     return ", ".join(parts)
 
 
+def run_time_text(execution):
+    """Run time and the API latency within it, measured over the same span (R-018)."""
+    runtime = execution.get("runtime_seconds")
+    if runtime is None:
+        return "not recorded"
+    return f"{runtime:.2f} s, of which API latency {execution.get('api_latency_seconds') or 0.0:.2f} s"
+
+
+def verification_time_text(execution, verification_seconds):
+    """The verifier's time, after the run, with the share its Crossref requests took (R-018)."""
+    if verification_seconds is None:
+        return "not recorded"
+    crossref = ((execution.get("usage_summary") or {}).get("components") or {}).get("crossref") or {}
+    if not crossref.get("calls"):
+        return f"{verification_seconds:.2f} s, no Crossref requests"
+    return (f"{verification_seconds:.2f} s, of which Crossref {crossref['latency_seconds']:.2f} s "
+            f"({crossref['calls']} request(s))")
+
+
 def footer(state, limits, verification_seconds=None):
     execution = state.get("execution") or {}
     models = sorted({r.get("model") for r in execution.get("usage_ledger", []) if r.get("model")})
-    runtime = execution.get("runtime_seconds")
-    run_time = "not recorded" if runtime is None else f"{runtime:.2f} s"
-    if verification_seconds is not None:
-        run_time += f" (plus {verification_seconds:.2f} s verification)"
     return {"Model": ", ".join(models) or "none called", "Limits": limits,
-            "Used": resources_used(execution), "Run time": run_time,
+            "Used": resources_used(execution), "Run time": run_time_text(execution),
+            "Verification time": verification_time_text(execution, verification_seconds),
             "Date": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             "Code version": code_version()}
 

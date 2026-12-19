@@ -16,7 +16,7 @@ from agent.controller import ResearchController
 from agent.input_parser import ResearchInput, parse_research_input
 from agent.shared_state import ResearchState
 from agent.report_write import write_report
-from agent.report_finalise import finalise_report
+from agent.report_finalise import finalise_report, run_time_text, verification_time_text
 from agent.baseline_report import save_adaptive_human_review
 
 
@@ -152,7 +152,10 @@ def main(argv=None) -> int:
     print(f"Iterations: {execution.iteration}/{args.max_iterations}")
     print(f"API calls: {execution.api_calls}/{args.max_api_calls}")
     print(f"Tokens used: {execution.tokens_used}/{args.max_tokens}")
-    print(f"API latency: {execution.api_latency_seconds:.2f}s of {execution.runtime_seconds:.2f}s runtime")
+    print(f"Run time: {run_time_text(execution.model_dump())}")
+    if validated.verification_results:
+        print("Verification time: " + verification_time_text(
+            execution.model_dump(), validated.verification_results.get("elapsed_seconds")))
     print(cost_line(execution.usage_summary))
     print(estimate_check_line(execution.usage_summary))
     reserve = validated.budget_reserve

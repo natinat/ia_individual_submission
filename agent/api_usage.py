@@ -123,6 +123,9 @@ COMPONENTS = ("input_parser", "planner_initial", "planner_requery", "screening",
 # Request-only services: recorded with latency but never priced or budgeted (ADR-004).
 UNPRICED = ("openalex", "crossref")
 UNBUDGETED_NOTES = {"input_parser": "input parser, R-011", "crossref": "Crossref lookups, ADR-004"}
+# The verifier's requests come after the run time is measured, so they are kept
+# out of the run's API latency and reported with the verification time (R-018).
+VERIFICATION_COMPONENTS = ("crossref",)
 TOKEN_FIELDS = ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_tokens")
 
 
@@ -357,7 +360,8 @@ class APIUsageTracker:
         self.execution["api_calls"] = len(budgeted)
         self.execution["tokens_used"] = sum(record_tokens(r) for r in budgeted)
         self.execution["api_latency_seconds"] = round(
-            sum(r.get("latency_seconds") or 0.0 for r in self.ledger), 6)
+            sum(r.get("latency_seconds") or 0.0 for r in self.ledger
+                if r.get("component") not in VERIFICATION_COMPONENTS), 6)
         self.execution["usage_summary"] = summarise_ledger(self.ledger)
 
     def observed_ratio(self, component):

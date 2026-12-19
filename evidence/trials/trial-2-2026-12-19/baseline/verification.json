@@ -1,0 +1,1011 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "crossref",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "In children aged 1–5, more screen time was associated with shorter nighttime sleep, longer sleep latency, and later bedtime in a study of children aged 2, 3.5, and 5 years; the study also reported associations between screen time and sleep patterns, not proof that screen exposure caused the differences.",
+      "citation_ids": [
+        "W2181097785"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "A Canadian survey of children aged 1–5 found that household income above $100,000 was associated with greater odds of belonging to a more favorable sleep profile. Among preschoolers, more problematic parent–child sleep interactions were associated with lower odds of that profile. These are associations and do not establish causation.",
+      "citation_ids": [
+        "W7213763828"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "In a small study of children aged 3–6, greater parental presence at bedtime was indirectly associated with more nighttime sleep and higher sleep efficiency through lower evening cortisol; greater parental contact was indirectly associated with higher sleep efficiency through lower cortisol. The sample and age range limit how directly these findings apply to all children aged 1–5.",
+      "citation_ids": [
+        "W4294842975"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "claims",
+      "text": "Among children aged 2–5, nocturnal sleep duration increased and bedtime became earlier over time, while night waking became less common. This describes age-related change in the study sample; it does not identify its cause.",
+      "citation_ids": [
+        "W2181097785"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "claims",
+      "text": "For Black families of children aged 3–8 with mild sleep problems, parents described flexible timing and routines as part of healthy sleep, and more than half reported co-sleeping for reasons including responding to night wakings and preserving bonding. Later bedtime was associated with bedtime resistance, permissive parenting, and parent stress. Because the sample includes children older than five and the abstract reports parent perceptions and associations, these findings do not establish causal effects for the full 1–5 age group.",
+      "citation_ids": [
+        "W7170917622"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstracts do not provide a consistent, comprehensive assessment of factors across the full 1–5 age range: the studies examine different exposures and outcomes, and some include children older than five. The abstracts also do not establish how the reported factors compare in importance.",
+      "citation_ids": [
+        "W4294842975",
+        "W7170917622",
+        "W7213763828",
+        "W2181097785"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "evidence_gaps",
+      "text": "The outdoor-play study states that sleep was related to outdoor playtime, but the supplied abstract gives no direction or magnitude for that relationship, so its specific association cannot be summarized here.",
+      "citation_ids": [
+        "W2181097785"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstract on Black families reports bedtime routines and sleep practices but does not provide results linking routine characteristics to children’s sleep outcomes.",
+      "citation_ids": [
+        "W7170917622"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "limitations",
+      "text": "This is a preliminary synthesis of the supplied titles, metadata, and abstracts only; it is not a full-text review or systematic review. The abstracts describe varied populations, measures, and study designs, limiting direct comparison.",
+      "citation_ids": [
+        "W4294842975",
+        "W7170917622",
+        "W7213763828",
+        "W2181097785"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "limitations",
+      "text": "Several findings are observational associations, and the abstracts do not establish that the associated factors cause changes in sleep. The bedtime-involvement study reports indirect associations in a low-risk sample of 51 children aged 3–6, while the screen-time study reports adjusted associations based on maternal reports.",
+      "citation_ids": [
+        "W4294842975",
+        "W2181097785"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "limitations",
+      "text": "The retrieved sample includes publications on outcomes or populations that do not directly answer the question for children aged 1–5: a treatment review of bedtime problems and night wakings, a study focused on weight and light exposure, a review of teenage athletes, and a study of language outcomes in children with mild language delays. Their abstracts do not establish relevant factors affecting sleep habits in the general 1–5 population.",
+      "citation_ids": [
+        "W2113082425",
+        "W2767733812",
+        "W4286215406",
+        "W4415719018"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C12",
+      "kind": "recommendations",
+      "text": "Future studies could assess screen exposure, outdoor play, household context, and bedtime interactions together using comparable sleep measures across the full 1–5 age range; the supplied studies examine these factors separately or in differing age groups and do not establish their relative importance.",
+      "citation_ids": [
+        "W2181097785",
+        "W7213763828",
+        "W4294842975"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C13",
+      "kind": "recommendations",
+      "text": "Future work could report the direction and magnitude of the outdoor-play association and test whether observed associations persist in designs that can better distinguish association from causation.",
+      "citation_ids": [
+        "W2181097785"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C14",
+      "kind": "assessment",
+      "text": "The sample supports a qualified, preliminary answer: screen time, household income, parent–child sleep interactions, and bedtime parental involvement are associated with aspects of young children’s sleep in the supplied studies. It does not support a causal ranking of factors or a comprehensive account for all children aged 1–5, given the varied age ranges, samples, and measures.",
+      "citation_ids": [
+        "W2181097785",
+        "W7213763828",
+        "W4294842975"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W4294842975",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W7170917622",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2113082425",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2767733812",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4286215406",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W7213763828",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2181097785",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4415719018",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "4c14b8ffb42ae2aae2c1037e117710f798d7ecd8545e0d0d152271c37f06ce72",
+  "verifier_version": 2,
+  "system": "baseline",
+  "verification_status": "completed",
+  "integrity_passed": true,
+  "mechanical_checks_passed": true,
+  "rendering_failures": [],
+  "consistency": {
+    "rendered_values": [
+      {
+        "field": "execution_status",
+        "state": "completed",
+        "rendered": "completed",
+        "result": "pass"
+      },
+      {
+        "field": "selected_publications",
+        "state": 8,
+        "rendered": 8,
+        "result": "pass"
+      },
+      {
+        "field": "evidence_sufficient",
+        "state": true,
+        "rendered": true,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_entries",
+        "state": 8,
+        "rendered": 8,
+        "result": "pass"
+      },
+      {
+        "field": "citations.claims",
+        "state": [
+          [
+            "W2181097785"
+          ],
+          [
+            "W7213763828"
+          ],
+          [
+            "W4294842975"
+          ],
+          [
+            "W2181097785"
+          ],
+          [
+            "W7170917622"
+          ]
+        ],
+        "rendered": [
+          [
+            "W2181097785"
+          ],
+          [
+            "W7213763828"
+          ],
+          [
+            "W4294842975"
+          ],
+          [
+            "W2181097785"
+          ],
+          [
+            "W7170917622"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.evidence_gaps",
+        "state": [
+          [
+            "W4294842975",
+            "W7170917622",
+            "W7213763828",
+            "W2181097785"
+          ],
+          [
+            "W2181097785"
+          ],
+          [
+            "W7170917622"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4294842975",
+            "W7170917622",
+            "W7213763828",
+            "W2181097785"
+          ],
+          [
+            "W2181097785"
+          ],
+          [
+            "W7170917622"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.limitations",
+        "state": [
+          [
+            "W4294842975",
+            "W7170917622",
+            "W7213763828",
+            "W2181097785"
+          ],
+          [
+            "W4294842975",
+            "W2181097785"
+          ],
+          [
+            "W2113082425",
+            "W2767733812",
+            "W4286215406",
+            "W4415719018"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4294842975",
+            "W7170917622",
+            "W7213763828",
+            "W2181097785"
+          ],
+          [
+            "W4294842975",
+            "W2181097785"
+          ],
+          [
+            "W2113082425",
+            "W2767733812",
+            "W4286215406",
+            "W4415719018"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.contradictions",
+        "state": [],
+        "rendered": [],
+        "result": "pass"
+      },
+      {
+        "field": "citations.recommendations",
+        "state": [
+          [
+            "W2181097785",
+            "W7213763828",
+            "W4294842975"
+          ],
+          [
+            "W2181097785"
+          ]
+        ],
+        "rendered": [
+          [
+            "W2181097785",
+            "W7213763828",
+            "W4294842975"
+          ],
+          [
+            "W2181097785"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.assessment",
+        "state": [
+          [
+            "W2181097785",
+            "W7213763828",
+            "W4294842975"
+          ]
+        ],
+        "rendered": [
+          [
+            "W2181097785",
+            "W7213763828",
+            "W4294842975"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "reference_lists",
+        "state": {
+          "references": [
+            "W4294842975",
+            "W7170917622",
+            "W2113082425",
+            "W2767733812",
+            "W4286215406",
+            "W7213763828",
+            "W2181097785",
+            "W4415719018"
+          ],
+          "bibliography": []
+        },
+        "rendered": {
+          "references": [
+            "W4294842975",
+            "W7170917622",
+            "W2113082425",
+            "W2767733812",
+            "W4286215406",
+            "W7213763828",
+            "W2181097785",
+            "W4415719018"
+          ],
+          "bibliography": []
+        },
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4294842975",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W7170917622",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W2113082425",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W2767733812",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4286215406",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W7213763828",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W2181097785",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4415719018",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "deterministic_rerender",
+        "result": "pass"
+      }
+    ],
+    "text_flags": [
+      {
+        "item": "assessment",
+        "index": 0,
+        "kind": "sufficiency_wording",
+        "excerpt": "The sample supports a qualified, preliminary answer: screen time, household income, parent–child sleep interactions, and bedtime parental involvement are associated with aspects of young children’s sl",
+        "authoritative": true
+      }
+    ]
+  },
+  "bibliography": [
+    {
+      "publication_id": "W4294842975",
+      "doi": "10.1002/dev.22322",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "source_url": "https://api.crossref.org/works/10.1002/dev.22322",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2022,
+        "openalex": 2022
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W7170917622",
+      "doi": "10.3389/frsle.2026.1876293",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "source_url": "https://api.crossref.org/works/10.3389/frsle.2026.1876293",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2026,
+        "openalex": 2026
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W2113082425",
+      "doi": "10.1093/sleep/29.10.1263",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {
+        "authors": "no_crossref_author"
+      },
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "source_url": "https://api.crossref.org/works/10.1093/sleep/29.10.1263",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2006,
+        "openalex": 2006
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W2767733812",
+      "doi": "10.5204/thesis.eprints.108054",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors"
+      ],
+      "fields_not_compared": {
+        "year": "no_crossref_date",
+        "venue": "no_crossref_venue"
+      },
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "source_url": "https://api.crossref.org/works/10.5204/thesis.eprints.108054",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4286215406",
+      "doi": "10.1177/19417381221108732",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "source_url": "https://api.crossref.org/works/10.1177/19417381221108732",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2022,
+        "openalex": 2022
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W7213763828",
+      "doi": "10.1111/jsr.70454",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [
+        {
+          "field": "authors",
+          "reason": "author_list_differs",
+          "openalex": [
+            "Zhiguang Zhang",
+            "Madison Predy",
+            "Valerie Carson"
+          ],
+          "crossref": [
+            "Zhang",
+            "Boyd",
+            "Carson"
+          ],
+          "openalex_count": 3,
+          "crossref_count": 3,
+          "differing_positions": [
+            2
+          ]
+        }
+      ],
+      "pool": null,
+      "cache": true,
+      "source_url": "https://api.crossref.org/works/10.1111/jsr.70454",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2026,
+        "openalex": 2026
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W2181097785",
+      "doi": "10.1111/apa.13285",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "source_url": "https://api.crossref.org/works/10.1111/apa.13285",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2016,
+        "openalex": 2016
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4415719018",
+      "doi": "10.3390/children12111467",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "source_url": "https://api.crossref.org/works/10.3390/children12111467",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2025,
+        "openalex": 2025
+      },
+      "outcome": "verified"
+    }
+  ],
+  "evidence_set": [
+    "W4294842975",
+    "W7170917622",
+    "W2113082425",
+    "W2767733812",
+    "W4286215406",
+    "W7213763828",
+    "W2181097785",
+    "W4415719018"
+  ],
+  "citation_integrity": {
+    "status": "pass",
+    "schema_enforces_membership": true,
+    "citations": [
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "W2181097785",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 1,
+        "publication_id": "W7213763828",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 2,
+        "publication_id": "W4294842975",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 3,
+        "publication_id": "W2181097785",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 4,
+        "publication_id": "W7170917622",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W4294842975",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W7170917622",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W7213763828",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W2181097785",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 1,
+        "publication_id": "W2181097785",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 2,
+        "publication_id": "W7170917622",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W4294842975",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W7170917622",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W7213763828",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W2181097785",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W4294842975",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W2181097785",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W2113082425",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W2767733812",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W4286215406",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W4415719018",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W2181097785",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W7213763828",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W4294842975",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 1,
+        "publication_id": "W2181097785",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W2181097785",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W7213763828",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4294842975",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      }
+    ]
+  },
+  "crossref": {
+    "pool": "polite",
+    "requests": 0,
+    "cache_hits": 8,
+    "time_budget_seconds": 60
+  },
+  "metrics": {
+    "citation_integrity": {
+      "citations": 28,
+      "failures": 0,
+      "failures_by_kind": {}
+    },
+    "bibliography": {
+      "references": 8,
+      "verified": 8,
+      "conflict_found": 0,
+      "unresolved": 0,
+      "not_checked": 0,
+      "unresolved_by_reason": {}
+    },
+    "conflicts_by_field": {},
+    "ambiguous_by_field": {},
+    "notes_by_reason": {
+      "author_list_differs": 1
+    },
+    "consistency_flags": 1,
+    "consistency_flags_by_kind": {
+      "sufficiency_wording": 1
+    },
+    "rendering_failures": 0
+  },
+  "elapsed_seconds": 0.038
+}
