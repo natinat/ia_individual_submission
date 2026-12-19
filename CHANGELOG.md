@@ -94,7 +94,10 @@ for provenance.
   `insufficient`, in both systems (ADR-006, R-022). The shared output schema's
   `evidence_sufficient` (yes/no) is replaced by `evidence_sufficiency`, with
   the same definitions in the Assessment Judge's and the baseline synthesis's
-  instructions, and the research question as the reference for both. Assessment
+  instructions, and the research question as the reference for both. The
+  definitions also say that partial coverage of the population or age range is
+  a limitation unless no publication covers an essential part of it, and that
+  "supports a qualified answer" is used only for `sufficient`. Assessment
   format 3; baseline states record `synthesis_format_version` 3. Both reports
   show "Evidence sufficiency (model assessment): <level>" with the definition in
   plain words; with no evidence the level is `insufficient`, set by rule. The

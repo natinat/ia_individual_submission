@@ -81,6 +81,10 @@ APPROVED = (
     "the supplied abstracts do not support an answer to the research question or any important part of it: the "
     "evidence is absent, off-topic, or does not address the outcome the question asks about.",
     "Conflicting findings on an aspect count as addressing it; state the conflict as a limitation.",
+    "Partial coverage of the population or age range is a limitation, unless no publication covers an "
+    "essential part of it; only then is that part an aspect without evidence.",
+    "Use 'supports a qualified answer to the research question' only when the level is sufficient. For "
+    "partial, state which aspects the evidence answers and which have no evidence.",
 )
 ADAPTIVE_ONLY = ("the subquestions state the essential aspects of the research question, but the reference "
                  "is the research question itself.")

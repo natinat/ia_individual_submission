@@ -28,6 +28,10 @@ The level judges the retrieved sample, not the wider literature. The reference i
 
 Conflicting evidence on an aspect counts as addressing it, and the conflict is stated as a limitation.
 
+Partial coverage of the population or age range is a limitation, unless no publication covers an essential part of it; only then is that part an aspect without evidence.
+
+The wording of the assessment follows the level: "supports a qualified answer to the research question" is used only when the level is sufficient. For partial, the assessment states which aspects the evidence answers and which have no evidence.
+
 Whether an aspect is essential is a judgement. It is left to the offline Agree / Disagree review, which uses the same definitions.
 
 **Reports.** `report.md` and `report.html` show the level with its definition in plain words, for example "Evidence sufficiency (model assessment): Partial (the retrieved studies answer some parts of the question, but important parts have no evidence)."
@@ -84,7 +88,7 @@ When there is no screened-relevant evidence, no model is called, and the level i
 
 - `tests/test_sufficiency_levels.py`:
   - The schema offers exactly the three levels and rejects anything else, including the old field
-  - Both systems are given the definitions, and only the adaptive agent the subquestion sentence
+  - Both systems are given the definitions, including the rules on conflicting evidence, partial population coverage and the wording for each level, and only the adaptive agent the subquestion sentence
   - Each level is rendered in `report.md` and `report.html` and verified for both systems, and a report showing another level fails integrity
   - No evidence is `insufficient` by rule
   - Old states keep their wording, are marked in the HTML and are not mapped
