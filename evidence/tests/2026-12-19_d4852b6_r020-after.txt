@@ -1,0 +1,97 @@
+# R-020 after: the report verifier re-run offline on live trial 2's saved runs, and the golden examples, 2026-12-19.
+# Commit: d4852b685adf2a8ed0836d162a6212ed6039ece9. Code state: branch fix/r020-sufficiency-flag at that commit, no uncommitted changes
+# other than this evidence and evidence/tests/r020_reverify_saved_runs_after.py.
+# Script: evidence/tests/r020_reverify_saved_runs_after.py, the same as the before script except that it reads the
+# metric under its new name, candidate_flags (it was consistency_flags). Inputs as in the before evidence.
+# Command 1: PYTHONPATH=. .venv/bin/python evidence/tests/r020_reverify_saved_runs_after.py reports/trial-2-2026-12-19
+# No API or Crossref calls: Crossref's network function raises, and every lookup is a cache hit from the saved responses.
+# Exit status 0.
+[
+  {
+    "system": "adaptive",
+    "crossref_requests": 0,
+    "cache_hits": 6,
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "candidate_flags": 0,
+    "candidate_flags_by_kind": {},
+    "bibliography": {
+      "references": 7,
+      "verified": 5,
+      "conflict_found": 0,
+      "unresolved": 2,
+      "not_checked": 0,
+      "unresolved_by_reason": {
+        "ambiguous_field": 1,
+        "no_doi": 1
+      }
+    },
+    "text_flags": []
+  },
+  {
+    "system": "baseline",
+    "crossref_requests": 0,
+    "cache_hits": 8,
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "candidate_flags": 0,
+    "candidate_flags_by_kind": {},
+    "bibliography": {
+      "references": 8,
+      "verified": 8,
+      "conflict_found": 0,
+      "unresolved": 0,
+      "not_checked": 0,
+      "unresolved_by_reason": {}
+    },
+    "text_flags": []
+  }
+]
+
+# Command 2: .venv/bin/python -m pytest -v tests/test_sufficiency_wording.py
+# Exit status 0. 'flag' cases must flag and 'no-flag' cases must not; 'state-True/False' is evidence_sufficient.
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- ~/ia_individual_submission/.venv/bin/python
+rootdir: ~/ia_individual_submission
+plugins: anyio-4.16.0
+collecting ... collected 37 items
+
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-True-0] PASSED [  2%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-True-1] PASSED [  5%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-True-2] PASSED [  8%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-True-3] PASSED [ 10%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-True-4] PASSED [ 13%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-True-5] PASSED [ 16%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-True-6] PASSED [ 18%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-7] PASSED [ 21%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-8] PASSED [ 24%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-9] PASSED [ 27%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-10] PASSED [ 29%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-11] PASSED [ 32%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-12] PASSED [ 35%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-13] PASSED [ 37%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-14] PASSED [ 40%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-15] PASSED [ 43%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-16] PASSED [ 45%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-True-17] PASSED [ 48%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-False-18] PASSED [ 51%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-False-19] PASSED [ 54%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-False-20] PASSED [ 56%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-False-21] PASSED [ 59%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-False-22] PASSED [ 62%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-False-23] PASSED [ 64%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-False-24] PASSED [ 67%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[flag-state-False-25] PASSED [ 70%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-False-26] PASSED [ 72%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-False-27] PASSED [ 75%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-False-28] PASSED [ 78%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-False-29] PASSED [ 81%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-False-30] PASSED [ 83%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-False-31] PASSED [ 86%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-False-32] PASSED [ 89%]
+tests/test_sufficiency_wording.py::test_golden_sufficiency_wording[no-flag-state-False-33] PASSED [ 91%]
+tests/test_sufficiency_wording.py::test_both_directions_are_covered_for_each_trial2_text PASSED [ 94%]
+tests/test_sufficiency_wording.py::test_flags_are_candidates_with_stable_ids PASSED [ 97%]
+tests/test_sufficiency_wording.py::test_candidate_flags_reach_every_artefact_worded_for_review PASSED [100%]
+
+============================== 37 passed in 0.20s ==============================
