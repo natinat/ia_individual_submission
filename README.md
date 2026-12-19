@@ -37,9 +37,14 @@ agent/                    Active agent package
   api_usage.py            API usage and budget tracking
   input_parser.py         Research question and filter parsing
   report_write.py         Report formatting without LLM calls
+  verifier.py             Report verifier shared by both systems (ADR-004)
+  crossref.py             Crossref lookups and field comparison for the verifier
+  report_html.py          Self-contained HTML report
+  report_finalise.py      Saves the draft, verification and final reports
 evaluation/               Evaluation scripts and experiment support
   relevance_judge.py      Judge still used by evaluate_relevance
   sufficiency_judge.py    Judge still used by sufficiency experiments
+  crossref_smoke.py       Live Crossref check for a few DOIs (run only when approved)
   data/                   Preserved CSV/XLSX/JSON datasets and saved results
 tests/                    Existing offline test and report scripts
 archive/                  Superseded implementations retained for reference
@@ -72,7 +77,7 @@ On macOS, plain `python3` may be Apple's Python 3.9, which is too old. Name the 
 
 On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` and copy with `Copy-Item .env.example .env`.
 
-Set your own `OPENAI_API_KEY` in the root `.env`; `OPENALEX_API_KEY` is optional. Never commit real credentials. The agent loads the root `.env` through python-dotenv. Components that instantiate OpenAI clients during import require an API key even for some offline commands; a dummy key is sufficient when all API operations are mocked. The legacy relevance evaluator expects `OPENAI_API_KEY` in the process environment.
+Set your own `OPENAI_API_KEY` in the root `.env`; `OPENALEX_API_KEY` is optional. `CROSSREF_MAILTO` is optional too: set it to a contact email address so that the report verifier's Crossref requests use Crossref's polite pool, as Crossref recommends; without it they use the public pool. Never commit real credentials. The agent loads the root `.env` through python-dotenv. Components that instantiate OpenAI clients during import require an API key even for some offline commands; a dummy key is sufficient when all API operations are mocked. The legacy relevance evaluator expects `OPENAI_API_KEY` in the process environment.
 
 Dependencies include the OpenAI SDK, Pydantic, python-dotenv, requests, scikit-learn, openpyxl (workbook evaluations) and pytest (offline tests). No dependency installation is needed if your environment already has them.
 
@@ -98,17 +103,41 @@ python -m agent.main --structured-input --question "How do bedtime routines affe
 
 The filter flags require `--structured-input`; omitted filters mean zero minimum citations and unrestricted years. This mode still runs the normal planner, retrieval, screening and assessment workflow, including their API calls. Natural-language parsing remains the default. Saved state runtime includes input parsing and controller execution, excluding time waiting for interactive input. Parser API usage remains outside the controller's request/token counters; it is recorded in the usage ledger and reported on a separate line (R-011).
 
-Review the CLI limits before a live run. The defaults come from one place (`DEFAULT_LIMITS` in `agent/api_usage.py`) and are the same for every entry point: `max_iterations=3`, `max_api_calls=40`, `max_tokens=100000` and `max_results_per_query=3`. Override them with `--max-iterations`, `--max-api-calls`, `--max-tokens` and `--max-results-per-query`. `--max-output-tokens` (default 4,000) caps the output of the final assessment call. These limits are application safeguards checked between requests, not provider or account spending caps; changing them can change cost and completeness. OpenAI calls require available API credits, and retrieval requires internet access.
+Review the CLI limits before a live run. The defaults come from one place (`DEFAULT_LIMITS` in `agent/api_usage.py`) and are the same for every entry point: `max_iterations=3`, `max_api_calls=40`, `max_tokens=100000` and `max_results_per_query=3`. Override them with `--max-iterations`, `--max-api-calls`, `--max-tokens` and `--max-results-per-query`. `--max-output-tokens` (default 6,000) caps the output of the final assessment call; for a reasoning model it includes the reasoning tokens. Every LLM call uses one model, `gpt-6-luna` (`DEFAULT_MODEL`), with temperature 0 and reasoning effort `medium` (`REASONING_EFFORT`), both set in `agent/api_usage.py` (ADR-005). These limits are application safeguards checked between requests, not provider or account spending caps; changing them can change cost and completeness. OpenAI calls require available API credits, and retrieval requires internet access.
 
 **Assessment reserve.** The agent keeps enough budget for its final assessment (ADR-002). Before each search and each requery, it estimates the cost of that step, of screening its results and of the assessment afterwards, and stops searching if they would not all fit. Such a run ends with the status `stopped_for_assessment_reserve` (separate from `operational_limit_reached`), and the assessment still runs. Estimates start from a conservative byte count and then use the tokens per byte observed in the run. If the budget is too small for even one search with screening and the assessment, the run continues without the reserve, as before, and the state and report carry a warning. An incomplete or unparseable assessment response is recorded as `failed` with the reason; no partial result is used. Each report lists API usage by component (calls, tokens, latency and an estimated cost from list prices, not a billing figure) and an estimate check (estimated against actual tokens per component).
 
-The controller saves timestamped `reports/literature_report_*.txt` files. The entry point saves validated final state as `reports/research_state_<timestamp>.json`. Use `--reports-dir PATH` to change the entry point's state/snapshot output directory; the controller's normal report directory remains repository-root `reports/`.
+Each run writes to its own folder, `reports/run_<timestamp>/` (change the parent with `--reports-dir PATH`). It holds `research_state.json`, `human_review.csv` and the report artefacts described under [Report verification and the HTML report](#report-verification-and-the-html-report). The run prints the path of the state, the review file and the HTML report.
 
-Adaptive CLI runs automatically save `human_review_<timestamp>.csv` beside the final state and print its path. The state's `human_review_path` records that location. Completed format-2 assessments use the same 11 columns and item categories as baseline `human_review.csv`, including each statement's explicit citations and cited abstracts. Human scores, attribution judgments, supporting quotes, reviewer/date and notes remain blank. OpenAlex short IDs and URLs are matched for evidence lookup without changing the saved citation text. This deterministic export makes no API calls and does not verify claim support. Empty, skipped or failed assessments, and historical formats, do not generate invented review items.
+Adaptive CLI runs automatically save `human_review.csv` in the run folder and print its path. The state's `human_review_path` records that location. Completed format-2 assessments use the same 11 columns and item categories as baseline `human_review.csv`, including each statement's explicit citations and cited abstracts. Human scores, attribution judgments, supporting quotes, reviewer/date and notes remain blank. OpenAlex short IDs and URLs are matched for evidence lookup without changing the saved citation text. This deterministic export makes no API calls and does not verify claim support. Empty, skipped or failed assessments, and historical formats, do not generate invented review items.
 
-Comparison runs additionally expose `adaptive/human_review.csv` alongside the baseline file and record the adaptive review path in `comparison.json`. A skipped/unavailable assessment produces headers only; check assessment status in the saved state. Existing adaptive review files are preserved to protect annotations; standalone runs use timestamped filenames. The existing sleep comparison and its manually created review file are not regenerated.
+Comparison runs record the adaptive review path in `comparison.json`, alongside the baseline file. A skipped/unavailable assessment produces headers only; check assessment status in the saved state. Existing review files are preserved to protect annotations; each run has its own folder. The existing sleep comparison and its manually created review file are not regenerated.
 
 If input parsing, controller execution or final-state validation raises an exception, the entry point tries to save `failed_research_state_<timestamp>.json` and a matching incomplete `.txt` report. The JSON contains `state` (raw partial data with failed status) and `failure` (stage and exception type). Snapshots deliberately bypass final-state validation so invalid results can still be inspected. The original exception is re-raised. These snapshots are diagnostic artifacts, not automatic resume files. No exception messages, API credentials or HTTP headers are added to snapshots. Filesystem/report errors are reported without replacing the original failure.
+
+### Report verification and the HTML report
+
+Both systems finish the same way (ADR-004). After the draft report is rendered, one shared, deterministic verifier checks it, and each run saves:
+
+- `report_draft.md`: the report as rendered, before any correction
+- `verification.json`: every issue the verifier found, and the metrics the comparison uses
+- `report.md`: the draft unchanged, followed by a "Verification" section
+- `report.html`: a self-contained page for a human reader (no JavaScript or external assets), which opens directly in a browser
+- `crossref/`: the Crossref responses the run used, so its results can be reproduced
+
+Each run prints `Report: file://...`; open that link, or the `report.html` file, in a browser. Both reports end with "Supporting Publications": **References** lists the cited publications and **Bibliography** every other publication the run used as evidence.
+
+The verifier checks:
+
+- **Citation integrity:** each cited ID leads to the record (ID, title, authors, year, DOI) that was supplied to the final synthesis call.
+- **Bibliographic accuracy:** each publication's DOI is looked up on Crossref, and its title, authors, year and venue are compared. The outcome is `verified`, `conflict_found` or `unresolved` (with a reason such as `no_doi`, `not_found` or `ambiguous_field`).
+- **Report consistency:** the report's headings, counts, statuses, citations and reference lists are compared with the saved state, and the generated text is flagged where it disagrees with the state (for example, "three studies" when two were cited).
+
+It does not check whether a source supports a claim (claim support), and it does not edit the generated text. Claim support is checked offline, on a sample, by a human annotator and an LLM verifier. Works whose DOI is not registered with Crossref, such as many preprints and datasets, stay `unresolved`.
+
+`integrity_passed` (and `mechanical_checks_passed`, kept with the same meaning) is false only for a failure that can come from a bug in our code: a citation-integrity failure, a report that disagrees with the state, a failed structure check, or, in the baseline, an invalid selection or a metadata mismatch. Then `agent.main`, `agent.baseline` and `evaluation/run_comparison.py` exit with 1. Bibliographic conflicts, `unresolved` references and flags on the generated text are for review and never change the exit code.
+
+Crossref requests are recorded in the usage ledger as the unbudgeted component `crossref` and cached in `.cache/crossref/` (Git-ignored). Tests mock Crossref; `evaluation/crossref_smoke.py` makes live requests and is run only when approved.
 
 Successful retrievals are retained as unscreened publications if a later request fails or the budget expires before screening. They do not count toward relevant-publication coverage until screened.
 
@@ -131,9 +160,9 @@ python -m evaluation.run_comparison \
   --output-dir reports/comparison_01
 ```
 
-This command makes live API calls for both systems. It runs the adaptive agent first using structured input, then the baseline, without changing their judges. Defaults are the shared ones above: 40 API calls, 100,000 tokens and 3 results per query **per workflow**, plus 3 adaptive iterations (the baseline has no iterations). Pass `--max-iterations 1` to disable adaptive requery. Other shared settings are `--min-citations`, `--year-from`, `--year-to`, `--max-api-calls`, `--max-tokens`, `--max-results-per-query` and `--max-output-tokens` (the final-call output allowance for both workflows, default 4,000). `comparison.json` records every limit and a per-component usage summary for each workflow. Baseline-only options include repeated `--query`, `--max-queries` and `--max-selected`.
+This command makes live API calls for both systems. It runs the adaptive agent first using structured input, then the baseline, without changing their judges. Defaults are the shared ones above: 40 API calls, 100,000 tokens and 3 results per query **per workflow**, plus 3 adaptive iterations (the baseline has no iterations). Pass `--max-iterations 1` to disable adaptive requery. Other shared settings are `--min-citations`, `--year-from`, `--year-to`, `--max-api-calls`, `--max-tokens`, `--max-results-per-query` and `--max-output-tokens` (the final-call output allowance for both workflows, default 6,000). `comparison.json` records every limit and a per-component usage summary for each workflow. Baseline-only options include repeated `--query`, `--max-queries` and `--max-selected`.
 
-Choose a new output directory for every comparison. `comparison.json` records the shared inputs, individual settings, code fingerprint, run statuses, usage and output paths; it is saved before running and updated after each workflow. Adaptive states and a copy of its completed draft report (`report.txt`) go under `adaptive/`; baseline artifacts go under `baseline/`. The controller also continues writing its normal report in root `reports/`. If the adaptive workflow raises an exception, the runner records its type and any saved failure snapshot, then still attempts the baseline. Ctrl+C stops the comparison and skips any workflow not yet started. Exit status is 1 for a failed workflow or incomplete baseline and 130 for interruption. Adaptive operational limits remain normal controller outcomes; check the manifest and assessment to judge completeness. The runner does not calculate quality metrics or make the two evidence-selection/synthesis methods identical.
+Choose a new output directory for every comparison. `comparison.json` records the shared inputs, individual settings, code fingerprint, run statuses, usage and output paths; it is saved before running and updated after each workflow. The adaptive run folder goes under `adaptive/` and the baseline artifacts under `baseline/`; `comparison.json` records each workflow's verification summary and the paths of its reports, and the runner prints both report links. If the adaptive workflow raises an exception, the runner records its type and any saved failure snapshot, then still attempts the baseline. Ctrl+C stops the comparison and skips any workflow not yet started. Exit status is 1 for a failed workflow, an incomplete baseline or a failed integrity check (ADR-004), and 130 for interruption. Adaptive operational limits remain normal controller outcomes; check the manifest and assessment to judge completeness. The runner does not calculate quality metrics or make the two evidence-selection/synthesis methods identical.
 
 The baseline has its own entry point. It uses fixed queries, selects the first eligible publications in query/provider order (up to eight), and produces a one-pass synthesis. It does not call the adaptive planner, screening judge or assessment judge. The adaptive workflow retains its existing judges and relevance-based assessment inputs.
 
@@ -146,14 +175,14 @@ python -m agent.main \
   --structured-input --question "$research_question" \
   --min-citations 0 --year-from 2020 --year-to 2026 \
   --max-results-per-query 3 --max-api-calls 40 --max-tokens 100000 \
-  --max-output-tokens 4000 \
+  --max-output-tokens 6000 \
   --reports-dir reports/comparison_01/adaptive
 
 python -m agent.baseline \
   --question "$research_question" \
   --min-citations 0 --year-from 2020 --year-to 2026 \
   --max-results-per-query 3 --max-api-calls 40 --max-tokens 100000 \
-  --max-output-tokens 4000 \
+  --max-output-tokens 6000 \
   --output-dir reports/comparison_01/baseline
 ```
 
@@ -161,9 +190,9 @@ Both commands make live API calls and may incur charges. The limits above are ex
 
 Without `--query`, the baseline searches using the question as its single query. To supply several predefined searches, repeat `--query "search text"` (up to `--max-queries`, default four). That option limits supplied queries; it does not generate queries. Choose and record fixed queries before inspecting the adaptive results if comparing independent systems.
 
-The baseline output directory must not already exist; use a new comparison directory for each run. It saves `state.json`, `evidence.json`, `evidence.csv`, `verification.json`, `report.md` and `human_review.csv`. A `synthesis_request.json` file is also saved when synthesis is attempted. The adaptive state goes under `reports/comparison_01/adaptive`; its literature report continues to go to the root `reports/` directory.
+The baseline output directory must not already exist; use a new comparison directory for each run. It saves `state.json`, `evidence.json`, `evidence.csv`, `verification.json`, `report_draft.md`, `report.md`, `report.html`, `crossref/` and `human_review.csv`. A `synthesis_request.json` file is also saved when synthesis is attempted. The adaptive run folder, with its reports, goes under `reports/comparison_01/adaptive`.
 
-These runs compare complete workflows, including different evidence selection and synthesis methods. They do not isolate search quality. Baseline citation checks verify identifier membership, not whether a source supports a claim; use the report, saved abstracts and human-review CSV for qualitative review.
+These runs compare complete workflows, including different evidence selection and synthesis methods. They do not isolate search quality. The verifier checks both systems the same way, but not whether a source supports a claim; use the report, saved abstracts and human-review CSV for qualitative review.
 
 Shared retrieval retains its existing OpenAlex `has_abstract:true` filter. The baseline additionally retains any returned records whose reconstructed abstract is empty so it can document their exclusion. The adaptive workflow continues to discard those records by default.
 
@@ -217,4 +246,8 @@ Actual judge evaluations incur OpenAI API usage. Historical relevance and action
 
 ## Limitations
 
-The agent relies primarily on metadata and abstracts. Coverage is an operational indicator, not proof of comprehensive evidence. LLM judgements can be inaccurate, and execution limits can stop searches early. Reports require human verification; full synthesis and source verification remain outside the reporting scope.
+The agent relies primarily on metadata and abstracts. Coverage is an operational indicator, not proof of comprehensive evidence. LLM judgements can be inaccurate, and execution limits can stop searches early. Reports require human verification: the report verifier checks citations, bibliographic details and consistency with the run, not whether the sources support the claims.
+
+## External services
+
+Publication metadata comes from [OpenAlex](https://openalex.org/). The report verifier looks up DOIs with the [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) to check each publication's bibliographic details.
