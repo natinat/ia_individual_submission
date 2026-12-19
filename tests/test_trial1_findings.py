@@ -371,3 +371,24 @@ def test_differing_co_authors_are_a_note_not_unresolved(monkeypatch, tmp_path):
     assert 'Crossref: verified</span>' in page
     assert ('Note (authors): the lists differ after the first author. OpenAlex: Kim Tanaka; '
             'Lee Moreau; Ray Novak. Crossref: Tanaka; Quinn; Novak.') in page
+
+
+# --- References without a DOI say why there is no comparison --------------------
+
+@pytest.mark.parametrize('detail, why', [(None, 'no DOI in OpenAlex'),
+                                         ('malformed', 'the DOI in OpenAlex is not well formed')])
+def test_a_reference_without_a_doi_says_it_was_not_checked(detail, why):
+    from agent.report_html import render_html
+    outcome = {'publication_id': 'W1', 'outcome': 'unresolved', 'reason': 'no_doi', 'conflicts': [],
+               'ambiguous': [], **({'detail': detail} if detail else {})}
+    page = render_html({'question': 'Q?', 'evidence': [{'publication_id': 'W1', 'title': 'T', 'doi': None}],
+                        'statements': [], 'verification': {'bibliography': [outcome]}})
+    assert f'Not checked against Crossref: {why}.' in page
+    assert '<table' not in page.split('id="ref-W1"')[1].split('</li>')[0]
+
+
+def test_retrieved_but_not_cited_has_a_plain_description(monkeypatch, tmp_path):
+    _, run_dir, _ = run_adaptive(monkeypatch, tmp_path / 'adaptive')
+    page = (run_dir / 'report.html').read_text()
+    assert '<p>Publications in the evidence that no statement cites.</p>' in page
+    assert 'report.md' not in page.split('<main>')[1].split('<footer>')[0]

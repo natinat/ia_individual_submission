@@ -11,6 +11,10 @@ for provenance.
 
 ### Added
 
+- Live trial run 2 (`evidence/trials/2026-12-19_fda85ff_trial-2.md`, with its
+  evidence in `evidence/trials/trial-2-2026-12-19/`), on the fixes for
+  R-017, R-018 and R-019 and the new author rule, compared with trial 1. New
+  remediation entry R-020 (Open).
 - Live trial run 1 (`evidence/trials/2026-12-19_ccd78dc_trial-1.md`, with its
   evidence in `evidence/trials/trial-1-2026-12-19/`): both workflows ran with
   `gpt-6-luna` at temperature 0 and effort `none`; results added to ADR-005's
@@ -80,7 +84,8 @@ for provenance.
 - The HTML report shows each run and assessment status as a plain sentence
   (for example "Stopped: coverage target met after 2 of 3 iterations"), with
   the raw status in small text beside it, and its Bibliography section is
-  headed "Retrieved but not cited". The adaptive state records
+  headed "Retrieved but not cited". A reference with no DOI says that it was
+  not checked against Crossref, and why. The adaptive state records
   `max_iterations` for this.
 - `evaluation/crossref_smoke.py` loads `.env`, so it uses the same Crossref
   pool as the runs it checks.

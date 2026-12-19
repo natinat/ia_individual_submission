@@ -186,7 +186,7 @@ Crossref lookups run once per run, in the final save. The baseline's earlier che
   - Evidence coverage: for each subquestion, the relevant publications found against the target and whether it is met, and the stopping reason; for the baseline, which has no subquestions, the publications retrieved and selected
   - The findings, gaps, limitations, contradictions, assessment and recommendations, with citation links to the cited entries under References
   - Verification flags next to the statements and references they concern
-  - References and "Retrieved but not cited", each entry with DOI and OpenAlex links, its Crossref outcome, and a table of its conflicts and of the fields left for manual review
+  - References and "Retrieved but not cited", each entry with DOI and OpenAlex links, its Crossref outcome, and a table of its conflicts and of the fields left for manual review; a reference that was not looked up, because it has no DOI, says so
   - A footer with the model, the limits, the resources actually used (API calls, tokens, OpenAlex and Crossref requests, estimated cost), the run time with the API latency within it, the verification time with the share its Crossref requests took, the date and the code version
 - **Format:** the page is self-contained, with inline CSS, no JavaScript, and no external fonts or assets. It reads on screen and in print, with semantic headings.
 - **Untrusted text:** titles, abstracts and all LLM text are untrusted. Every value is escaped with `html.escape`; no templating library is added.

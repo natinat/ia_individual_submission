@@ -94,6 +94,11 @@ def _reference_item(publication, outcomes):
         for a in outcome["ambiguous"]:
             out.append(f"<tr><td>{_e(a['field'])}</td><td>{_e(a['openalex'])}</td><td>{_e(a['crossref'])}</td></tr>")
         out.append("</table>")
+    if outcome.get("reason") == "no_doi":
+        # Nothing was compared, so there is no table; say why instead.
+        why = ("the DOI in OpenAlex is not well formed" if outcome.get("detail") == "malformed"
+               else "no DOI in OpenAlex")
+        out.append(f'<br><span class="note">Not checked against Crossref: {why}.</span>')
     for note in outcome.get("notes") or []:
         out.append(f'<br><span class="note">Note ({_e(note["field"])}): the lists differ after the first author. '
                    f'OpenAlex: {_e("; ".join(map(str, note.get("openalex") or [])))}. '
@@ -210,7 +215,7 @@ def render_html(view):
         out.append(f"<p><strong>Evidence sufficiency (model assessment):</strong> {_e(verdict)}</p>")
     cited = {str(pid) for _, _, item in view.get("statements") or [] for pid in item.get("citation_ids") or []}
     # Cited publications under References; every other one in the evidence
-    # under "Retrieved but not cited" (the Bibliography of report.md), so none
+    # under "Retrieved but not cited" (report.md calls it Bibliography), so none
     # is left out of the report (ADR-004).
     for section, heading, chosen, empty in (
             ("references", "References", [p for p in evidence if str(p.get("publication_id")) in cited],
@@ -219,7 +224,7 @@ def render_html(view):
              "None: every one is cited above.")):
         out.append(f'<section id="{section}"><h2>{heading}</h2>')
         if section == "bibliography":
-            out.append("<p>Publications in the evidence that no statement cites; the Bibliography of report.md.</p>")
+            out.append("<p>Publications in the evidence that no statement cites.</p>")
         if not chosen:
             out.append(f"<p>{empty}</p></section>")
             continue
