@@ -50,8 +50,13 @@ after the merge.
 ## Records to update with every change
 
 - `CHANGELOG.md`: add an entry under `## [Unreleased]` for every change.
-- `docs/remediation_log.md`: add or update an entry when an issue is found,
-  fixed or resolved. Keep IDs permanent and link the commit or PR.
+- `docs/remediation_log.md`: add an entry only for a problem that was found: a
+  defect, a gap against the agreed design (ADRs, README), a risk, or output
+  that misleads a reader, discovered by testing, review, feedback or a trial.
+  Record its cause, fix and evidence. Improvements, renames, tidy-ups and new
+  features that fix no found problem go in `CHANGELOG.md` only. If unsure, ask
+  the repository owner before adding an entry. Keep IDs permanent and link the
+  commit or PR.
 - `docs/decisions/`: write an ADR for a significant design decision, not for
   every change, and add it to the index in `docs/decisions/README.md`.
 

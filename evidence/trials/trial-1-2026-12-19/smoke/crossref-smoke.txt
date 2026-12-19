@@ -1,0 +1,21 @@
+# Crossref smoke check, 2026-12-19, after trial comparison 1.
+# Commit: ccd78dc21b7195dea1379fa51b774a8ad17c0491. Code state: branch trial/live-run-1 at that commit, no uncommitted changes.
+# Command: .venv/bin/python -m evaluation.crossref_smoke 10.1609/aimag.v17i3.1232 10.33192/smj.v76i3.267462 10.1001/jamanetworkopen.2023.47623
+# The second and third DOIs are the first two references of the adaptive report (its Bibliography section is empty).
+# The script was run without .env loaded into the environment, so it used the public pool.
+# Exit status 0.
+Crossref pool: public
+10.1609/aimag.v17i3.1232: not_found (HTTP 404, attempts 1)
+10.33192/smj.v76i3.267462: found (HTTP 200, attempts 1)
+  title: Sleep Habits and Behavioral Problems in Preschool-aged Children with ADHD
+  subtitle: 
+  first author family name: Wannapaschaiyong
+  years: {'published-online': 2024, 'issued': 2024}
+  venue: Siriraj Medical Journal
+10.1001/jamanetworkopen.2023.47623: found (HTTP 200, attempts 1)
+  title: Sleep Disturbances and Emotional and Behavioral Difficulties Among Preschool-Aged Children
+  subtitle: 
+  first author family name: Deng
+  years: {'published-online': 2023, 'issued': 2023}
+  venue: JAMA Network Open
+Requests made: 3

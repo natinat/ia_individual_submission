@@ -1,0 +1,59 @@
+# Live trial smoke call, 2026-12-19. Script: smoke_chat.py (in this folder).
+# Commit: ccd78dc21b7195dea1379fa51b774a8ad17c0491.
+# Code state at the run: branch trial/live-run-1 at that commit, no uncommitted changes.
+# Command: PYTHONPATH=. .venv/bin/python smoke_chat.py (from the repository root)
+# Exit status 0; nothing on standard error.
+{
+  "call": "beta.chat.completions.parse",
+  "model": "gpt-6-luna",
+  "temperature": 0,
+  "reasoning_effort": "none",
+  "openai_sdk": "3.72.0",
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "answer": {
+        "title": "Answer",
+        "type": "string"
+      },
+      "is_even": {
+        "title": "Is Even",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "answer",
+      "is_even"
+    ],
+    "title": "SmokeAnswer",
+    "type": "object"
+  },
+  "accepted": true,
+  "finish_reason": "stop",
+  "refusal": null,
+  "parsed": {
+    "answer": "four",
+    "is_even": true
+  },
+  "wall_seconds": 2.184,
+  "ledger": [
+    {
+      "component": "input_parser",
+      "iteration": null,
+      "model": "gpt-6-luna",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.184035,
+      "input_tokens": 80,
+      "output_tokens": 17,
+      "total_tokens": 97,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 379,
+      "estimated_tokens": null,
+      "budgeted": false,
+      "usage_estimated": false
+    }
+  ]
+}
