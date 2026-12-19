@@ -77,7 +77,7 @@ def install_adaptive_llm(monkeypatch):
         return SimpleNamespace(model_dump=lambda: {
             'claims': [{'text': 'Routines were associated with sleep.', 'citation_ids': [first]}],
             'evidence_gaps': [], 'limitations': [], 'contradictions': [], 'recommendations': [],
-            'evidence_sufficient': True,
+            'evidence_sufficiency': 'sufficient',
             'assessment': {'text': 'A qualified preliminary answer is possible.', 'citation_ids': [first]}})
 
     monkeypatch.setattr(controller, 'plan_research', plan_research)
@@ -91,7 +91,7 @@ def install_baseline_llm(monkeypatch):
         claim = {'text': 'Routines were associated with sleep.', 'citation_ids': ['W1']}
         parsed = kwargs['text_format'].model_validate({
             'claims': [claim], 'evidence_gaps': [], 'limitations': [], 'contradictions': [],
-            'recommendations': [], 'evidence_sufficient': True, 'assessment': claim})
+            'recommendations': [], 'evidence_sufficiency': 'sufficient', 'assessment': claim})
         return SimpleNamespace(output_parsed=parsed, status='completed', usage=SimpleNamespace(
             input_tokens=100, output_tokens=50, total_tokens=150))
 

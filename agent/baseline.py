@@ -13,6 +13,7 @@ from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, DEFAULT_MODEL, REASONING
                              BudgetExceededError, IncompleteResponseError, UsageLimits, call_llm,
                              request_bytes, require_complete, summarise_ledger)
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
+from agent.sufficiency import SUFFICIENCY_FORMAT_VERSION
 from agent.fixed_search import prepare_queries, select_publications
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
 from agent.report_finalise import run_time_text, verification_time_text
@@ -151,6 +152,8 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
                  "retrieval_calls": 0, "synthesis_calls": 0, "input_tokens": 0,
                  "output_tokens": 0, "usage_complete": True}
     state = {"schema_version": 2, "system": "fixed_search_baseline",
+             # Marks the three-level evidence_sufficiency; older states hold a boolean (ADR-006).
+             "synthesis_format_version": SUFFICIENCY_FORMAT_VERSION,
              "implementation_version": implementation_version(),
              "research_question": question.strip(), "queries": fixed_queries,
              "configuration": config.model_dump(), "adaptive_base_commit": ADAPTIVE_BASE_COMMIT,
@@ -239,10 +242,11 @@ def main(argv=None):
     verification = state["verification"]
     print(f"Run time: {run_time_text(state['execution'])}")
     print("Verification time: " + verification_time_text(state["execution"], verification.get("elapsed_seconds")))
+    bib = verification.get("metrics", {}).get("bibliography", {})
     print(f"Verification: {verification.get('verification_status')}; integrity "
           f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
-          f"{verification.get('metrics', {}).get('consistency_flags', 0)} review flag(s)")
-    # The exit code depends on integrity only; review flags never fail a run (ADR-004).
+          f"references verified {bib.get('verified', 0)} of {bib.get('references', 0)}")
+    # The exit code depends on integrity only (ADR-004).
     if not verification["mechanical_checks_passed"]:
         return 1
     return 0 if status in ("completed", "no_evidence") else 1

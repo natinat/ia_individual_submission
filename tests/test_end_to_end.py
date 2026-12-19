@@ -82,9 +82,9 @@ def service(monkeypatch, tmp_path):
             claim = {'text': 'Synthetic synthesis of retrieved evidence.', 'citation_ids': ids[:1]}
             payload = {'claims': [claim], 'evidence_gaps': [], 'limitations': [],
                        'contradictions': [], 'recommendations': [], 'assessment': claim,
-                       'evidence_sufficient': False}
+                       'evidence_sufficiency': 'partial'}
             if settings['bad'] == 'assessment_field':
-                del payload['evidence_sufficient']
+                del payload['evidence_sufficiency']
         else:
             raise AssertionError(f'Unexpected schema: {schema["name"]}')
         text = '{invalid json' if settings['bad'] == 'invalid_json' else json.dumps(payload)
@@ -204,7 +204,8 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
         assert len(state.publications) == 6
         assert all(q.subquestion_ids == ['subq2'] for q in state.search_history if q.iteration == 2)
     if status == 'coverage_met':
-        assert state.assessment_results['evidence_sufficient'] is False
+        assert state.assessment_results['evidence_sufficiency'] == 'partial'
+        assert state.assessment_results['evidence_sufficiency_source'] == 'model'
         assert all(p.gaps_by_subquestion for p in state.publications)
     if options in (['--max-api-calls', '1'], ['--max-api-calls', '2'], ['--max-tokens', '1']):
         assert 'BaselineSynthesis' not in service['calls']

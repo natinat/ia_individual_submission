@@ -3,7 +3,9 @@
 Runs after the draft report is rendered, outside the search loop. Every issue
 is recorded before anything is corrected, so the metrics describe the draft.
 Three checks: citation integrity (in-run), bibliographic accuracy (Crossref)
-and report consistency (the rendered report against the state).
+and report consistency (the rendered report against the state). The
+generated text itself is not checked here: whether its statements and the
+sufficiency level are right is judged offline (ADR-004).
 """
 import copy
 import os
@@ -15,20 +17,12 @@ from markdown_it import MarkdownIt
 from agent.crossref import (CrossrefClient, compare_authors, compare_titles, compare_venue,
                             compare_year, normalise_text, well_formed_doi)
 from agent.fixed_search import normal_doi
+from agent.sufficiency import LEGACY_VERDICT, SUFFICIENCY_FORMAT_VERSION, parse_sufficiency
 
-VERIFIER_VERSION = 2
+# Version 3: no wording checks on the generated text; sufficiency is a level (ADR-004, ADR-006).
+VERIFIER_VERSION = 3
 # The fields of a record that a citation must still resolve to (ADR-004).
 RECORD_FIELDS = ("publication_id", "title", "authors", "publication_year", "doi")
-NUMBER_WORDS = {w: i for i, w in enumerate(
-    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
-    "fifteen sixteen seventeen eighteen nineteen twenty".split())}
-COUNT_PATTERN = re.compile(
-    r"\b(\d+|" + "|".join(NUMBER_WORDS) + r")\s+(?:[\w-]+\s+){0,2}?(studies|study|publications|papers|articles)\b",
-    re.IGNORECASE)
-# A keyword heuristic, so its findings are review flags only (ADR-004).
-INSUFFICIENT = re.compile(r"\b(insufficient|not sufficient|not enough evidence|inadequate evidence|"
-                          r"does not support|do not support|cannot answer|unable to answer)\b", re.IGNORECASE)
-SUFFICIENT = re.compile(r"(?<!in)\bsufficient\b|\bsupports? a qualified answer\b", re.IGNORECASE)
 
 ADAPTIVE_HEADINGS = ("Research Question", "Research Plan", "Evidence Coverage and Execution",
                      "Cross-Publication Evidence Assessment", "Supporting Publications")
@@ -108,11 +102,36 @@ def evidence_snapshot(publications):
     return [{field: copy.deepcopy(p.get(field)) for field in RECORD_FIELDS} for p in publications]
 
 
+def sufficiency_view(source, levels, rule):
+    """What the report shows about sufficiency, from the state.
+
+    levels: a format-3 state with evidence_sufficiency; otherwise the old
+    boolean is kept as it is, never mapped to a level (ADR-006).
+    """
+    if levels:
+        level = source.get("evidence_sufficiency")
+        return {"format": SUFFICIENCY_FORMAT_VERSION, "level": level,
+                "source": "rule" if rule else "model" if level else None}
+    value = source.get("evidence_sufficient")
+    return {"format": "yes_no", "value": value if isinstance(value, bool) else None}
+
+
+def _expected_sufficiency(view):
+    if view["format"] == SUFFICIENCY_FORMAT_VERSION:
+        return {"evidence_sufficiency": view["level"]}
+    return {"evidence_sufficient": view["value"]}
+
+
 def adaptive_inputs(state):
     assessment = state.get("assessment_results") or {}
     ids = state.get("assessment_evidence_ids") or []
     by_id = {p["publication_id"]: p for p in state.get("publications", [])}
-    completed = assessment.get("assessment_status") == "completed"
+    status = assessment.get("assessment_status")
+    completed = status == "completed"
+    levels = assessment.get("assessment_format_version") == SUFFICIENCY_FORMAT_VERSION
+    rule = levels and status == "no_evidence"
+    sufficiency = (sufficiency_view(assessment, levels, rule) if completed or rule
+                   else sufficiency_view({}, levels, False))
     return {
         "system": "adaptive",
         "evidence": [by_id[i] for i in ids if i in by_id],
@@ -120,13 +139,13 @@ def adaptive_inputs(state):
         "saved_records": [p for p in state.get("publications", []) if (p.get("relevance_score") or 0) >= 3],
         "supplied": state.get("synthesis_evidence"),
         "statements": _statements(assessment) if completed else [],
-        "evidence_sufficient": assessment.get("evidence_sufficient") if completed else None,
+        "sufficiency": sufficiency,
         "headings": ADAPTIVE_HEADINGS,
         "expected": {
             "execution_status": (state.get("execution") or {}).get("status"),
             "coverage_counts": assessment.get("coverage_counts"),
-            "assessment_status": assessment.get("assessment_status"),
-            "evidence_sufficient": assessment.get("evidence_sufficient") if completed else None,
+            "assessment_status": status,
+            **_expected_sufficiency(sufficiency),
             "bibliography_entries": len(ids),
         },
     }
@@ -134,18 +153,24 @@ def adaptive_inputs(state):
 
 def baseline_inputs(state):
     synthesis = state.get("synthesis") or {}
+    levels = state.get("synthesis_format_version") == SUFFICIENCY_FORMAT_VERSION
+    rule = levels and not synthesis and (state.get("execution") or {}).get("status") == "no_evidence"
+    if rule:
+        sufficiency = {"format": SUFFICIENCY_FORMAT_VERSION, "level": "insufficient", "source": "rule"}
+    else:
+        sufficiency = sufficiency_view(synthesis if synthesis.get("assessment") else {}, levels, False)
     return {
         "system": "baseline",
         "evidence": list(state.get("selected_publications") or []),
         "saved_records": list(state.get("selected_publications") or []),
         "supplied": state.get("synthesis_evidence"),
         "statements": _statements(synthesis),
-        "evidence_sufficient": synthesis.get("evidence_sufficient") if synthesis.get("assessment") else None,
+        "sufficiency": sufficiency,
         "headings": BASELINE_HEADINGS,
         "expected": {
             "execution_status": (state.get("execution") or {}).get("status"),
             "selected_publications": len(state.get("selected_publications") or []),
-            "evidence_sufficient": synthesis.get("evidence_sufficient") if synthesis.get("assessment") else None,
+            **_expected_sufficiency(sufficiency),
             "bibliography_entries": len(state.get("selected_publications") or []),
         },
     }
@@ -178,8 +203,10 @@ def rendered_values(system, markdown):
         values["assessment_status"] = match.group(1) if match else None
         verdict = sections.get("Cross-Publication Evidence Assessment / Evidence sufficiency",
                                {"paragraphs": []})["paragraphs"]
-        values["evidence_sufficient"] = (True if any(p.startswith("Sufficient") for p in verdict) else
-                                         False if any(p.startswith("Insufficient") for p in verdict) else None)
+        values["evidence_sufficient"] = (True if any(p.startswith(LEGACY_VERDICT[True]) for p in verdict) else
+                                         False if any(p.startswith(LEGACY_VERDICT[False]) for p in verdict) else None)
+        values["evidence_sufficiency"] = next(
+            (level for level in map(parse_sufficiency, assessment + verdict) if level), None)
     else:
         coverage = sections.get("Evidence Coverage", {"items": []})["items"]
         match = _find(coverage, r"Status:\s*(\S+)$")
@@ -190,6 +217,7 @@ def rendered_values(system, markdown):
         values["evidence_sufficient"] = (
             True if _find(assessment, r"Assessment: Sufficient") else
             False if _find(assessment, r"Assessment: Insufficient") else None)
+        values["evidence_sufficiency"] = next((level for level in map(parse_sufficiency, assessment) if level), None)
     return values
 
 
@@ -307,31 +335,6 @@ def consistency_checks(inputs, draft, rerendered):
     return checks
 
 
-def text_flags(inputs):
-    """LLM-written text against the state: review flags, never edits."""
-    flags = []
-    evidence_size = len(inputs["evidence"])
-    sufficient = inputs["evidence_sufficient"]
-    for kind, index, item in inputs["statements"]:
-        text = str(item.get("text") or "")
-        cited = len(set(item.get("citation_ids") or []))
-        for match in COUNT_PATTERN.finditer(text):
-            raw = match.group(1).lower()
-            number = int(raw) if raw.isdigit() else NUMBER_WORDS[raw]
-            base = {"item": kind, "index": index, "excerpt": match.group(0), "stated": number}
-            if number > evidence_size:
-                flags.append({**base, "kind": "count_exceeds_evidence_set", "authoritative": evidence_size})
-            elif number > cited:
-                flags.append({**base, "kind": "count_exceeds_citations", "authoritative": cited})
-        if kind == "assessment" and sufficient is not None:
-            says_insufficient = bool(INSUFFICIENT.search(text))
-            says_sufficient = bool(SUFFICIENT.search(text)) and not says_insufficient
-            if (sufficient and says_insufficient) or (not sufficient and says_sufficient):
-                flags.append({"item": kind, "index": index, "kind": "sufficiency_wording",
-                              "excerpt": text[:200], "authoritative": sufficient})
-    return flags
-
-
 # --- A. Citation integrity ------------------------------------------------
 
 def citation_integrity(inputs, bibliography):
@@ -442,7 +445,7 @@ def check_reference(publication, client):
 
 # --- Outcomes and metrics ---------------------------------------------------
 
-def metrics(bibliography, flags, failures, integrity=None):
+def metrics(bibliography, failures, integrity=None):
     outcomes = Counter(r["outcome"] for r in bibliography)
     reasons = Counter(r["reason"] for r in bibliography if r["outcome"] == "unresolved")
     citations = (integrity or {}).get("citations", [])
@@ -460,8 +463,6 @@ def metrics(bibliography, flags, failures, integrity=None):
                                                   for a in r.get("ambiguous", [])).items())),
         "notes_by_reason": dict(sorted(Counter(n["reason"] for r in bibliography
                                                for n in r.get("notes", [])).items())),
-        "consistency_flags": len(flags),
-        "consistency_flags_by_kind": dict(sorted(Counter(f["kind"] for f in flags).items())),
         "rendering_failures": len(failures),
     }
 
@@ -470,7 +471,6 @@ def verify(inputs, draft, rerendered, *, client=None, extra_failures=()):
     """Run checks A, B and C. client=None skips the Crossref lookups (a checkpoint)."""
     structure = report_structure(draft, inputs["headings"])
     checks = consistency_checks(inputs, draft, rerendered)
-    flags = text_flags(inputs)
     bibliography = [check_reference(p, client) for p in inputs["evidence"]]
     integrity_check = citation_integrity(inputs, bibliography)
     failures = [{"check": "consistency", **c} for c in checks if c["result"] == "mismatch"]
@@ -491,7 +491,8 @@ def verify(inputs, draft, rerendered, *, client=None, extra_failures=()):
         "mechanical_checks_passed": integrity,
         "rendering_failures": failures,
         "report_structure": structure,
-        "consistency": {"rendered_values": checks, "text_flags": flags},
+        "consistency": {"rendered_values": checks},
+        "evidence_sufficiency": inputs["sufficiency"],
         "bibliography": bibliography,
         "evidence_set": [p.get("publication_id") for p in inputs["evidence"]],
         "claim_support": "not_checked",
@@ -502,7 +503,7 @@ def verify(inputs, draft, rerendered, *, client=None, extra_failures=()):
                      {"pool": client.pool, "requests": client.requests, "cache_hits": client.cache_hits,
                       "time_budget_seconds": client.time_budget_seconds}),
     }
-    result["metrics"] = metrics(bibliography, flags, failures, integrity_check)
+    result["metrics"] = metrics(bibliography, failures, integrity_check)
     return result
 
 
@@ -511,9 +512,9 @@ def failed_verification(system, error):
     return {"verifier_version": VERIFIER_VERSION, "system": system, "verification_status": "failed",
             "integrity_passed": None, "mechanical_checks_passed": False,
             "error": {"type": type(error).__name__}, "rendering_failures": [], "bibliography": [],
-            "consistency": {"rendered_values": [], "text_flags": []}, "claim_support": "not_checked",
+            "consistency": {"rendered_values": []}, "claim_support": "not_checked",
             "citation_integrity": {"status": "not_checked", "reason": "verifier_failed", "citations": []},
-            "metrics": metrics([], [], [])}
+            "metrics": metrics([], [])}
 
 
 def crossref_client(tracker=None, **kwargs):
@@ -531,7 +532,6 @@ def verification_section(verification):
              f"- **Citation integrity:** {(verification.get('citation_integrity') or {}).get('status')}",
              f"- **References:** {bib.get('references', 0)} (verified {bib.get('verified', 0)}, "
              f"conflict found {bib.get('conflict_found', 0)}, unresolved {bib.get('unresolved', 0)})",
-             f"- **Review flags on the generated text:** {m.get('consistency_flags', 0)}",
              "- Claim support is not checked automatically."]
     for ref in verification.get("bibliography", []):
         detail = ref["outcome"] + (f" ({ref['reason']})" if ref.get("reason") else "")

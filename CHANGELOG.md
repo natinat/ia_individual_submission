@@ -11,6 +11,31 @@ for provenance.
 
 ### Added
 
+- Live trials 3 and 4 (`evidence/trials/2026-12-19_681957e_trial-3.md` and
+  `evidence/trials/2026-12-19_c565a41_trial-4.md`, with their evidence in
+  `evidence/trials/trial-3-2026-12-19/` and `trial-4-2026-12-19/`), on the
+  three-level sufficiency and the removal of the wording checks: both systems
+  returned `partial`, accepted with the three-level schema, with no wording
+  flags. Trial 4 confirms the clarified wording and records known limitations
+  for the Agree / Disagree review. Offline re-verification of the saved runs of
+  trials 1 and 2 (`evidence/tests/2026-12-19_36b8593_old-format-reverify.txt`).
+  ([PR #13](https://github.com/natinat/ia_individual_submission/pull/13))
+- ADR-006: three-level evidence sufficiency for both systems, with the
+  definitions, how older saved data and evaluation inputs are handled, and
+  the deferral of the format-3 sufficiency scenarios
+  (`evidence_scenarios_v3.json`) and workbook template
+  (`assessment_evaluation_template_v3.xlsx`) until those evaluations are next
+  needed. New shared module `agent/sufficiency.py`. New tests
+  `tests/test_sufficiency_levels.py`.
+  ([PR #13](https://github.com/natinat/ia_individual_submission/pull/13))
+- An "Amendment history" section at the end of ADR-004 and ADR-005 (and in
+  the ADR template), listing every change made after acceptance with its date,
+  reason and PR; `CLAUDE.md` and `docs/decisions/README.md` require it for any
+  change to an accepted ADR.
+  ([PR #13](https://github.com/natinat/ia_individual_submission/pull/13))
+- Remediation entry R-023 (Open): re-verifying a run with newer code reports a
+  re-render failure when the report layout has changed since the run.
+  ([PR #13](https://github.com/natinat/ia_individual_submission/pull/13))
 - Live trial run 2 (`evidence/trials/2026-12-19_fda85ff_trial-2.md`, with its
   evidence in `evidence/trials/trial-2-2026-12-19/`), on the fixes for
   R-017, R-018 and R-019 and the new author rule, compared with trial 1. New
@@ -77,6 +102,33 @@ for provenance.
 
 ### Changed
 
+- Evidence sufficiency is one of three levels, `sufficient`, `partial` or
+  `insufficient`, in both systems (ADR-006, R-022). The shared output schema's
+  `evidence_sufficient` (yes/no) is replaced by `evidence_sufficiency`, with
+  the same definitions in the Assessment Judge's and the baseline synthesis's
+  instructions, and the research question as the reference for both. The
+  definitions also say that partial coverage of the population or age range is
+  a limitation unless no publication covers an essential part of it, and that
+  "supports a qualified answer" is used only for `sufficient`. Assessment
+  format 3; baseline states record `synthesis_format_version` 3. Both reports
+  show "Evidence sufficiency (model assessment): <level>" with the definition in
+  plain words; with no evidence the level is `insufficient`, set by rule. The
+  level is stored in the states (with its source, `model` or `rule`), in
+  `verification.json` and per workflow in `comparison.json`; the baseline's
+  `evidence_outcome` drops the derived `insufficient_evidence`. Older states
+  keep their yes/no wording, marked as the old format in `report.html`, and are
+  not mapped to a level.
+  ([PR #13](https://github.com/natinat/ia_individual_submission/pull/13))
+- The sufficiency evaluations refuse inputs in the yes/no format, with a
+  message, instead of converting them: `evaluate_evidence_sufficiency` needs a
+  format-3 scenario file, and `evaluate_assessment` refuses workbooks with the
+  yes/no sufficiency columns. The existing scenario files and templates are
+  unchanged, so these evaluations cannot run until the deferred format-3 inputs
+  are made (ADR-006).
+  ([PR #13](https://github.com/natinat/ia_individual_submission/pull/13))
+- The console summary of both systems shows the references verified instead of
+  the number of review flags.
+  ([PR #13](https://github.com/natinat/ia_individual_submission/pull/13))
 - Author comparison with Crossref (ADR-004): the first author's surname
   decides. A co-author list that differs is recorded as an informational note
   (`author_list_differs`), shown next to the reference in both reports and
@@ -179,6 +231,15 @@ for provenance.
 
 ### Fixed
 
+- The report verifier no longer checks the wording of the generated text (the
+  sufficiency wording and "N studies" counts). These checks were not part of
+  the agreed design, where report consistency means the report compared with
+  the saved state, and they raised false flags. `text_flags`, the
+  `consistency_flags` metrics and the flag lines in `report.md`, `report.html`
+  and the console are removed; verifier version 3. Whether the text and the
+  sufficiency level are right is judged offline (ADR-004, R-021). This resolves
+  R-020 by removing the check.
+  ([PR #13](https://github.com/natinat/ia_individual_submission/pull/13))
 - The adaptive workflow keeps each publication's venue, so the verifier
   compares the same fields with Crossref in both systems (R-017, ADR-004).
   ([PR #11](https://github.com/natinat/ia_individual_submission/pull/11))

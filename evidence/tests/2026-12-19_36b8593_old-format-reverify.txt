@@ -1,0 +1,191 @@
+# Offline re-verification of the saved runs of live trials 1 and 2 (yes/no format), 2026-12-19.
+# Script: evidence/tests/old_format_reverify.py. Inputs: each run's saved state, report_draft.md and crossref/
+# responses (reports/trial-1-2026-12-19 and reports/trial-2-2026-12-19, not committed; the trials' reports and
+# verification.json are in evidence/trials/). No API or Crossref calls: the network function raises, and every
+# lookup is a cache hit from the saved responses.
+#
+# Part 1. Code: commit 36b8593ccd42642b34b10a17b1360e34e188dd89 (branch fix/verifier-scope-sufficiency-levels), no uncommitted changes to tracked code.
+# Command: PYTHONPATH=. .venv/bin/python evidence/tests/old_format_reverify.py reports/trial-1-2026-12-19 reports/trial-2-2026-12-19
+## trial-1-2026-12-19
+[
+  {
+    "system": "adaptive",
+    "crossref_requests": 0,
+    "cache_hits": 6,
+    "verifier_version": 3,
+    "verification_status": "completed",
+    "integrity_passed": false,
+    "rendering_failures": [
+      "deterministic_rerender"
+    ],
+    "evidence_sufficiency": {
+      "format": "yes_no",
+      "value": true
+    },
+    "checks": {
+      "evidence_sufficient": "pass",
+      "deterministic_rerender": "mismatch"
+    },
+    "flag_keys": [],
+    "bibliography": {
+      "references": 6,
+      "verified": 6,
+      "conflict_found": 0,
+      "unresolved": 0,
+      "not_checked": 0,
+      "unresolved_by_reason": {}
+    }
+  },
+  {
+    "system": "baseline",
+    "crossref_requests": 0,
+    "cache_hits": 8,
+    "verifier_version": 3,
+    "verification_status": "completed",
+    "integrity_passed": false,
+    "rendering_failures": [
+      "deterministic_rerender"
+    ],
+    "evidence_sufficiency": {
+      "format": "yes_no",
+      "value": true
+    },
+    "checks": {
+      "evidence_sufficient": "pass",
+      "deterministic_rerender": "mismatch"
+    },
+    "flag_keys": [],
+    "bibliography": {
+      "references": 8,
+      "verified": 8,
+      "conflict_found": 0,
+      "unresolved": 0,
+      "not_checked": 0,
+      "unresolved_by_reason": {}
+    }
+  }
+]
+## trial-2-2026-12-19
+[
+  {
+    "system": "adaptive",
+    "crossref_requests": 0,
+    "cache_hits": 6,
+    "verifier_version": 3,
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "rendering_failures": [],
+    "evidence_sufficiency": {
+      "format": "yes_no",
+      "value": true
+    },
+    "checks": {
+      "evidence_sufficient": "pass",
+      "deterministic_rerender": "pass"
+    },
+    "flag_keys": [],
+    "bibliography": {
+      "references": 7,
+      "verified": 5,
+      "conflict_found": 0,
+      "unresolved": 2,
+      "not_checked": 0,
+      "unresolved_by_reason": {
+        "ambiguous_field": 1,
+        "no_doi": 1
+      }
+    }
+  },
+  {
+    "system": "baseline",
+    "crossref_requests": 0,
+    "cache_hits": 8,
+    "verifier_version": 3,
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "rendering_failures": [],
+    "evidence_sufficiency": {
+      "format": "yes_no",
+      "value": true
+    },
+    "checks": {
+      "evidence_sufficient": "pass",
+      "deterministic_rerender": "pass"
+    },
+    "flag_keys": [],
+    "bibliography": {
+      "references": 8,
+      "verified": 8,
+      "conflict_found": 0,
+      "unresolved": 0,
+      "not_checked": 0,
+      "unresolved_by_reason": {}
+    }
+  }
+]
+# Exit status 0.
+#
+# Part 2. Code: commit 366c787847e3f22f6393784c8349591724c0a6a7 (main), extracted with git archive into a temporary folder.
+# Command: PYTHONPATH=<extracted 366c787> .venv/bin/python evidence/tests/old_format_reverify.py reports/trial-1-2026-12-19
+## trial-1-2026-12-19
+[
+  {
+    "system": "adaptive",
+    "crossref_requests": 0,
+    "cache_hits": 6,
+    "verifier_version": 2,
+    "verification_status": "completed",
+    "integrity_passed": false,
+    "rendering_failures": [
+      "deterministic_rerender"
+    ],
+    "evidence_sufficiency": null,
+    "checks": {
+      "evidence_sufficient": "pass",
+      "deterministic_rerender": "mismatch"
+    },
+    "flag_keys": [
+      "consistency_flags",
+      "consistency_flags_by_kind",
+      "text_flags"
+    ],
+    "bibliography": {
+      "references": 6,
+      "verified": 6,
+      "conflict_found": 0,
+      "unresolved": 0,
+      "not_checked": 0,
+      "unresolved_by_reason": {}
+    }
+  },
+  {
+    "system": "baseline",
+    "crossref_requests": 0,
+    "cache_hits": 8,
+    "verifier_version": 2,
+    "verification_status": "completed",
+    "integrity_passed": false,
+    "rendering_failures": [
+      "deterministic_rerender"
+    ],
+    "evidence_sufficiency": null,
+    "checks": {
+      "evidence_sufficient": "pass",
+      "deterministic_rerender": "mismatch"
+    },
+    "flag_keys": [
+      "consistency_flags",
+      "consistency_flags_by_kind",
+      "text_flags"
+    ],
+    "bibliography": {
+      "references": 8,
+      "verified": 8,
+      "conflict_found": 0,
+      "unresolved": 0,
+      "not_checked": 0,
+      "unresolved_by_reason": {}
+    }
+  }
+]
+# Exit status 0.

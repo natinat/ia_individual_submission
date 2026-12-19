@@ -47,3 +47,11 @@ Sources in UoEO Harvard (Cite Them Right) format, for example:
 Author, A. (Year) *Title of work*. Place: Publisher.
 
 Author, A. (Year) *Title of web page*. Available at: URL (Accessed: DD Month YYYY).
+
+## Amendment history
+
+Every change to the ADR after it was accepted: date, what changed, why, and
+the pull request.
+
+| Date | What changed | Why | PR |
+|------|--------------|-----|----|

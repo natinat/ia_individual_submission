@@ -1,4 +1,4 @@
-"""Report verifier: consistency, review flags and outcome semantics (ADR-004)."""
+"""Report verifier: consistency and outcome semantics (ADR-004)."""
 import copy
 import json
 
@@ -23,12 +23,12 @@ def adaptive_state(**assessment):
         {'publication_id': 'W3', 'title': 'Not relevant', 'abstract': 'C', 'relevance_score': 1,
          'retrieved_for_subquestion_ids': ['subq2']},
     ]
-    results = {'assessment_format_version': 2, 'assessment_status': 'completed',
+    results = {'assessment_format_version': 3, 'assessment_status': 'completed',
                'coverage_counts': {'subq1': 2, 'subq2': 1},
                'claims': [{'text': 'Two studies report a finding.', 'citation_ids': ['W1', 'W2']}],
                'evidence_gaps': [], 'limitations': [], 'contradictions': [], 'recommendations': [],
-               'evidence_sufficient': False,
-               'assessment': {'text': 'The evidence is insufficient for a qualified answer.', 'citation_ids': ['W1']}}
+               'evidence_sufficiency': 'partial', 'evidence_sufficiency_source': 'model',
+               'assessment': {'text': 'The evidence answers subq1 only.', 'citation_ids': ['W1']}}
     results.update(assessment)
     return {'research_question': 'How do agents cite?',
             'plan': {'subquestions': [{'id': 'subq1', 'question': 'One?'}, {'id': 'subq2', 'question': 'Two?'}]},
@@ -42,9 +42,10 @@ def baseline_state():
                  'doi': '10.1234/1', 'url': 'https://openalex.org/W1'}]
     claim = {'text': 'The sample supports a qualified answer.', 'citation_ids': ['W1']}
     return {'research_question': 'Q?', 'plan': None, 'queries': ['q'], 'selected_publications': selected,
+            'synthesis_format_version': 3,
             'synthesis_evidence': evidence_snapshot(selected),
             'synthesis': {'claims': [claim], 'evidence_gaps': [], 'limitations': [], 'contradictions': [],
-                          'recommendations': [], 'evidence_sufficient': True, 'assessment': claim},
+                          'recommendations': [], 'evidence_sufficiency': 'sufficient', 'assessment': claim},
             'execution': {'status': 'completed', 'usage_summary': {}}, 'verification': {'citation_existence': 'pass'}}
 
 
@@ -61,7 +62,7 @@ def test_consistent_report_passes_every_check():
               for c in result['consistency']['rendered_values']}
     assert {k: c['result'] for k, c in checks.items()} == {
         'execution_status': 'pass', 'coverage_counts': 'pass', 'assessment_status': 'pass',
-        'evidence_sufficient': 'pass', 'bibliography_entries': 'pass',
+        'evidence_sufficiency': 'pass', 'bibliography_entries': 'pass',
         **{f'citations.{kind}': 'pass' for kind in ('claims', 'evidence_gaps', 'limitations',
                                                     'contradictions', 'recommendations', 'assessment')},
         'reference_lists': 'pass', 'bibliography_record:W1': 'pass', 'bibliography_record:W2': 'pass',
@@ -276,33 +277,20 @@ def test_baseline_snapshot_is_checked_the_same_way():
     assert result['integrity_passed'] is False
 
 
-# --- C. Generated text: review flags, never integrity failures ------------------
+# --- C. Generated text: not checked for wording (ADR-004) ------------------------
 
-def test_counts_in_text_are_flagged_against_state():
-    state = adaptive_state(claims=[
-        {'text': 'Three studies report a finding.', 'citation_ids': ['W1']},
-        {'text': 'Two cross-sectional studies agree.', 'citation_ids': ['W1']},
-        {'text': 'One study reports it; 2 papers disagree.', 'citation_ids': ['W1', 'W2']}])
+def test_generated_text_gets_no_wording_flags():
+    """Counts and sufficiency wording in the text are judged offline, not by the verifier."""
+    state = adaptive_state(
+        claims=[{'text': 'Three studies report a finding.', 'citation_ids': ['W1']},
+                {'text': 'Two cross-sectional studies agree.', 'citation_ids': ['W1']}],
+        evidence_sufficiency='sufficient',
+        assessment={'text': 'The evidence is insufficient to answer the question.', 'citation_ids': ['W1']})
     result = run(state)
-    flags = [(f['kind'], f['index'], f['stated'], f['authoritative']) for f in result['consistency']['text_flags']]
-    assert flags == [('count_exceeds_evidence_set', 0, 3, 2), ('count_exceeds_citations', 1, 2, 1)]
     assert result['integrity_passed'] is True
-    assert result['metrics']['consistency_flags_by_kind'] == {
-        'count_exceeds_citations': 1, 'count_exceeds_evidence_set': 1}
-
-
-@pytest.mark.parametrize('sufficient,text,flagged', [
-    (True, 'The evidence is insufficient to answer the question.', True),
-    (False, 'The sample is sufficient for a qualified answer.', True),
-    (False, 'The evidence is insufficient for a qualified answer.', False),
-    (True, 'The sample is sufficient for a qualified answer.', False),
-])
-def test_sufficiency_wording_is_flagged(sufficient, text, flagged):
-    state = adaptive_state(evidence_sufficient=sufficient, assessment={'text': text, 'citation_ids': ['W1']})
-    flags = [f for f in run(state)['consistency']['text_flags'] if f['kind'] == 'sufficiency_wording']
-    assert bool(flags) is flagged
-    if flagged:
-        assert flags[0]['authoritative'] is sufficient
+    assert set(result['consistency']) == {'rendered_values'}
+    assert not any('flag' in key for key in result['metrics'])
+    assert 'flag' not in json.dumps(result).lower()
 
 
 # --- B and outcomes -------------------------------------------------------------
@@ -369,7 +357,8 @@ def test_issues_are_counted_on_the_draft_before_any_change(tmp_path):
     assert final_report.startswith(draft)  # The LLM text is never edited.
     assert state['assessment_results'] == before
     saved = json.loads((tmp_path / 'run' / 'verification.json').read_text())
-    assert saved['metrics']['consistency_flags'] == 1 == verification['metrics']['consistency_flags']
+    assert saved['metrics'] == verification['metrics']
+    assert not any('flag' in key for key in saved['metrics'])
 
 
 def test_crossref_responses_used_are_copied_into_the_run(monkeypatch, tmp_path):

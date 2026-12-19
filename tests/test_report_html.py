@@ -34,17 +34,17 @@ def view(**changes):
                   ('assessment', 0, {'text': 'Overall assessment.', 'citation_ids': ['W1']})]
     verification = {
         'verification_status': 'completed', 'integrity_passed': True,
-        'consistency': {'text_flags': [{'item': 'claims', 'index': 0, 'kind': 'count_exceeds_citations',
-                                        'stated': 3, 'authoritative': 2}]},
+        'consistency': {'rendered_values': []},
         'bibliography': [
             {'publication_id': 'W1', 'outcome': 'conflict_found',
              'conflicts': [{'field': 'title', 'openalex': 'Trusted title', 'crossref': HOSTILE}]},
             {'publication_id': 'https://openalex.org/W2', 'outcome': 'unresolved', 'reason': 'no_doi',
              'conflicts': []}],
-        'metrics': {'consistency_flags': 1, 'bibliography': {'references': 2, 'verified': 0}},
+        'metrics': {'bibliography': {'references': 2, 'verified': 0}},
     }
     result = {'question': HOSTILE, 'system': 'Adaptive agent', 'status': 'coverage_met',
-              'statements': statements, 'evidence': evidence, 'evidence_sufficient': False,
+              'statements': statements, 'evidence': evidence,
+              'sufficiency': {'format': 3, 'level': 'partial', 'source': 'model'},
               'verification': verification, 'warnings': [HOSTILE],
               'footer': {'Model': 'gpt-6-luna', 'Limits': HOSTILE, 'Date': '2026-12-19', 'Code version': 'abc1234'}}
     result.update(changes)
@@ -90,7 +90,7 @@ def test_page_is_self_contained():
     assert not re.search(r'(src|@import|url\()', page.split('</style>')[0].split('<style>')[1])
 
 
-def test_layout_summary_sections_flags_bibliography_footer():
+def test_layout_summary_sections_bibliography_footer():
     page = render_html(view())
     collector = parsed(page)
     assert collector.tags.count('h1') == 1
@@ -98,7 +98,9 @@ def test_layout_summary_sections_flags_bibliography_footer():
     summary = page.split('<main>')[0]
     assert 'Run status' in summary and 'coverage_met' in summary and 'Verification' in summary
     assert 'claim support not checked automatically' in summary
-    assert 'Review flag (count_exceeds_citations): stated 3; state value 2' in page
+    assert 'Review flag' not in page and 'review flag' not in page
+    assert ('<strong>Evidence sufficiency (model assessment):</strong> Partial (the retrieved studies answer '
+            'some parts of the question, but important parts have no evidence).') in page
     assert 'Crossref: conflict_found' in page and 'Crossref: unresolved (no_doi)' in page
     malformed = view()
     malformed['verification']['bibliography'][1]['detail'] = 'malformed'

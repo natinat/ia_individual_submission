@@ -16,15 +16,15 @@ PAPERS = [{"publication_id": "W1", "title": "Paper 1", "relevance_score": 4,
            "abstract": "Finding from the supplied abstract.", "key_findings": ["Finding"], "gaps_by_subquestion": {"subq1": []}}]
 
 
-def assessment_result(sufficient):
+def assessment_result(level):
     claim = {"text": "W1 supports retrieval.", "citation_ids": ["W1"]}
     return EvidenceAssessment(claims=[claim], evidence_gaps=[], limitations=[],
-        contradictions=[], recommendations=[], assessment=claim, evidence_sufficient=sufficient)
+        contradictions=[], recommendations=[], assessment=claim, evidence_sufficiency=level)
 
 
 def test_postloop_assessment_checks_abstracts_and_synthesises_once(monkeypatch):
     from agent import assessment_judge as module
-    expected = assessment_result(False)
+    expected = assessment_result('insufficient')
     parse = Mock(return_value=SimpleNamespace(output_parsed=expected, status="completed"))
     monkeypatch.setattr(module.client.responses, "parse", parse)
     actual = evaluate_assessment(PLAN, PAPERS, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
@@ -36,7 +36,7 @@ def test_postloop_assessment_checks_abstracts_and_synthesises_once(monkeypatch):
     assert context['publications'][0]['key_findings'] == ['Finding']
     assert 'First compare each provisional finding' in parse.call_args.kwargs['input'][0]['content']
     assert "search_queries" not in actual.model_dump()
-    assert actual.evidence_sufficient is False
+    assert actual.evidence_sufficiency == 'insufficient'
     assert "search_queries" not in actual.model_dump()
 
 
@@ -60,13 +60,13 @@ def test_rejects_low_relevance_paper():
         evaluate_assessment(PLAN, papers, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
 
 
-def test_sufficiency_can_be_true_without_changing_execution_status(monkeypatch):
+def test_sufficiency_can_be_sufficient_without_changing_execution_status(monkeypatch):
     from agent import assessment_judge as module
-    expected = assessment_result(True)
+    expected = assessment_result('sufficient')
     parse = Mock(return_value=SimpleNamespace(output_parsed=expected, status="completed"))
     monkeypatch.setattr(module.client.responses, "parse", parse)
     result = evaluate_assessment(PLAN, PAPERS, {"subq1": ["W1"]}, {"subq1": 1}, "operational_limit_reached")
-    assert result.evidence_sufficient is True
+    assert result.evidence_sufficiency == 'sufficient'
     assert parse.call_count == 1
 
 
@@ -95,7 +95,7 @@ def test_dynamic_schema_restricts_citations_and_is_closed():
     from tests.api_schema_checks import assert_closed_schema
     model = synthesis_response_format(PAPERS)
     assert_closed_schema(to_strict_json_schema(model))
-    payload = assessment_result(False).model_dump()
+    payload = assessment_result('partial').model_dump()
     assert model.model_validate(payload).claims[0].citation_ids == ['W1']
     payload['claims'][0]['citation_ids'] = ['W999']
     with pytest.raises(ValueError):

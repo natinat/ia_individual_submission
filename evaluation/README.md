@@ -9,7 +9,9 @@ file, its scale and rubric, and the labelling protocol.
 
 ## Workbooks and commands
 
-Use `evaluation/data/assessment_evaluation_template_v2.xlsx` for new assessment evaluations. The original template remains preserved. The new workbook has blank scenario rows, current format-2 output columns, a synthetic example containing abstracts, and human-review guidance for abstract grounding, citation support and gap/limitation distinctions. Human scores remain blank; no quality scores are assigned automatically.
+**Assessment format 3 (ADR-006).** The Assessment Judge now returns `evidence_sufficiency` as one of three levels (`sufficient`, `partial`, `insufficient`) instead of the yes/no `evidence_sufficient`. Both assessment templates and both sufficiency scenario files below use the yes/no format, so `evaluate_assessment` and `evaluate_evidence_sufficiency` refuse them with a message instead of converting them; they are kept unchanged. A format-3 template (`assessment_evaluation_template_v3.xlsx`) and scenario file (`evidence_scenarios_v3.json`), with their expected levels, are deferred until these evaluations are next needed. The commands below show how the format-2 template was used.
+
+`evaluation/data/assessment_evaluation_template_v2.xlsx` was the template for format-2 assessment evaluations. The original template remains preserved. The new workbook has blank scenario rows, current format-2 output columns, a synthetic example containing abstracts, and human-review guidance for abstract grounding, citation support and gap/limitation distinctions. Human scores remain blank; no quality scores are assigned automatically.
 
 ```bash
 # Offline validation of the included synthetic example:
@@ -24,9 +26,9 @@ python -m evaluation.evaluate_assessment --input evaluation/data/assessment_eval
 
 Each attempted row is checkpointed. A failed model call or invalid response sets `assessment_status=failed`, saves `assessment_error_type`, and clears current prediction fields in the new output copy. Successful rows and human annotations remain preserved. Preflight failures still prevent all calls and do not create output files. An empty-evidence scenario is an explicit `no_evidence` outcome, not an API failure.
 
-Assessment evaluations now use format 2. Every supplied publication must include a nonempty `abstract`; missing abstracts fail preflight before any judge calls. Workbook results retain existing columns/annotations and add structured assessment fields, `assessment_format_version` and `assessment_status`. An empty evidence scenario is recorded as `no_evidence` with insufficient evidence and no fabricated synthesis or API request. Returned citations are constrained to the scenario's supplied publication IDs.
+Every supplied publication must include a nonempty `abstract`; missing abstracts fail preflight before any judge calls. Workbook results retain existing columns/annotations and add structured assessment fields, `assessment_format_version` and `assessment_status`. An empty evidence scenario is recorded as `no_evidence`, with `evidence_sufficiency` `insufficient` set by rule, and no fabricated synthesis or API request. Returned citations are constrained to the scenario's supplied publication IDs.
 
-Historical prose input requires `--legacy-input`. The adapter preserves source abstracts and converts `SQ1`-style IDs to `subq1` only in memory. The historical workbook is now under `archive/assessement_evaluation_sample.xlsx`; source files are never rewritten. Its truncated row 2 still correctly fails validation. Sufficiency evaluation defaults to `evidence_scenarios_v2.json`, whose abstracts are explicitly authored synthetic fixtures, not real publication evidence. Original scenarios remain in `evidence_scenarios.json` and require explicit abstracts before use with the current judge.
+Historical prose input requires `--legacy-input`. The adapter preserves source abstracts and converts `SQ1`-style IDs to `subq1` only in memory. The historical workbook is now under `archive/assessement_evaluation_sample.xlsx`; source files are never rewritten. Its truncated row 2 still correctly fails validation. Sufficiency evaluation defaults to `evidence_scenarios_v2.json`, whose abstracts are explicitly authored synthetic fixtures, not real publication evidence; as a yes/no file it is now refused until the format-3 file exists. Original scenarios remain in `evidence_scenarios.json` and require explicit abstracts before use with the current judge.
 
 Initial plans now accept 2–4 subquestions; planner validation and the existing `initial_subquestion_count` metric share the same range. Historical results and annotations are preserved. Positional requery targets remain strict: a case requesting position 3 or 4 cannot run against an original plan with only two subquestions. It receives a clear dependency-resolution explanation instead of silently redirecting the target. An explicit `target_positions: "all"` follows all actual subquestions. Review the existing RUN2/RUN3/RUN4 positional scenarios when evaluating newly generated original plans; the current confirmed targets are unchanged.
 
@@ -46,7 +48,7 @@ Run package commands from the repository root. `--list`/`--validate` commands be
 
 The Screening Judge returns `relevance_score`, `relevance_justification`, `key_findings` and `gaps_by_subquestion`. It does not predict semantic mappings or a separate limitations field. Retrieval associations are supplied inputs, not predictions or human mapping labels.
 
-The Assessment Judge returns synthesis, evidence strengths/limitations, contradictions, future directions, justification and `evidence_sufficient`. It does not return stop/refine/revise actions or new search queries. Coverage counts are supplied context, not evidence-sufficiency ground truth.
+The Assessment Judge returns claims, evidence gaps, limitations, contradictions, recommendations, a cited assessment and `evidence_sufficiency` (ADR-006). It does not return stop/refine/revise actions or new search queries. Coverage counts are supplied context, not evidence-sufficiency ground truth.
 
 ## Validate inputs offline
 
@@ -59,7 +61,7 @@ python -m evaluation.evaluate_screening_sample --input evaluation/data/screening
 python -m evaluation.evaluate_screening_sample --input evaluation/data/screening_judge_deduplicated_76_results.xlsx --validate
 python -m evaluation.evaluate_assessment --input archive/assessement_evaluation_sample.xlsx --list
 python -m evaluation.evaluate_assessment --input archive/assessement_evaluation_sample.xlsx --rows 3 --legacy-input --validate
-python -m evaluation.evaluate_evidence_sufficiency --validate
+python -m evaluation.evaluate_evidence_sufficiency --validate  # refuses the yes/no scenario files until the format-3 file exists
 ```
 
 Known source-data issue: assessment row 2 references S020, S022, S023, S024, S025, S028, S029, S032, S033 and S034, which are missing from its exported evidence. Excel cell truncation is a possible cause. The evaluator rejects the incomplete scenario before calling OpenAI. Supply complete evidence (JSON publication records are supported) to evaluate that row. Row 3 validates with the explicit legacy adapter. Other rows must pass current abstract validation individually; row 4 contains evidence without a usable abstract and is rejected rather than inventing verification context.
@@ -192,14 +194,14 @@ A publication record supplies explicit current-schema evidence, for example:
 
 Scores must be 3 or 4 because the current Assessment Judge receives screened-relevant publications only. Missing findings/gaps are rejected rather than invented. Subquestion keys, coverage associations and referenced publications are checked before any API calls. All selected rows must pass this preflight; an invalid later row prevents calls for earlier rows too.
 
-Current output headers are derived from `EvidenceAssessment`: claims, evidence gaps, limitations, contradictions, recommendations, cited assessment and `evidence_sufficient`. Each statement has text and citation IDs. Format version and completion status identify the assessment contract and whether synthesis was available. Coverage counts, status context and conversion notes are added separately. Historical human labels and controller-action columns remain intact in the output copy and are never sent to the judge or treated as current predictions. Outputs must be new files; the source and prior results are not overwritten. Successful rows are saved incrementally if a later API call fails.
+Current output headers are derived from `EvidenceAssessment`: claims, evidence gaps, limitations, contradictions, recommendations, cited assessment and `evidence_sufficiency`. Each statement has text and citation IDs. A workbook with the yes/no columns `assessment_evidence_sufficient` or `human_expected_evidence_sufficient` is refused. Format version and completion status identify the assessment contract and whether synthesis was available. Coverage counts, status context and conversion notes are added separately. Historical human labels and controller-action columns remain intact in the output copy and are never sent to the judge or treated as current predictions. Outputs must be new files; the source and prior results are not overwritten. Successful rows are saved incrementally if a later API call fails.
 
 The supplied old workbook uses prose evidence. Reading it requires explicit `--legacy-input`. That adapter retains the prior pre-screened relevance-4 assumption and abstract fallback where extracted findings are absent; both are recorded in `assessment_input_notes`. Legacy study limitations are not invented as subquestion gaps. For a fully current-schema experiment, provide JSON with actual extracted findings and gaps instead. Supplied legacy associations are only scenario coverage context, not validated semantic-support or retrieval labels.
 
 
 ### Current sufficiency scenarios
 
-`evidence_scenarios_v2.json` contains explicitly synthetic abstracts and extracted evidence for coverage with gaps, no evidence, conflicting findings and complementary comparative evidence; `evidence_scenarios.json` preserves the prior fixtures. Boolean sufficiency labels are hypotheses for inspection, not independently validated accuracy targets. Legacy action labels are not translated into sufficiency labels.
+`evidence_scenarios_v2.json` contains explicitly synthetic abstracts and extracted evidence for coverage with gaps, no evidence, conflicting findings and complementary comparative evidence; `evidence_scenarios.json` preserves the prior fixtures. Their boolean sufficiency labels were hypotheses for inspection, not independently validated accuracy targets. Both files are yes/no format and are refused by the current evaluator, which needs assessment format 3 with an `expected_evidence_sufficiency` level per case (ADR-006). Legacy action labels are not translated into sufficiency labels.
 
 ## Preserved legacy experiments
 

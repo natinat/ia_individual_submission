@@ -69,7 +69,7 @@ def harness(monkeypatch, tmp_path):
     def assessment(**kwargs):
         calls['assessment'].append(kwargs)
         return SimpleNamespace(model_dump=lambda: {'claims': [], 'evidence_gaps': [], 'limitations': [],
-            'contradictions': [], 'recommendations': [], 'assessment': {'text': 'Evidence considered', 'citation_ids': ['W1']}, 'evidence_sufficient': False})
+            'contradictions': [], 'recommendations': [], 'assessment': {'text': 'Evidence considered', 'citation_ids': ['W1']}, 'evidence_sufficiency': 'insufficient'})
 
     monkeypatch.setattr(module, 'plan_research', plan)
     monkeypatch.setattr(module, 'search_openalex', retrieval)
@@ -96,7 +96,7 @@ def test_coverage_met_stops_without_requery(harness):
     assert [p.mode for p in harness.calls['planner']] == ['initial']
     assert len(harness.calls['assessment']) == 1
     assert result['execution']['iteration'] == 1
-    assert result['assessment_results']['evidence_sufficient'] is False
+    assert result['assessment_results']['evidence_sufficiency'] == 'insufficient'
 
 
 def test_two_subquestion_plan_runs_with_existing_coverage_rules(harness, monkeypatch):
@@ -176,9 +176,11 @@ def test_diagnostics_unique_shared_unscreened_and_empty():
 def test_controller_records_empty_assessment(harness, monkeypatch):
     monkeypatch.setattr(module, 'evaluate_assessment', lambda **kwargs: None)
     result = run(max_iterations=1)
-    assert result['assessment_results']['assessment_format_version'] == 2
+    assert result['assessment_results']['assessment_format_version'] == 3
     assert result['assessment_results']['assessment_status'] == 'no_evidence'
-    assert result['assessment_results']['evidence_sufficient'] is False
+    assert result['assessment_results']['evidence_sufficiency'] == 'insufficient'
+    assert result['assessment_results']['evidence_sufficiency_source'] == 'rule'
+    assert 'evidence_sufficient' not in result['assessment_results']
 
 
 def test_controller_records_assessment_budget_skip(harness, monkeypatch):
