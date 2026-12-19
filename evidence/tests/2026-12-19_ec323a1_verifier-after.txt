@@ -1,0 +1,127 @@
+# After evidence for R-004 / R-005 / ADR-004: the same scenarios with the shared verifier and HTML report.
+# Commit: ec323a189c692d74e3af7765bfabd49a4733bf92 (probe file added to tests/ in a temporary worktree only; not committed)
+# Python: Python 3.12.16; openai 3.72.0
+# Offline: real SDK over mocked HTTP (tests/test_end_to_end.py and tests/test_baseline.py fixtures); no network, no paid calls.
+# Run with a placeholder OpenAI key in the environment and pytest --basetemp in a scratch folder.
+#
+# Probe source (tests/test_zz_verifier_after_probe.py):
+#   """After probe (R-004, R-005): the same scenarios now write verification and HTML artefacts."""
+#   import json
+#   
+#   from agent import baseline
+#   from agent.shared_state import ResearchState
+#   from tests.test_baseline import services  # noqa: F401  (pytest fixture)
+#   from tests.test_end_to_end import invoke, service  # noqa: F401  (pytest fixture)
+#   
+#   
+#   def _files(root):
+#       return sorted(str(p.relative_to(root)) for p in root.rglob('*') if p.is_file())
+#   
+#   
+#   def test_adaptive_coverage_scenario(service, tmp_path):
+#       run_dir = tmp_path / 'run_dir'
+#       service['reports'] = run_dir  # --reports-dir points here
+#       assert invoke(service) == 0
+#       state_path = next(run_dir.glob('run_*/research_state.json'))
+#       state = json.loads(state_path.read_text())
+#       ResearchState.model_validate(state)
+#       folder = state_path.parent
+#       verification = json.loads((folder / 'verification.json').read_text())
+#       print('\nADAPTIVE (mocked end-to-end coverage scenario, --reports-dir run_dir)')
+#       print('files under tmp_path:', [f.replace(folder.name, 'run_<timestamp>') for f in _files(tmp_path)])
+#       print('literature_report_* anywhere:', len(list(tmp_path.rglob('literature_report_*'))))
+#       print('verification_status:', verification['verification_status'])
+#       print('integrity_passed / mechanical_checks_passed:', verification['integrity_passed'],
+#             verification['mechanical_checks_passed'])
+#       print('rendered-value checks:', {c['field']: c['result'] for c in verification['consistency']['rendered_values']})
+#       print('evidence_set:', verification['evidence_set'])
+#       print('citation_integrity:', verification['citation_integrity']['status'],
+#             [(c['item'], c['publication_id'], c['result']) for c in verification['citation_integrity']['citations']])
+#       print('bibliography:', [(r['publication_id'], r['doi'], r['outcome'], r.get('reason'), r.get('detail'))
+#                               for r in verification['bibliography']])
+#       print('metrics:', json.dumps(verification['metrics'], sort_keys=True))
+#       print('crossref:', verification['crossref'])
+#       print('report_draft.md == state.draft_report:', (folder / 'report_draft.md').read_text() == state['draft_report'])
+#       print('report.html starts with:', (folder / 'report.html').read_text().splitlines()[0])
+#       print('report_files keys:', sorted(state['report_files']))
+#   
+#   
+#   def test_baseline_full_workflow(tmp_path, services):
+#       destination = tmp_path / 'baseline'
+#       config = baseline.BaselineConfig(min_citations=5, year_from=2020, year_to=2025,
+#                                        max_selected=1, max_results_per_query=4)
+#       state = baseline.run_baseline('Sleep question?', destination,
+#                                     queries=['routine sleep', 'screen time sleep'], config=config)
+#       verification = json.loads((destination / 'verification.json').read_text())
+#       print('\nBASELINE (mocked full workflow, tests/test_baseline.py fixture)')
+#       print('files:', _files(destination))
+#       for key in ('verification_status', 'integrity_passed', 'mechanical_checks_passed', 'report_structure',
+#                   'citation_existence', 'online_reference_lookup', 'claim_support'):
+#           print(f'  {key}:', verification.get(key))
+#       print('  citation_integrity:', verification['citation_integrity']['status'],
+#             [(c['item'], c['publication_id'], c['result']) for c in verification['citation_integrity']['citations']])
+#       print('  rendered-value checks:', {c['field'] + (':' + c['publication_id'] if 'publication_id' in c else ''): c['result']
+#                                          for c in verification['consistency']['rendered_values']})
+#       print('  bibliography:', [(r['publication_id'], r['doi'], r['outcome'], r.get('reason'))
+#                                 for r in verification['bibliography']])
+#       print('  metrics:', json.dumps(verification['metrics'], sort_keys=True))
+#       assert state['execution']['status'] == 'completed'
+#
+# Command: python -m pytest -q -s -p no:cacheprovider --basetemp <scratch> tests/test_zz_verifier_after_probe.py
+
+Welcome to the Academic Research Agent!
+
+Interpreted research request:
+{
+  "research_question": "How do research agents support literature exploration?",
+  "min_citations": 5,
+  "year_from": 2015,
+  "year_to": 2026
+}
+
+Execution summary
+Status: coverage_met
+Iterations: 1/3
+API calls: 7/40
+Tokens used: 80/100000
+API latency: 0.35s of 0.39s runtime
+Estimated LLM cost: $0.0000. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced.
+Estimate check: actual tokens exceeded the estimate in 0 of 4 calls (largest actual/estimate 0.0099).
+Assessment reserve: kept
+Publications: 6
+Unresolved subquestions: None
+State JSON: /private/tmp/claude-501/s/668374942784/scratchpad/verifier/basetemp/test_adaptive_coverage_scenari0/run_dir/run_20261219_105936_106960/research_state.json
+Human review CSV: /private/tmp/claude-501/s/668374942784/scratchpad/verifier/basetemp/test_adaptive_coverage_scenari0/run_dir/run_20261219_105936_106960/human_review.csv (2 items)
+Report: file:///private/tmp/claude-501/s/668374942784/scratchpad/verifier/basetemp/test_adaptive_coverage_scenari0/run_dir/run_20261219_105936_106960/report.html
+Verification: completed; integrity passed; 0 review flag(s)
+
+ADAPTIVE (mocked end-to-end coverage scenario, --reports-dir run_dir)
+files under tmp_path: ['crossref-cache/07b0c8200b7cd2cede49b965.json', 'crossref-cache/63749671ded55e77726be337.json', 'crossref-cache/995bda8a58950fa465013e49.json', 'run_dir/run_<timestamp>/crossref/10.1038_s41598-023-41032-5.json', 'run_dir/run_<timestamp>/crossref/10.1609_aimag.v17i3.1232.json', 'run_dir/run_<timestamp>/crossref/10.18653_v1_2023.findings-emnlp.467.json', 'run_dir/run_<timestamp>/human_review.csv', 'run_dir/run_<timestamp>/report.html', 'run_dir/run_<timestamp>/report.md', 'run_dir/run_<timestamp>/report_draft.md', 'run_dir/run_<timestamp>/research_state.json', 'run_dir/run_<timestamp>/verification.json']
+literature_report_* anywhere: 0
+verification_status: completed
+integrity_passed / mechanical_checks_passed: True True
+rendered-value checks: {'execution_status': 'pass', 'coverage_counts': 'pass', 'assessment_status': 'pass', 'evidence_sufficient': 'pass', 'bibliography_entries': 'pass', 'citations.claims': 'pass', 'citations.evidence_gaps': 'pass', 'citations.limitations': 'pass', 'citations.contradictions': 'pass', 'citations.recommendations': 'pass', 'citations.assessment': 'pass', 'reference_lists': 'pass', 'bibliography_record': 'pass', 'deterministic_rerender': 'pass'}
+evidence_set: ['https://openalex.org/W11', 'https://openalex.org/W12', 'https://openalex.org/W21', 'https://openalex.org/W22', 'https://openalex.org/W31', 'https://openalex.org/W32']
+citation_integrity: pass [('claims', 'https://openalex.org/W11', 'pass'), ('assessment', 'https://openalex.org/W11', 'pass')]
+bibliography: [('https://openalex.org/W11', '10.1609/aimag.v17i3.1232', 'unresolved', 'not_found', None), ('https://openalex.org/W12', None, 'unresolved', 'no_doi', None), ('https://openalex.org/W21', '10.18653/v1/2023.findings-emnlp.467', 'unresolved', 'not_found', None), ('https://openalex.org/W22', None, 'unresolved', 'no_doi', None), ('https://openalex.org/W31', '10.1038/s41598-023-41032-5', 'unresolved', 'not_found', None), ('https://openalex.org/W32', None, 'unresolved', 'no_doi', None)]
+metrics: {"ambiguous_by_field": {}, "bibliography": {"conflict_found": 0, "not_checked": 0, "references": 6, "unresolved": 6, "unresolved_by_reason": {"no_doi": 3, "not_found": 3}, "verified": 0}, "citation_integrity": {"citations": 2, "failures": 0, "failures_by_kind": {}}, "conflicts_by_field": {}, "consistency_flags": 0, "consistency_flags_by_kind": {}, "rendering_failures": 0}
+crossref: {'pool': 'public', 'requests': 3, 'cache_hits': 0, 'time_budget_seconds': 60}
+report_draft.md == state.draft_report: True
+report.html starts with: <!DOCTYPE html>
+report_files keys: ['report_draft_md', 'report_html', 'report_html_uri', 'report_md', 'run_dir', 'verification_json']
+.
+BASELINE (mocked full workflow, tests/test_baseline.py fixture)
+files: ['crossref/10.1234_1.json', 'evidence.csv', 'evidence.json', 'human_review.csv', 'report.html', 'report.md', 'report_draft.md', 'state.json', 'synthesis_request.json', 'verification.json']
+  verification_status: completed
+  integrity_passed: True
+  mechanical_checks_passed: True
+  report_structure: pass
+  citation_existence: pass
+  online_reference_lookup: crossref
+  claim_support: not_checked
+  citation_integrity: pass [('claims', 'W1', 'pass'), ('assessment', 'W1', 'pass')]
+  rendered-value checks: {'execution_status': 'pass', 'selected_publications': 'pass', 'evidence_sufficient': 'pass', 'bibliography_entries': 'pass', 'citations.claims': 'pass', 'citations.evidence_gaps': 'pass', 'citations.limitations': 'pass', 'citations.contradictions': 'pass', 'citations.recommendations': 'pass', 'citations.assessment': 'pass', 'reference_lists': 'pass', 'bibliography_record:W1': 'pass', 'deterministic_rerender': 'pass'}
+  bibliography: [('W1', '10.1234/1', 'unresolved', 'not_found')]
+  metrics: {"ambiguous_by_field": {}, "bibliography": {"conflict_found": 0, "not_checked": 0, "references": 1, "unresolved": 1, "unresolved_by_reason": {"not_found": 1}, "verified": 0}, "citation_integrity": {"citations": 2, "failures": 0, "failures_by_kind": {}}, "conflicts_by_field": {}, "consistency_flags": 0, "consistency_flags_by_kind": {}, "rendering_failures": 0}
+.
+2 passed in 0.74s
