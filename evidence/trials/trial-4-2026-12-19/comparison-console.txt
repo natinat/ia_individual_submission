@@ -1,0 +1,36 @@
+# Trial comparison 4 console output, 2026-12-19 (standard output and standard error).
+# Commit: c565a41bb8faefe49bc878eb5ca61abbdf9f3670. Code state: branch fix/verifier-scope-sufficiency-levels at that commit, no uncommitted changes.
+# Command: .venv/bin/python -m evaluation.run_comparison --question "What factors impact the sleeping habits of children aged 1-5 years?" --output-dir reports/trial-4-2026-12-19 --query "parental involvement bedtime routines young children sleep" --query "light noise temperature environment young children sleep" --query "screen time young children sleep"
+# The last line, "exit 0", is the command's exit status, appended by the shell.
+Welcome to the Academic Research Agent!
+
+Interpreted research request:
+{
+  "research_question": "What factors impact the sleeping habits of children aged 1-5 years?",
+  "min_citations": 0,
+  "year_from": null,
+  "year_to": null
+}
+
+Execution summary
+Status: coverage_met
+Iterations: 2/3
+API calls: 9/40
+Tokens used: 17690/100000
+Run time: 24.13 s, of which API latency 23.98 s
+Verification time: 0.78 s, of which Crossref 0.73 s (2 request(s))
+Estimated LLM cost: $0.0031. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced.
+Estimate check: actual tokens exceeded the estimate in 0 of 6 calls (largest actual/estimate 0.6549).
+Assessment reserve: kept
+Publications: 9
+Unresolved subquestions: None
+State JSON: ~/ia_individual_submission/reports/trial-4-2026-12-19/adaptive/run_20261219_172528_595074/research_state.json
+Human review CSV: ~/ia_individual_submission/reports/trial-4-2026-12-19/adaptive/run_20261219_172528_595074/human_review.csv (12 items)
+Report: file://~/ia_individual_submission/reports/trial-4-2026-12-19/adaptive/run_20261219_172528_595074/report.html
+Verification: completed; integrity passed; references verified 5 of 6
+Comparison manifest: ~/ia_individual_submission/reports/trial-4-2026-12-19/comparison.json
+adaptive: coverage_met
+adaptive report: file://~/ia_individual_submission/reports/trial-4-2026-12-19/adaptive/run_20261219_172528_595074/report.html
+baseline: completed
+baseline report: file://~/ia_individual_submission/reports/trial-4-2026-12-19/baseline/report.html
+exit 0
