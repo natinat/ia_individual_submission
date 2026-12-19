@@ -17,6 +17,7 @@ for provenance.
   Validation, which also records that the final-call output allowance stays at
   6,000 tokens until the parameter experiment. The trial validates the model
   change (R-015). New remediation entries R-017 and R-018 (Open).
+  ([PR #10](https://github.com/natinat/ia_individual_submission/pull/10))
 - Report verifier shared by both systems (ADR-004), run after the draft report
   is rendered: citation integrity (each cited ID leads to the record supplied
   to the final synthesis call), bibliographic accuracy against Crossref
@@ -75,6 +76,7 @@ for provenance.
   defect, a gap against the agreed design, a risk or misleading output), with
   cause, fix and evidence; improvements and new features that fix no found
   problem go in this changelog only.
+  ([PR #10](https://github.com/natinat/ia_individual_submission/pull/10))
 - Reasoning effort is `none` for every LLM call (was `medium`): `gpt-6-luna`
   rejects temperature 0 at its default effort (R-016, ADR-005). Live smoke
   calls, with their scripts, are in `evidence/trials/2026-12-19_4285176_smoke/`
