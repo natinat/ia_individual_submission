@@ -19,8 +19,7 @@ from agent.assessment_judge import (ASSESSMENT_FORMAT_VERSION, assessment_messag
                                     assessment_publication_entry, evaluate_assessment)
 from agent.planner import ResearchPlan
 from agent.shared_state import BudgetReserve
-from datetime import datetime
-from pathlib import Path
+from agent.verifier import evidence_snapshot
 from time import perf_counter
 
 
@@ -286,6 +285,10 @@ class ResearchController:
         # One post-loop semantic assessment. If budget is exhausted, retain
         # deterministic coverage and report the missing synthesis transparently.
         relevant = [p for p in state["publications"] if (p.get("relevance_score") or 0) >= 3]
+        # The verifier checks exactly what the assessment was given, and that
+        # each citation still resolves to the record supplied here (ADR-004).
+        state["assessment_evidence_ids"] = [p["publication_id"] for p in relevant]
+        state["synthesis_evidence"] = evidence_snapshot(relevant)
         state['assessment_results'].update(
             assessment_format_version=ASSESSMENT_FORMAT_VERSION, assessment_status='pending')
         calls_before = sum(r["component"] == "assessment" for r in self.tracker.ledger)
@@ -361,9 +364,9 @@ class ResearchController:
             if len(attempts) > calls_before:
                 budget["assessment_actual_tokens"] = record_tokens(attempts[-1])
                 budget["assessment_usage_estimated"] = attempts[-1]["usage_estimated"]
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        output_path = Path(__file__).resolve().parents[1] / "reports" / f"literature_report_{timestamp}.txt"
-        state["draft_report"] = write_report(state, output_path=output_path)
+        # The caller writes the run folder (agent/main.py); the controller used to
+        # write here, ignoring --reports-dir (ADR-004).
+        state["draft_report"] = write_report(state)
         return state
 
     def _queue_search_queries(self, state, queries, allowed_ids=None):

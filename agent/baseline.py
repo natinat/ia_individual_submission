@@ -15,6 +15,7 @@ from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, DEFAULT_MODEL, REASONING
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
+from agent.verifier import evidence_snapshot
 
 ADAPTIVE_BASE_COMMIT = "32fb556e30d59e2a6e995e23b5c464494af7658d"
 RETRIEVAL_POLICY = {"work_types": ALLOWED_WORK_TYPES, "has_abstract": True,
@@ -113,6 +114,8 @@ def synthesize_state(state, destination, config, client_factory=None):
             f"synthesis needs up to {estimate} tokens including the full {output_limit}-token "
             f"output allowance; {remaining} remain within --max-tokens")
         return
+    # Citation integrity compares the saved records with these (ADR-004).
+    state["synthesis_evidence"] = evidence_snapshot(state["selected_publications"])
     (destination / "synthesis_request.json").write_text(json.dumps({
         "model": config.model, "input": request_input, "max_output_tokens": output_limit,
         "temperature": 0, "reasoning": REASONING, "schema": response_format.model_json_schema(),
@@ -206,7 +209,7 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
         execution["runtime_seconds"] = round(time.perf_counter() - started, 6)
         derive_totals(execution)
         execution["estimated_cost"] = estimate_cost(execution)
-        save_outputs(state, destination)
+        save_outputs(state, destination, final=True)
     return state
 
 
@@ -230,7 +233,14 @@ def main(argv=None):
     if state.get("failure"):
         print(f"Failure: {state['failure']['stage']} / {state['failure']['type']}"
               + (f" ({state['failure']['reason']})" if state["failure"].get("reason") else ""))
-    if not state["verification"]["mechanical_checks_passed"]:
+    if state.get("report_files", {}).get("report_html_uri"):
+        print(f"Report: {state['report_files']['report_html_uri']}")
+    verification = state["verification"]
+    print(f"Verification: {verification.get('verification_status')}; integrity "
+          f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
+          f"{verification.get('metrics', {}).get('consistency_flags', 0)} review flag(s)")
+    # The exit code depends on integrity only; review flags never fail a run (ADR-004).
+    if not verification["mechanical_checks_passed"]:
         return 1
     return 0 if status in ("completed", "no_evidence") else 1
 

@@ -87,6 +87,18 @@ def _validated_results(response, max_results):
     return results
 
 
+def _venue(work):
+    """The primary location's source name, or "" when absent or malformed.
+
+    The verifier never treats a venue difference as a conflict (ADR-004), so a
+    malformed value is dropped rather than rejecting the whole response.
+    """
+    location = work.get("primary_location")
+    source = location.get("source") if isinstance(location, dict) else None
+    name = source.get("display_name") if isinstance(source, dict) else None
+    return name if isinstance(name, str) else ""
+
+
 def reconstruct_abstract(inverted_index):
     """Convert OpenAlex's abstract inverted index to readable text."""
     if not inverted_index:
@@ -193,6 +205,8 @@ def retrieve_publications(
             ),
             "publication_year": work.get("publication_year"),
             "doi": work.get("doi") or "",
+            # Kept so the verifier can compare it with Crossref (ADR-004).
+            "venue": _venue(work),
             "work_type": work.get("type", ""),
             "cited_by_count": work.get("cited_by_count") or 0,
         })

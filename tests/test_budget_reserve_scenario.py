@@ -31,7 +31,7 @@ except ImportError:
 import requests
 from openai import OpenAI
 
-from agent import assessment_judge, controller, input_parser, main, planner, screening_judge
+from agent import assessment_judge, crossref, input_parser, main, planner, screening_judge
 from agent.shared_state import ResearchState
 
 RQ = 'How do research agents support literature exploration?'
@@ -158,12 +158,15 @@ def run_scenario(directory, options=OPTIONS, assessment='completed', capture=Non
             stack.enter_context(mock.patch.object(module, 'client', sdk))
         stack.enter_context(mock.patch.object(requests.Session, 'send', openalex))
         stack.enter_context(mock.patch.dict('os.environ', {'OPENALEX_API_KEY': ''}))
-        # Keep the controller's literature report out of the repository's reports/.
-        stack.enter_context(mock.patch.object(controller, '__file__', str(directory / 'agent' / 'controller.py')))
+        # This module also runs outside pytest (evidence), where conftest.py's
+        # Crossref stub is not active: Crossref gets a 404 and a temporary cache.
+        stack.enter_context(mock.patch.object(crossref, '_http_get', lambda url, **kwargs: (404, {}, None)))
+        stack.enter_context(mock.patch.object(crossref, 'CACHE_DIR', directory / 'crossref-cache'))
+        stack.enter_context(mock.patch.dict('os.environ', {'CROSSREF_MAILTO': ''}))
         exit_code = main.main(['--structured-input', '--question', RQ,
                                '--reports-dir', str(directory / 'reports'), *options])
     state = ResearchState.model_validate_json(
-        next((directory / 'reports').glob('research_state_*.json')).read_text())
+        next((directory / 'reports').glob('run_*/research_state.json')).read_text())
     execution = state.execution
     if capture is not None:
         capture.update(requests=requests_seen, state=state)

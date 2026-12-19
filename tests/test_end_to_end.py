@@ -20,6 +20,11 @@ from tests.api_schema_checks import assert_closed_schema
 
 RQ = 'How do research agents support literature exploration?'
 SQS = [{'id': f'subq{i}', 'question': f'Aspect {i}?'} for i in range(1, 4)]
+# Real-form DOIs (from docs/references.md) so the verifier's Crossref step is
+# exercised; Crossref itself is mocked by conftest.py (a 404 for every DOI).
+DOIS = {'subq1_a': 'https://doi.org/10.1609/aimag.v17i3.1232',
+        'subq2_a': 'https://doi.org/10.18653/v1/2023.findings-emnlp.467',
+        'subq3_a': 'https://doi.org/10.1038/s41598-023-41032-5'}
 
 
 @pytest.fixture
@@ -122,7 +127,7 @@ def service(monkeypatch, tmp_path):
                     for i in range(1, 4) for number, suffix in enumerate(('a', 'b'), 1)}
         works = [{'id': work_ids[pid], 'title': f'Synthetic {pid}', 'abstract_inverted_index': {'Synthetic': [0], 'finding': [1]},
                   'authorships': [{'author': {'display_name': 'Synthetic Author'}}],
-                  'publication_year': 2020, 'doi': f'https://doi.org/offline-{pid}',
+                  'publication_year': 2020, 'doi': DOIS.get(pid),
                   'type': 'article', 'cited_by_count': 10} for pid in ids]
         response = requests.Response()
         response.status_code = 200
@@ -138,7 +143,6 @@ def service(monkeypatch, tmp_path):
             for module in (planner, screening_judge, assessment_judge):
                 monkeypatch.setattr(module, 'client', sdk)
             monkeypatch.setattr(requests.Session, 'send', openalex)
-            monkeypatch.setattr(controller, '__file__', str(tmp_path / 'agent' / 'controller.py'))
             settings.update(calls=calls, reports=tmp_path / 'reports')
             yield settings
 
@@ -163,7 +167,7 @@ def invoke(service, *options):
 def test_pipeline_round_trip(service, scenario, options, status, history):
     service['scenario'] = scenario
     assert invoke(service, *options) == 0
-    paths = list(service['reports'].glob('research_state_*.json'))
+    paths = list(service['reports'].glob('run_*/research_state.json'))
     assert len(paths) == 1
     state = ResearchState.model_validate_json(paths[0].read_text())
     review = Path(state.human_review_path)
@@ -179,8 +183,22 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
     assert state.execution.status == status
     assert len(state.search_history) == history
     assert state.draft_report
-    reports = list(service['reports'].glob('literature_report_*.txt'))
-    assert len(reports) == 1 and reports[0].read_text() == state.draft_report
+    # ADR-004: one run folder inside --reports-dir with all report artefacts.
+    run_dir = paths[0].parent
+    assert {'report_draft.md', 'verification.json', 'report.md', 'report.html'} <= {
+        p.name for p in run_dir.iterdir()}
+    assert (run_dir / 'report_draft.md').read_text() == state.draft_report
+    assert state.final_report == (run_dir / 'report.md').read_text()
+    assert state.report_files['report_html_uri'] == (run_dir / 'report.html').resolve().as_uri()
+    verification = json.loads((run_dir / 'verification.json').read_text())
+    assert verification == state.verification_results
+    assert verification['verification_status'] == 'completed' and verification['integrity_passed']
+    assert verification['evidence_set'] == state.assessment_evidence_ids
+    if verification['citation_integrity']['status'] != 'not_applicable':
+        # The controller recorded what it supplied, and every citation still resolves to it.
+        assert [r['publication_id'] for r in state.synthesis_evidence] == state.assessment_evidence_ids
+        assert verification['citation_integrity']['status'] == 'pass'
+    assert not list(service['reports'].glob('literature_report_*'))
     assert state.execution.api_calls == len(service['calls']) - 1  # Input parser is not controller-tracked.
     if scenario == 'requery':
         assert len(state.publications) == 6
@@ -217,7 +235,7 @@ def test_bad_api_responses_fail_with_partial_snapshot(service, bad, scenario, er
     service.update(bad=bad, scenario=scenario)
     with pytest.raises(error):
         invoke(service, *(['--max-iterations', '2'] if scenario == 'requery' else []))
-    assert not list(service['reports'].glob('research_state_*.json'))
+    assert not list(service['reports'].glob('run_*/research_state.json'))
     paths = list(service['reports'].glob('failed_research_state_*.json'))
     assert len(paths) == 1
     saved = json.loads(paths[0].read_text())
@@ -238,7 +256,7 @@ def test_invalid_assessment_response_is_a_handled_failure(service):
     # reason, no partial result is used, and the report is still written.
     service.update(bad='assessment_field', scenario='coverage')
     assert invoke(service) == 0
-    state = ResearchState.model_validate_json(next(service['reports'].glob('research_state_*.json')).read_text())
+    state = ResearchState.model_validate_json(next(service['reports'].glob('run_*/research_state.json')).read_text())
     results = state.assessment_results
     assert results['assessment_status'] == 'failed'
     assert results['failure_type'] == 'IncompleteResponseError'
@@ -254,6 +272,23 @@ def test_network_guard_blocks_accidental_connections():
     import socket
     with pytest.raises(AssertionError, match='Network access blocked'):
         socket.create_connection(('example.invalid', 443))
+
+
+def test_integrity_failure_gives_exit_code_one_and_keeps_outputs(service, monkeypatch):
+    from agent import report_finalise
+    real = report_finalise.verify
+    monkeypatch.setattr(report_finalise, 'verify', lambda *a, **k: {
+        **real(*a, **k), 'integrity_passed': False, 'mechanical_checks_passed': False})
+    assert invoke(service) == 1
+    run_dir = next(service['reports'].glob('run_*'))
+    assert {'report_draft.md', 'verification.json', 'report.md', 'report.html', 'research_state.json'} <= {
+        p.name for p in run_dir.iterdir()}
+
+
+def test_run_prints_report_file_uri(service, capsys):
+    assert invoke(service) == 0
+    run_dir = next(service['reports'].glob('run_*'))
+    assert f"Report: {(run_dir / 'report.html').resolve().as_uri()}" in capsys.readouterr().out
 
 
 def test_every_llm_request_uses_the_shared_model_settings(service):

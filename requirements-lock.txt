@@ -1,5 +1,5 @@
-# Exact package versions from a passing test run (see evidence/tests/2026-12-17_51db472_pytest.txt).
-# Tested on macOS arm64 with Python 3.12.16, on 2026-12-17.
+# Exact package versions from a passing test run (see evidence/tests/2026-12-17_51db472_pytest.txt);
+# markdown-it-py and mdurl added on 2026-12-18 (ADR-004). Tested on macOS arm64 with Python 3.12.16.
 # For exact reproduction: python -m pip install -r requirements-lock.txt
 # Other platforms or Python versions may need requirements.txt instead (minimum versions).
 # Regenerate with: python -m pip freeze > requirements-lock.txt (then restore this header).
@@ -16,6 +16,8 @@ idna==3.22
 iniconfig==2.3.1
 jiter==0.21.0
 joblib==1.6.0
+markdown-it-py==4.4.0
+mdurl==0.1.2
 narwhals==2.31.0
 numpy==2.5.5
 openai==3.72.0

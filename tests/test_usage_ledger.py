@@ -63,7 +63,8 @@ def test_every_component_is_recorded_with_its_usage(monkeypatch):
     input_parser.parse_research_input('Q?', tracker=t)
 
     by_component = {r['component']: r for r in t.ledger}
-    assert set(by_component) == set(api_usage.COMPONENTS)
+    # Crossref is recorded by the verifier; tests/test_crossref.py covers it (ADR-004).
+    assert set(by_component) == set(api_usage.COMPONENTS) - {'crossref'}
     for number, component in enumerate(LLM_COMPONENTS, 1):
         record = by_component[component]
         assert (record['input_tokens'], record['output_tokens'], record['cached_input_tokens'],
@@ -96,7 +97,7 @@ def test_totals_are_derived_from_the_ledger_and_exclude_unbudgeted_calls():
 def test_totals_match_the_ledger_after_a_full_pipeline_run(tmp_path):
     summary = run_scenario(tmp_path, options=['--max-iterations', '2', '--max-api-calls', '200',
                                               '--max-tokens', '10000000', '--max-results-per-query', '3'])
-    state = json.loads(next((tmp_path / 'reports').glob('research_state_*.json')).read_text())
+    state = json.loads(next((tmp_path / 'reports').glob('run_*/research_state.json')).read_text())
     execution = state['execution']
     budgeted = [r for r in execution['usage_ledger'] if r['budgeted']]
     assert execution['api_calls'] == len(budgeted) == summary['api_calls']
