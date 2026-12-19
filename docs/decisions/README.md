@@ -31,6 +31,8 @@ from [template.md](template.md).
 |----|-------|--------|------|
 | [ADR-001](ADR-001-change-tracking.md) | Change tracking and development records | Accepted | 2026-12-17 |
 | [ADR-002](ADR-002-assessment-budget-reserve.md) | Reserve budget for the final assessment | Accepted | 2026-12-18 |
+| [ADR-004](ADR-004-report-verifier.md) | Deterministic report verifier and HTML report for both systems | Accepted | 2026-12-19 |
+| [ADR-005](ADR-005-model-change.md) | Replace the deprecated gpt-4o-mini with gpt-6-luna | Accepted | 2026-12-19 |
 
 ## References
 

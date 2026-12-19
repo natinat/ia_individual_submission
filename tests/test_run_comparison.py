@@ -156,3 +156,70 @@ def test_interrupt_does_not_launch_second_workflow(tmp_path, runs, monkeypatch):
     saved = manifest(tmp_path)
     assert saved['runs']['adaptive']['status'] == 'interrupted'
     assert saved['runs']['baseline']['status'] == 'skipped'
+
+
+def verification(integrity=True, flags=0):
+    return {'verification_status': 'completed', 'integrity_passed': integrity,
+            'mechanical_checks_passed': integrity,
+            'metrics': {'bibliography': {'references': 1, 'verified': 0, 'conflict_found': 1},
+                        'consistency_flags': flags, 'rendering_failures': 0 if integrity else 1}}
+
+
+def files(directory):
+    return {'report_md': str(directory / 'report.md'), 'report_html': str(directory / 'report.html'),
+            'report_html_uri': (directory / 'report.html').resolve().as_uri(),
+            'verification_json': str(directory / 'verification.json')}
+
+
+@pytest.fixture
+def verified_runs(monkeypatch):
+    settings = {'baseline_integrity': True, 'adaptive_exit': 0}
+
+    def adaptive(arguments):
+        run_dir = Path(arguments[arguments.index('--reports-dir') + 1]) / 'run_20261219_000000_000000'
+        run_dir.mkdir(parents=True)
+        (run_dir / 'research_state.json').write_text(json.dumps({
+            'execution': {'status': 'coverage_met'}, 'draft_report': 'Draft',
+            'verification_results': verification(), 'report_files': files(run_dir),
+            'human_review_path': str(run_dir / 'human_review.csv')}))
+        return settings['adaptive_exit']
+
+    def baseline(question, directory, **kwargs):
+        directory.mkdir()
+        state = {'execution': {'status': 'completed'}, 'report_files': files(directory),
+                 'verification': verification(settings['baseline_integrity'], flags=2)}
+        return state
+
+    monkeypatch.setattr(comparison, 'run_adaptive', adaptive)
+    monkeypatch.setattr(comparison, 'run_baseline', baseline)
+    return settings
+
+
+def test_report_links_and_verification_metrics_per_workflow(tmp_path, verified_runs):
+    assert invoke(tmp_path) == 0
+    runs = manifest(tmp_path)['runs']
+    for system in ('adaptive', 'baseline'):
+        record = runs[system]
+        assert record['report_html_uri'].endswith('/report.html')
+        assert record['report_path'].endswith('report.md')
+        assert record['verification']['metrics']['bibliography']['conflict_found'] == 1
+        assert record['verification']['integrity_passed'] is True
+    assert runs['adaptive']['human_review_path'].endswith('run_20261219_000000_000000/human_review.csv')
+
+
+def test_review_flags_do_not_change_the_exit_code(tmp_path, verified_runs):
+    # Baseline has two review flags and a Crossref conflict, but integrity passed.
+    assert invoke(tmp_path) == 0
+    assert manifest(tmp_path)['runs']['baseline']['exit_code'] == 0
+
+
+def test_integrity_failure_fails_the_comparison(tmp_path, verified_runs):
+    verified_runs['baseline_integrity'] = False
+    assert invoke(tmp_path) == 1
+    assert manifest(tmp_path)['runs']['baseline']['exit_code'] == 1
+
+
+def test_adaptive_integrity_failure_fails_the_comparison(tmp_path, verified_runs):
+    verified_runs['adaptive_exit'] = 1  # agent.main returns 1 when integrity fails.
+    assert invoke(tmp_path) == 1
+    assert manifest(tmp_path)['runs']['adaptive']['exit_code'] == 1

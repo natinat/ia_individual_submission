@@ -7,7 +7,7 @@ from typing import Optional
 
 from openai import OpenAI
 
-from agent.api_usage import request_bytes
+from agent.api_usage import DEFAULT_MODEL, REASONING_EFFORT, request_bytes
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -77,7 +77,7 @@ Rules:
 
 def parse_research_input(
     user_request: str,
-    model: str = "gpt-4o-mini",
+    model: str = DEFAULT_MODEL,
     tracker=None,
 ) -> ResearchInput:
     """Convert a natural-language research request into structured input."""
@@ -106,6 +106,7 @@ def parse_research_input(
             messages=messages,
             response_format=ResearchInput,
             temperature=0,
+            reasoning_effort=REASONING_EFFORT,
         )
     except Exception as error:
         if tracker is not None:

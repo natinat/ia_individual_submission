@@ -108,7 +108,7 @@ def test_blank_question_rejected(harness):
 
 def test_saves_validated_json_state(harness):
     assert invoke(harness) == 0
-    paths = list(harness["dir"].glob("research_state_*.json"))
+    paths = list(harness["dir"].glob("run_*/research_state.json"))
     assert len(paths) == 1
     saved = json.loads(paths[0].read_text(encoding="utf-8"))
     assert saved["research_question"] == "How do research agents work?"
@@ -116,7 +116,7 @@ def test_saves_validated_json_state(harness):
     assert saved["execution"]["api_calls"] == 3
     from pathlib import Path
     assert Path(saved['human_review_path']).is_file()
-    assert Path(saved['human_review_path']).name.startswith('human_review_')
+    assert Path(saved['human_review_path']) == paths[0].parent / 'human_review.csv'
 
 
 def test_prints_execution_summary(harness, capsys):
@@ -137,7 +137,7 @@ def test_invalid_controller_state_saved_as_failed_snapshot(harness, monkeypatch)
     monkeypatch.setattr(entry, "ResearchController", InvalidController)
     with pytest.raises(Exception):
         invoke(harness)
-    assert list(harness["dir"].glob("research_state_*.json")) == []
+    assert list(harness["dir"].glob("run_*/research_state.json")) == []
     paths = list(harness["dir"].glob("failed_research_state_*.json"))
     assert len(paths) == 1
     saved = json.loads(paths[0].read_text())
@@ -155,7 +155,7 @@ def test_controller_exception_preserves_partial_state(harness, monkeypatch):
     monkeypatch.setattr(entry, "ResearchController", FailingController)
     with pytest.raises(RuntimeError, match="Simulated controller failure"):
         invoke(harness)
-    assert list(harness["dir"].glob("research_state_*.json")) == []
+    assert list(harness["dir"].glob("run_*/research_state.json")) == []
     paths = list(harness["dir"].glob("failed_research_state_*.json"))
     assert len(paths) == 1
     saved = json.loads(paths[0].read_text())
@@ -259,5 +259,5 @@ def test_runtime_includes_parser_and_controller(harness, monkeypatch):
     monkeypatch.setattr(entry, "parse_research_input", timed_parse)
     monkeypatch.setattr(entry, "ResearchController", TimedController)
     invoke(harness)
-    saved = json.loads(next(harness["dir"].glob("research_state_*.json")).read_text())
+    saved = json.loads(next(harness["dir"].glob("run_*/research_state.json")).read_text())
     assert saved["execution"]["runtime_seconds"] == 5.0

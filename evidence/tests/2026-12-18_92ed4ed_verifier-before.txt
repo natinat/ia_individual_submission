@@ -1,0 +1,111 @@
+# Before evidence for R-004 / R-005 / ADR-004: verification artefacts written by each system on the unchanged code.
+# Commit: 92ed4edc5f94995b9963634abf79146c588cecb2 (probe file added to tests/ in a temporary worktree only; not committed)
+# Python: Python 3.12.16; openai 3.72.0
+# Offline: real SDK over mocked HTTP (tests/test_end_to_end.py and tests/test_baseline.py fixtures); no network, no paid calls.
+# Run with a placeholder OpenAI key in the environment and pytest --basetemp in a scratch folder.
+#
+# Probe source (tests/test_zz_verifier_before_probe.py):
+#   """Before probe (R-004, R-005): which verification artefacts each system writes today."""
+#   import json
+#   
+#   from agent import baseline
+#   from agent.shared_state import ResearchState
+#   from tests.test_baseline import services  # noqa: F401  (pytest fixture)
+#   from tests.test_end_to_end import invoke, service  # noqa: F401  (pytest fixture)
+#   
+#   
+#   def _files(root):
+#       return sorted(str(p.relative_to(root)) for p in root.rglob('*') if p.is_file())
+#   
+#   
+#   def test_adaptive_coverage_scenario(service, tmp_path):
+#       run_dir = tmp_path / 'run_dir'
+#       service['reports'] = run_dir  # --reports-dir points here
+#       assert invoke(service) == 0
+#       state_path = next(run_dir.glob('research_state_*.json'))
+#       state = json.loads(state_path.read_text())
+#       ResearchState.model_validate(state)
+#       print('\nADAPTIVE (mocked end-to-end coverage scenario, --reports-dir run_dir)')
+#       print('files under tmp_path:', _files(tmp_path))
+#       print('literature_report_*.txt in --reports-dir:', len(list(run_dir.glob('literature_report_*'))))
+#       print('literature_report_*.txt in controller reports/ (derived from controller.__file__):',
+#             len(list((tmp_path / 'reports').glob('literature_report_*'))))
+#       print('state keys containing "verif":', {k: state[k] for k in state if 'verif' in k})
+#       print('verification.json files:', [f for f in _files(tmp_path) if f.endswith('verification.json')])
+#       print('report.html files:', [f for f in _files(tmp_path) if f.endswith('.html')])
+#       print('assessment_status:', state['assessment_results'].get('assessment_status'))
+#       print('citations in assessment output:', sum(len(i.get('citation_ids', [])) for k in
+#             ('claims', 'evidence_gaps', 'limitations', 'contradictions', 'recommendations')
+#             for i in state['assessment_results'].get(k, [])))
+#   
+#   
+#   def test_baseline_full_workflow(tmp_path, services):
+#       destination = tmp_path / 'baseline'
+#       config = baseline.BaselineConfig(min_citations=5, year_from=2020, year_to=2025,
+#                                        max_selected=1, max_results_per_query=4)
+#       state = baseline.run_baseline('Sleep question?', destination,
+#                                     queries=['routine sleep', 'screen time sleep'], config=config)
+#       verification = json.loads((destination / 'verification.json').read_text())
+#       print('\nBASELINE (mocked full workflow, tests/test_baseline.py fixture)')
+#       print('files:', _files(destination))
+#       print('verification.json keys:', sorted(verification))
+#       for key in ('status', 'citation_existence', 'reference_metadata', 'claim_support',
+#                   'online_reference_lookup', 'selection_valid', 'report_structure',
+#                   'mechanical_checks_passed'):
+#           print(f'  {key}:', verification[key])
+#       print('  metadata_consistency:', verification['metadata_consistency'])
+#       print('report.html files:', [f for f in _files(destination) if f.endswith('.html')])
+#       assert state['execution']['status'] == 'completed'
+#
+# Command: python -m pytest -q -s -p no:cacheprovider --basetemp <scratch> tests/test_zz_verifier_before_probe.py
+
+Welcome to the Academic Research Agent!
+
+Interpreted research request:
+{
+  "research_question": "How do research agents support literature exploration?",
+  "min_citations": 5,
+  "year_from": 2015,
+  "year_to": 2026
+}
+
+Execution summary
+Status: coverage_met
+Iterations: 1/3
+API calls: 7/40
+Tokens used: 80/100000
+API latency: 0.33s of 0.37s runtime
+Estimated LLM cost: $0.0000. Prices: gpt-4o-mini: https://developers.openai.com/api/docs/models/gpt-4o-mini (checked 2026-12-17). Estimated from list prices (see source and check date); not a billing figure. OpenAlex requests are not priced.
+Estimate check: actual tokens exceeded the estimate in 0 of 4 calls (largest actual/estimate 0.0099).
+Assessment reserve: kept
+Publications: 6
+Unresolved subquestions: None
+State JSON: /private/tmp/claude-501/s/668374942784/scratchpad/verifier/basetemp/test_adaptive_coverage_scenari0/run_dir/research_state_20261218_121301_173695.json
+Human review CSV: /private/tmp/claude-501/s/668374942784/scratchpad/verifier/basetemp/test_adaptive_coverage_scenari0/run_dir/human_review_20261218_121301_173695.csv (2 items)
+Literature report: saved by the Controller in the reports directory
+
+ADAPTIVE (mocked end-to-end coverage scenario, --reports-dir run_dir)
+files under tmp_path: ['reports/literature_report_20261218_121301.txt', 'run_dir/human_review_20261218_121301_173695.csv', 'run_dir/research_state_20261218_121301_173695.json']
+literature_report_*.txt in --reports-dir: 0
+literature_report_*.txt in controller reports/ (derived from controller.__file__): 1
+state keys containing "verif": {'verification_results': None}
+verification.json files: []
+report.html files: []
+assessment_status: completed
+citations in assessment output: 1
+.
+BASELINE (mocked full workflow, tests/test_baseline.py fixture)
+files: ['evidence.csv', 'evidence.json', 'human_review.csv', 'report.md', 'state.json', 'synthesis_request.json', 'verification.json']
+verification.json keys: ['citation_existence', 'claim_support', 'claims', 'human_review_required', 'mechanical_checks_passed', 'metadata_consistency', 'online_reference_lookup', 'reference_metadata', 'report_sha256', 'report_structure', 'report_traceability', 'selection_valid', 'status']
+  status: needs_human_review
+  citation_existence: pass
+  reference_metadata: copied_from_selected_snapshot
+  claim_support: not_checked
+  online_reference_lookup: not_performed
+  selection_valid: True
+  report_structure: pass
+  mechanical_checks_passed: True
+  metadata_consistency: [{'publication_id': 'W1', 'missing_fields': [], 'mismatched_fields': [], 'doi_status': 'present', 'status': 'pass'}]
+report.html files: []
+.
+2 passed in 0.64s

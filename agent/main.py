@@ -16,6 +16,7 @@ from agent.controller import ResearchController
 from agent.input_parser import ResearchInput, parse_research_input
 from agent.shared_state import ResearchState
 from agent.report_write import write_report
+from agent.report_finalise import finalise_report
 from agent.baseline_report import save_adaptive_human_review
 
 
@@ -31,6 +32,11 @@ def _save_failed_run(state: dict, reports_dir: Path, stage: str, error: Exceptio
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     write_report(snapshot, output_path=reports_dir / f"{stem}.txt")
     return path
+
+
+def _limits_text(args) -> str:
+    return (f"iterations {args.max_iterations}, API calls {args.max_api_calls}, tokens {args.max_tokens}, "
+            f"output tokens {args.max_output_tokens}, results per query {args.max_results_per_query}")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -111,11 +117,22 @@ def main(argv=None) -> int:
         state = result
         state.setdefault("execution", {})["runtime_seconds"] = round(perf_counter() - started, 2)
         stage = "final_state_validation"
-        validated = ResearchState.model_validate(result)
-        reports_dir.mkdir(parents=True, exist_ok=True)
+        ResearchState.model_validate(result)
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        # One folder per run, inside --reports-dir (ADR-004).
+        run_dir = reports_dir / f"run_{timestamp}"
+        stage = "verification"
+        if state.get("draft_report"):
+            # Verified on the raw state the controller rendered from: validation
+            # drops fields the writer reads, which would change a re-render.
+            verification, final_report, files = finalise_report(
+                "adaptive", state, state["draft_report"], lambda: write_report(state), run_dir,
+                limits=_limits_text(args))
+            state.update(verification_results=verification, final_report=final_report, report_files=files)
+        validated = ResearchState.model_validate(state)
         stage = "human_review_export"
-        review_path = reports_dir / f"human_review_{timestamp}.csv"
+        run_dir.mkdir(parents=True, exist_ok=True)
+        review_path = run_dir / "human_review.csv"
         review_items = save_adaptive_human_review(validated.model_dump(), review_path)
         validated.human_review_path = str(review_path.resolve())
     except Exception as error:
@@ -126,8 +143,7 @@ def main(argv=None) -> int:
         except Exception as save_error:
             print(f"Could not fully save partial run ({type(save_error).__name__}).", file=sys.stderr)
         raise
-    reports_dir.mkdir(parents=True, exist_ok=True)
-    state_path = reports_dir / f"research_state_{timestamp}.json"
+    state_path = run_dir / "research_state.json"
     state_path.write_text(validated.model_dump_json(indent=2), encoding="utf-8")
 
     execution = validated.execution
@@ -148,7 +164,16 @@ def main(argv=None) -> int:
     print(f"Unresolved subquestions: {', '.join(execution.unresolved_subquestion_ids) or 'None'}")
     print(f"State JSON: {state_path.resolve()}")
     print(f"Human review CSV: {review_path.resolve()} ({review_items} items)")
-    print("Literature report: saved by the Controller in the reports directory")
+    verification = validated.verification_results
+    if validated.report_files.get("report_html_uri"):
+        print(f"Report: {validated.report_files['report_html_uri']}")
+    if verification:
+        print(f"Verification: {verification.get('verification_status')}; integrity "
+              f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
+              f"{verification.get('metrics', {}).get('consistency_flags', 0)} review flag(s)")
+        # The exit code depends on integrity only; review flags never fail a run (ADR-004).
+        if not verification.get("integrity_passed"):
+            return 1
     return 0
 
 

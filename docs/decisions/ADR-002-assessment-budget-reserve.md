@@ -4,6 +4,11 @@
 
 Accepted
 
+Note (2026-12-19): the model change this ADR calls "ADR-003 (model change,
+planned)" is recorded in ADR-005, because ADR-003 is the comparison of the two
+systems. ADR-005 also raises the output allowance from 4,000 to 6,000 tokens.
+The decision recorded here is unchanged.
+
 ## Date
 
 2026-12-18

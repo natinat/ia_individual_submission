@@ -54,8 +54,23 @@ def _write_json(path, payload):
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
+def _verification_summary(verification):
+    """What comparison.json keeps per workflow; the metrics come from verification.json (ADR-004)."""
+    if not verification:
+        return None
+    return {key: verification.get(key) for key in
+            ('verification_status', 'integrity_passed', 'mechanical_checks_passed', 'metrics')}
+
+
+def _report_files(record, files):
+    if files.get('report_html'):
+        record.update(report_path=files['report_md'], report_html_path=files['report_html'],
+                      report_html_uri=files['report_html_uri'], verification_path=files['verification_json'])
+
+
 def _adaptive_outputs(directory):
-    paths = sorted(directory.glob('*research_state_*.json'))
+    # A completed run has its own folder (ADR-004); a failed run leaves a snapshot.
+    paths = sorted(directory.glob('run_*/research_state.json')) or sorted(directory.glob('*research_state_*.json'))
     if not paths:
         return {}
     state_path = paths[-1]
@@ -67,6 +82,12 @@ def _adaptive_outputs(directory):
               'usage_summary': state.get('execution', {}).get('usage_summary', {})}
     if payload.get('failure'):
         result['failure'] = payload['failure']
+    if state.get('verification_results'):
+        result['verification'] = _verification_summary(state['verification_results'])
+    if state.get('report_files'):
+        _report_files(result, state['report_files'])
+        result['human_review_path'] = state.get('human_review_path')
+        return result
     if state.get('draft_report'):
         report_path = directory / 'report.txt'
         report_path.write_text(state['draft_report'], encoding='utf-8')
@@ -142,7 +163,10 @@ def main(argv=None):
                     record.update(status=state['execution']['status'], execution=state['execution'],
                                   usage_summary=state['execution'].get('usage_summary', {}),
                                   state_path=str(baseline_dir / 'state.json'),
-                                  report_path=str(baseline_dir / 'report.md'))
+                                  report_path=str(baseline_dir / 'report.md'),
+                                  verification=_verification_summary(state.get('verification')))
+                    _report_files(record, state.get('report_files') or {})
+                    # Integrity only: review flags never change the exit code (ADR-004).
                     record['exit_code'] = 0 if (
                         record['status'] in ('completed', 'no_evidence')
                         and state['verification']['mechanical_checks_passed']) else 1
@@ -171,6 +195,8 @@ def main(argv=None):
     print(f'Comparison manifest: {manifest_path}')
     for system, record in manifest['runs'].items():
         print(f"{system}: {record['status']}")
+        if record.get('report_html_uri'):
+            print(f"{system} report: {record['report_html_uri']}")
     if interrupted:
         return 130
     return 1 if any(record.get('exit_code') or record['status'] == 'failed'

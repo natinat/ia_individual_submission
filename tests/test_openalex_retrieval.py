@@ -201,6 +201,17 @@ def test_optional_null_metadata_and_extra_fields_are_supported(monkeypatch):
     assert retrieval.retrieve_publications('query')[0]['authors'] == ''
 
 
+@pytest.mark.parametrize('location,venue', [
+    ({'source': {'display_name': 'Scientific Reports'}}, 'Scientific Reports'),
+    (None, ''), ({'source': None}, ''), ('not an object', ''), ({'source': {'display_name': 7}}, ''),
+])
+def test_venue_is_kept_for_the_verifier_and_tolerates_malformed_locations(monkeypatch, location, venue):
+    reply = response()
+    reply.json.return_value['results'][0]['primary_location'] = location
+    monkeypatch.setattr(retrieval.requests, 'get', Mock(return_value=reply))
+    assert retrieval.retrieve_publications('query')[0]['venue'] == venue
+
+
 def test_provider_cannot_exceed_requested_limit(monkeypatch):
     reply = response()
     reply.json.return_value['results'] *= 2

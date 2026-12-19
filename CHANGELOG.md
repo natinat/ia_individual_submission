@@ -11,6 +11,29 @@ for provenance.
 
 ### Added
 
+- Report verifier shared by both systems (ADR-004), run after the draft report
+  is rendered: citation integrity (each cited ID leads to the record supplied
+  to the final synthesis call), bibliographic accuracy against Crossref
+  (`verified`, `conflict_found` or `unresolved`, with a reason) and report
+  consistency (the rendered report against the saved state, with review flags
+  on the generated text). Each run saves `report_draft.md`,
+  `verification.json`, `report.md` and `crossref/`; the metrics for the
+  comparison come from `verification.json`.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- A self-contained HTML report, `report.html`, for both systems (ADR-004):
+  summary, statements with citation links, review flags, References and
+  Bibliography with each publication's Crossref outcome, and a footer with
+  the resources used and the run time. Each run prints its `file://` link.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- `CROSSREF_MAILTO` in `.env.example` (optional; selects Crossref's polite
+  pool), the `markdown-it-py` dependency (with `mdurl`), and
+  `evaluation/crossref_smoke.py`, a live Crossref check run only when
+  approved.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- Retrieved records keep the venue (OpenAlex primary-location source), and
+  both states keep `synthesis_evidence`, a copy of the records supplied to the
+  final synthesis call.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
 - Assessment budget reserve (ADR-002): the new execution status
   `stopped_for_assessment_reserve`, a start-up budget warning in the state and
   the report, and a shared `--max-output-tokens` setting (default 4,000) for
@@ -42,6 +65,45 @@ for provenance.
 
 ### Changed
 
+- Every LLM call uses `gpt-6-luna` instead of the deprecated `gpt-4o-mini`
+  (ADR-005), named once as `DEFAULT_MODEL` in `agent/api_usage.py`, with
+  temperature 0 and reasoning effort `medium` sent explicitly. The final-call
+  output allowance (`--max-output-tokens`) rises from 4,000 to 6,000 tokens,
+  and the price table holds the new model's list prices.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- Exit codes: `agent.main`, `agent.baseline` and `evaluation/run_comparison.py`
+  return 1 when integrity fails or the verifier fails; review flags never
+  change the exit code. `agent.main` previously returned 0 for any completed
+  run. `mechanical_checks_passed` is kept, with the meaning of
+  `integrity_passed`.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- Adaptive outputs: each run writes to its own folder,
+  `<reports-dir>/run_<timestamp>/` (`research_state.json`,
+  `human_review.csv`, the report artefacts). The controller no longer writes
+  `literature_report_<timestamp>.txt`; `agent/main.py` saves the reports.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- Both reports split "Supporting Publications" into References (cited
+  publications) and Bibliography (every other publication in the evidence).
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- The usage ledger records Crossref requests as the unbudgeted, unpriced
+  component `crossref`.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- Remediation log: the "Fixed in branch" status is removed. A PR's final
+  documentation commit sets its entries to Fixed with the PR number, before
+  the merge (`CLAUDE.md` Pull requests rule). R-003 marked Fixed (PR #1).
+  A new test checks that every row of the log table has 8 cells, unique IDs
+  and a defined status.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- `CLAUDE.md` and `evidence/README.md`: test evidence is produced before
+  hand-over instead of after the merge. The full suite runs on the PR's
+  final documentation commit, and the evidence is the PR's last commit,
+  adding files under `evidence/` only. If `main` moves before the merge, it
+  is merged in again and the evidence replaced.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- `evaluation/data/human_annotations/README.md`: the R2 definition and the
+  sentence about R2's separate planner sheet are removed, since no included
+  file contains R2's scores.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
 - R-001, R-009, R-012 and R-014 remediation entries marked Fixed, with
   post-merge test evidence (`evidence/tests/2026-12-18_c273adb_pytest.txt`,
   369 passed). ([PR #7](https://github.com/natinat/ia_individual_submission/pull/7))
@@ -80,6 +142,14 @@ for provenance.
 
 ### Fixed
 
+- R-004: the report verifier in the design is implemented, and both systems
+  are checked by the same code (ADR-004).
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- R-005: both systems produce an HTML report and print its link (ADR-004).
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
+- The adaptive report ignored `--reports-dir` and was written to the
+  repository's `reports/` folder; it now goes into the run folder.
+  ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))
 - R-001: the adaptive agent reserves budget for its final assessment, so a
   run that collects relevant evidence no longer ends with the assessment
   skipped for lack of budget (ADR-002).

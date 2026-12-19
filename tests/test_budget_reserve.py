@@ -28,7 +28,7 @@ def scenario(tmp_path, **kwargs):
 
 
 def saved_state(service_):
-    return ResearchState.model_validate_json(next(service_['reports'].glob('research_state_*.json')).read_text())
+    return ResearchState.model_validate_json(next(service_['reports'].glob('run_*/research_state.json')).read_text())
 
 
 # --- Estimator ---------------------------------------------------------------

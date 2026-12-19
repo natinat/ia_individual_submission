@@ -9,12 +9,13 @@ from pathlib import Path
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, FINAL_CALL_MAX_OUTPUT_TOKENS, APIUsageTracker,
+from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, DEFAULT_MODEL, REASONING, FINAL_CALL_MAX_OUTPUT_TOKENS, APIUsageTracker,
                              BudgetExceededError, IncompleteResponseError, UsageLimits, call_llm,
                              request_bytes, require_complete, summarise_ledger)
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
+from agent.verifier import evidence_snapshot
 
 ADAPTIVE_BASE_COMMIT = "32fb556e30d59e2a6e995e23b5c464494af7658d"
 RETRIEVAL_POLICY = {"work_types": ALLOWED_WORK_TYPES, "has_abstract": True,
@@ -35,7 +36,7 @@ def implementation_version():
 
 class BaselineConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
-    model: str = "gpt-4o-mini"
+    model: str = DEFAULT_MODEL
     max_queries: int = Field(default=4, ge=1, le=20)
     max_results_per_query: int = Field(default=20, ge=1, le=100)
     max_selected: int = Field(default=8, ge=1, le=8)
@@ -113,9 +114,11 @@ def synthesize_state(state, destination, config, client_factory=None):
             f"synthesis needs up to {estimate} tokens including the full {output_limit}-token "
             f"output allowance; {remaining} remain within --max-tokens")
         return
+    # Citation integrity compares the saved records with these (ADR-004).
+    state["synthesis_evidence"] = evidence_snapshot(state["selected_publications"])
     (destination / "synthesis_request.json").write_text(json.dumps({
         "model": config.model, "input": request_input, "max_output_tokens": output_limit,
-        "temperature": 0, "schema": response_format.model_json_schema(),
+        "temperature": 0, "reasoning": REASONING, "schema": response_format.model_json_schema(),
     }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     try:
         with client_factory(max_retries=0, timeout=60) as client:
@@ -123,7 +126,7 @@ def synthesize_state(state, destination, config, client_factory=None):
             response = call_llm(tracker, "baseline_synthesis", client.responses.parse,
                                 model=config.model, input=request_input, text_format=response_format,
                                 estimated_tokens=estimate,
-                                temperature=0, max_output_tokens=output_limit)
+                                temperature=0, reasoning=REASONING, max_output_tokens=output_limit)
     except ValidationError as error:
         # The SDK raises while parsing truncated or malformed output.
         raise IncompleteResponseError(
@@ -206,7 +209,7 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
         execution["runtime_seconds"] = round(time.perf_counter() - started, 6)
         derive_totals(execution)
         execution["estimated_cost"] = estimate_cost(execution)
-        save_outputs(state, destination)
+        save_outputs(state, destination, final=True)
     return state
 
 
@@ -215,7 +218,7 @@ def main(argv=None):
     parser.add_argument("--question", required=True)
     parser.add_argument("--query", action="append", help="Repeat for an ordered, predefined query set; default: question")
     parser.add_argument("--output-dir", required=True, help="New directory for this run")
-    parser.add_argument("--model", default="gpt-4o-mini")
+    parser.add_argument("--model", default=DEFAULT_MODEL)
     for name in ("max_queries", "max_results_per_query", "max_selected", "max_api_calls", "max_tokens", "max_output_tokens", "min_citations", "year_from", "year_to"):
         parser.add_argument("--" + name.replace("_", "-"), type=int, default=BaselineConfig.model_fields[name].default)
     args = vars(parser.parse_args(argv))
@@ -230,7 +233,14 @@ def main(argv=None):
     if state.get("failure"):
         print(f"Failure: {state['failure']['stage']} / {state['failure']['type']}"
               + (f" ({state['failure']['reason']})" if state["failure"].get("reason") else ""))
-    if not state["verification"]["mechanical_checks_passed"]:
+    if state.get("report_files", {}).get("report_html_uri"):
+        print(f"Report: {state['report_files']['report_html_uri']}")
+    verification = state["verification"]
+    print(f"Verification: {verification.get('verification_status')}; integrity "
+          f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
+          f"{verification.get('metrics', {}).get('consistency_flags', 0)} review flag(s)")
+    # The exit code depends on integrity only; review flags never fail a run (ADR-004).
+    if not verification["mechanical_checks_passed"]:
         return 1
     return 0 if status in ("completed", "no_evidence") else 1
 

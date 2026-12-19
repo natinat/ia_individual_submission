@@ -70,12 +70,73 @@ def test_baseline_full_workflow_and_outputs(tmp_path, services):
     assert [p['publication_id'] for p in context['publications']] == ['W1']
     assert factory.call_count == 1
     for filename in ('state.json', 'evidence.json', 'evidence.csv', 'verification.json',
-                     'report.md', 'human_review.csv', 'synthesis_request.json'):
+                     'report_draft.md', 'report.md', 'report.html', 'human_review.csv',
+                     'synthesis_request.json'):
         assert (destination / filename).is_file()
     saved = json.loads((destination / 'state.json').read_text())
     assert saved['execution']['status'] == 'completed'
     assert 'Paper 1' in (destination / 'report.md').read_text()
     assert 'qualified answer' in (destination / 'human_review.csv').read_text()
+    # ADR-004: the shared verifier ran in the final save, with Crossref mocked.
+    verification = json.loads((destination / 'verification.json').read_text())
+    assert verification['verification_status'] == 'completed'
+    assert verification['integrity_passed'] is verification['mechanical_checks_passed'] is True
+    assert verification['bibliography'][0]['reason'] == 'not_found'
+    assert verification['citation_existence'] == 'pass'  # Kept for information.
+    assert verification['citation_integrity']['status'] == 'pass'
+    assert [r['publication_id'] for r in state['synthesis_evidence']] == [
+        p['publication_id'] for p in state['selected_publications']]
+    assert verification['online_reference_lookup'] == 'crossref'
+    assert (destination / 'report.md').read_text().startswith((destination / 'report_draft.md').read_text())
+    assert state['report_files']['report_html_uri'] == (destination / 'report.html').resolve().as_uri()
+    crossref_calls = [r for r in state['execution']['usage_ledger'] if r['component'] == 'crossref']
+    assert len(crossref_calls) == 1 and not crossref_calls[0]['budgeted']
+    assert state['execution']['api_calls'] == 3  # Crossref is not budgeted.
+
+
+def test_crossref_runs_only_in_the_final_save(tmp_path, services, offline_crossref, monkeypatch):
+    from agent import baseline_report
+    real, lookups = baseline_report.finalise_report, []
+
+    def spy(*args, **kwargs):
+        lookups.append(kwargs['lookups'])
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(baseline_report, 'finalise_report', spy)
+    state = baseline.run_baseline('Sleep?', tmp_path / 'run', queries=['a', 'b'],
+                                  config=baseline.BaselineConfig(max_selected=1))
+    # Two checkpoint saves without lookups, then one final save with them.
+    assert lookups == [False, False, True]
+    assert [c['url'].rsplit('/', 2)[-2:] for c in offline_crossref] == [['10.1234', '1']]
+    assert state['verification']['verification_status'] == 'completed'
+
+
+def test_snapshot_mismatch_is_a_rendering_failure(tmp_path, services, monkeypatch):
+    original = baseline.select_publications
+
+    def tampered(batches, max_selected):
+        records, selected, excluded = original(batches, max_selected)
+        selected = [{**selected[0], 'title': 'Edited after retrieval'}]
+        return records, selected, excluded
+
+    monkeypatch.setattr(baseline, 'select_publications', tampered)
+    state = baseline.run_baseline('Sleep?', tmp_path / 'run', config=baseline.BaselineConfig(max_selected=1))
+    verification = state['verification']
+    assert {'check': 'metadata_consistency', 'publication_id': 'W1', 'fields': ['title'],
+            'result': 'fail'} in verification['rendering_failures']
+    assert verification['integrity_passed'] is False and verification['mechanical_checks_passed'] is False
+
+
+def test_main_prints_report_link_and_exit_code_follows_integrity(tmp_path, services, capsys, monkeypatch):
+    assert baseline.main(['--question', 'Sleep?', '--output-dir', str(tmp_path / 'ok')]) == 0
+    output = capsys.readouterr().out
+    assert f"Report: {(tmp_path / 'ok' / 'report.html').resolve().as_uri()}" in output
+    assert 'Verification: completed; integrity passed' in output
+    from agent import report_finalise
+    real = report_finalise.verify
+    monkeypatch.setattr(report_finalise, 'verify', lambda *a, **k: {**real(*a, **k), 'integrity_passed': False,
+                                                                    'mechanical_checks_passed': False})
+    assert baseline.main(['--question', 'Sleep?', '--output-dir', str(tmp_path / 'bad')]) == 1
 
 
 def test_no_eligible_evidence_skips_synthesis(tmp_path, services):

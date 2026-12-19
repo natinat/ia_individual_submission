@@ -49,6 +49,39 @@ def _publication_reference(publication: dict) -> str:
     return "".join(parts)
 
 
+STATEMENT_KINDS = ("claims", "evidence_gaps", "limitations", "contradictions", "recommendations")
+
+
+def cited_ids(source: Any) -> set[str]:
+    """Every publication ID that a generated statement cites, exactly as written."""
+    source = _as_dict(source)
+    items = [item for kind in STATEMENT_KINDS for item in source.get(kind) or []]
+    if isinstance(source.get("assessment"), dict):
+        items.append(source["assessment"])
+    return {str(pid) for item in items if isinstance(item, dict) for pid in item.get("citation_ids") or []}
+
+
+def reference_lines(publications: list, cited: set[str], entry, uncited_note: str) -> list[str]:
+    """Cited publications under References; every other one under Bibliography (ADR-004).
+
+    Nothing that passed the relevance check (or, in the baseline, was selected)
+    is left out of the report just because no statement cites it.
+    """
+    references = [p for p in publications if str(p.get("publication_id")) in cited]
+    others = [p for p in publications if str(p.get("publication_id")) not in cited]
+    lines = ["### References", ""]
+    if references:
+        lines.extend(f"- {entry(p)}" for p in references)
+    else:
+        lines.append("No publication is cited in this report.")
+    lines.extend(["", "### Bibliography", "", uncited_note, ""])
+    if others:
+        lines.extend(f"- {entry(p)}" for p in others)
+    else:
+        lines.append("None: every one is cited above.")
+    return lines
+
+
 def _render_legacy_assessment(lines: list[str], assessment: dict) -> None:
     """Render historical unversioned/version-1 assessments without migration."""
     synthesis = assessment.get("synthesised_findings_gaps")
@@ -195,8 +228,10 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
 
     lines.extend(["", "## 5. Supporting Publications", ""])
     if relevant:
-        for publication in relevant.values():
-            lines.append(f"- {_publication_reference(publication)}")
+        completed = version == 2 and assessment.get("assessment_status") == "completed"
+        lines.extend(reference_lines(list(relevant.values()), cited_ids(assessment) if completed else set(),
+                                     _publication_reference,
+                                     "Screened-relevant publications that no statement cites."))
     else:
         lines.append("No screened-relevant publications recorded.")
     lines.extend(["", "> References and claim-to-source alignment have not been independently verified.", ""])

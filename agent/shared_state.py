@@ -118,10 +118,16 @@ class ResearchState(BaseModel):
     retrieval_diagnostics: dict[str, dict[str, Any]] = Field(default_factory=dict)
     budget_reserve: BudgetReserve = Field(default_factory=BudgetReserve)
 
-    # Reporting and verification
+    # Reporting and verification (ADR-004). The evidence set is the publications
+    # given to the final assessment, stored so the verifier never re-derives it.
+    assessment_evidence_ids: list[str] = Field(default_factory=list)
+    # The records as supplied to that call; citation integrity compares the
+    # saved records with them. None until the call is prepared.
+    synthesis_evidence: list[dict[str, Any]] | None = None
     draft_report: str | None = None
     verification_results: dict[str, Any] | None = None
     final_report: str | None = None
+    report_files: dict[str, str] = Field(default_factory=dict)
     human_review_path: str | None = None
 
     # Execution tracking

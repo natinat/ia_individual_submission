@@ -9,6 +9,8 @@ from pydantic import BaseModel, ConfigDict, Field, create_model
 
 from agent.api_usage import usage_report_lines
 from agent.fixed_search import work_id, normal_doi
+from agent.report_finalise import finalise_report
+from agent.report_write import cited_ids, reference_lines
 
 
 class Claim(BaseModel):
@@ -146,15 +148,26 @@ def render_report(state):
         lines.extend(f"- {kind.capitalize()}: {item['text']} [{', '.join(item['citation_ids'])}]" for item in synthesis.get(kind, []))
     lines.append(f"- Citation check: {state['verification']['citation_existence']}")
     lines.extend(["", "## 6. Supporting Publications", ""])
-    for publication in state["selected_publications"]:
-        authors = "; ".join(publication.get("authors", [])) or "Authors unavailable"
-        lines.append(f"- [{publication['publication_id']}] {authors} "
-                     f"({publication.get('publication_year') or 'n.d.'}). {publication.get('title', '')}. "
-                     f"{publication['url']}" + (f" DOI: {publication['doi']}" if publication.get("doi") else ""))
+    lines.extend(reference_lines(state["selected_publications"], cited_ids(synthesis), _reference_entry,
+                                 "Selected publications that no statement cites."))
     return "\n".join(lines) + "\n"
 
 
-def save_outputs(state, destination):
+def _reference_entry(publication):
+    authors = "; ".join(publication.get("authors", [])) or "Authors unavailable"
+    return (f"[{publication['publication_id']}] {authors} "
+            f"({publication.get('publication_year') or 'n.d.'}). {publication.get('title', '')}. "
+            f"{publication['url']}" + (f" DOI: {publication['doi']}" if publication.get("doi") else ""))
+
+
+def _limits_text(config):
+    return (f"API calls {config.get('max_api_calls')}, tokens {config.get('max_tokens')}, "
+            f"output tokens {config.get('max_output_tokens')}, queries {config.get('max_queries')}, "
+            f"results per query {config.get('max_results_per_query')}, selected {config.get('max_selected')}")
+
+
+def save_outputs(state, destination, final=False):
+    """Save the run; Crossref lookups run only in the final save (ADR-004)."""
     state["verification"] = verify_citations(state.get("synthesis") or {}, state["selected_publications"])
     synthesis = state.get("synthesis") or {}
     state["evidence_outcome"] = {
@@ -194,13 +207,24 @@ def save_outputs(state, destination):
     state["verification"]["report_structure"] = "pass" if all(
         f"## {i}. {heading}" in report for i, heading in enumerate(headings, 1)
     ) and report.count("\n## ") == 6 else "fail"
-    state["verification"]["mechanical_checks_passed"] = (
-        state["verification"]["citation_existence"] != "fail"
-        and state["verification"]["selection_valid"]
-        and state["verification"]["report_structure"] == "pass"
-        and not any(item["mismatched_fields"] for item in metadata))
     state["verification"]["report_traceability"] = "deterministic_render_of_saved_synthesis_and_metadata"
     state["verification"]["report_sha256"] = hashlib.sha256(report.encode()).hexdigest()
+    # Selection and snapshot metadata can only be wrong through a bug in our own
+    # code, so they count as rendering failures (ADR-004). Citation existence is
+    # kept for information only; the shared verifier's citation integrity
+    # check is the one that counts.
+    extra_failures = []
+    if not state["verification"]["selection_valid"]:
+        extra_failures.append({"check": "selection_valid", "result": "fail"})
+    extra_failures.extend({"check": "metadata_consistency", "publication_id": item["publication_id"],
+                           "fields": item["mismatched_fields"], "result": "fail"}
+                          for item in metadata if item["mismatched_fields"])
+    legacy = dict(state["verification"])
+    verification, final_report, files = finalise_report(
+        "baseline", state, report, lambda: render_report({**state, "verification": legacy}), destination,
+        lookups=final, extra_failures=extra_failures, limits=_limits_text(state["configuration"]))
+    state["verification"] = {**legacy, **verification}
+    state["report_files"] = files
     limits = state["configuration"]
     execution = state["execution"]
     state["limit_compliance"] = {
@@ -209,11 +233,10 @@ def save_outputs(state, destination):
         "selected_publications": len(selected) <= limits["max_selected"],
         "iterations": execution.get("iteration", 0) <= limits.get("max_iterations", 0),
     }
-    files = {"state.json": state, "evidence.json": state["selected_publications"],
-             "verification.json": state["verification"]}
-    for filename, value in files.items():
+    outputs = {"state.json": state, "evidence.json": state["selected_publications"],
+               "verification.json": state["verification"]}
+    for filename, value in outputs.items():
         (destination / filename).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (destination / "report.md").write_text(report, encoding="utf-8")
     with (destination / "evidence.csv").open("w", newline="", encoding="utf-8") as file:
         fields = ["publication_id", "title", "authors", "publication_year", "doi", "url", "abstract"]
         writer = csv.DictWriter(file, fieldnames=fields)

@@ -14,9 +14,30 @@ development traceable. See `docs/decisions/ADR-001-change-tracking.md`.
 
 ## Pull requests
 
-- Open the PR before the final documentation commit, and in that commit put
-  the PR number into `docs/remediation_log.md` and `CHANGELOG.md`. Then hand
-  the PR to the user to merge. Never leave PR placeholders for after the merge.
+Everything a PR records is committed before the user merges it, so nothing
+needs a commit after the merge. Before handing a PR over:
+
+1. If `origin/main` has moved since the branch was made, merge it into the
+   branch (a merge commit, never a rebase).
+2. Open the PR, then make the final documentation commit: put the PR number
+   into `docs/remediation_log.md` and `CHANGELOG.md`, and set the remediation
+   entries the PR fixes to **Fixed** (there is no "Fixed in branch" status).
+3. Run the full suite on that commit and save its output as
+   `evidence/tests/<YYYY-MM-DD>_<short-sha-of-that-commit>_pytest.txt` and
+   `.xml` (see Testing and evidence).
+4. Commit the evidence as the last commit of the PR. It adds files under
+   `evidence/` only: no code, tests or docs, so the tested tree and the merged
+   tree differ only in evidence files. Confirm with
+   `git diff --name-only <final-docs-commit> HEAD`, which must list only
+   `evidence/` paths.
+5. Push, and hand the PR to the user to merge.
+
+If `main` moves after hand-over and before the merge, merge it into the branch
+again, rerun the suite on the new merge commit, and replace the evidence (remove
+the old files and add the new ones, in a commit under `evidence/` only) before
+the user merges. Never leave PR placeholders, status updates or evidence for
+after the merge.
+
 - The user merges PRs on GitHub. Do not say a PR is ready to merge until its
   final commit has been pushed.
 - To find a PR number, use the GitHub API with `state=all` (the default lists
@@ -45,9 +66,10 @@ point to an ADR, e.g. `# See ADR-003`.
   report the actual result. The `.venv` must be Python 3.10+ (3.12 tested;
   check with `.venv/bin/python --version`). On macOS, a `.venv` built from
   plain `python3` may be Apple's 3.9, which cannot import the code (R-010).
-- When a change is merged, save the test output to `evidence/tests/` as
-  `<YYYY-MM-DD>_<short-sha>_pytest.txt` (and `.xml` via `--junitxml`). Follow
-  `evidence/README.md`.
+- Every PR ends with the test evidence for its final documentation commit,
+  saved to `evidence/tests/` as `<YYYY-MM-DD>_<short-sha>_pytest.txt` (and
+  `.xml` via `--junitxml`) and committed as described under Pull requests.
+  Follow `evidence/README.md`.
 - Redaction: evidence files are raw tool output except for one scripted
   substitution, applied identically to every evidence file: the home path
   (`$HOME`) becomes `~`, and the hostname (`hostname`) becomes `<host>`

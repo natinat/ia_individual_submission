@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel, create_model
 
-from agent.api_usage import APIUsageTracker, call_llm
+from agent.api_usage import DEFAULT_MODEL, REASONING, APIUsageTracker, call_llm
 
 load_dotenv()
 client = OpenAI()
@@ -109,7 +109,7 @@ The judge must return one gap list per supplied subquestion ID, using [] when no
 """
 
 
-SCREENING_MODEL = "gpt-4o-mini"
+SCREENING_MODEL = DEFAULT_MODEL
 
 
 def build_screening_request(research_question, subquestions, publications):
@@ -161,7 +161,7 @@ def evaluate_screening_batch(
     messages, text_format = build_screening_request(research_question, subquestions, publications)
     response = call_llm(tracker, "screening", client.responses.parse, model=SCREENING_MODEL,
                         input=messages, text_format=text_format,
-                        estimated_tokens=estimated_tokens, temperature=0)
+                        estimated_tokens=estimated_tokens, temperature=0, reasoning=REASONING)
 
     result = response.output_parsed
     if result is None:

@@ -34,10 +34,11 @@ class IncompleteResponseError(Exception):
         self.reason = reason
 
 
-# Estimation settings (ADR-002). Named so ADR-003 (model change) can revisit them.
-# The final call (adaptive assessment or baseline synthesis) is also capped at
-# this output size; one shared value keeps both systems' final calls alike.
-FINAL_CALL_MAX_OUTPUT_TOKENS = 4000
+# Estimation settings (ADR-002). The final call (adaptive assessment or baseline
+# synthesis) is also capped at this output size; one shared value keeps both
+# systems' final calls alike. Raised from 4,000 for a reasoning model, whose
+# reasoning tokens count as output (ADR-005).
+FINAL_CALL_MAX_OUTPUT_TOKENS = 6000
 # Planner and screening outputs are not capped, so these are allowances only:
 # a call that exceeds its allowance is the remaining soft-limit risk.
 PLANNER_OUTPUT_ALLOWANCE = 1500
@@ -91,23 +92,36 @@ def require_complete(response):
     return response.output_parsed
 
 
+# The one model every LLM call uses, in both workflows, so that their results
+# and costs stay comparable (the same single-source rule as R-009).
+DEFAULT_MODEL = "gpt-6-luna"
+# Sent explicitly with every call, although it is the model's default, so the
+# setting is recorded and cannot change silently with the API's default (ADR-005).
+REASONING_EFFORT = "medium"
+REASONING = {"effort": REASONING_EFFORT}
+
 # One price table shared by both workflows, so their costs are comparable (R-012).
 # List prices per 1M tokens; a cost computed from them is an estimate, not a
-# billing figure. Keyed by model so that ADR-003 can add the next model.
+# billing figure. Keyed by model, so a model change adds a row (ADR-005). These
+# are the Standard short-context rates; prompts over 272K input tokens cost
+# more, but no request here comes near that size.
 MODEL_PRICES = {
-    "gpt-4o-mini": {
-        "input_usd_per_million": 0.15,
-        "cached_input_usd_per_million": 0.075,
-        "output_usd_per_million": 0.60,
-        "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
-        "checked": "2026-12-17",
+    "gpt-6-luna": {
+        "input_usd_per_million": 0.10,
+        "cached_input_usd_per_million": 0.01,
+        "output_usd_per_million": 0.50,
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+        "checked": "2026-12-19",
     },
 }
 COST_NOTE = ("Estimated from list prices (see source and check date); "
-             "not a billing figure. OpenAlex requests are not priced.")
+             "not a billing figure. OpenAlex and Crossref requests are not priced.")
 
 COMPONENTS = ("input_parser", "planner_initial", "planner_requery", "screening",
-              "assessment", "openalex", "baseline_synthesis")
+              "assessment", "openalex", "baseline_synthesis", "crossref")
+# Request-only services: recorded with latency but never priced or budgeted (ADR-004).
+UNPRICED = ("openalex", "crossref")
+UNBUDGETED_NOTES = {"input_parser": "input parser, R-011", "crossref": "Crossref lookups, ADR-004"}
 TOKEN_FIELDS = ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_tokens")
 
 
@@ -251,11 +265,13 @@ def usage_report_lines(summary):
         lines.append(f"| {name} | {'yes' if item['budgeted'] else 'no'} | {item['calls']} | "
                      f"{show(item['input_tokens'])} | {show(item['cached_input_tokens'])} | "
                      f"{show(item['output_tokens'])} | {show(item['reasoning_tokens'])} | "
-                     f"{item['latency_seconds']:.2f} | {'n/a' if name == 'openalex' else money(cost)} |")
+                     f"{item['latency_seconds']:.2f} | {'n/a' if name in UNPRICED else money(cost)} |")
     budgeted, unbudgeted = summary["budgeted_total"], summary["unbudgeted_total"]
     lines.extend(["", f"- Budgeted calls: {budgeted['calls']}, tokens: {budgeted['total_tokens']}."])
     if unbudgeted["calls"]:
-        lines.append(f"- Not budgeted (input parser, R-011): {unbudgeted['calls']} call(s), "
+        names = "; ".join(UNBUDGETED_NOTES.get(name, name) for name in COMPONENTS
+                          if name in summary["components"] and not summary["components"][name]["budgeted"])
+        lines.append(f"- Not budgeted ({names}): {unbudgeted['calls']} call(s), "
                      f"{unbudgeted['total_tokens']} tokens, estimated cost USD {money(unbudgeted['estimated_cost_usd'])}.")
     lines.append(f"- {cost_line(summary)}")
     lines.append("- Missing usage figures are shown as n/a, not zero.")

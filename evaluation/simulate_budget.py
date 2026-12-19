@@ -33,7 +33,7 @@ Assumptions (stated so they can be checked against live runs)
   0.25, 0.30 and 0.40 test sensitivity.
 - Estimator settings mirror ADR-002: framing margin 1,024 bytes, safety factor
   1.5, output allowances planner 1,500, screening 2,000 per batch,
-  assessment 4,000.
+  assessment from FINAL_CALL_MAX_OUTPUT_TOKENS (6,000 since ADR-005).
 """
 import csv
 import json
@@ -41,6 +41,7 @@ import math
 import statistics
 from pathlib import Path
 
+from agent.api_usage import FINAL_CALL_MAX_OUTPUT_TOKENS
 from agent.planner import PlannerRequest, build_planner_request
 from agent.screening_judge import build_screening_request
 from agent.assessment_judge import ADAPTIVE_ASSESSMENT_INSTRUCTIONS
@@ -49,7 +50,7 @@ from agent.baseline_report import synthesis_response_format
 ROOT = Path(__file__).resolve().parents[1]
 APPENDIX_G_TOKENS, APPENDIX_G_ITERATIONS = 18_600, 2
 MARGIN, SAFETY = 1024, 1.5
-OUTPUT_ALLOWANCE = {'plan': 1500, 'screen': 2000, 'assess': 4000}
+OUTPUT_ALLOWANCE = {'plan': 1500, 'screen': 2000, 'assess': FINAL_CALL_MAX_OUTPUT_TOKENS}
 REAL_OUTPUT = {'plan': 400, 'requery': 250, 'screen_per_publication': 180, 'assess': 1200}
 RELEVANT_SHARE, UNIQUE_SHARE, PER_QUERY = 0.7, 0.9, 3
 RQ = 'How do research agents support academic literature screening and exploration?'

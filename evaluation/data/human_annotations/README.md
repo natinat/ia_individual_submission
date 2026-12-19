@@ -15,8 +15,6 @@ listed separately as individual work.
 
 - **R1** is the repository owner. Every scored item in these files was scored by
   R1.
-- **R2** is another Group B member. R2 scored planner cases in a separate sheet,
-  which is not included here.
 
 ## Files
 

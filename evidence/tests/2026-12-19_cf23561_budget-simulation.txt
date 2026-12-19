@@ -1,0 +1,24 @@
+# Offline budget simulation for ADR-005 (final-call output allowance raised from 4,000 to 6,000 tokens).
+# Commit: cf23561be3b6c007d1c84768fcb457acc55313d3 (exported tree, run with the repository .venv)
+# Python: Python 3.12.16; no network, no API calls. The agent modules create an
+# OpenAI client on import, so the environment sets the OpenAI key to the offline test placeholder
+# used by tests/conftest.py (the export has no .env).
+# The simulation does not model reasoning tokens; the live trial measures them.
+
+$ .venv/bin/python -m evaluation.simulate_budget
+Real publications: 213; title+abstract bytes median 1558, max 2632
+Measured requests (bytes): initial plan 5652, screening batch of 4 12609, assessment with 3 / 10 publications 12383 / 28637
+Ratio fitted to Appendix G (18600 tokens, 2 iterations): r = 0.189
+Start-up check (raw bytes, before any call): 40674 of 100,000 tokens
+
+Default scenario (3 iterations, 40 calls, 100,000 tokens):
+{"r": 0.189, "iterations_completed": 3, "queries": 5, "relevant_publications": 10, "api_calls": 14, "actual_tokens_before_assessment": 16885, "assessment_estimate": 14409, "assessment_actual": 6612, "actual_total_tokens": 23497, "stopped_by": "iteration cap"}
+{"r": 0.25, "iterations_completed": 3, "queries": 5, "relevant_publications": 10, "api_calls": 14, "actual_tokens_before_assessment": 21173, "assessment_estimate": 17123, "assessment_actual": 8359, "actual_total_tokens": 29532, "stopped_by": "iteration cap"}
+{"r": 0.3, "iterations_completed": 3, "queries": 5, "relevant_publications": 10, "api_calls": 14, "actual_tokens_before_assessment": 24687, "assessment_estimate": 19348, "assessment_actual": 9791, "actual_total_tokens": 34478, "stopped_by": "iteration cap"}
+{"r": 0.4, "iterations_completed": 3, "queries": 5, "relevant_publications": 10, "api_calls": 14, "actual_tokens_before_assessment": 31716, "assessment_estimate": 23797, "assessment_actual": 12655, "actual_total_tokens": 44371, "stopped_by": "iteration cap"}
+
+Heavy scenario (all subquestions requeried, no iteration cap):
+{"r": 0.189, "iterations_completed": 6, "queries": 16, "relevant_publications": 32, "api_calls": 39, "actual_tokens_before_assessment": 48559, "assessment_estimate": 28892, "assessment_actual": 16267, "actual_total_tokens": 64827, "stopped_by": "reserve stopped before query 2 of iteration 6"}
+{"r": 0.25, "iterations_completed": 5, "queries": 14, "relevant_publications": 28, "api_calls": 34, "actual_tokens_before_assessment": 52760, "assessment_estimate": 32797, "assessment_actual": 18808, "actual_total_tokens": 71568, "stopped_by": "reserve stopped before query 3 of iteration 5"}
+{"r": 0.3, "iterations_completed": 4, "queries": 12, "relevant_publications": 24, "api_calls": 29, "actual_tokens_before_assessment": 52004, "assessment_estimate": 33977, "assessment_actual": 19544, "actual_total_tokens": 71547, "stopped_by": "reserve stopped before the requery of iteration 5"}
+{"r": 0.4, "iterations_completed": 3, "queries": 8, "relevant_publications": 16, "api_calls": 20, "actual_tokens_before_assessment": 45417, "assessment_estimate": 32156, "assessment_actual": 18228, "actual_total_tokens": 63644, "stopped_by": "reserve stopped before query 3 of iteration 3"}
