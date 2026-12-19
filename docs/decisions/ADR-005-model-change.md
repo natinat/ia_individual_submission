@@ -50,6 +50,9 @@ and a final-call output allowance of 6,000 tokens.
   reserve (ADR-002) sizes itself from this value, so the start-up minimum
   rises from 38,674 to 40,674 tokens. The offline simulation still completes
   all 3 iterations under the 100,000-token default.
+  The allowance stays at 6,000 after live trial 1, whose largest final-call output was 1,778 tokens (one run, 6 relevant publications, no reasoning).
+  Assessment output grows with the evidence: a too-small allowance truncates the final call, which fails the run, while a too-large one only reserves budget that is not billed.
+  The allowance is revisited in the parameter experiment, and not changed before or during the comparison.
 - **Prices.** The price table has a `gpt-6-luna` row with the Standard rates
   for prompts up to 272K input tokens: input $0.10, cached input $0.01 and
   output $0.50 per million tokens (OpenAI, no date b), checked on 19 December
@@ -90,8 +93,9 @@ and a final-call output allowance of 6,000 tokens.
   `medium`. The evaluation of the judges on this model shows whether that
   matters.
 - **The 6,000-token allowance may be larger than needed.** It was sized for
-  reasoning tokens, which effort `none` does not produce. The live trial
-  measures the largest final-call output.
+  reasoning tokens, which effort `none` does not produce. Live trial 1
+  measured at most 1,778 tokens; the allowance is kept for the reasons under
+  Decision.
 - **Uncapped calls.** The planner and screening calls have no output cap. The
   estimate check in the live trial shows whether their allowances hold.
 - **Results are not comparable with the group phase.** Earlier runs and the
@@ -120,8 +124,12 @@ and a final-call output allowance of 6,000 tokens.
   - Chat Completions, as the input parser calls it, temperature 0, effort
     `none`: accepted, valid structured output; 80 input, 23 output, 0
     reasoning tokens (`smoke-chat-none.txt`)
-- Pending: the live trial run (allowance headroom, structured output in full
-  runs, the estimate check).
+- Live trial run 1 on `ccd78dc` (`evidence/trials/2026-12-19_ccd78dc_trial-1.md`):
+  - Every LLM call in both workflows was accepted at temperature 0 and effort `none`, with valid structured output on the first attempt and 0 reasoning tokens
+  - The largest final-call output was 1,778 tokens (adaptive assessment), 29.6% of the 6,000-token allowance; the baseline synthesis used 1,254
+  - No uncapped call (planner, screening) produced more than 874 output tokens
+  - Actual tokens exceeded the estimate in 0 of 7 estimated calls (actual/estimate 0.160 to 0.659)
+  - Estimated cost at list prices: adaptive $0.0034, baseline $0.0010
 
 ## References
 
