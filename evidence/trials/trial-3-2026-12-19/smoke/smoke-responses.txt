@@ -1,0 +1,61 @@
+# Live trial smoke call, 2026-12-19 (trial 3). Script: smoke_responses.py (in this folder, unchanged from trial 2).
+# Commit: 681957e55ac02552eba9b19817a0d074008f389c.
+# Code state at the run: branch fix/verifier-scope-sufficiency-levels at that commit, no uncommitted changes.
+# Command: PYTHONPATH=. .venv/bin/python evidence/trials/trial-2-2026-12-19/smoke/smoke_responses.py (from the repository root)
+# Exit status 0; nothing on standard error.
+{
+  "call": "responses.parse",
+  "model": "gpt-6-luna",
+  "temperature": 0,
+  "reasoning": {
+    "effort": "none"
+  },
+  "openai_sdk": "3.72.0",
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "answer": {
+        "title": "Answer",
+        "type": "string"
+      },
+      "is_even": {
+        "title": "Is Even",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "answer",
+      "is_even"
+    ],
+    "title": "SmokeAnswer",
+    "type": "object"
+  },
+  "accepted": true,
+  "response_status": "completed",
+  "incomplete_details": "None",
+  "parsed": {
+    "answer": "Yes, four is an even number.",
+    "is_even": true
+  },
+  "wall_seconds": 2.999,
+  "ledger": [
+    {
+      "component": "screening",
+      "iteration": null,
+      "model": "gpt-6-luna",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.944904,
+      "input_tokens": 77,
+      "output_tokens": 24,
+      "total_tokens": 101,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 379,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    }
+  ]
+}

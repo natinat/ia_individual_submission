@@ -1,0 +1,880 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-19T16:04:49.108126+00:00",
+  "implementation_version": {
+    "git_head": "681957e55ac02552eba9b19817a0d074008f389c",
+    "source_sha256": "1792ba6c96e7b907f827c58e969f4cf28916b52342f8aee9cea1f33677a5fbec",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "shared_inputs": {
+    "research_question": "What factors impact the sleeping habits of children aged 1-5 years?",
+    "min_citations": 0,
+    "year_from": null,
+    "year_to": null,
+    "max_api_calls": 40,
+    "max_tokens": 100000,
+    "max_results_per_query": 3,
+    "max_output_tokens": 6000
+  },
+  "adaptive_settings": {
+    "max_iterations": 3,
+    "structured_input": true,
+    "assessment_reserve": {
+      "planner_output_allowance": 1500,
+      "screening_output_allowance": 2000,
+      "framing_margin_bytes": 1024,
+      "estimate_safety_factor": 1.5,
+      "default_assessment_publication_bytes": 4000,
+      "default_screening_publication_bytes": 3000
+    }
+  },
+  "baseline_settings": {
+    "model": "gpt-6-luna",
+    "max_queries": 4,
+    "max_results_per_query": 3,
+    "max_selected": 8,
+    "max_api_calls": 40,
+    "max_tokens": 100000,
+    "max_output_tokens": 6000,
+    "min_citations": 0,
+    "year_from": null,
+    "year_to": null,
+    "queries": [
+      "parental involvement bedtime routines young children sleep",
+      "light noise temperature environment young children sleep",
+      "screen time young children sleep"
+    ]
+  },
+  "comparison_scope": "Complete workflows; evidence selection and synthesis differ.",
+  "runs": {
+    "adaptive": {
+      "status": "coverage_met",
+      "output_dir": "~/ia_individual_submission/reports/trial-3-2026-12-19/adaptive",
+      "exit_code": 0,
+      "execution": {
+        "iteration": 2,
+        "max_iterations": 3,
+        "api_calls": 9,
+        "tokens_used": 18542,
+        "runtime_seconds": 26.07,
+        "api_latency_seconds": 25.930391,
+        "usage_ledger": [
+          {
+            "component": "planner_initial",
+            "iteration": null,
+            "model": "gpt-6-luna",
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 3.521004,
+            "input_tokens": 1090,
+            "output_tokens": 220,
+            "total_tokens": 1310,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "request_bytes": 5642,
+            "estimated_tokens": 8166,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "openalex",
+            "iteration": 1,
+            "model": null,
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 0.885779,
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "request_bytes": null,
+            "estimated_tokens": null,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "openalex",
+            "iteration": 1,
+            "model": null,
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 0.989036,
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "request_bytes": null,
+            "estimated_tokens": null,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "screening",
+            "iteration": 1,
+            "model": "gpt-6-luna",
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 4.712982,
+            "input_tokens": 2872,
+            "output_tokens": 882,
+            "total_tokens": 3754,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "request_bytes": 13989,
+            "estimated_tokens": 5683,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "screening",
+            "iteration": 1,
+            "model": "gpt-6-luna",
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 2.973729,
+            "input_tokens": 1543,
+            "output_tokens": 429,
+            "total_tokens": 1972,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "request_bytes": 8087,
+            "estimated_tokens": 4615,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "planner_requery",
+            "iteration": 1,
+            "model": "gpt-6-luna",
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 1.90592,
+            "input_tokens": 1301,
+            "output_tokens": 219,
+            "total_tokens": 1520,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "request_bytes": 6550,
+            "estimated_tokens": 3358,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "openalex",
+            "iteration": 2,
+            "model": null,
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 0.716303,
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "request_bytes": null,
+            "estimated_tokens": null,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "screening",
+            "iteration": 2,
+            "model": "gpt-6-luna",
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 3.203415,
+            "input_tokens": 2448,
+            "output_tokens": 595,
+            "total_tokens": 3043,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "request_bytes": 12056,
+            "estimated_tokens": 5754,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "assessment",
+            "iteration": 2,
+            "model": "gpt-6-luna",
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 7.022223,
+            "input_tokens": 5403,
+            "output_tokens": 1540,
+            "total_tokens": 6943,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "request_bytes": 26830,
+            "estimated_tokens": 13993,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "crossref",
+            "iteration": null,
+            "model": null,
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 0.342515,
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "request_bytes": null,
+            "estimated_tokens": null,
+            "budgeted": false,
+            "usage_estimated": false
+          }
+        ],
+        "usage_summary": {
+          "components": {
+            "planner_initial": {
+              "budgeted": true,
+              "calls": 1,
+              "total_tokens": 1310,
+              "input_tokens": 1090,
+              "output_tokens": 220,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 0,
+              "latency_seconds": 3.521004,
+              "estimated_cost_usd": 0.000219,
+              "cost_complete": true,
+              "usage_estimated_calls": 0,
+              "estimate_check": {
+                "calls": 1,
+                "estimated_tokens": 8166,
+                "actual_tokens": 1310,
+                "exceeded_calls": 0,
+                "max_actual_to_estimate": 0.1604
+              }
+            },
+            "openalex": {
+              "budgeted": true,
+              "calls": 3,
+              "total_tokens": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cached_input_tokens": null,
+              "reasoning_tokens": null,
+              "latency_seconds": 2.591118,
+              "estimated_cost_usd": null,
+              "cost_complete": true,
+              "usage_estimated_calls": 0,
+              "estimate_check": {
+                "calls": 0,
+                "estimated_tokens": 0,
+                "actual_tokens": 0,
+                "exceeded_calls": 0,
+                "max_actual_to_estimate": null
+              }
+            },
+            "screening": {
+              "budgeted": true,
+              "calls": 3,
+              "total_tokens": 8769,
+              "input_tokens": 6863,
+              "output_tokens": 1906,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 0,
+              "latency_seconds": 10.890126,
+              "estimated_cost_usd": 0.0016393000000000002,
+              "cost_complete": true,
+              "usage_estimated_calls": 0,
+              "estimate_check": {
+                "calls": 3,
+                "estimated_tokens": 16052,
+                "actual_tokens": 8769,
+                "exceeded_calls": 0,
+                "max_actual_to_estimate": 0.6606
+              }
+            },
+            "planner_requery": {
+              "budgeted": true,
+              "calls": 1,
+              "total_tokens": 1520,
+              "input_tokens": 1301,
+              "output_tokens": 219,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 0,
+              "latency_seconds": 1.90592,
+              "estimated_cost_usd": 0.0002396,
+              "cost_complete": true,
+              "usage_estimated_calls": 0,
+              "estimate_check": {
+                "calls": 1,
+                "estimated_tokens": 3358,
+                "actual_tokens": 1520,
+                "exceeded_calls": 0,
+                "max_actual_to_estimate": 0.4527
+              }
+            },
+            "assessment": {
+              "budgeted": true,
+              "calls": 1,
+              "total_tokens": 6943,
+              "input_tokens": 5403,
+              "output_tokens": 1540,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 0,
+              "latency_seconds": 7.022223,
+              "estimated_cost_usd": 0.0013103000000000001,
+              "cost_complete": true,
+              "usage_estimated_calls": 0,
+              "estimate_check": {
+                "calls": 1,
+                "estimated_tokens": 13993,
+                "actual_tokens": 6943,
+                "exceeded_calls": 0,
+                "max_actual_to_estimate": 0.4962
+              }
+            },
+            "crossref": {
+              "budgeted": false,
+              "calls": 1,
+              "total_tokens": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cached_input_tokens": null,
+              "reasoning_tokens": null,
+              "latency_seconds": 0.342515,
+              "estimated_cost_usd": null,
+              "cost_complete": true,
+              "usage_estimated_calls": 0,
+              "estimate_check": {
+                "calls": 0,
+                "estimated_tokens": 0,
+                "actual_tokens": 0,
+                "exceeded_calls": 0,
+                "max_actual_to_estimate": null
+              }
+            }
+          },
+          "budgeted_total": {
+            "calls": 9,
+            "total_tokens": 18542,
+            "latency_seconds": 25.930391,
+            "estimated_cost_usd": 0.0034082000000000006,
+            "cost_complete": true
+          },
+          "unbudgeted_total": {
+            "calls": 1,
+            "total_tokens": 0,
+            "latency_seconds": 0.342515,
+            "estimated_cost_usd": null,
+            "cost_complete": true
+          },
+          "run_total": {
+            "calls": 10,
+            "total_tokens": 18542,
+            "latency_seconds": 26.272906,
+            "estimated_cost_usd": 0.0034082000000000006,
+            "cost_complete": true
+          },
+          "prices": {
+            "gpt-6-luna": {
+              "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+              "checked": "2026-12-19"
+            }
+          },
+          "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced."
+        },
+        "unresolved_subquestion_ids": [],
+        "status": "coverage_met"
+      },
+      "state_path": "~/ia_individual_submission/reports/trial-3-2026-12-19/adaptive/run_20261219_170515_216543/research_state.json",
+      "usage_summary": {
+        "components": {
+          "planner_initial": {
+            "budgeted": true,
+            "calls": 1,
+            "total_tokens": 1310,
+            "input_tokens": 1090,
+            "output_tokens": 220,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "latency_seconds": 3.521004,
+            "estimated_cost_usd": 0.000219,
+            "cost_complete": true,
+            "usage_estimated_calls": 0,
+            "estimate_check": {
+              "calls": 1,
+              "estimated_tokens": 8166,
+              "actual_tokens": 1310,
+              "exceeded_calls": 0,
+              "max_actual_to_estimate": 0.1604
+            }
+          },
+          "openalex": {
+            "budgeted": true,
+            "calls": 3,
+            "total_tokens": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "latency_seconds": 2.591118,
+            "estimated_cost_usd": null,
+            "cost_complete": true,
+            "usage_estimated_calls": 0,
+            "estimate_check": {
+              "calls": 0,
+              "estimated_tokens": 0,
+              "actual_tokens": 0,
+              "exceeded_calls": 0,
+              "max_actual_to_estimate": null
+            }
+          },
+          "screening": {
+            "budgeted": true,
+            "calls": 3,
+            "total_tokens": 8769,
+            "input_tokens": 6863,
+            "output_tokens": 1906,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "latency_seconds": 10.890126,
+            "estimated_cost_usd": 0.0016393000000000002,
+            "cost_complete": true,
+            "usage_estimated_calls": 0,
+            "estimate_check": {
+              "calls": 3,
+              "estimated_tokens": 16052,
+              "actual_tokens": 8769,
+              "exceeded_calls": 0,
+              "max_actual_to_estimate": 0.6606
+            }
+          },
+          "planner_requery": {
+            "budgeted": true,
+            "calls": 1,
+            "total_tokens": 1520,
+            "input_tokens": 1301,
+            "output_tokens": 219,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "latency_seconds": 1.90592,
+            "estimated_cost_usd": 0.0002396,
+            "cost_complete": true,
+            "usage_estimated_calls": 0,
+            "estimate_check": {
+              "calls": 1,
+              "estimated_tokens": 3358,
+              "actual_tokens": 1520,
+              "exceeded_calls": 0,
+              "max_actual_to_estimate": 0.4527
+            }
+          },
+          "assessment": {
+            "budgeted": true,
+            "calls": 1,
+            "total_tokens": 6943,
+            "input_tokens": 5403,
+            "output_tokens": 1540,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "latency_seconds": 7.022223,
+            "estimated_cost_usd": 0.0013103000000000001,
+            "cost_complete": true,
+            "usage_estimated_calls": 0,
+            "estimate_check": {
+              "calls": 1,
+              "estimated_tokens": 13993,
+              "actual_tokens": 6943,
+              "exceeded_calls": 0,
+              "max_actual_to_estimate": 0.4962
+            }
+          },
+          "crossref": {
+            "budgeted": false,
+            "calls": 1,
+            "total_tokens": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "latency_seconds": 0.342515,
+            "estimated_cost_usd": null,
+            "cost_complete": true,
+            "usage_estimated_calls": 0,
+            "estimate_check": {
+              "calls": 0,
+              "estimated_tokens": 0,
+              "actual_tokens": 0,
+              "exceeded_calls": 0,
+              "max_actual_to_estimate": null
+            }
+          }
+        },
+        "budgeted_total": {
+          "calls": 9,
+          "total_tokens": 18542,
+          "latency_seconds": 25.930391,
+          "estimated_cost_usd": 0.0034082000000000006,
+          "cost_complete": true
+        },
+        "unbudgeted_total": {
+          "calls": 1,
+          "total_tokens": 0,
+          "latency_seconds": 0.342515,
+          "estimated_cost_usd": null,
+          "cost_complete": true
+        },
+        "run_total": {
+          "calls": 10,
+          "total_tokens": 18542,
+          "latency_seconds": 26.272906,
+          "estimated_cost_usd": 0.0034082000000000006,
+          "cost_complete": true
+        },
+        "prices": {
+          "gpt-6-luna": {
+            "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+            "checked": "2026-12-19"
+          }
+        },
+        "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced."
+      },
+      "verification": {
+        "verification_status": "completed",
+        "integrity_passed": true,
+        "mechanical_checks_passed": true,
+        "metrics": {
+          "citation_integrity": {
+            "citations": 47,
+            "failures": 0,
+            "failures_by_kind": {}
+          },
+          "bibliography": {
+            "references": 7,
+            "verified": 6,
+            "conflict_found": 0,
+            "unresolved": 1,
+            "not_checked": 0,
+            "unresolved_by_reason": {
+              "ambiguous_field": 1
+            }
+          },
+          "conflicts_by_field": {},
+          "ambiguous_by_field": {
+            "venue": 1
+          },
+          "notes_by_reason": {
+            "author_list_differs": 1
+          },
+          "rendering_failures": 0
+        }
+      },
+      "evidence_sufficiency": {
+        "format": 3,
+        "level": "partial",
+        "source": "model"
+      },
+      "report_path": "~/ia_individual_submission/reports/trial-3-2026-12-19/adaptive/run_20261219_170515_216543/report.md",
+      "report_html_path": "~/ia_individual_submission/reports/trial-3-2026-12-19/adaptive/run_20261219_170515_216543/report.html",
+      "report_html_uri": "file://~/ia_individual_submission/reports/trial-3-2026-12-19/adaptive/run_20261219_170515_216543/report.html",
+      "verification_path": "~/ia_individual_submission/reports/trial-3-2026-12-19/adaptive/run_20261219_170515_216543/verification.json",
+      "human_review_path": "~/ia_individual_submission/reports/trial-3-2026-12-19/adaptive/run_20261219_170515_216543/human_review.csv"
+    },
+    "baseline": {
+      "status": "completed",
+      "output_dir": "~/ia_individual_submission/reports/trial-3-2026-12-19/baseline",
+      "execution": {
+        "status": "completed",
+        "api_calls": 4,
+        "tokens_used": 5213,
+        "retrieval_calls": 3,
+        "synthesis_calls": 1,
+        "input_tokens": 3947,
+        "output_tokens": 1266,
+        "usage_complete": true,
+        "usage_ledger": [
+          {
+            "component": "openalex",
+            "iteration": null,
+            "model": null,
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 0.804503,
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "request_bytes": null,
+            "estimated_tokens": null,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "openalex",
+            "iteration": null,
+            "model": null,
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 0.681534,
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "request_bytes": null,
+            "estimated_tokens": null,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "openalex",
+            "iteration": null,
+            "model": null,
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 0.719651,
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "request_bytes": null,
+            "estimated_tokens": null,
+            "budgeted": true,
+            "usage_estimated": false
+          },
+          {
+            "component": "baseline_synthesis",
+            "iteration": null,
+            "model": "gpt-6-luna",
+            "attempt": 1,
+            "status": "ok",
+            "reason": null,
+            "latency_seconds": 6.145342,
+            "input_tokens": 3947,
+            "output_tokens": 1266,
+            "total_tokens": 5213,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "request_bytes": 19332,
+            "estimated_tokens": 26356,
+            "budgeted": true,
+            "usage_estimated": false
+          }
+        ],
+        "api_latency_seconds": 8.35103,
+        "usage_summary": {
+          "components": {
+            "openalex": {
+              "budgeted": true,
+              "calls": 3,
+              "total_tokens": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cached_input_tokens": null,
+              "reasoning_tokens": null,
+              "latency_seconds": 2.205688,
+              "estimated_cost_usd": null,
+              "cost_complete": true,
+              "usage_estimated_calls": 0,
+              "estimate_check": {
+                "calls": 0,
+                "estimated_tokens": 0,
+                "actual_tokens": 0,
+                "exceeded_calls": 0,
+                "max_actual_to_estimate": null
+              }
+            },
+            "baseline_synthesis": {
+              "budgeted": true,
+              "calls": 1,
+              "total_tokens": 5213,
+              "input_tokens": 3947,
+              "output_tokens": 1266,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 0,
+              "latency_seconds": 6.145342,
+              "estimated_cost_usd": 0.0010277,
+              "cost_complete": true,
+              "usage_estimated_calls": 0,
+              "estimate_check": {
+                "calls": 1,
+                "estimated_tokens": 26356,
+                "actual_tokens": 5213,
+                "exceeded_calls": 0,
+                "max_actual_to_estimate": 0.1978
+              }
+            }
+          },
+          "budgeted_total": {
+            "calls": 4,
+            "total_tokens": 5213,
+            "latency_seconds": 8.35103,
+            "estimated_cost_usd": 0.0010277,
+            "cost_complete": true
+          },
+          "unbudgeted_total": {
+            "calls": 0,
+            "total_tokens": 0,
+            "latency_seconds": 0,
+            "estimated_cost_usd": null,
+            "cost_complete": true
+          },
+          "run_total": {
+            "calls": 4,
+            "total_tokens": 5213,
+            "latency_seconds": 8.35103,
+            "estimated_cost_usd": 0.0010277,
+            "cost_complete": true
+          },
+          "prices": {
+            "gpt-6-luna": {
+              "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+              "checked": "2026-12-19"
+            }
+          },
+          "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced."
+        },
+        "estimated_synthesis_tokens": 26356,
+        "runtime_seconds": 8.51697,
+        "estimated_cost": {
+          "currency": "USD",
+          "kind": "estimate_from_list_prices",
+          "llm": 0.0010277,
+          "retrieval": null,
+          "total": 0.0010277,
+          "prices": {
+            "gpt-6-luna": {
+              "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+              "checked": "2026-12-19"
+            }
+          },
+          "note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced."
+        }
+      },
+      "usage_summary": {
+        "components": {
+          "openalex": {
+            "budgeted": true,
+            "calls": 3,
+            "total_tokens": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "latency_seconds": 2.205688,
+            "estimated_cost_usd": null,
+            "cost_complete": true,
+            "usage_estimated_calls": 0,
+            "estimate_check": {
+              "calls": 0,
+              "estimated_tokens": 0,
+              "actual_tokens": 0,
+              "exceeded_calls": 0,
+              "max_actual_to_estimate": null
+            }
+          },
+          "baseline_synthesis": {
+            "budgeted": true,
+            "calls": 1,
+            "total_tokens": 5213,
+            "input_tokens": 3947,
+            "output_tokens": 1266,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "latency_seconds": 6.145342,
+            "estimated_cost_usd": 0.0010277,
+            "cost_complete": true,
+            "usage_estimated_calls": 0,
+            "estimate_check": {
+              "calls": 1,
+              "estimated_tokens": 26356,
+              "actual_tokens": 5213,
+              "exceeded_calls": 0,
+              "max_actual_to_estimate": 0.1978
+            }
+          }
+        },
+        "budgeted_total": {
+          "calls": 4,
+          "total_tokens": 5213,
+          "latency_seconds": 8.35103,
+          "estimated_cost_usd": 0.0010277,
+          "cost_complete": true
+        },
+        "unbudgeted_total": {
+          "calls": 0,
+          "total_tokens": 0,
+          "latency_seconds": 0,
+          "estimated_cost_usd": null,
+          "cost_complete": true
+        },
+        "run_total": {
+          "calls": 4,
+          "total_tokens": 5213,
+          "latency_seconds": 8.35103,
+          "estimated_cost_usd": 0.0010277,
+          "cost_complete": true
+        },
+        "prices": {
+          "gpt-6-luna": {
+            "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+            "checked": "2026-12-19"
+          }
+        },
+        "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced."
+      },
+      "state_path": "~/ia_individual_submission/reports/trial-3-2026-12-19/baseline/state.json",
+      "report_path": "~/ia_individual_submission/reports/trial-3-2026-12-19/baseline/report.md",
+      "verification": {
+        "verification_status": "completed",
+        "integrity_passed": true,
+        "mechanical_checks_passed": true,
+        "metrics": {
+          "citation_integrity": {
+            "citations": 35,
+            "failures": 0,
+            "failures_by_kind": {}
+          },
+          "bibliography": {
+            "references": 8,
+            "verified": 8,
+            "conflict_found": 0,
+            "unresolved": 0,
+            "not_checked": 0,
+            "unresolved_by_reason": {}
+          },
+          "conflicts_by_field": {},
+          "ambiguous_by_field": {},
+          "notes_by_reason": {
+            "author_list_differs": 1
+          },
+          "rendering_failures": 0
+        }
+      },
+      "evidence_sufficiency": {
+        "format": 3,
+        "level": "partial",
+        "source": "model"
+      },
+      "report_html_path": "~/ia_individual_submission/reports/trial-3-2026-12-19/baseline/report.html",
+      "report_html_uri": "file://~/ia_individual_submission/reports/trial-3-2026-12-19/baseline/report.html",
+      "verification_path": "~/ia_individual_submission/reports/trial-3-2026-12-19/baseline/verification.json",
+      "exit_code": 0
+    }
+  },
+  "finished_at": "2026-12-19T16:05:24.222550+00:00"
+}
