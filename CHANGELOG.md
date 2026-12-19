@@ -11,6 +11,32 @@ for provenance.
 
 ### Added
 
+- ADR-003 (Proposed): the experiment plan comparing the adaptive agent with the
+  fixed-search baseline, with its four research questions
+  (`evaluation/experiment/questions.json`), settings, runs, sampling,
+  blinding, review, measures and a decision rule fixed before any data. One
+  rubric file (`evaluation/experiment/rubric.md`) is the source of both the
+  review-sheet instructions and the LLM judge's prompt.
+- Experiment tools in `evaluation/experiment/`: `run_experiment.py` (the 24
+  runs from the frozen tag, refusing an unclean tree or another commit except
+  in a marked dry run, from a new Crossref cache, with one re-run after an
+  infrastructure failure), `make_review_sheet.py` (sampling with a recorded
+  seed, blinding, the review sheet, the judge's items and a separate key),
+  `report_judge.py` (the offline LLM judge, `gpt-6-sol`, with its own usage
+  ledger component `report_judge`) and `analyse.py` (every measure and the
+  decision rule). Tests on synthetic data with known answers:
+  `tests/test_experiment_tools.py`, `tests/test_experiment_changes.py`.
+- A progress log for both systems: one line per step on stderr and in
+  `run_log.txt` in each run's folder, with paths redacted as in evidence.
+  `--quiet` turns the printing off; the file is always written. A run's state
+  and reports are the same with or without it.
+- `run_comparison.py`: `--baseline-max-results-per-query`, `--systems` (run one
+  workflow only) and `--quiet`.
+- References: Cohen (1960), Newcombe (1998), Rashkin et al. (2023) and
+  Wilson (1927), cited in ADR-003.
+- A price row for `gpt-6-sol`, the offline judge's model, from a third-party
+  pricing page (Emergent, 2026), for its cost estimates.
+
 - Live trials 3 and 4 (`evidence/trials/2026-12-19_681957e_trial-3.md` and
   `evidence/trials/2026-12-19_c565a41_trial-4.md`, with their evidence in
   `evidence/trials/trial-3-2026-12-19/` and `trial-4-2026-12-19/`), on the
@@ -102,6 +128,18 @@ for provenance.
 
 ### Changed
 
+- Both systems write their final report from at most 9 publications (ADR-003).
+  The baseline's selection limit is 9 (was 8), in OpenAlex order. The
+  adaptive assessment gets at most 9 of the screened-relevant publications,
+  by highest relevance score with ties in retrieval order; the state records
+  the choice (`assessment_selection`), and its `report.md` and `report.html`
+  list any left out under "Not passed to the assessment", which the verifier checks.
+- A venue name that contains the other as whole words is verified with the
+  note `venue_contains_other` instead of left unresolved (ADR-004). Each
+  reference in `verification.json` records the date of its Crossref lookup.
+- The sufficiency definitions are a constant of their own
+  (`agent/sufficiency.DEFINITIONS`), read by the review rubric; the
+  instructions the systems receive are unchanged.
 - Evidence sufficiency is one of three levels, `sufficient`, `partial` or
   `insufficient`, in both systems (ADR-006, R-022). The shared output schema's
   `evidence_sufficient` (yes/no) is replaced by `evidence_sufficiency`, with

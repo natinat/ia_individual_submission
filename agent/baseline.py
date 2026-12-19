@@ -9,7 +9,8 @@ from pathlib import Path
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, DEFAULT_MODEL, REASONING, FINAL_CALL_MAX_OUTPUT_TOKENS, APIUsageTracker,
+from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, DEFAULT_MODEL, REASONING, FINAL_CALL_MAX_OUTPUT_TOKENS,
+                             FINAL_EVIDENCE_CAP, APIUsageTracker,
                              BudgetExceededError, IncompleteResponseError, UsageLimits, call_llm,
                              request_bytes, require_complete, summarise_ledger)
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
@@ -18,6 +19,7 @@ from agent.fixed_search import prepare_queries, select_publications
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
 from agent.report_finalise import run_time_text, verification_time_text
 from agent.verifier import evidence_snapshot
+from agent.progress import Progress, silent
 
 ADAPTIVE_BASE_COMMIT = "32fb556e30d59e2a6e995e23b5c464494af7658d"
 RETRIEVAL_POLICY = {"work_types": ALLOWED_WORK_TYPES, "has_abstract": True,
@@ -41,7 +43,8 @@ class BaselineConfig(BaseModel):
     model: str = DEFAULT_MODEL
     max_queries: int = Field(default=4, ge=1, le=20)
     max_results_per_query: int = Field(default=20, ge=1, le=100)
-    max_selected: int = Field(default=8, ge=1, le=8)
+    # The same cap as the adaptive agent's assessment input (ADR-003).
+    max_selected: int = Field(default=FINAL_EVIDENCE_CAP, ge=1, le=FINAL_EVIDENCE_CAP)
     # Same call and token defaults as the adaptive agent (R-009); the baseline
     # has no iterations.
     max_api_calls: int = Field(default=DEFAULT_LIMITS.max_api_calls, ge=2)
@@ -142,8 +145,26 @@ def synthesize_state(state, destination, config, client_factory=None):
         execution["status"] = "completed"
 
 
-def run_baseline(question, output_dir, *, queries=None, config=None):
+def _selection_line(state, config):
+    reasons = {}
+    for item in state["excluded"]:
+        reasons[item["reason"]] = reasons.get(item["reason"], 0) + 1
+    excluded = ", ".join(f"{reason} {count}" for reason, count in sorted(reasons.items())) or "none"
+    return (f"Selection: {len(state['selected_publications'])} of {len(state['publications'])} retrieved "
+            f"(limit {config.max_selected}, in OpenAlex order); excluded: {excluded}")
+
+
+def _verification_line(verification):
+    bib = verification.get("metrics", {}).get("bibliography", {})
+    return (f"Verification: {verification.get('verification_status')}; integrity "
+            f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
+            f"references verified {bib.get('verified', 0)} of {bib.get('references', 0)}")
+
+
+def run_baseline(question, output_dir, *, queries=None, config=None, progress=None):
     config = config or BaselineConfig()
+    # One line per step (agent/progress.py); it only reports, never decides.
+    log = progress or silent
     fixed_queries = prepare_queries(question, queries, config.max_queries)
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=False)  # Never overwrite another run.
@@ -181,6 +202,7 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
                     tracker=tracker, retain_missing_abstracts=True)
                 batches.append((query, publications))
                 record.update(status="completed", results_count=len(publications))
+                log(f"Search: \"{query}\": {len(publications)} results")
             except BudgetExceededError:
                 record["status"] = "request_limit_reached"
                 execution["status"] = "retrieval_limit_reached"
@@ -194,6 +216,7 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
                 state["publications"], state["selected_publications"], state["excluded"] = select_publications(batches, config.max_selected)
                 save_outputs(state, destination)
 
+        log(_selection_line(state, config))
         if not state["selected_publications"]:
             if execution["status"] == "running":
                 execution["status"] = "no_evidence"
@@ -201,7 +224,9 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
 
         stage = "synthesis"
         synthesize_state(state, destination, config, client_factory=OpenAI)
+        log(f"Synthesis: {execution['status']}")
     except Exception as exc:
+        log(f"Failed at {stage} ({type(exc).__name__})")
         execution["status"] = "failed"
         state["failure"] = {"stage": stage, "type": type(exc).__name__}
         if isinstance(exc, IncompleteResponseError):
@@ -214,6 +239,14 @@ def run_baseline(question, output_dir, *, queries=None, config=None):
         derive_totals(execution)
         execution["estimated_cost"] = estimate_cost(execution)
         save_outputs(state, destination, final=True)
+        outcome = state.get("evidence_outcome") or {}
+        if outcome.get("evidence_sufficiency"):
+            log(f"Sufficiency: {outcome['evidence_sufficiency']} ({outcome.get('evidence_sufficiency_source')})")
+        log(_verification_line(state["verification"]))
+        if state.get("report_files", {}).get("report_html"):
+            log(f"Report: {state['report_files']['report_html']}")
+        if progress is not None:
+            progress.write(destination)
     return state
 
 
@@ -223,13 +256,17 @@ def main(argv=None):
     parser.add_argument("--query", action="append", help="Repeat for an ordered, predefined query set; default: question")
     parser.add_argument("--output-dir", required=True, help="New directory for this run")
     parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--quiet", action="store_true",
+                        help="Do not print the progress lines; run_log.txt is still written.")
     for name in ("max_queries", "max_results_per_query", "max_selected", "max_api_calls", "max_tokens", "max_output_tokens", "min_citations", "year_from", "year_to"):
         parser.add_argument("--" + name.replace("_", "-"), type=int, default=BaselineConfig.model_fields[name].default)
     args = vars(parser.parse_args(argv))
     question, queries, destination = args.pop("question"), args.pop("query"), args.pop("output_dir")
+    quiet = args.pop("quiet")
     try:
         config = BaselineConfig(**args)
-        state = run_baseline(question, destination, queries=queries, config=config)
+        state = run_baseline(question, destination, queries=queries, config=config,
+                             progress=Progress(quiet=quiet))
     except (ValueError, FileExistsError) as exc:
         parser.error(str(exc))
     status = state["execution"]["status"]
@@ -242,10 +279,7 @@ def main(argv=None):
     verification = state["verification"]
     print(f"Run time: {run_time_text(state['execution'])}")
     print("Verification time: " + verification_time_text(state["execution"], verification.get("elapsed_seconds")))
-    bib = verification.get("metrics", {}).get("bibliography", {})
-    print(f"Verification: {verification.get('verification_status')}; integrity "
-          f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
-          f"references verified {bib.get('verified', 0)} of {bib.get('references', 0)}")
+    print(_verification_line(verification))
     # The exit code depends on integrity only (ADR-004).
     if not verification["mechanical_checks_passed"]:
         return 1

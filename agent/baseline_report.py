@@ -218,7 +218,7 @@ def save_outputs(state, destination, final=False):
                          "status": "fail" if mismatches else "incomplete" if missing else "pass"})
     state["verification"]["metadata_consistency"] = metadata
     state["verification"]["selection_valid"] = (
-        len(selected) <= 8 and None not in ids and len(ids) == len(set(ids)) and len(dois) == len(set(dois)))
+        len(selected) <= state["configuration"]["max_selected"] and None not in ids and len(ids) == len(set(ids)) and len(dois) == len(set(dois)))
     headings = ("Research Question", "Research Plan", "Research Findings and Evidence Gaps",
                 "Evidence Coverage", "Research Assessment", "Supporting Publications")
     state["verification"]["report_structure"] = "pass" if all(

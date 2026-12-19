@@ -39,6 +39,10 @@ class IncompleteResponseError(Exception):
 # systems' final calls alike. Raised from 4,000 for a reasoning model, whose
 # reasoning tokens count as output (ADR-005).
 FINAL_CALL_MAX_OUTPUT_TOKENS = 6000
+# Both systems write their final report from at most this many publications:
+# the baseline selects them by a fixed rule, the adaptive agent passes its
+# highest-scored screened-relevant ones (ADR-003).
+FINAL_EVIDENCE_CAP = 9
 # Planner and screening outputs are not capped, so these are allowances only:
 # a call that exceeds its allowance is the remaining soft-limit risk.
 PLANNER_OUTPUT_ALLOWANCE = 1500
@@ -114,12 +118,24 @@ MODEL_PRICES = {
         "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
         "checked": "2026-12-19",
     },
+    # The offline LLM judge (ADR-003), never used inside a run. The source is a
+    # third-party page that names no source of its own; its gpt-6-luna rates
+    # agree with OpenAI's model page above.
+    "gpt-6-sol": {
+        "input_usd_per_million": 2.00,
+        "cached_input_usd_per_million": 0.20,
+        "output_usd_per_million": 10.00,
+        "source": "https://emergent.sh/learn/gpt-6-sol-pricing",
+        "checked": "2026-12-19",
+    },
 }
 COST_NOTE = ("Estimated from list prices (see source and check date); "
              "not a billing figure. OpenAlex and Crossref requests are not priced.")
 
+# report_judge is the offline LLM judge (ADR-003): it runs after the experiment,
+# never inside a run, and keeps its own ledger.
 COMPONENTS = ("input_parser", "planner_initial", "planner_requery", "screening",
-              "assessment", "openalex", "baseline_synthesis", "crossref")
+              "assessment", "openalex", "baseline_synthesis", "crossref", "report_judge")
 # Request-only services: recorded with latency but never priced or budgeted (ADR-004).
 UNPRICED = ("openalex", "crossref")
 UNBUDGETED_NOTES = {"input_parser": "input parser, R-011", "crossref": "Crossref lookups, ADR-004"}

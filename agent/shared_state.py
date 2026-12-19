@@ -125,6 +125,9 @@ class ResearchState(BaseModel):
     # Reporting and verification (ADR-004). The evidence set is the publications
     # given to the final assessment, stored so the verifier never re-derives it.
     assessment_evidence_ids: list[str] = Field(default_factory=list)
+    # How they were chosen: at most the cap, by relevance score (ADR-003).
+    # None in states saved before the cap.
+    assessment_selection: dict[str, Any] | None = None
     # The records as supplied to that call; citation integrity compares the
     # saved records with them. None until the call is prepared.
     synthesis_evidence: list[dict[str, Any]] | None = None

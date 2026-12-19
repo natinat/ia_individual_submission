@@ -18,6 +18,15 @@ from agent.shared_state import ResearchState
 from agent.report_write import write_report
 from agent.report_finalise import finalise_report, run_time_text, verification_time_text
 from agent.baseline_report import save_adaptive_human_review
+from agent.progress import Progress
+
+
+def verification_line(verification) -> str:
+    """The verifier's outcome in one line, for the console and the run log."""
+    bib = verification.get("metrics", {}).get("bibliography", {})
+    return (f"Verification: {verification.get('verification_status')}; integrity "
+            f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
+            f"references verified {bib.get('verified', 0)} of {bib.get('references', 0)}")
 
 
 def _save_failed_run(state: dict, reports_dir: Path, stage: str, error: Exception) -> Path:
@@ -55,6 +64,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--year-from", type=int)
     parser.add_argument("--year-to", type=int)
     parser.add_argument("--reports-dir", type=Path, default=None)
+    parser.add_argument("--quiet", action="store_true",
+                        help="Do not print the progress lines; run_log.txt is still written.")
     return parser
 
 
@@ -78,6 +89,7 @@ def main(argv=None) -> int:
         raise ValueError("Please provide a research question.")
 
     started = perf_counter()
+    progress = Progress(quiet=args.quiet)
     project_root = Path(__file__).resolve().parent.parent
     reports_dir = args.reports_dir or project_root / "reports"
     state = ResearchState(research_question=user_request.strip()).model_dump()
@@ -106,6 +118,7 @@ def main(argv=None) -> int:
             max_tokens=args.max_tokens,
             max_results_per_query=args.max_results_per_query,
             final_max_output_tokens=args.max_output_tokens,
+            progress=progress,
         )
         result = controller.run(
             research_question=parsed.research_question,
@@ -129,6 +142,8 @@ def main(argv=None) -> int:
                 "adaptive", state, state["draft_report"], lambda: write_report(state), run_dir,
                 limits=_limits_text(args))
             state.update(verification_results=verification, final_report=final_report, report_files=files)
+            progress(verification_line(verification))
+            progress(f"Report: {files['report_html']}")
         validated = ResearchState.model_validate(state)
         stage = "human_review_export"
         run_dir.mkdir(parents=True, exist_ok=True)
@@ -139,12 +154,15 @@ def main(argv=None) -> int:
         state.setdefault("execution", {})["runtime_seconds"] = round(perf_counter() - started, 2)
         try:
             path = _save_failed_run(state, reports_dir, stage, error)
+            progress(f"Failed at {stage} ({type(error).__name__}); partial run saved to: {path.resolve()}")
+            progress.write(reports_dir, f"{path.stem}_run_log.txt")
             print(f"Partial run saved to: {path.resolve()}", file=sys.stderr)
         except Exception as save_error:
             print(f"Could not fully save partial run ({type(save_error).__name__}).", file=sys.stderr)
         raise
     state_path = run_dir / "research_state.json"
     state_path.write_text(validated.model_dump_json(indent=2), encoding="utf-8")
+    progress.write(run_dir)
 
     execution = validated.execution
     print("\nExecution summary")
@@ -171,10 +189,7 @@ def main(argv=None) -> int:
     if validated.report_files.get("report_html_uri"):
         print(f"Report: {validated.report_files['report_html_uri']}")
     if verification:
-        bib = verification.get("metrics", {}).get("bibliography", {})
-        print(f"Verification: {verification.get('verification_status')}; integrity "
-              f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
-              f"references verified {bib.get('verified', 0)} of {bib.get('references', 0)}")
+        print(verification_line(verification))
         # The exit code depends on integrity only (ADR-004).
         if not verification.get("integrity_passed"):
             return 1

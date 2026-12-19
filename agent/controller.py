@@ -6,7 +6,7 @@ import math
 from types import SimpleNamespace
 
 from agent.api_usage import (DEFAULT_ASSESSMENT_PUBLICATION_BYTES, DEFAULT_LIMITS,
-                             DEFAULT_SCREENING_PUBLICATION_BYTES, FINAL_CALL_MAX_OUTPUT_TOKENS,
+                             DEFAULT_SCREENING_PUBLICATION_BYTES, FINAL_CALL_MAX_OUTPUT_TOKENS, FINAL_EVIDENCE_CAP,
                              PLANNER_OUTPUT_ALLOWANCE, SCREENING_OUTPUT_ALLOWANCE, APIUsageTracker,
                              BudgetExceededError, IncompleteResponseError, UsageLimits, record_tokens,
                              request_bytes)
@@ -20,8 +20,27 @@ from agent.assessment_judge import (ASSESSMENT_FORMAT_VERSION, assessment_messag
 from agent.planner import ResearchPlan
 from agent.shared_state import BudgetReserve
 from agent.verifier import evidence_snapshot
+from agent.progress import counts_text, silent
 from time import perf_counter
 
+SELECTION_RULE = "highest relevance score; ties in retrieval order"
+
+
+def select_for_assessment(publications, cap=FINAL_EVIDENCE_CAP):
+    """The screened-relevant publications passed to the assessment, and the record of the choice.
+
+    At most `cap`, chosen by highest relevance score; a stable sort keeps
+    retrieval order among equal scores. The chosen ones keep retrieval order,
+    as the assessment received them before the cap existed (ADR-003).
+    """
+    relevant = [p for p in publications if (p.get("relevance_score") or 0) >= 3]
+    ranked = sorted(relevant, key=lambda p: -p["relevance_score"])
+    chosen = {p["publication_id"] for p in ranked[:cap]}
+    passed = [p for p in relevant if p["publication_id"] in chosen]
+    record = {"cap": cap, "rule": SELECTION_RULE, "screened_relevant": len(relevant),
+              "passed": len(passed), "cap_applied": len(relevant) > cap,
+              "not_passed_ids": [p["publication_id"] for p in relevant if p["publication_id"] not in chosen]}
+    return passed, record
 
 
 class ResearchController:
@@ -32,7 +51,11 @@ class ResearchController:
         max_tokens=DEFAULT_LIMITS.max_tokens,
         max_results_per_query=DEFAULT_LIMITS.max_results_per_query,
         final_max_output_tokens=FINAL_CALL_MAX_OUTPUT_TOKENS,
+        progress=None,
     ):
+        # One line per step (agent/progress.py); it only reports, never decides.
+        self.progress = progress or silent
+        self._screening_batches = 0
         self.max_iterations = max_iterations
         self.final_max_output_tokens = final_max_output_tokens
         self.max_api_calls = max_api_calls
@@ -134,6 +157,10 @@ class ResearchController:
         budget["startup_estimate_tokens"] = tokens + plan_estimate
         budget["reserve_enabled"] = (budget["startup_estimate_calls"] <= self.tracker.remaining_api_calls()
                                      and budget["startup_estimate_tokens"] <= self.tracker.remaining_tokens())
+        self.progress("Assessment reserve: " + (
+            "kept" if budget["reserve_enabled"] else "not kept, the budget is below the start-up minimum")
+            + f" (start-up estimate {budget['startup_estimate_calls']} calls, "
+              f"{budget['startup_estimate_tokens']} tokens)")
         if not budget["reserve_enabled"]:
             budget["warnings"].append(
                 f"The budget ({self.max_api_calls} calls, {self.max_tokens} tokens) is below the estimated "
@@ -141,6 +168,14 @@ class ResearchController:
                 f"({budget['startup_estimate_calls']} calls, {budget['startup_estimate_tokens']} tokens). "
                 "The run continued without an assessment reserve, so the assessment may be skipped.")
         return plan_estimate or None
+
+    @staticmethod
+    def _reserve_text(check):
+        return (f"needed {check['needed_calls']} calls and {check['needed_tokens']} tokens; "
+                f"{check['remaining_calls']} calls and {check['remaining_tokens']} tokens remained")
+
+    def _log_decision(self, state, text):
+        self.progress(f"Iteration {state['execution']['iteration']} decision: {text}")
 
     @staticmethod
     def _query_key(query):
@@ -198,6 +233,12 @@ class ResearchController:
                 state["plan"] = plan.model_dump()
                 state["plan_history"].append(copy.deepcopy(state["plan"]))
                 self.queue_plan_queries(state)
+                self.progress(f"Plan: {len(state['plan']['subquestions'])} subquestions, "
+                              f"{len(state['pending_search_queries'])} search queries")
+                for sq in state["plan"]["subquestions"]:
+                    self.progress(f"  {sq['id']}: {sq['question']}")
+                for item in state["pending_search_queries"]:
+                    self.progress(f"  query for {', '.join(item['subquestion_ids'])}: {item['query']}")
             elif state["plan"].get("research_question") != research_question:
                 raise ValueError("Saved plan does not match research question")
 
@@ -205,6 +246,7 @@ class ResearchController:
                 self._check_budget()
                 if not state["pending_search_queries"]:
                     state["execution"]["status"] = "no_new_queries"
+                    self._log_decision(state, "stop, no new queries")
                     break
                 state["execution"]["iteration"] += 1
                 self.tracker.iteration = state["execution"]["iteration"]
@@ -215,14 +257,21 @@ class ResearchController:
                 diagnostics = self.retrieval_diagnostics(state)
                 counts = {sid: item['relevant_count'] for sid, item in diagnostics.items()}
                 targets = [sqid for sqid, count in counts.items() if count < 2]
+                self.progress(f"Iteration {state['execution']['iteration']} coverage (relevant/target): "
+                              + counts_text(counts, 2))
                 if not targets:
                     state["execution"]["status"] = "coverage_met"
+                    self._log_decision(state, "stop, every subquestion meets the coverage target")
                     break
                 if state.pop("_reserve_stop", False):
                     state["execution"]["status"] = "stopped_for_assessment_reserve"
+                    self._log_decision(state, "stop, the assessment reserve stopped searching ("
+                                       + self._reserve_text(budget["checks"][-1]) + ")")
                     break
                 if state["execution"]["iteration"] >= self.max_iterations:
                     state["execution"]["status"] = "operational_limit_reached"
+                    self._log_decision(state, f"stop, iteration limit reached ({self.max_iterations}); "
+                                       f"below target: {', '.join(targets)}")
                     break
 
                 # The Planner does not alter subquestions or the original plan.
@@ -248,22 +297,29 @@ class ResearchController:
                         new_publications=self.max_results_per_query)[0]:
                     budget["stopped_retrieval"] = True
                     state["execution"]["status"] = "stopped_for_assessment_reserve"
+                    self._log_decision(state, "stop, the assessment reserve leaves no room for a requery ("
+                                       + self._reserve_text(budget["checks"][-1]) + ")")
                     break
+                self._log_decision(state, f"requery {', '.join(targets)}")
                 next_queries = plan_research(requery, tracker=self.tracker,
                                              estimated_tokens=requery_estimate)
                 self._queue_search_queries(
                     state, [q.model_dump() for q in next_queries.search_queries],
                     allowed_ids=targets,
                 )
+                self.progress(f"Requery: {len(state['pending_search_queries'])} new queries")
                 if not state["pending_search_queries"]:
                     state["execution"]["status"] = "no_new_queries"
+                    self._log_decision(state, "stop, the requery gave no new queries")
                     break
             if state["execution"]["status"] == "running":
                 state["execution"]["status"] = "operational_limit_reached"
         except BudgetExceededError:
             state["execution"]["status"] = "operational_limit_reached"
-        except Exception:
+            self.progress("Stopped: API call or token limit reached")
+        except Exception as error:
             state["execution"]["status"] = "failed"
+            self.progress(f"Stopped: failed ({type(error).__name__})")
             raise
         finally:
             # Keep successful retrievals if a later request fails or hits budget
@@ -285,7 +341,11 @@ class ResearchController:
 
         # One post-loop semantic assessment. If budget is exhausted, retain
         # deterministic coverage and report the missing synthesis transparently.
-        relevant = [p for p in state["publications"] if (p.get("relevance_score") or 0) >= 3]
+        relevant, selection = select_for_assessment(state["publications"])
+        state["assessment_selection"] = selection
+        self.progress(f"Assessment input: {selection['passed']} of {selection['screened_relevant']} "
+                      f"screened-relevant publications (cap of {selection['cap']} "
+                      + ("applied" if selection["cap_applied"] else "not reached") + ")")
         # The verifier checks exactly what the assessment was given, and that
         # each citation still resolves to the record supplied here (ADR-004).
         state["assessment_evidence_ids"] = [p["publication_id"] for p in relevant]
@@ -295,7 +355,12 @@ class ResearchController:
         calls_before = sum(r["component"] == "assessment" for r in self.tracker.ledger)
         try:
             plan_model = ResearchPlan.model_validate(state["plan"])
-            counts = state["assessment_results"]["coverage_counts"]
+            mappings = {sq["id"]: [p["publication_id"] for p in relevant
+                                   if sq["id"] in p.get("retrieved_for_subquestion_ids", [])]
+                        for sq in state["plan"]["subquestions"]}
+            # The counts of what the assessment is given. The report keeps the
+            # run's coverage counts, which include publications beyond the cap.
+            counts = {sqid: len(ids) for sqid, ids in mappings.items()}
             estimate = None
             if relevant:
                 estimate = self.tracker.estimate(
@@ -313,14 +378,7 @@ class ResearchController:
             synthesis = evaluate_assessment(
                 plan=plan_model,
                 publications=relevant,
-                publication_mappings={
-                    sq["id"]: [
-                        p["publication_id"]
-                        for p in relevant
-                        if sq["id"] in p.get("retrieved_for_subquestion_ids", [])
-                    ]
-                    for sq in state["plan"]["subquestions"]
-                },
+                publication_mappings=mappings,
                 coverage_counts=counts,
                 execution_status=state["execution"]["status"],
                 tracker=self.tracker,
@@ -368,6 +426,10 @@ class ResearchController:
             if len(attempts) > calls_before:
                 budget["assessment_actual_tokens"] = record_tokens(attempts[-1])
                 budget["assessment_usage_estimated"] = attempts[-1]["usage_estimated"]
+        outcome = state["assessment_results"]
+        self.progress(f"Assessment: {outcome.get('assessment_status')}"
+                      + (f"; sufficiency {outcome['evidence_sufficiency']} ({outcome.get('evidence_sufficiency_source')})"
+                         if outcome.get("evidence_sufficiency") else ""))
         # The caller writes the run folder (agent/main.py); the controller used to
         # write here, ignoring --reports-dir (ADR-004).
         state["draft_report"] = write_report(state)
@@ -435,6 +497,9 @@ class ResearchController:
                 if not allowed:
                     state["budget_reserve"]["stopped_retrieval"] = True
                     state["_reserve_stop"] = True
+                    self.progress(f"Iteration {state['execution']['iteration']}: the assessment reserve stopped "
+                                  f"searching before \"{state['pending_search_queries'][0]['query']}\" ("
+                                  + self._reserve_text(state["budget_reserve"]["checks"][-1]) + ")")
                     break
                 max_retries = min(2, spare_calls)
 
@@ -459,6 +524,9 @@ class ResearchController:
                 "iteration": state["execution"]["iteration"],
                 "results_count": len(publications),
             })
+            self.progress(f"Iteration {state['execution']['iteration']} search for "
+                          f"{', '.join(state['search_history'][-1]['subquestion_ids'])}: "
+                          f"\"{item['query']}\": {len(publications)} results")
 
             for publication in publications:
                 authors = publication.get("authors", [])
@@ -563,3 +631,10 @@ class ResearchController:
                 publication["relevance_justification"] = item.relevance_justification
                 publication["key_findings"] = item.key_findings
                 publication["gaps_by_subquestion"] = item.gaps_by_subquestion
+
+            self._screening_batches += 1
+            relevant = [p for p in batch if (p.get("relevance_score") or 0) >= 3]
+            per_subquestion = {sq["id"]: sum(sq["id"] in p.get("retrieved_for_subquestion_ids", []) for p in relevant)
+                               for sq in state["plan"]["subquestions"]}
+            self.progress(f"Screening batch {self._screening_batches}: {len(batch)} publications, "
+                          f"{len(relevant)} relevant ({counts_text(per_subquestion)})")

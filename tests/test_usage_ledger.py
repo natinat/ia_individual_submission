@@ -63,8 +63,9 @@ def test_every_component_is_recorded_with_its_usage(monkeypatch):
     input_parser.parse_research_input('Q?', tracker=t)
 
     by_component = {r['component']: r for r in t.ledger}
-    # Crossref is recorded by the verifier; tests/test_crossref.py covers it (ADR-004).
-    assert set(by_component) == set(api_usage.COMPONENTS) - {'crossref'}
+    # Crossref is recorded by the verifier (tests/test_crossref.py, ADR-004) and
+    # report_judge by the offline judge (tests/test_experiment_tools.py, ADR-003).
+    assert set(by_component) == set(api_usage.COMPONENTS) - {'crossref', 'report_judge'}
     for number, component in enumerate(LLM_COMPONENTS, 1):
         record = by_component[component]
         assert (record['input_tokens'], record['output_tokens'], record['cached_input_tokens'],

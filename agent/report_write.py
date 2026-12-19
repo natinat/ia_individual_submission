@@ -174,6 +174,31 @@ def relevant_publications(state: dict[str, Any]) -> dict[str, dict]:
             if isinstance(p, dict) and p.get("publication_id") and (p.get("relevance_score") or 0) >= 3}
 
 
+NOT_PASSED_HEADING = "Not passed to the assessment"
+
+
+def assessment_split(state: dict[str, Any]) -> tuple[list[dict], list[dict]]:
+    """The screened-relevant publications given to the assessment, and those the cap left out.
+
+    A state saved before the cap has no selection record: every screened-relevant
+    publication was given to the assessment (ADR-003).
+    """
+    relevant = relevant_publications(state)
+    selection = state.get("assessment_selection")
+    if not isinstance(selection, dict):
+        return list(relevant.values()), []
+    left_out = [pid for pid in selection.get("not_passed_ids") or [] if pid in relevant]
+    return ([p for pid, p in relevant.items() if pid not in set(left_out)],
+            [relevant[pid] for pid in left_out])
+
+
+def not_passed_note(state: dict[str, Any]) -> str:
+    selection = _as_dict(state.get("assessment_selection"))
+    return (f"Screened-relevant publications beyond the cap of {selection.get('cap')} publications for the "
+            f"assessment, which chose by {selection.get('rule')}. The assessment did not see them, so no "
+            "statement can cite them.")
+
+
 def coverage_counts(state: dict[str, Any]) -> dict[str, int]:
     """Distinct relevant publications retrieved for each subquestion.
 
@@ -247,9 +272,13 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
     lines.extend(["", "## 5. Supporting Publications", ""])
     if relevant:
         completed = version in (2, SUFFICIENCY_FORMAT_VERSION) and assessment.get("assessment_status") == "completed"
-        lines.extend(reference_lines(list(relevant.values()), cited_ids(assessment) if completed else set(),
+        passed, left_out = assessment_split(state)
+        lines.extend(reference_lines(passed, cited_ids(assessment) if completed else set(),
                                      _publication_reference,
                                      "Screened-relevant publications that no statement cites."))
+        if left_out:
+            lines.extend(["", f"### {NOT_PASSED_HEADING}", "", not_passed_note(state), ""])
+            lines.extend(f"- {_publication_reference(p)}" for p in left_out)
     else:
         lines.append("No screened-relevant publications recorded.")
     lines.extend(["", "> References and claim-to-source alignment have not been independently verified.", ""])
