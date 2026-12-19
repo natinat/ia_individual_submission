@@ -14,6 +14,8 @@ import argparse
 import os
 import tempfile
 
+from dotenv import load_dotenv
+
 from agent.crossref import CrossrefClient, crossref_years, well_formed_doi
 
 PROPOSED_DOIS = ("10.1609/aimag.v17i3.1232",
@@ -25,6 +27,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("dois", nargs="*", default=list(PROPOSED_DOIS))
     args = parser.parse_args(argv)
+    # The agents read CROSSREF_MAILTO from .env; loading it here too makes the
+    # smoke check use the same (polite) pool as the runs it checks.
+    load_dotenv()
     with tempfile.TemporaryDirectory() as cache:
         client = CrossrefClient(mailto=os.environ.get("CROSSREF_MAILTO"), cache_dir=cache)
         print(f"Crossref pool: {client.pool}")

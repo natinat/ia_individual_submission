@@ -407,4 +407,5 @@ def test_footer_shows_resources_used_and_run_time(tmp_path):
     footer = page.split('<footer>')[1]
     assert 'Limits: API calls 40' in footer
     assert 'Used: API calls 2, tokens 1000, OpenAlex requests 1, Crossref requests 1, estimated cost USD 0.0001' in footer
-    assert 'Run time: 12.50 s (plus ' in footer and ' s verification)' in footer
+    assert 'Run time: 12.50 s, of which API latency ' in footer
+    assert 'Verification time: ' in footer and ' s, of which Crossref ' in footer

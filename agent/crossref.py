@@ -305,11 +305,12 @@ def _same_author(display, crossref_author):
 
 
 def compare_authors(openalex_authors, crossref_authors):
-    """Return {"result": "match" | "ambiguous" | "conflict" | "not_checked", ...}.
+    """Return {"result": "match" | "conflict" | "not_checked", ...}.
 
-    Only a different first author is a clear discrepancy. A different list
-    beyond it is ambiguous, because OpenAlex and Crossref truncate, order and
-    split author lists differently (ADR-004).
+    The first author's surname decides. A list that differs beyond it is still
+    a match, with a note: OpenAlex and Crossref truncate, order and split
+    author lists differently, and with DOI, title and year also compared a
+    different co-author list almost never means a different work (ADR-004).
     """
     ours = _openalex_authors(openalex_authors)
     theirs = [a for a in crossref_authors or [] if isinstance(a, dict)]
@@ -324,7 +325,7 @@ def compare_authors(openalex_authors, crossref_authors):
         return {"result": "conflict", "openalex": ours[0], "crossref": first["family"]}
     differing = [i for i, (left, right) in enumerate(zip(ours, theirs)) if not _same_author(left, right)]
     if len(ours) != len(theirs) or differing:
-        return {"result": "ambiguous", "reason": "author_list_differs",
+        return {"result": "match", "note": "author_list_differs", "count": len(ours),
                 "openalex_count": len(ours), "crossref_count": len(theirs),
                 "differing_positions": [i + 1 for i in differing]}
     return {"result": "match", "count": len(ours)}

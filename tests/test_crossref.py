@@ -147,12 +147,24 @@ def test_missing_venue_is_recorded_as_not_compared(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize('others,count,positions', [((), 1, []), (('Zhang', 'Liang'), 3, []),
                                                     (('Wang',), 2, [2])])
-def test_author_list_differing_after_the_first_is_unresolved(tmp_path, monkeypatch, others, count, positions):
+def test_author_list_differing_after_the_first_is_verified_with_a_note(tmp_path, monkeypatch, others, count,
+                                                                       positions):
+    # The first author's surname decides; a different co-author list is shown
+    # as a note and does not make the reference unresolved (ADR-004).
     monkeypatch.setattr(crossref, '_http_get', Script(found(message(others=others))))
     result = check_reference(publication(), client(tmp_path))
-    assert (result['outcome'], result['ambiguous_fields']) == ('unresolved', ['authors'])
-    assert result['ambiguous'][0]['reason'] == 'author_list_differs'
-    assert result['ambiguous'][0]['crossref'] == ['Liu', *others]
+    assert result['outcome'] == 'verified' and 'reason' not in result
+    assert result['ambiguous'] == [] and 'authors' in result['fields_compared']
+    note = result['notes'][0]
+    assert (note['field'], note['reason']) == ('authors', 'author_list_differs')
+    assert note['openalex'] == ['Nelson F. Liu', 'Tianyi Zhang'] and note['crossref'] == ['Liu', *others]
+    assert (note['crossref_count'], note['differing_positions']) == (count, positions)
+
+
+def test_a_different_first_author_is_still_a_conflict(tmp_path, monkeypatch):
+    monkeypatch.setattr(crossref, '_http_get', Script(found(message(family='Zhang'))))
+    result = check_reference(publication(), client(tmp_path))
+    assert result['outcome'] == 'conflict_found' and result['notes'] == []
 
 
 def test_a_conflict_outranks_an_ambiguous_field(tmp_path, monkeypatch):

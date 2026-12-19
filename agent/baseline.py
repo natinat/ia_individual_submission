@@ -15,6 +15,7 @@ from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, DEFAULT_MODEL, REASONING
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
+from agent.report_finalise import run_time_text, verification_time_text
 from agent.verifier import evidence_snapshot
 
 ADAPTIVE_BASE_COMMIT = "32fb556e30d59e2a6e995e23b5c464494af7658d"
@@ -236,6 +237,8 @@ def main(argv=None):
     if state.get("report_files", {}).get("report_html_uri"):
         print(f"Report: {state['report_files']['report_html_uri']}")
     verification = state["verification"]
+    print(f"Run time: {run_time_text(state['execution'])}")
+    print("Verification time: " + verification_time_text(state["execution"], verification.get("elapsed_seconds")))
     print(f"Verification: {verification.get('verification_status')}; integrity "
           f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
           f"{verification.get('metrics', {}).get('consistency_flags', 0)} review flag(s)")

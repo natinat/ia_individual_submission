@@ -4,6 +4,8 @@
 
 Accepted
 
+Note (2026-12-19): after live trial 1, the adaptive state keeps the venue, so both systems compare the same fields (R-017); the HTML report shows the research plan and evidence coverage (R-019), plain-language statuses and the heading "Retrieved but not cited"; run time and verification time are reported separately (R-018). The first author decides the author comparison: a co-author list that differs is an informational note, no longer `unresolved`.
+
 ## Date
 
 2026-12-19
@@ -60,7 +62,7 @@ The set's IDs are stored in state, so the verifier never has to work it out agai
 - **References:** the publications that at least one statement cites
 - **Bibliography:** every other publication in the evidence set
 
-A publication appears in only one of the two lists. The HTML report has the same two sections.
+A publication appears in only one of the two lists. The HTML report has the same two sections; there the second is headed "Retrieved but not cited", which says what it holds.
 
 **A. Citation integrity.** The output schema (`synthesis_response_format`, used by both systems) limits each statement's citation IDs to the exact IDs of the evidence supplied, and requires at least one. It does not guarantee that the ID still leads to the intended record in the saved run: after the call, our own code normalises IDs, removes duplicates and renders the report, and any of these steps can break that link.
 
@@ -94,6 +96,7 @@ Each outcome records:
 - The fields compared
 - The fields not compared, with the reason (for example, no venue on one side)
 - Both values, for each conflict and each ambiguous field
+- Informational notes, with both values: a difference that is shown to the reader but does not change the outcome (the author list, below)
 
 A field that cannot be compared does not, on its own, stop a reference being `verified`.
 
@@ -102,7 +105,8 @@ The fields compared are:
 - **DOI:** exact, after `normal_doi`. A different DOI is a conflict.
 - **Authors:** the first author's normalised Crossref `family` name must be the last word or words of OpenAlex's first author display name, since OpenAlex gives only display names.
   - A different first author is a conflict.
-  - An author list that differs after the first author, in length or in a later name, is ambiguous. OpenAlex and Crossref shorten, order and split author lists differently.
+  - The first author decides. An author list that differs after the first author, in length or in a later name, is still a match, recorded as an informational note (`author_list_differs`) with both lists, and shown next to the reference.
+  - OpenAlex and Crossref shorten, order and split author lists differently, and with the DOI, title and year also compared, a different co-author list almost never means a different work. The note keeps the difference visible, since it may be a metadata error on either side; `notes_by_reason` in the metrics counts them.
   - If Crossref's first author has no `family` name (for example, an organisation), authors are not compared, and that is recorded.
 - **Year:** it matches when it equals the year of Crossref's `published-print`, `published-online` or `issued` date, recording which one matched. One year away from all of them is ambiguous; typically, this is the online-first year against the issue year. Further away is a conflict.
 - **Title:** compared in two layers:
@@ -176,11 +180,14 @@ Crossref lookups run once per run, in the final save. The baseline's earlier che
 **D. HTML report.** One new module renders the final structured state and the verification results for both systems. It is for a human reader. `report.md` stays for diffs and tests.
 
 - **Contents:**
-  - A summary at the top: question, run status, verification status, citation integrity, warnings, and "preliminary; claim support not checked automatically"
+  - A summary at the top: question, run status and final-assessment status, verification status, citation integrity, warnings, and "preliminary; claim support not checked automatically"
+  - Each status as a plain sentence built from the state (for example, "Stopped: coverage target met after 2 of 3 iterations"), with the raw status in small text beside it for traceability
+  - A research plan: the subquestions and the searches run in each iteration; for the baseline, its fixed queries with their results
+  - Evidence coverage: for each subquestion, the relevant publications found against the target and whether it is met, and the stopping reason; for the baseline, which has no subquestions, the publications retrieved and selected
   - The findings, gaps, limitations, contradictions, assessment and recommendations, with citation links to the cited entries under References
   - Verification flags next to the statements and references they concern
-  - References and Bibliography, each entry with DOI and OpenAlex links, its Crossref outcome, and a table of its conflicts and of the fields left for manual review
-  - A footer with the model, the limits, the resources actually used (API calls, tokens, OpenAlex and Crossref requests, estimated cost), the run time (and the verification time), the date and the code version
+  - References and "Retrieved but not cited", each entry with DOI and OpenAlex links, its Crossref outcome, and a table of its conflicts and of the fields left for manual review
+  - A footer with the model, the limits, the resources actually used (API calls, tokens, OpenAlex and Crossref requests, estimated cost), the run time with the API latency within it, the verification time with the share its Crossref requests took, the date and the code version
 - **Format:** the page is self-contained, with inline CSS, no JavaScript, and no external fonts or assets. It reads on screen and in print, with semantic headings.
 - **Untrusted text:** titles, abstracts and all LLM text are untrusted. Every value is escaped with `html.escape`; no templating library is added.
 - **Links:** they are built only from validated IDs (`https://doi.org/<normalised DOI>`, `https://openalex.org/<work ID>`). A raw URL from the data is never inserted.
@@ -211,7 +218,7 @@ Crossref lookups run once per run, in the final save. The baseline's earlier che
 - **Semantic errors.** Fixed rules are repeatable but miss semantic errors. Claim support stays an offline, sampled check, and the report says so.
 - **The 0.9 title threshold is a judgement.** Golden tests bound it: title pairs that must match and pairs that must not. A title below it is a conflict, which is a flag for review, never an integrity failure.
 - **Crossref only.** Lookups use only Crossref, so a DOI registered with another agency (for example a preprint or a dataset with a DataCite DOI) stays `unresolved` (`not_found`), and so does a work with no DOI. An `unresolved` outcome is therefore not evidence of an error. Looking up DataCite as well is a possible extension.
-- **More references go to manual review.** Author lists, years one apart and venue names are ambiguous rather than conflicts, so these references are `unresolved` and need a person to decide.
+- **More references go to manual review.** Years one apart and venue names are ambiguous rather than conflicts, so these references are `unresolved` and need a person to decide.
 - **The LLM-text checks are heuristics.** They catch only the patterns listed, can raise false flags, and are therefore only review flags.
 - **External calls.** The verifier makes Crossref requests, so a run needs the network and is subject to Crossref's rate limits. The cache, the time budget and the copies saved in the run folder limit this and keep results reproducible.
 - **Changed outputs.** The adaptive outputs move into a run folder, `mechanical_checks_passed` changes meaning, and "Supporting Publications" is split into References and Bibliography in both reports. Retrieved records gain a `venue` field, and both states gain `synthesis_evidence`. Tests and scripts that rely on the old layout or meaning change with it (see the CHANGELOG).
@@ -222,8 +229,9 @@ Crossref lookups run once per run, in the final save. The baseline's earlier che
 
 - `tests/test_title_match.py`: golden title pairs that must match and pairs that must not, and the two thresholds
 - `tests/test_verifier.py`: each citation-integrity result (`not_supplied`, `not_in_saved_evidence`, `duplicate_saved_record`, `record_changed`), and that B's outcome is referenced but not counted; the consistency checks (counts and statuses, citation links, the reference lists, the re-render) and the flags on the LLM text; `partial` and `failed` verification; issues counted on the draft
-- `tests/test_crossref.py`: each outcome and each `unresolved` reason, with Crossref mocked, including a 404 for `10.1609/aimag.v17i3.1232` that gives `not_found`, and `ambiguous_field` for the author list, a year one apart and the venue; retries, `Retry-After`, the time budget, the cache, the pools and the usage ledger
+- `tests/test_crossref.py`: each outcome and each `unresolved` reason, with Crossref mocked, including a 404 for `10.1609/aimag.v17i3.1232` that gives `not_found`, `ambiguous_field` for a year one apart and the venue, and an author list that differs after the first author verified with a note; retries, `Retry-After`, the time budget, the cache, the pools and the usage ledger
 - `tests/test_report_html.py`: HTML escaping, link safety, the self-contained page, and the References and Bibliography sections
+- `tests/test_trial1_findings.py`: the venue reaches the adaptive check and both systems compare the same fields; the research plan and evidence coverage equal the saved state; the status sentences; run time, API latency and verification time; the trial-1 co-author case verified with a note
 - `tests/test_end_to_end.py`, `tests/test_baseline.py`, `tests/test_main.py` and `tests/test_run_comparison.py`: all artefacts in the mocked runs of both systems, the run folder, the printed report link and the exit codes
 
 Evidence:

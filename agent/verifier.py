@@ -378,7 +378,8 @@ def check_reference(publication, client):
     pid = publication.get("publication_id")
     raw = publication.get("doi")
     record = {"publication_id": pid, "doi": normal_doi(raw) or None, "source": "crossref",
-              "fields_compared": [], "fields_not_compared": {}, "conflicts": [], "ambiguous": []}
+              "fields_compared": [], "fields_not_compared": {}, "conflicts": [], "ambiguous": [],
+              "notes": []}
     if not raw:
         return {**record, "outcome": "unresolved", "reason": "no_doi"}
     doi = well_formed_doi(raw)
@@ -403,6 +404,10 @@ def check_reference(publication, client):
         elif result["result"] == "ambiguous":
             record["ambiguous"].append({"field": field, "reason": result["reason"],
                                         "openalex": ours, "crossref": theirs})
+        elif result.get("note"):
+            # Informational only: shown next to the reference, never a change of outcome (ADR-004).
+            record["notes"].append({"field": field, "reason": result["note"], "openalex": ours,
+                                    "crossref": theirs, **extra})
 
     same_doi = normal_doi(message.get("DOI")) == doi
     compared("doi", {"result": "match" if same_doi else "conflict"}, doi, message.get("DOI"))
@@ -453,6 +458,8 @@ def metrics(bibliography, flags, failures, integrity=None):
                                                   for c in r["conflicts"]).items())),
         "ambiguous_by_field": dict(sorted(Counter(a["field"] for r in bibliography
                                                   for a in r.get("ambiguous", [])).items())),
+        "notes_by_reason": dict(sorted(Counter(n["reason"] for r in bibliography
+                                               for n in r.get("notes", [])).items())),
         "consistency_flags": len(flags),
         "consistency_flags_by_kind": dict(sorted(Counter(f["kind"] for f in flags).items())),
         "rendering_failures": len(failures),
@@ -528,6 +535,7 @@ def verification_section(verification):
              "- Claim support is not checked automatically."]
     for ref in verification.get("bibliography", []):
         detail = ref["outcome"] + (f" ({ref['reason']})" if ref.get("reason") else "")
+        detail += "".join(f"; note: {n['reason']}" for n in ref.get("notes", []))
         lines.append(f"- {ref.get('publication_id')}: {detail}")
     if verification.get("error"):
         lines.append(f"- Verifier error: {verification['error']['type']}")

@@ -72,6 +72,18 @@ for provenance.
 
 ### Changed
 
+- Author comparison with Crossref (ADR-004): the first author's surname
+  decides. A co-author list that differs is recorded as an informational note
+  (`author_list_differs`), shown next to the reference in both reports and
+  counted in `notes_by_reason`, and no longer makes the reference
+  `unresolved`.
+- The HTML report shows each run and assessment status as a plain sentence
+  (for example "Stopped: coverage target met after 2 of 3 iterations"), with
+  the raw status in small text beside it, and its Bibliography section is
+  headed "Retrieved but not cited". The adaptive state records
+  `max_iterations` for this.
+- `evaluation/crossref_smoke.py` loads `.env`, so it uses the same Crossref
+  pool as the runs it checks.
 - `CLAUDE.md`: the remediation log records only problems that were found (a
   defect, a gap against the agreed design, a risk or misleading output), with
   cause, fix and evidence; improvements and new features that fix no found
@@ -158,6 +170,12 @@ for provenance.
 
 ### Fixed
 
+- The adaptive workflow keeps each publication's venue, so the verifier
+  compares the same fields with Crossref in both systems (R-017, ADR-004).
+- Run time and API latency cover the same span: the verifier's Crossref
+  requests are reported with the verification time, separately (R-018).
+- The HTML report shows the research plan and evidence coverage, rendered from
+  the state for both systems (R-019, ADR-004).
 - R-004: the report verifier in the design is implemented, and both systems
   are checked by the same code (ADR-004).
   ([PR #8](https://github.com/natinat/ia_individual_submission/pull/8))

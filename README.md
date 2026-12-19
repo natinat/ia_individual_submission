@@ -125,7 +125,7 @@ Both systems finish the same way (ADR-004). After the draft report is rendered, 
 - `report.html`: a self-contained page for a human reader (no JavaScript or external assets), which opens directly in a browser
 - `crossref/`: the Crossref responses the run used, so its results can be reproduced
 
-Each run prints `Report: file://...`; open that link, or the `report.html` file, in a browser. Both reports end with "Supporting Publications": **References** lists the cited publications and **Bibliography** every other publication the run used as evidence.
+Each run prints `Report: file://...`; open that link, or the `report.html` file, in a browser. Both reports end with "Supporting Publications": **References** lists the cited publications and **Bibliography** every other publication the run used as evidence; in `report.html` that second list is headed "Retrieved but not cited". `report.html` also shows the research plan and the evidence coverage, with each status as a plain sentence beside the raw value. The run summary gives the run time with the API latency within it, and the verification time separately.
 
 The verifier checks:
 
