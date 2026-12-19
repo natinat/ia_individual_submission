@@ -34,10 +34,11 @@ class IncompleteResponseError(Exception):
         self.reason = reason
 
 
-# Estimation settings (ADR-002). Named so ADR-003 (model change) can revisit them.
-# The final call (adaptive assessment or baseline synthesis) is also capped at
-# this output size; one shared value keeps both systems' final calls alike.
-FINAL_CALL_MAX_OUTPUT_TOKENS = 4000
+# Estimation settings (ADR-002). The final call (adaptive assessment or baseline
+# synthesis) is also capped at this output size; one shared value keeps both
+# systems' final calls alike. Raised from 4,000 for a reasoning model, whose
+# reasoning tokens count as output (ADR-005).
+FINAL_CALL_MAX_OUTPUT_TOKENS = 6000
 # Planner and screening outputs are not capped, so these are allowances only:
 # a call that exceeds its allowance is the remaining soft-limit risk.
 PLANNER_OUTPUT_ALLOWANCE = 1500
@@ -91,16 +92,26 @@ def require_complete(response):
     return response.output_parsed
 
 
+# The one model every LLM call uses, in both workflows, so that their results
+# and costs stay comparable (the same single-source rule as R-009).
+DEFAULT_MODEL = "gpt-6-luna"
+# Sent explicitly with every call, although it is the model's default, so the
+# setting is recorded and cannot change silently with the API's default (ADR-005).
+REASONING_EFFORT = "medium"
+REASONING = {"effort": REASONING_EFFORT}
+
 # One price table shared by both workflows, so their costs are comparable (R-012).
 # List prices per 1M tokens; a cost computed from them is an estimate, not a
-# billing figure. Keyed by model so that ADR-003 can add the next model.
+# billing figure. Keyed by model, so a model change adds a row (ADR-005). These
+# are the Standard short-context rates; prompts over 272K input tokens cost
+# more, but no request here comes near that size.
 MODEL_PRICES = {
-    "gpt-4o-mini": {
-        "input_usd_per_million": 0.15,
-        "cached_input_usd_per_million": 0.075,
-        "output_usd_per_million": 0.60,
-        "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
-        "checked": "2026-12-17",
+    "gpt-6-luna": {
+        "input_usd_per_million": 0.10,
+        "cached_input_usd_per_million": 0.01,
+        "output_usd_per_million": 0.50,
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+        "checked": "2026-12-19",
     },
 }
 COST_NOTE = ("Estimated from list prices (see source and check date); "

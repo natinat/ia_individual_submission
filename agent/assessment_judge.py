@@ -7,13 +7,13 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import ValidationError
 
-from agent.api_usage import (FINAL_CALL_MAX_OUTPUT_TOKENS, APIUsageTracker, IncompleteResponseError,
+from agent.api_usage import (DEFAULT_MODEL, FINAL_CALL_MAX_OUTPUT_TOKENS, REASONING, APIUsageTracker, IncompleteResponseError,
                              call_llm, require_complete)
 from agent.planner import ResearchPlan
 from agent.baseline_report import BaselineSynthesis, SYNTHESIS_INSTRUCTIONS, synthesis_response_format
 
 ASSESSMENT_FORMAT_VERSION = 2
-ASSESSMENT_MODEL = "gpt-4o-mini"
+ASSESSMENT_MODEL = DEFAULT_MODEL
 # Stable import name, now representing the version-2 output contract.
 EvidenceAssessment = BaselineSynthesis
 
@@ -130,7 +130,7 @@ def evaluate_assessment(
         response = call_llm(
             tracker, "assessment", client.responses.parse, model=ASSESSMENT_MODEL,
             input=messages, text_format=text_format, estimated_tokens=estimated_tokens,
-            temperature=0, max_output_tokens=max_output_tokens,
+            temperature=0, reasoning=REASONING, max_output_tokens=max_output_tokens,
         )
     except ValidationError as error:
         # The SDK raises while parsing truncated or malformed output.

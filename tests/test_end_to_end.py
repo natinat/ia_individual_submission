@@ -29,6 +29,7 @@ def service(monkeypatch, tmp_path):
 
     def respond(request):
         data = json.loads(request.content)
+        settings.setdefault('bodies', []).append((request.url.path, data))
         if request.url.path.endswith('/chat/completions'):
             schema = data['response_format']['json_schema']
             calls.append(schema['name'])
@@ -253,3 +254,17 @@ def test_network_guard_blocks_accidental_connections():
     import socket
     with pytest.raises(AssertionError, match='Network access blocked'):
         socket.create_connection(('example.invalid', 443))
+
+
+def test_every_llm_request_uses_the_shared_model_settings(service):
+    # ADR-005: one model, temperature 0 and an explicit reasoning effort for every call.
+    assert invoke(service) == 0
+    bodies = service['bodies']
+    responses = [body for path, body in bodies if path.endswith('/responses')]
+    chat = [body for path, body in bodies if path.endswith('/chat/completions')]
+    assert responses and chat
+    assert {body['model'] for _, body in bodies} == {'gpt-6-luna'}
+    assert all(body['temperature'] == 0 and body['reasoning'] == {'effort': 'medium'} for body in responses)
+    assert all(body['temperature'] == 0 and body['reasoning_effort'] == 'medium' for body in chat)
+    assessment = [b for b in responses if b['text']['format']['name'] == 'BaselineSynthesis']
+    assert [b['max_output_tokens'] for b in assessment] == [6000]

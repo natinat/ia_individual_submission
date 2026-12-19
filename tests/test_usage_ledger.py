@@ -49,7 +49,7 @@ def test_every_component_is_recorded_with_its_usage(monkeypatch):
     t.iteration = 2
     for number, component in enumerate(LLM_COMPONENTS, 1):
         call_llm(t, component, fake_create(responses_usage(100 * number, 10, cached=5, reasoning=0)),
-                 model='gpt-4o-mini', input=[{'role': 'user', 'content': 'x' * number}])
+                 model='gpt-6-luna', input=[{'role': 'user', 'content': 'x' * number}])
     monkeypatch.setattr(retrieval.requests, 'get', lambda *a, **k: openalex_reply())
     retrieval.retrieve_publications('query', tracker=t, retry_delay=0)
     chat_usage = SimpleNamespace(prompt_tokens=30, completion_tokens=7, total_tokens=37,
@@ -68,7 +68,7 @@ def test_every_component_is_recorded_with_its_usage(monkeypatch):
         record = by_component[component]
         assert (record['input_tokens'], record['output_tokens'], record['cached_input_tokens'],
                 record['reasoning_tokens']) == (100 * number, 10, 5, 0)
-        assert record['model'] == 'gpt-4o-mini' and record['iteration'] == 2 and record['request_bytes'] > 0
+        assert record['model'] == 'gpt-6-luna' and record['iteration'] == 2 and record['request_bytes'] > 0
     assert by_component['openalex']['model'] is None and by_component['openalex']['status'] == 'ok'
     parser = by_component['input_parser']
     assert (parser['input_tokens'], parser['output_tokens'], parser['budgeted']) == (30, 7, False)
@@ -76,11 +76,11 @@ def test_every_component_is_recorded_with_its_usage(monkeypatch):
 
 def test_totals_are_derived_from_the_ledger_and_exclude_unbudgeted_calls():
     t = tracker(max_api_calls=50, max_tokens=10**6)
-    call_llm(t, 'planner_initial', fake_create(responses_usage(100, 20)), model='gpt-4o-mini', input=[])
+    call_llm(t, 'planner_initial', fake_create(responses_usage(100, 20)), model='gpt-6-luna', input=[])
     t.record('openalex', latency_seconds=0.5)
-    t.record('input_parser', model='gpt-4o-mini', usage=responses_usage(40, 5), budgeted=False)
+    t.record('input_parser', model='gpt-6-luna', usage=responses_usage(40, 5), budgeted=False)
     with pytest.raises(RuntimeError):
-        call_llm(t, 'screening', Mock(side_effect=RuntimeError('boom')), model='gpt-4o-mini',
+        call_llm(t, 'screening', Mock(side_effect=RuntimeError('boom')), model='gpt-6-luna',
                  input=[], estimated_tokens=900)
     budgeted = [r for r in t.ledger if r['budgeted']]
     assert t.execution['api_calls'] == len(budgeted) == 3
@@ -106,22 +106,22 @@ def test_totals_match_the_ledger_after_a_full_pipeline_run(tmp_path):
                                                     'assessment', 'openalex'}
     report = state['draft_report']
     assert '### API usage by component' in report and '| planner_initial | yes |' in report
-    assert 'not a billing figure' in report and 'checked 2026-12-17' in report
+    assert 'not a billing figure' in report and 'checked 2026-12-19' in report
 
 
 def test_latency_is_measured_around_the_call_only(monkeypatch):
     clock = itertools.count(start=10.0, step=0.25)
     monkeypatch.setattr(api_usage, 'perf_counter', lambda: next(clock))
     t = tracker()
-    call_llm(t, 'assessment', fake_create(responses_usage()), model='gpt-4o-mini', input=[])
+    call_llm(t, 'assessment', fake_create(responses_usage()), model='gpt-6-luna', input=[])
     assert t.ledger[0]['latency_seconds'] == 0.25
     assert t.execution['api_latency_seconds'] == 0.25
 
 
 def test_missing_usage_fields_are_null_not_zero():
     t = tracker()
-    call_llm(t, 'screening', fake_create(responses_usage(50, 5)), model='gpt-4o-mini', input=[])
-    call_llm(t, 'screening', fake_create(None), model='gpt-4o-mini', input=[])
+    call_llm(t, 'screening', fake_create(responses_usage(50, 5)), model='gpt-6-luna', input=[])
+    call_llm(t, 'screening', fake_create(None), model='gpt-6-luna', input=[])
     with_usage, without_usage = t.ledger
     assert with_usage['cached_input_tokens'] is None and with_usage['reasoning_tokens'] is None
     assert all(without_usage[f] is None for f in ('input_tokens', 'output_tokens', 'total_tokens',
@@ -144,14 +144,14 @@ def test_openalex_retries_are_separate_attempts(monkeypatch):
 def test_cost_uses_cached_rate_and_records_price_source():
     t = tracker()
     call_llm(t, 'assessment', fake_create(responses_usage(1_000_000, 1_000_000, cached=400_000)),
-             model='gpt-4o-mini', input=[])
+             model='gpt-6-luna', input=[])
     summary = t.execution['usage_summary']
-    expected = 0.6 * 0.15 + 0.4 * 0.075 + 1.0 * 0.60
+    expected = 0.6 * 0.10 + 0.4 * 0.01 + 1.0 * 0.50  # gpt-6-luna list prices
     assert summary['run_total']['estimated_cost_usd'] == pytest.approx(expected)
-    assert summary['prices']['gpt-4o-mini'] == {
-        'source': 'https://developers.openai.com/api/docs/models/gpt-4o-mini', 'checked': '2026-12-17'}
+    assert summary['prices']['gpt-6-luna'] == {
+        'source': 'https://developers.openai.com/api/docs/models/gpt-6-luna', 'checked': '2026-12-19'}
     line = api_usage.cost_line(summary)
-    assert 'checked 2026-12-17' in line and 'not a billing figure' in line
+    assert 'checked 2026-12-19' in line and 'not a billing figure' in line
 
 
 def test_estimate_check_compares_estimates_with_reported_usage():

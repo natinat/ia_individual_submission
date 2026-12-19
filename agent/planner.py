@@ -18,7 +18,7 @@ from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
 from math import isclose
 
-from agent.api_usage import APIUsageTracker, call_llm
+from agent.api_usage import DEFAULT_MODEL, REASONING, APIUsageTracker, call_llm
 
 load_dotenv()
 client = OpenAI()
@@ -252,7 +252,7 @@ def _validate_query_mapping(
         raise ValueError(f"Exactly one query mapping required per target: {counts}")
 
 
-PLANNER_MODEL = "gpt-4o-mini"
+PLANNER_MODEL = DEFAULT_MODEL
 
 
 def build_planner_request(request: PlannerRequest):
@@ -283,7 +283,7 @@ def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = Non
     response = call_llm(
         tracker, "planner_initial" if request.mode == "initial" else "planner_requery",
         client.responses.parse, model=PLANNER_MODEL, input=messages, text_format=text_format,
-        estimated_tokens=estimated_tokens, temperature=0,
+        estimated_tokens=estimated_tokens, temperature=0, reasoning=REASONING,
     )
     plan = response.output_parsed
     if plan is None:
