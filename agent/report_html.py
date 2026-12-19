@@ -13,6 +13,7 @@ from agent.report_status import (adaptive_assessment_sentence, adaptive_status_s
                                  baseline_assessment_sentence, baseline_assessment_status,
                                  baseline_status_sentence)
 from agent.report_write import MIN_MAPPED_PUBLICATIONS, coverage_counts
+from agent.sufficiency import LEGACY_VERDICT, MODEL, NO_EVIDENCE_RULE, PLAIN_WORDS, SUFFICIENCY_FORMAT_VERSION
 
 SECTIONS = (("claims", "Findings"), ("evidence_gaps", "Evidence gaps"), ("limitations", "Limitations"),
             ("contradictions", "Contradictions"), ("assessment", "Assessment"),
@@ -58,11 +59,17 @@ def _citations(ids, anchors):
     return " [" + ", ".join(parts) + "]" if parts else ""
 
 
-def _flag_lines(flags):
-    return "".join(f'<br><span class="flag">Review flag ({_e(f["kind"])}): stated {_e(f.get("stated"))}; '
-                   f'state value {_e(f.get("authoritative"))}</span>' if "stated" in f else
-                   f'<br><span class="flag">Review flag ({_e(f["kind"])}): the state records '
-                   f'evidence_sufficient = {_e(f.get("authoritative"))}</span>' for f in flags)
+def _sufficiency(view):
+    """The level and its plain-words definition; an old state keeps its yes/no wording, marked (ADR-006)."""
+    view = view or {}
+    if view.get("format") == SUFFICIENCY_FORMAT_VERSION and view.get("level"):
+        source = NO_EVIDENCE_RULE if view.get("source") == "rule" else MODEL
+        return (f"<p><strong>Evidence sufficiency ({_e(source)}):</strong> {_e(view['level'].capitalize())} "
+                f"({_e(PLAIN_WORDS[view['level']])}).</p>")
+    if view.get("format") == "yes_no" and isinstance(view.get("value"), bool):
+        return (f"<p><strong>Evidence sufficiency ({MODEL}, old yes/no format):</strong> "
+                f"{_e(LEGACY_VERDICT[view['value']])}</p>")
+    return ""
 
 
 def _reference_item(publication, outcomes):
@@ -165,7 +172,6 @@ def render_html(view):
     verification = view.get("verification") or {}
     evidence = view.get("evidence") or []
     anchors = {work_id(p.get("publication_id")) for p in evidence} - {None}
-    flags = (verification.get("consistency") or {}).get("text_flags", [])
     outcomes = {r.get("publication_id"): r for r in verification.get("bibliography", [])}
     metrics = verification.get("metrics") or {}
     bib = metrics.get("bibliography") or {}
@@ -182,7 +188,7 @@ def render_html(view):
            f"<dt>Verification</dt><dd>{_e(verification.get('verification_status'))}; integrity "
            f"{'passed' if verification.get('integrity_passed') else 'not passed'}; citation integrity "
            f"{_e((verification.get('citation_integrity') or {}).get('status', 'not_checked'))}; "
-           f"{_e(metrics.get('consistency_flags', 0))} review flag(s); references verified "
+           f"references verified "
            f"{_e(bib.get('verified', 0))} of {_e(bib.get('references', 0))}</dd>",
            "</dl>"]
     for warning in view.get("warnings") or []:
@@ -205,14 +211,11 @@ def render_html(view):
             continue
         out.append("<ul>")
         for index, item in items:
-            own = [f for f in flags if f.get("item") == kind and f.get("index") == index]
-            out.append(f"<li>{_e(item.get('text'))}{_citations(item.get('citation_ids'), anchors)}"
-                       f"{_flag_lines(own)}</li>")
+            out.append(f"<li>{_e(item.get('text'))}{_citations(item.get('citation_ids'), anchors)}</li>")
         out.append("</ul></section>")
-    if view.get("evidence_sufficient") is not None:
-        verdict = ("Sufficient for a qualified preliminary answer" if view["evidence_sufficient"]
-                   else "Insufficient evidence for a qualified answer")
-        out.append(f"<p><strong>Evidence sufficiency (model assessment):</strong> {_e(verdict)}</p>")
+    sufficiency = _sufficiency(view.get("sufficiency"))
+    if sufficiency:
+        out.append(sufficiency)
     cited = {str(pid) for _, _, item in view.get("statements") or [] for pid in item.get("citation_ids") or []}
     # Cited publications under References; every other one in the evidence
     # under "Retrieved but not cited" (report.md calls it Bibliography), so none
@@ -289,7 +292,7 @@ def adaptive_view(state, verification, inputs, footer):
             "assessment_sentence": adaptive_assessment_sentence(state),
             "plan": adaptive_plan(state), "coverage": adaptive_coverage(state),
             "statements": inputs["statements"],
-            "evidence": inputs["evidence"], "evidence_sufficient": inputs["evidence_sufficient"],
+            "evidence": inputs["evidence"], "sufficiency": inputs["sufficiency"],
             "verification": verification, "warnings": list(budget.get("warnings") or []), "footer": footer}
 
 
@@ -301,5 +304,5 @@ def baseline_view(state, verification, inputs, footer):
             "assessment_sentence": baseline_assessment_sentence(state),
             "plan": baseline_plan(state), "coverage": baseline_coverage(state),
             "statements": inputs["statements"],
-            "evidence": inputs["evidence"], "evidence_sufficient": inputs["evidence_sufficient"],
+            "evidence": inputs["evidence"], "sufficiency": inputs["sufficiency"],
             "verification": verification, "warnings": [], "footer": footer}

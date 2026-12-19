@@ -108,7 +108,7 @@ def run_scenario(directory, options=OPTIONS, assessment='completed', capture=Non
             ids = [p['publication_id'] for p in context['publications']]
             claim = {'text': 'Agents can support screening in the retrieved sample.', 'citation_ids': ids[:1]}
             payload = {'claims': [claim], 'evidence_gaps': [], 'limitations': [], 'contradictions': [],
-                       'recommendations': [], 'assessment': claim, 'evidence_sufficient': False}
+                       'recommendations': [], 'assessment': claim, 'evidence_sufficiency': 'insufficient'}
         else:
             raise AssertionError(f'Unexpected schema: {name}')
         if name == 'BaselineSynthesis' and assessment == 'server_error':

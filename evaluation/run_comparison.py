@@ -62,6 +62,11 @@ def _verification_summary(verification):
             ('verification_status', 'integrity_passed', 'mechanical_checks_passed', 'metrics')}
 
 
+def _sufficiency_summary(verification):
+    """The level each workflow reported, with its format and source, as the verifier read it (ADR-006)."""
+    return (verification or {}).get('evidence_sufficiency')
+
+
 def _report_files(record, files):
     if files.get('report_html'):
         record.update(report_path=files['report_md'], report_html_path=files['report_html'],
@@ -84,6 +89,7 @@ def _adaptive_outputs(directory):
         result['failure'] = payload['failure']
     if state.get('verification_results'):
         result['verification'] = _verification_summary(state['verification_results'])
+        result['evidence_sufficiency'] = _sufficiency_summary(state['verification_results'])
     if state.get('report_files'):
         _report_files(result, state['report_files'])
         result['human_review_path'] = state.get('human_review_path')
@@ -164,9 +170,10 @@ def main(argv=None):
                                   usage_summary=state['execution'].get('usage_summary', {}),
                                   state_path=str(baseline_dir / 'state.json'),
                                   report_path=str(baseline_dir / 'report.md'),
-                                  verification=_verification_summary(state.get('verification')))
+                                  verification=_verification_summary(state.get('verification')),
+                                  evidence_sufficiency=_sufficiency_summary(state.get('verification')))
                     _report_files(record, state.get('report_files') or {})
-                    # Integrity only: review flags never change the exit code (ADR-004).
+                    # Integrity only decides the exit code (ADR-004).
                     record['exit_code'] = 0 if (
                         record['status'] in ('completed', 'no_evidence')
                         and state['verification']['mechanical_checks_passed']) else 1

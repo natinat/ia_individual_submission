@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from agent.api_usage import usage_report_lines
+from agent.sufficiency import NO_EVIDENCE_RULE, SUFFICIENCY_FORMAT_VERSION, sufficiency_line
 
 MIN_MAPPED_PUBLICATIONS = 2
 
@@ -107,14 +108,20 @@ def _render_legacy_assessment(lines: list[str], assessment: dict) -> None:
 
 
 
-def _render_structured_assessment(lines: list[str], assessment: dict) -> None:
-    """Render only completed version-2 assessments as findings/gaps."""
+def _render_structured_assessment(lines: list[str], assessment: dict, version: int) -> None:
+    """Render only completed version-2 and version-3 assessments as findings/gaps.
+
+    Version 2 holds the boolean evidence_sufficient and keeps its original
+    wording; version 3 holds the three-level evidence_sufficiency (ADR-006).
+    """
+    levels = version == SUFFICIENCY_FORMAT_VERSION
     status = assessment.get('assessment_status', 'not_available')
     lines.append(f'Assessment status: `{status}`')
     if status != 'completed':
+        no_evidence = (sufficiency_line('insufficient', NO_EVIDENCE_RULE) if levels else
+                       'Insufficient evidence: no screened-relevant publications were available.')
         lines.extend(['', 'Post-loop semantic assessment was not available. No cross-publication findings or gaps can be reported.',
-                      'Evidence sufficiency: not assessed.' if status != 'no_evidence' else
-                      'Insufficient evidence: no screened-relevant publications were available.'])
+                      'Evidence sufficiency: not assessed.' if status != 'no_evidence' else no_evidence])
         if assessment.get('justification'):
             lines.append(f"Reason: {_text(assessment['justification'])}")
         return
@@ -129,9 +136,13 @@ def _render_structured_assessment(lines: list[str], assessment: dict) -> None:
         for item in items:
             lines.append(f"- {_text(item.get('text'))} [{', '.join(item.get('citation_ids', []))}]")
     lines.extend(['', '### Evidence sufficiency', ''])
-    verdict = assessment.get('evidence_sufficient')
-    lines.append('Sufficient for a qualified preliminary answer' if verdict is True else
-                 'Insufficient evidence for a qualified answer' if verdict is False else 'Not assessed')
+    if levels:
+        level = assessment.get('evidence_sufficiency')
+        lines.append(sufficiency_line(level) if level else 'Not assessed')
+    else:
+        verdict = assessment.get('evidence_sufficient')
+        lines.append('Sufficient for a qualified preliminary answer' if verdict is True else
+                     'Insufficient evidence for a qualified answer' if verdict is False else 'Not assessed')
     overall = assessment.get('assessment')
     if isinstance(overall, dict):
         lines.append(f"- {_text(overall.get('text'))} [{', '.join(overall.get('citation_ids', []))}]")
@@ -228,14 +239,14 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
     version = assessment.get('assessment_format_version', 1)
     if version == 1:
         _render_legacy_assessment(lines, assessment)
-    elif version == 2:
-        _render_structured_assessment(lines, assessment)
+    elif version in (2, SUFFICIENCY_FORMAT_VERSION):
+        _render_structured_assessment(lines, assessment, version)
     else:
         lines.append('Assessment format is unsupported by this report writer; inspect the saved state.')
 
     lines.extend(["", "## 5. Supporting Publications", ""])
     if relevant:
-        completed = version == 2 and assessment.get("assessment_status") == "completed"
+        completed = version in (2, SUFFICIENCY_FORMAT_VERSION) and assessment.get("assessment_status") == "completed"
         lines.extend(reference_lines(list(relevant.values()), cited_ids(assessment) if completed else set(),
                                      _publication_reference,
                                      "Screened-relevant publications that no statement cites."))

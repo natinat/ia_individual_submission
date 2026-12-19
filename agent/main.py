@@ -171,10 +171,11 @@ def main(argv=None) -> int:
     if validated.report_files.get("report_html_uri"):
         print(f"Report: {validated.report_files['report_html_uri']}")
     if verification:
+        bib = verification.get("metrics", {}).get("bibliography", {})
         print(f"Verification: {verification.get('verification_status')}; integrity "
               f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
-              f"{verification.get('metrics', {}).get('consistency_flags', 0)} review flag(s)")
-        # The exit code depends on integrity only; review flags never fail a run (ADR-004).
+              f"references verified {bib.get('verified', 0)} of {bib.get('references', 0)}")
+        # The exit code depends on integrity only (ADR-004).
         if not verification.get("integrity_passed"):
             return 1
     return 0

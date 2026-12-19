@@ -158,11 +158,12 @@ def test_interrupt_does_not_launch_second_workflow(tmp_path, runs, monkeypatch):
     assert saved['runs']['baseline']['status'] == 'skipped'
 
 
-def verification(integrity=True, flags=0):
+def verification(integrity=True, level='partial'):
     return {'verification_status': 'completed', 'integrity_passed': integrity,
             'mechanical_checks_passed': integrity,
+            'evidence_sufficiency': {'format': 3, 'level': level, 'source': 'model'},
             'metrics': {'bibliography': {'references': 1, 'verified': 0, 'conflict_found': 1},
-                        'consistency_flags': flags, 'rendering_failures': 0 if integrity else 1}}
+                        'rendering_failures': 0 if integrity else 1}}
 
 
 def files(directory):
@@ -187,7 +188,7 @@ def verified_runs(monkeypatch):
     def baseline(question, directory, **kwargs):
         directory.mkdir()
         state = {'execution': {'status': 'completed'}, 'report_files': files(directory),
-                 'verification': verification(settings['baseline_integrity'], flags=2)}
+                 'verification': verification(settings['baseline_integrity'], level='sufficient')}
         return state
 
     monkeypatch.setattr(comparison, 'run_adaptive', adaptive)
@@ -207,8 +208,15 @@ def test_report_links_and_verification_metrics_per_workflow(tmp_path, verified_r
     assert runs['adaptive']['human_review_path'].endswith('run_20261219_000000_000000/human_review.csv')
 
 
-def test_review_flags_do_not_change_the_exit_code(tmp_path, verified_runs):
-    # Baseline has two review flags and a Crossref conflict, but integrity passed.
+def test_sufficiency_level_per_workflow_is_exported(tmp_path, verified_runs):
+    assert invoke(tmp_path) == 0
+    runs = manifest(tmp_path)['runs']
+    assert runs['adaptive']['evidence_sufficiency'] == {'format': 3, 'level': 'partial', 'source': 'model'}
+    assert runs['baseline']['evidence_sufficiency'] == {'format': 3, 'level': 'sufficient', 'source': 'model'}
+
+
+def test_crossref_conflict_does_not_change_the_exit_code(tmp_path, verified_runs):
+    # Baseline has a Crossref conflict, but integrity passed.
     assert invoke(tmp_path) == 0
     assert manifest(tmp_path)['runs']['baseline']['exit_code'] == 0
 

@@ -11,10 +11,12 @@ from agent.api_usage import (DEFAULT_MODEL, FINAL_CALL_MAX_OUTPUT_TOKENS, REASON
                              call_llm, require_complete)
 from agent.planner import ResearchPlan
 from agent.baseline_report import BaselineSynthesis, SYNTHESIS_INSTRUCTIONS, synthesis_response_format
+from agent.sufficiency import SUFFICIENCY_FORMAT_VERSION
 
-ASSESSMENT_FORMAT_VERSION = 2
+# Version 3: three-level evidence_sufficiency (ADR-006).
+ASSESSMENT_FORMAT_VERSION = SUFFICIENCY_FORMAT_VERSION
 ASSESSMENT_MODEL = DEFAULT_MODEL
-# Stable import name, now representing the version-2 output contract.
+# Stable import name, now representing the version-3 output contract.
 EvidenceAssessment = BaselineSynthesis
 
 load_dotenv()
@@ -44,6 +46,8 @@ ADAPTIVE WORKFLOW — VERIFICATION AND SYNTHESIS IN ONE RESPONSE:
   literature-wide absences. Cite the publications that establish the concern.
 - Retrieval associations indicate search targets, not demonstrated support for
   a subquestion. Coverage counts are operational context, not sufficiency proof.
+- For evidence_sufficiency, the subquestions state the essential aspects of the
+  research question, but the reference is the research question itself.
 - Keep the EXACT baseline output categories and citation rules. Return only
   the structured synthesis; do not expose internal verification notes.
 """

@@ -15,6 +15,11 @@ from agent.assessment_judge import ASSESSMENT_FORMAT_VERSION, EvidenceAssessment
 from agent.baseline_report import synthesis_response_format
 from evaluation.current_schema import assessment_inputs, ensure_columns, output_path
 
+# Columns of the yes/no sufficiency format (assessment formats 1 and 2). Their
+# values cannot be compared with a level, so such a workbook is refused rather
+# than mapped (ADR-006).
+YES_NO_COLUMNS = ('assessment_evidence_sufficient', 'human_expected_evidence_sufficient')
+
 TAB = 'Assessment evaluation'
 HEADERS = {
     'research_question': 'research_question', 'subquestions': 'all_existing_subquestions',
@@ -204,6 +209,11 @@ def main(argv=None):
             parser.error(f'Tab {args.tab!r} not found. Available: {wb.sheetnames}')
         ws = wb[args.tab]
         columns = {str(c.value).strip().lower(): c.column for c in ws[1] if c.value is not None}
+        old = [name for name in YES_NO_COLUMNS if name in columns]
+        if old:
+            parser.error(f'Workbook uses the yes/no sufficiency format (columns {old}); assessment format '
+                         f'{ASSESSMENT_FORMAT_VERSION} uses evidence_sufficiency (sufficient, partial, insufficient). '
+                         'Use a workbook made for that format; old workbooks are not converted.')
         aliases = dict(HEADERS)
         # Preferred current-schema input names; historical aliases stay supported.
         if 'subquestions' in columns:
@@ -262,7 +272,8 @@ def main(argv=None):
                     if inputs['publications']:
                         raise ValueError('Assessment returned no result for nonempty evidence')
                     values = {'assessment_' + key: None for key in EvidenceAssessment.model_fields}
-                    values['assessment_evidence_sufficient'] = False
+                    # No evidence: insufficient by rule, as in the controller (ADR-006).
+                    values['assessment_evidence_sufficiency'] = 'insufficient'
                 else:
                     result = synthesis_response_format(inputs['publications']).model_validate(result.model_dump())
                     values = {'assessment_' + key: item for key, item in result.model_dump().items()}

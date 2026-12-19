@@ -16,12 +16,27 @@ from evaluation import evaluate_screening as synthetic
 from evaluation import evaluate_screening_sample as screening
 
 DATA = Path(__file__).resolve().parents[1] / 'evaluation' / 'data'
+# Test-only levels for the synthetic v2 cases, to exercise the format-3 machinery.
+# They are not the labels of the deferred evidence_scenarios_v3.json (ADR-006).
+TEST_LEVELS = {'coverage_with_evidence_gaps': 'partial', 'no_evidence': 'insufficient',
+               'conflicting_evidence': 'partial', 'complementary_comparative_evidence': 'sufficient'}
+
+
+def format_three_scenarios(tmp_path):
+    data = json.loads(evidence.DEFAULT_INPUT.read_text())
+    data['assessment_format_version'] = 3
+    for case in data['cases']:
+        del case['expected_evidence_sufficient']
+        case['expected_evidence_sufficiency'] = TEST_LEVELS[case['name']]
+    path = tmp_path / 'scenarios_v3.json'
+    path.write_text(json.dumps(data))
+    return path, data
 
 
 def assessment_result():
     claim = {'text': 'Synthetic finding', 'citation_ids': ['P1']}
     return EvidenceAssessment(claims=[claim], evidence_gaps=[], limitations=[],
-        contradictions=[], recommendations=[], assessment=claim, evidence_sufficient=False)
+        contradictions=[], recommendations=[], assessment=claim, evidence_sufficiency='insufficient')
 
 
 
@@ -74,9 +89,10 @@ def test_assessment_uses_current_signature_and_preserves_old_columns(tmp_path, m
     cols = {c.value: c.column for c in ws[1]}
     assert ws.cell(2, cols['final_decision']).value == 'legacy_stop'
     assert ws.cell(2, cols['human_final_decision']).value == 'legacy_human_stop'
-    assert ws.cell(2, cols['assessment_evidence_sufficient']).value is False
+    assert ws.cell(2, cols['assessment_evidence_sufficiency']).value == 'insufficient'
+    assert 'assessment_evidence_sufficient' not in cols
     assert json.loads(ws.cell(2, cols['assessment_claims']).value)[0]['text'] == 'Synthetic finding'
-    assert ws.cell(2, cols['assessment_format_version']).value == 2
+    assert ws.cell(2, cols['assessment_format_version']).value == 3
     assert ws.cell(2, cols['assessment_status']).value == 'completed'
     wb.close()
     with pytest.raises(SystemExit):
@@ -166,17 +182,45 @@ def test_current_sufficiency_evaluator_writes_semantic_outputs(tmp_path, monkeyp
     output = tmp_path / 'results.json'
     judge = Mock(return_value=assessment_result())
     monkeypatch.setattr(evidence, 'evaluate_assessment', judge)
-    assert evidence.main(['--validate']) == 0
+    scenarios, _ = format_three_scenarios(tmp_path)
+    assert evidence.main(['--input', str(scenarios), '--validate']) == 0
     judge.assert_not_called()
-    assert evidence.main(['--output', str(output)]) == 0
+    assert evidence.main(['--input', str(scenarios), '--output', str(output)]) == 0
     saved = json.loads(output.read_text())
-    assert len(saved) == len(evidence.load_cases(evidence.DEFAULT_INPUT))
-    assert all(row['assessment_format_version'] == 2 for row in saved)
+    assert len(saved) == len(evidence.load_cases(scenarios))
+    assert all(row['assessment_format_version'] == 3 for row in saved)
+    assert {row['evidence_sufficiency'] for row in saved} <= {'sufficient', 'partial', 'insufficient'}
+    no_evidence = next(row for row in saved if row['case'] == 'no_evidence')
+    assert no_evidence['evidence_sufficiency'] == 'insufficient' and no_evidence['sufficiency_matches_hypothesis']
+    assert 'evidence_sufficient' not in saved[0] and 'expected_evidence_sufficient' not in saved[0]
     assert all('decision' not in (row['assessment'] or {}) for row in saved)
     assert next(row for row in saved if row['case'] == 'no_evidence')['assessment_status'] == 'no_evidence'
     assert judge.call_count == len(saved) - 1
     with pytest.raises(SystemExit):
-        evidence.main(['--output', str(output)])
+        evidence.main(['--input', str(scenarios), '--output', str(output)])
+
+
+@pytest.mark.parametrize('name', ['evidence_scenarios.json', 'evidence_scenarios_v2.json'])
+def test_yes_no_scenario_files_are_refused_not_converted(name, tmp_path, monkeypatch, capsys):
+    source = DATA.parent / name
+    before = source.read_bytes()
+    judge = Mock(side_effect=AssertionError('Unexpected paid call'))
+    monkeypatch.setattr(evidence, 'evaluate_assessment', judge)
+    for args in (['--validate'], ['--output', str(tmp_path / 'out.json')]):
+        with pytest.raises(SystemExit):
+            evidence.main(['--input', str(source), *args])
+        message = capsys.readouterr().err
+        assert 'yes/no sufficiency' in message and 'not converted' in message
+    judge.assert_not_called()
+    assert source.read_bytes() == before and not (tmp_path / 'out.json').exists()
+
+
+def test_scenario_case_needs_a_level(tmp_path):
+    path, data = format_three_scenarios(tmp_path)
+    data['cases'][0]['expected_evidence_sufficiency'] = True
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match='one of sufficient, partial, insufficient'):
+        evidence.load_cases(path)
 
 
 @pytest.mark.parametrize('name', ['evaluate_relevance', 'evaluate_sufficiency', 'evaluate_sufficiency_test2',
@@ -282,7 +326,7 @@ def test_assessment_empty_evidence_clears_stale_results_without_api(tmp_path, mo
     columns = {c.value: c.column for c in ws[1]}
     assert ws.cell(2, columns['assessment_status']).value == 'no_evidence'
     assert ws.cell(2, columns['assessment_claims']).value is None
-    assert ws.cell(2, columns['assessment_evidence_sufficient']).value is False
+    assert ws.cell(2, columns['assessment_evidence_sufficiency']).value == 'insufficient'
     wb.close()
 
 
@@ -340,22 +384,38 @@ def test_assessment_checkpoints_success_and_failure_preserving_annotations(tmp_p
     wb.close()
 
 
-def test_version_two_assessment_template_example_validates_without_calls(monkeypatch):
-    template = DATA / 'assessment_evaluation_template_v2.xlsx'
+@pytest.mark.parametrize('name', ['assessment_evaluation_template.xlsx', 'assessment_evaluation_template_v2.xlsx'])
+def test_yes_no_assessment_templates_are_refused_not_converted(name, monkeypatch, capsys):
+    template = DATA / name
     before = template.read_bytes()
     judge = Mock(side_effect=AssertionError('Unexpected paid call'))
     monkeypatch.setattr(assessment, 'evaluate_assessment', judge)
-    assert assessment.main(['--input', str(template), '--tab', 'Example', '--rows', '2', '--validate']) == 0
+    for tab in (assessment.TAB, 'Example'):
+        with pytest.raises(SystemExit):
+            assessment.main(['--input', str(template), '--tab', tab, '--rows', '2', '--validate'])
+        message = capsys.readouterr().err
+        assert 'yes/no sufficiency format' in message and 'not converted' in message
     judge.assert_not_called()
     assert template.read_bytes() == before
-    wb = load_workbook(template)
-    columns = {c.value for c in wb[assessment.TAB][1]}
-    assert set(assessment.OUTPUT_HEADERS) <= columns
+
+
+def test_workbook_with_a_yes_no_result_column_is_refused(tmp_path, monkeypatch, capsys):
+    source = tmp_path / 'input.xlsx'
+    assessment_workbook(source)
+    wb = load_workbook(source)
+    ws = wb[assessment.TAB]
+    ws.cell(1, 8, 'assessment_evidence_sufficient')
+    ws.cell(2, 8, False)
+    wb.save(source)
     wb.close()
+    monkeypatch.setattr(assessment, 'evaluate_assessment', Mock(side_effect=AssertionError('Unexpected paid call')))
+    with pytest.raises(SystemExit):
+        assessment.main(['--input', str(source), '--validate'])
+    assert 'assessment_evidence_sufficient' in capsys.readouterr().err
 
 
 def test_sufficiency_preflight_rejects_missing_abstract(tmp_path, monkeypatch):
-    data = json.loads(evidence.DEFAULT_INPUT.read_text())
+    _, data = format_three_scenarios(tmp_path)
     del data['cases'][-1]['publications'][0]['abstract']
     source = tmp_path / 'bad.json'
     source.write_text(json.dumps(data))

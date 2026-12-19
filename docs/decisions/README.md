@@ -19,6 +19,9 @@ record them in [CHANGELOG.md](../../CHANGELOG.md) and, where relevant, in the
 An accepted ADR is not edited to reverse its decision. Write a new ADR and mark
 the old one "Superseded by ADR-NNN".
 
+Any other change to an accepted ADR is recorded in its "Amendment history"
+section at the end: the date, what changed, why, and the pull request.
+
 ## Naming
 
 `ADR-NNN-short-title.md`, numbered in sequence with three digits and a short
@@ -33,6 +36,7 @@ from [template.md](template.md).
 | [ADR-002](ADR-002-assessment-budget-reserve.md) | Reserve budget for the final assessment | Accepted | 2026-12-18 |
 | [ADR-004](ADR-004-report-verifier.md) | Deterministic report verifier and HTML report for both systems | Accepted | 2026-12-19 |
 | [ADR-005](ADR-005-model-change.md) | Replace the deprecated gpt-4o-mini with gpt-6-luna | Accepted | 2026-12-19 |
+| [ADR-006](ADR-006-three-level-sufficiency.md) | Three-level evidence sufficiency for both systems | Accepted | 2026-12-19 |
 
 ## References
 

@@ -59,6 +59,9 @@ after the merge.
   commit or PR.
 - `docs/decisions/`: write an ADR for a significant design decision, not for
   every change, and add it to the index in `docs/decisions/README.md`.
+- An accepted ADR that is changed must record the change in its "Amendment
+  history" section at the end (date, what changed, why, PR), as well as in a
+  dated note under Status when the change matters to a reader.
 
 ## Code comments
 

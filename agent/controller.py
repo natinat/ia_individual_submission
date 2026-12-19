@@ -328,10 +328,13 @@ class ResearchController:
                 estimated_tokens=estimate,
             )
             if synthesis is not None:
-                state["assessment_results"].update(synthesis.model_dump(), assessment_status='completed')
+                state["assessment_results"].update(synthesis.model_dump(), assessment_status='completed',
+                                                   evidence_sufficiency_source='model')
             else:
+                # Not a model judgement: with no evidence the level is set by rule (ADR-006).
                 state['assessment_results'].update(
-                    assessment_status='no_evidence', evidence_sufficient=False,
+                    assessment_status='no_evidence', evidence_sufficiency='insufficient',
+                    evidence_sufficiency_source='rule',
                     justification='No screened-relevant publications were available for synthesis.')
         except BudgetExceededError as error:
             state['assessment_results']['assessment_status'] = 'skipped_budget'

@@ -140,3 +140,10 @@ https://developers.openai.com/api/docs/models/gpt-4o-mini (Accessed: 18 December
 OpenAI (no date b) *GPT-6 Luna*. Available at:
 https://developers.openai.com/api/docs/models/gpt-6-luna (Accessed: 19 December
 2026).
+
+## Amendment history
+
+| Date | What changed | Why | PR |
+|------|--------------|-----|----|
+| 2026-12-19 | Reasoning effort `none` instead of the default `medium`; temperature 0 and the rest of the decision unchanged. | The first live smoke call showed that the model rejects `temperature` at effort `medium` (R-016). | [PR #9](https://github.com/natinat/ia_individual_submission/pull/9) |
+| 2026-12-19 | Live trial 1 results added to Validation; the final-call output allowance stays at 6,000 tokens until the parameter experiment (Decision and Consequences). | Live trial 1 measured the largest final-call output (1,778 tokens) and validated the model change (R-015). | [PR #10](https://github.com/natinat/ia_individual_submission/pull/10) |

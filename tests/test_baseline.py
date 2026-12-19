@@ -29,7 +29,7 @@ def services(monkeypatch):
         parsed = kwargs['text_format'].model_validate({
             'claims': [claim], 'evidence_gaps': [], 'limitations': [],
             'contradictions': [], 'recommendations': [],
-            'evidence_sufficient': True, 'assessment': claim,
+            'evidence_sufficiency': 'sufficient', 'assessment': claim,
         })
         return SimpleNamespace(output_parsed=parsed, status='completed', usage=SimpleNamespace(
             input_tokens=100, output_tokens=50, total_tokens=150))
@@ -92,6 +92,18 @@ def test_baseline_full_workflow_and_outputs(tmp_path, services):
     crossref_calls = [r for r in state['execution']['usage_ledger'] if r['component'] == 'crossref']
     assert len(crossref_calls) == 1 and not crossref_calls[0]['budgeted']
     assert state['execution']['api_calls'] == 3  # Crossref is not budgeted.
+    # Three-level sufficiency (ADR-006): stored, rendered and verified as a level, no yes/no value.
+    assert saved['synthesis_format_version'] == 3
+    assert saved['synthesis']['evidence_sufficiency'] == 'sufficient' and 'evidence_sufficient' not in saved['synthesis']
+    assert saved['evidence_outcome']['evidence_sufficiency'] == 'sufficient'
+    assert saved['evidence_outcome']['evidence_sufficiency_source'] == 'model'
+    assert 'insufficient_evidence' not in saved['evidence_outcome']
+    assert ('- Evidence sufficiency (model assessment): Sufficient (the retrieved studies are enough for a '
+            'qualified answer to the whole question).') in (destination / 'report.md').read_text()
+    assert verification['evidence_sufficiency'] == {'format': 3, 'level': 'sufficient', 'source': 'model'}
+    assert {'field': 'evidence_sufficiency', 'state': 'sufficient', 'rendered': 'sufficient', 'result': 'pass'} in \
+        verification['consistency']['rendered_values']
+    assert 'Evidence sufficiency (model assessment):</strong> Sufficient' in (destination / 'report.html').read_text()
 
 
 def test_crossref_runs_only_in_the_final_save(tmp_path, services, offline_crossref, monkeypatch):
@@ -147,6 +159,14 @@ def test_no_eligible_evidence_skips_synthesis(tmp_path, services):
     assert state['selected_publications'] == []
     factory.assert_not_called()
     assert state['excluded'][0]['reason'] == 'missing_abstract'
+    # No evidence: insufficient by rule, not a model judgement (ADR-006).
+    assert state['evidence_outcome']['evidence_sufficiency'] == 'insufficient'
+    assert state['evidence_outcome']['evidence_sufficiency_source'] == 'rule'
+    report = (tmp_path / 'empty' / 'report.md').read_text()
+    assert ('- Evidence sufficiency (set by rule: no screened-relevant publications): Insufficient '
+            '(the retrieved studies are not enough to answer the question).') in report
+    assert state['verification']['integrity_passed'] is True
+    assert state['verification']['evidence_sufficiency'] == {'format': 3, 'level': 'insufficient', 'source': 'rule'}
 
 
 @pytest.mark.parametrize('stage', ['retrieval', 'synthesis'])
