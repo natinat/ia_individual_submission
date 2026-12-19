@@ -7,6 +7,7 @@ and report consistency (the rendered report against the state).
 """
 import copy
 import os
+import hashlib
 import re
 from collections import Counter
 
@@ -25,10 +26,40 @@ NUMBER_WORDS = {w: i for i, w in enumerate(
 COUNT_PATTERN = re.compile(
     r"\b(\d+|" + "|".join(NUMBER_WORDS) + r")\s+(?:[\w-]+\s+){0,2}?(studies|study|publications|papers|articles)\b",
     re.IGNORECASE)
-# A keyword heuristic, so its findings are review flags only (ADR-004).
-INSUFFICIENT = re.compile(r"\b(insufficient|not sufficient|not enough evidence|inadequate evidence|"
-                          r"does not support|do not support|cannot answer|unable to answer)\b", re.IGNORECASE)
-SUFFICIENT = re.compile(r"(?<!in)\bsufficient\b|\bsupports? a qualified answer\b", re.IGNORECASE)
+# Sufficiency wording: only statements about the answer, or the evidence as a
+# whole, count. Wording about causation, a specific claim, generalisation or
+# a subgroup ("do not support causal conclusions", "insufficient for children
+# aged 1") says nothing about sufficiency and must not trigger a flag (R-020).
+# A wording heuristic, so its findings are candidates for human review only,
+# bounded by the golden examples in tests/test_sufficiency_wording.py (ADR-004).
+_QUALIFIERS = r"(?:(?:qualified|preliminary|tentative|reliable|definitive|clear|confident|firm|meaningful|overall)[\s,]+(?:and\s+)?)*"
+_ANSWER = r"(?:an?\s+|the\s+|any\s+)?" + _QUALIFIERS + r"answers?(?:\s+to\s+the\s+(?:research\s+)?question)?\b"
+_QUESTION_CONCLUSION = (r"(?:an?\s+|the\s+|any\s+)?" + _QUALIFIERS
+                        + r"conclusions?\s+(?:about|on|regarding|for|to)\s+the\s+(?:research\s+)?question\b")
+_TARGET = rf"(?:{_ANSWER}|{_QUESTION_CONCLUSION}|the\s+(?:research\s+)?question\b)"
+_WHOLE = r"(?:the\s+|this\s+|these\s+)?(?:supplied\s+|available\s+|retrieved\s+)?(?:evidence(?:\s+base)?|sample|abstracts|studies|literature)"
+_PURPOSE = r"(?:\s+evidence)?\s+(?:(?:to|for)\s+(?:answer(?:ing)?|address(?:ing)?|support(?:ing)?)\s+|for\s+)"
+INSUFFICIENT = re.compile("|".join((
+    # "insufficient to answer the question", "not sufficient for a qualified answer"
+    rf"\b(?:insufficient|not\s+sufficient|inadequate|not\s+enough(?:\s+evidence)?){_PURPOSE}{_TARGET}",
+    # "does not allow a conclusion about the research question", "do not support a qualified answer"
+    rf"\b(?:does|do|did)\s+not\s+(?:support|allow|permit|provide|yield|justify)\s+{_TARGET}",
+    # "cannot answer the question", "the research question cannot be answered"
+    r"\b(?:cannot|can\s+not|unable\s+to)\s+answer\s+the\s+(?:research\s+)?question\b",
+    r"\bquestion\s+(?:cannot|can\s+not|could\s+not)\s+be\s+answered\b",
+    # "the evidence is insufficient." but not "... insufficient to establish causation"
+    rf"\b{_WHOLE}\s+(?:is|are|was|were|remains?)\s+(?:\w+\s+)?(?:insufficient|not\s+sufficient|inadequate)\b"
+    r"(?!\s*(?:,\s*)?(?:to|for|on|about|regarding|in|among)\b)",
+)), re.IGNORECASE)
+SUFFICIENT = re.compile("|".join((
+    # "sufficient for a qualified preliminary answer"
+    rf"(?<!not\s)(?<![-\w])sufficient{_PURPOSE}{_TARGET}",
+    # "supports a qualified, preliminary answer"
+    rf"(?<!not\s)\bsupports?\s+{_TARGET}",
+    # "the evidence is sufficient", "sufficient, though limited"
+    rf"\b{_WHOLE}\s+(?:is|are|was|were|remains?)\s+(?:(?!not\b)\w+\s+)?sufficient\b(?!\s+(?:to|for)\b)",
+    r"(?<![-\w])sufficient\s*,\s*(?:though|but|albeit|if)\b",
+)), re.IGNORECASE)
 
 ADAPTIVE_HEADINGS = ("Research Question", "Research Plan", "Evidence Coverage and Execution",
                      "Cross-Publication Evidence Assessment", "Supporting Publications")
@@ -307,8 +338,13 @@ def consistency_checks(inputs, draft, rerendered):
     return checks
 
 
-def text_flags(inputs):
-    """LLM-written text against the state: review flags, never edits."""
+def text_flags(inputs, run_id=None):
+    """LLM-written text against the state: candidate flags for human review, never edits.
+
+    Each flag has a stable ID built from the run, the check, the statement and
+    its index, so a person can confirm or reject it by ID (ADR-004; how is
+    defined in the experiment plan, ADR-003).
+    """
     flags = []
     evidence_size = len(inputs["evidence"])
     sufficient = inputs["evidence_sufficient"]
@@ -327,8 +363,15 @@ def text_flags(inputs):
             says_insufficient = bool(INSUFFICIENT.search(text))
             says_sufficient = bool(SUFFICIENT.search(text)) and not says_insufficient
             if (sufficient and says_insufficient) or (not sufficient and says_sufficient):
+                match = (INSUFFICIENT if sufficient else SUFFICIENT).search(text)
                 flags.append({"item": kind, "index": index, "kind": "sufficiency_wording",
-                              "excerpt": text[:200], "authoritative": sufficient})
+                              "excerpt": match.group(0), "authoritative": sufficient})
+    seen = Counter()
+    for flag in flags:
+        key = (flag["kind"], flag["item"], flag["index"])
+        seen[key] += 1
+        flag.update(id=f"{run_id or inputs['system']}:{flag['kind']}:{flag['item']}:{flag['index']}:{seen[key]}",
+                    status="candidate")
     return flags
 
 
@@ -460,8 +503,9 @@ def metrics(bibliography, flags, failures, integrity=None):
                                                   for a in r.get("ambiguous", [])).items())),
         "notes_by_reason": dict(sorted(Counter(n["reason"] for r in bibliography
                                                for n in r.get("notes", [])).items())),
-        "consistency_flags": len(flags),
-        "consistency_flags_by_kind": dict(sorted(Counter(f["kind"] for f in flags).items())),
+        # Candidates for human review; only confirmed flags count in results (ADR-004).
+        "candidate_flags": len(flags),
+        "candidate_flags_by_kind": dict(sorted(Counter(f["kind"] for f in flags).items())),
         "rendering_failures": len(failures),
     }
 
@@ -470,7 +514,8 @@ def verify(inputs, draft, rerendered, *, client=None, extra_failures=()):
     """Run checks A, B and C. client=None skips the Crossref lookups (a checkpoint)."""
     structure = report_structure(draft, inputs["headings"])
     checks = consistency_checks(inputs, draft, rerendered)
-    flags = text_flags(inputs)
+    # The draft identifies the run: the same run re-verified gets the same flag IDs.
+    flags = text_flags(inputs, f"{inputs['system']}-{hashlib.sha256(draft.encode()).hexdigest()[:12]}")
     bibliography = [check_reference(p, client) for p in inputs["evidence"]]
     integrity_check = citation_integrity(inputs, bibliography)
     failures = [{"check": "consistency", **c} for c in checks if c["result"] == "mismatch"]
@@ -520,6 +565,17 @@ def crossref_client(tracker=None, **kwargs):
     return CrossrefClient(mailto=os.environ.get("CROSSREF_MAILTO"), tracker=tracker, **kwargs)
 
 
+def flag_sentence(flag):
+    """A candidate flag in words: a possible inconsistency, not a stated contradiction."""
+    quoted = f" (\"{flag['excerpt']}\")" if flag.get("excerpt") else ""
+    if flag.get("kind") == "sufficiency_wording":
+        said = "insufficient" if flag.get("authoritative") else "sufficient"
+        return (f"Possible inconsistency, for review: the text may say the evidence is {said}{quoted}, "
+                f"while the state records evidence_sufficient = {flag.get('authoritative')}")
+    return (f"Possible inconsistency, for review: the text states {flag.get('stated')}{quoted}, "
+            f"while the state records {flag.get('authoritative')}")
+
+
 def verification_section(verification):
     """Markdown summary appended to the final report.md (the draft is kept as is)."""
     m = verification.get("metrics", {})
@@ -531,8 +587,10 @@ def verification_section(verification):
              f"- **Citation integrity:** {(verification.get('citation_integrity') or {}).get('status')}",
              f"- **References:** {bib.get('references', 0)} (verified {bib.get('verified', 0)}, "
              f"conflict found {bib.get('conflict_found', 0)}, unresolved {bib.get('unresolved', 0)})",
-             f"- **Review flags on the generated text:** {m.get('consistency_flags', 0)}",
+             f"- **Possible inconsistencies in the generated text, for review:** {m.get('candidate_flags', 0)}",
              "- Claim support is not checked automatically."]
+    for flag in (verification.get("consistency") or {}).get("text_flags", []):
+        lines.append(f"- {flag_sentence(flag)} (`{flag.get('id')}`)")
     for ref in verification.get("bibliography", []):
         detail = ref["outcome"] + (f" ({ref['reason']})" if ref.get("reason") else "")
         detail += "".join(f"; note: {n['reason']}" for n in ref.get("notes", []))

@@ -276,7 +276,7 @@ def test_baseline_snapshot_is_checked_the_same_way():
     assert result['integrity_passed'] is False
 
 
-# --- C. Generated text: review flags, never integrity failures ------------------
+# --- C. Generated text: candidate flags for review, never integrity failures -----
 
 def test_counts_in_text_are_flagged_against_state():
     state = adaptive_state(claims=[
@@ -287,7 +287,7 @@ def test_counts_in_text_are_flagged_against_state():
     flags = [(f['kind'], f['index'], f['stated'], f['authoritative']) for f in result['consistency']['text_flags']]
     assert flags == [('count_exceeds_evidence_set', 0, 3, 2), ('count_exceeds_citations', 1, 2, 1)]
     assert result['integrity_passed'] is True
-    assert result['metrics']['consistency_flags_by_kind'] == {
+    assert result['metrics']['candidate_flags_by_kind'] == {
         'count_exceeds_citations': 1, 'count_exceeds_evidence_set': 1}
 
 
@@ -369,7 +369,7 @@ def test_issues_are_counted_on_the_draft_before_any_change(tmp_path):
     assert final_report.startswith(draft)  # The LLM text is never edited.
     assert state['assessment_results'] == before
     saved = json.loads((tmp_path / 'run' / 'verification.json').read_text())
-    assert saved['metrics']['consistency_flags'] == 1 == verification['metrics']['consistency_flags']
+    assert saved['metrics']['candidate_flags'] == 1 == verification['metrics']['candidate_flags']
 
 
 def test_crossref_responses_used_are_copied_into_the_run(monkeypatch, tmp_path):

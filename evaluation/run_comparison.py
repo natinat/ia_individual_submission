@@ -166,7 +166,7 @@ def main(argv=None):
                                   report_path=str(baseline_dir / 'report.md'),
                                   verification=_verification_summary(state.get('verification')))
                     _report_files(record, state.get('report_files') or {})
-                    # Integrity only: review flags never change the exit code (ADR-004).
+                    # Integrity only: candidate flags never change the exit code (ADR-004).
                     record['exit_code'] = 0 if (
                         record['status'] in ('completed', 'no_evidence')
                         and state['verification']['mechanical_checks_passed']) else 1

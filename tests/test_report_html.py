@@ -41,7 +41,7 @@ def view(**changes):
              'conflicts': [{'field': 'title', 'openalex': 'Trusted title', 'crossref': HOSTILE}]},
             {'publication_id': 'https://openalex.org/W2', 'outcome': 'unresolved', 'reason': 'no_doi',
              'conflicts': []}],
-        'metrics': {'consistency_flags': 1, 'bibliography': {'references': 2, 'verified': 0}},
+        'metrics': {'candidate_flags': 1, 'bibliography': {'references': 2, 'verified': 0}},
     }
     result = {'question': HOSTILE, 'system': 'Adaptive agent', 'status': 'coverage_met',
               'statements': statements, 'evidence': evidence, 'evidence_sufficient': False,
@@ -98,7 +98,8 @@ def test_layout_summary_sections_flags_bibliography_footer():
     summary = page.split('<main>')[0]
     assert 'Run status' in summary and 'coverage_met' in summary and 'Verification' in summary
     assert 'claim support not checked automatically' in summary
-    assert 'Review flag (count_exceeds_citations): stated 3; state value 2' in page
+    assert 'Possible inconsistency, for review: the text states 3, while the state records 2' in page
+    assert 'Review flag' not in page
     assert 'Crossref: conflict_found' in page and 'Crossref: unresolved (no_doi)' in page
     malformed = view()
     malformed['verification']['bibliography'][1]['detail'] = 'malformed'

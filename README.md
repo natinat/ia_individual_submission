@@ -131,7 +131,7 @@ The verifier checks:
 
 - **Citation integrity:** each cited ID leads to the record (ID, title, authors, year, DOI) that was supplied to the final synthesis call.
 - **Bibliographic accuracy:** each publication's DOI is looked up on Crossref, and its title, authors, year and venue are compared. The outcome is `verified`, `conflict_found` or `unresolved` (with a reason such as `no_doi`, `not_found` or `ambiguous_field`).
-- **Report consistency:** the report's headings, counts, statuses, citations and reference lists are compared with the saved state, and the generated text is flagged where it disagrees with the state (for example, "three studies" when two were cited).
+- **Report consistency:** the report's headings, counts, statuses, citations and reference lists are compared with the saved state, and the generated text gets candidate flags where it may disagree with the state (for example, "three studies" when two were cited). Each candidate has a stable ID and is shown as "Possible inconsistency, for review"; only flags a person confirms count in the experiment (ADR-003).
 
 It does not check whether a source supports a claim (claim support), and it does not edit the generated text. Claim support is checked offline, on a sample, by a human annotator and an LLM verifier. Works whose DOI is not registered with Crossref, such as many preprints and datasets, stay `unresolved`.
 

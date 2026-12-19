@@ -241,8 +241,8 @@ def main(argv=None):
     print("Verification time: " + verification_time_text(state["execution"], verification.get("elapsed_seconds")))
     print(f"Verification: {verification.get('verification_status')}; integrity "
           f"{'passed' if verification.get('integrity_passed') else 'not passed'}; "
-          f"{verification.get('metrics', {}).get('consistency_flags', 0)} review flag(s)")
-    # The exit code depends on integrity only; review flags never fail a run (ADR-004).
+          f"{verification.get('metrics', {}).get('candidate_flags', 0)} possible inconsistency(ies) for review")
+    # The exit code depends on integrity only; candidate flags never fail a run (ADR-004).
     if not verification["mechanical_checks_passed"]:
         return 1
     return 0 if status in ("completed", "no_evidence") else 1

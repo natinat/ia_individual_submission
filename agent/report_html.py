@@ -8,6 +8,7 @@ from html import escape
 from urllib.parse import quote
 
 from agent.crossref import well_formed_doi
+from agent.verifier import flag_sentence
 from agent.fixed_search import work_id
 from agent.report_status import (adaptive_assessment_sentence, adaptive_status_sentence,
                                  baseline_assessment_sentence, baseline_assessment_status,
@@ -59,10 +60,7 @@ def _citations(ids, anchors):
 
 
 def _flag_lines(flags):
-    return "".join(f'<br><span class="flag">Review flag ({_e(f["kind"])}): stated {_e(f.get("stated"))}; '
-                   f'state value {_e(f.get("authoritative"))}</span>' if "stated" in f else
-                   f'<br><span class="flag">Review flag ({_e(f["kind"])}): the state records '
-                   f'evidence_sufficient = {_e(f.get("authoritative"))}</span>' for f in flags)
+    return "".join(f'<br><span class="flag">{_e(flag_sentence(f))}</span>' for f in flags)
 
 
 def _reference_item(publication, outcomes):
@@ -182,7 +180,7 @@ def render_html(view):
            f"<dt>Verification</dt><dd>{_e(verification.get('verification_status'))}; integrity "
            f"{'passed' if verification.get('integrity_passed') else 'not passed'}; citation integrity "
            f"{_e((verification.get('citation_integrity') or {}).get('status', 'not_checked'))}; "
-           f"{_e(metrics.get('consistency_flags', 0))} review flag(s); references verified "
+           f"{_e(metrics.get('candidate_flags', 0))} possible inconsistenc{'y' if metrics.get('candidate_flags') == 1 else 'ies'} for review; references verified "
            f"{_e(bib.get('verified', 0))} of {_e(bib.get('references', 0))}</dd>",
            "</dl>"]
     for warning in view.get("warnings") or []:

@@ -162,7 +162,7 @@ def verification(integrity=True, flags=0):
     return {'verification_status': 'completed', 'integrity_passed': integrity,
             'mechanical_checks_passed': integrity,
             'metrics': {'bibliography': {'references': 1, 'verified': 0, 'conflict_found': 1},
-                        'consistency_flags': flags, 'rendering_failures': 0 if integrity else 1}}
+                        'candidate_flags': flags, 'rendering_failures': 0 if integrity else 1}}
 
 
 def files(directory):
