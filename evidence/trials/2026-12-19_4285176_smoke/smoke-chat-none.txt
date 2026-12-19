@@ -1,0 +1,80 @@
+# Live trial smoke call, 2026-12-19. Script: smoke_chat.py (in this folder).
+# Commit: 42851760874d86e6e40fef619f7b073e0c1bc215.
+# Code state at the run: branch fix/reasoning-effort-none at that commit, with two uncommitted
+# code changes: agent/api_usage.py (diff below) and the expected values in tests/test_end_to_end.py.
+# Documentation and evidence files were also uncommitted; they do not affect the call.
+# git diff -- agent/api_usage.py:
+#   diff --git a/agent/api_usage.py b/agent/api_usage.py
+#   index 919fc0d..b275168 100644
+#   --- a/agent/api_usage.py
+#   +++ b/agent/api_usage.py
+#   @@ -95,9 +95,10 @@ def require_complete(response):
+#    # The one model every LLM call uses, in both workflows, so that their results
+#    # and costs stay comparable (the same single-source rule as R-009).
+#    DEFAULT_MODEL = "gpt-6-luna"
+#   -# Sent explicitly with every call, although it is the model's default, so the
+#   -# setting is recorded and cannot change silently with the API's default (ADR-005).
+#   -REASONING_EFFORT = "medium"
+#   +# "none", because the model rejects temperature 0 at its default effort,
+#   +# "medium" (live trial, R-016). Sent explicitly with every call, so the setting
+#   +# is recorded and cannot change silently with the API's default (ADR-005).
+#   +REASONING_EFFORT = "none"
+#    REASONING = {"effort": REASONING_EFFORT}
+#    
+#    # One price table shared by both workflows, so their costs are comparable (R-012).
+# Command: PYTHONPATH=. .venv/bin/python smoke_chat.py (from the repository root)
+
+{
+  "call": "beta.chat.completions.parse",
+  "model": "gpt-6-luna",
+  "temperature": 0,
+  "reasoning_effort": "none",
+  "openai_sdk": "3.72.0",
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "answer": {
+        "title": "Answer",
+        "type": "string"
+      },
+      "is_even": {
+        "title": "Is Even",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "answer",
+      "is_even"
+    ],
+    "title": "SmokeAnswer",
+    "type": "object"
+  },
+  "accepted": true,
+  "finish_reason": "stop",
+  "refusal": null,
+  "parsed": {
+    "answer": "Yes, four is an even number.",
+    "is_even": true
+  },
+  "wall_seconds": 1.827,
+  "ledger": [
+    {
+      "component": "input_parser",
+      "iteration": null,
+      "model": "gpt-6-luna",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.82692,
+      "input_tokens": 80,
+      "output_tokens": 23,
+      "total_tokens": 103,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 379,
+      "estimated_tokens": null,
+      "budgeted": false,
+      "usage_estimated": false
+    }
+  ]
+}

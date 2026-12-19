@@ -95,9 +95,10 @@ def require_complete(response):
 # The one model every LLM call uses, in both workflows, so that their results
 # and costs stay comparable (the same single-source rule as R-009).
 DEFAULT_MODEL = "gpt-6-luna"
-# Sent explicitly with every call, although it is the model's default, so the
-# setting is recorded and cannot change silently with the API's default (ADR-005).
-REASONING_EFFORT = "medium"
+# "none", because the model rejects temperature 0 at its default effort,
+# "medium" (live trial, R-016). Sent explicitly with every call, so the setting
+# is recorded and cannot change silently with the API's default (ADR-005).
+REASONING_EFFORT = "none"
 REASONING = {"effort": REASONING_EFFORT}
 
 # One price table shared by both workflows, so their costs are comparable (R-012).
