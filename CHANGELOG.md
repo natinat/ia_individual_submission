@@ -11,6 +11,14 @@ for provenance.
 
 ### Added
 
+- Live trials 3 and 4 (`evidence/trials/2026-12-19_681957e_trial-3.md` and
+  `evidence/trials/2026-12-19_c565a41_trial-4.md`, with their evidence in
+  `evidence/trials/trial-3-2026-12-19/` and `trial-4-2026-12-19/`), on the
+  three-level sufficiency and the removal of the wording checks: both systems
+  returned `partial`, accepted with the three-level schema, with no wording
+  flags. Trial 4 confirms the clarified wording and records known limitations
+  for the Agree / Disagree review. Offline re-verification of the saved runs of
+  trials 1 and 2 (`evidence/tests/2026-12-19_36b8593_old-format-reverify.txt`).
 - ADR-006: three-level evidence sufficiency for both systems, with the
   definitions, how older saved data and evaluation inputs are handled, and
   the deferral of the format-3 sufficiency scenarios

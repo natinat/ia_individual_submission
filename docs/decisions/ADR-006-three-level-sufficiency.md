@@ -83,6 +83,7 @@ When there is no screened-relevant evidence, no model is called, and the level i
 - Levels from format 3 cannot be compared with yes/no values from earlier runs.
 - The sufficiency evaluations cannot run until their format-3 inputs are made.
 - Which aspects are essential is a judgement, so the model and a reviewer may disagree. The Agree / Disagree review measures this.
+- **Known limitations (live trial 4).** The baseline named no specific aspect without evidence, and gave samples extending beyond age 5 as a reason for `partial`, although partial age coverage is a limitation. The adaptive agent counted limited coverage as no evidence. No further prompt changes are made before the experiment; these cases are left to the human Agree / Disagree review.
 
 ## Validation
 
@@ -95,6 +96,9 @@ When there is no screened-relevant evidence, no model is called, and the level i
 - `tests/test_baseline.py`, `tests/test_controller_integration.py` and `tests/test_end_to_end.py`: the level and its source in both systems' saved outputs.
 - `tests/test_run_comparison.py`: the level per workflow in `comparison.json`.
 - `tests/test_evaluation_current.py`: format-3 scenarios run; yes/no scenario files and workbooks are refused and left unchanged.
+- `evidence/tests/2026-12-19_36b8593_old-format-reverify.txt`: the saved runs of trials 1 and 2 (yes/no format) re-verified offline; the yes/no value is kept and not mapped.
+- Live trial 3 (`evidence/trials/2026-12-19_681957e_trial-3.md`): both systems `partial` (model), accepted with the three-level schema. Its assessments opened with "support a qualified answer", which led to the two clarifications on wording and population coverage.
+- Live trial 4 (`evidence/trials/2026-12-19_c565a41_trial-4.md`): both systems `partial` (model); neither uses "supports a qualified answer" for `partial`, and both state the aspects answered.
 
 ## Amendment history
 
