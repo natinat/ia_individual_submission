@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "created_at": "2026-12-19T18:24:11.418436+00:00",
+  "frozen": false,
+  "dry_run": true,
+  "freeze_check": {
+    "clean": true,
+    "head": "940f42f82015f81aa9fa737f2fb49c4c8f464064",
+    "tag": "experiment-v1",
+    "tag_commit": null,
+    "frozen": false
+  },
+  "implementation_version": {
+    "git_head": "940f42f82015f81aa9fa737f2fb49c4c8f464064",
+    "source_sha256": "dd5f9a99fe4fd3f542a3b140306aacde588dba9801fd2f020f6e2a70fd228b71",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "settings": {
+    "max_iterations": 3,
+    "max_api_calls": 40,
+    "max_tokens": 100000,
+    "max_results_per_query": 3,
+    "max_output_tokens": 6000,
+    "baseline_max_queries": 1,
+    "baseline_max_results_per_query": 9,
+    "baseline_max_selected": 9,
+    "adaptive_assessment_cap": 9,
+    "model": "gpt-6-luna",
+    "temperature": 0,
+    "reasoning": {
+      "effort": "none"
+    },
+    "structured_input": true
+  },
+  "runs_per_question": 1,
+  "questions_file": {
+    "path": "reports/trial-5-questions.json",
+    "sha256": "e5a0a240aa790f15f67a10a18ebb6f5e9506c6bce3744903bcfa7534cc8e9b93"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "field": "health",
+      "question": "What factors impact the sleeping habits of children aged 1-5 years?"
+    }
+  ],
+  "crossref_cache": "crossref-cache",
+  "rerun_rule": "A run that failed with an infrastructure error and produced no output is repeated once; any run that completes, including one that fails a check, counts as it is.",
+  "run_order": [
+    "Q1/run1/adaptive",
+    "Q1/run1/baseline"
+  ],
+  "units": [
+    {
+      "unit": "Q1/run1/adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q1/run1",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q1/run1/adaptive/run_20261219_192437_630548/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q1/run1/baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q1/run1",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q1/run1/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    }
+  ],
+  "finished_at": "2026-12-19T18:24:48.551879+00:00"
+}

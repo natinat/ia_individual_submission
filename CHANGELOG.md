@@ -36,6 +36,14 @@ for provenance.
   Wilson (1927), cited in ADR-003.
 - A price row for `gpt-6-sol`, the offline judge's model, from a third-party
   pricing page (Emergent, 2026), for its cost estimates.
+- Live trial 5 (`evidence/trials/2026-12-19_940f42f_trial-5.md`, with its
+  evidence in `evidence/trials/trial-5-2026-12-19/`): one adaptive and one
+  baseline run through `run_experiment.py` in dry-run mode, with a new Crossref
+  cache. The baseline ran its one query with 9 results and synthesised 9
+  publications; the progress log matched the terminal for both systems; the
+  venue rule applied in both; every lookup records its date. The cap of 9 was
+  not reached. A Crossref record with mis-encoded text counted as a title
+  conflict; this is recorded as a limitation in ADR-003.
 
 - Live trials 3 and 4 (`evidence/trials/2026-12-19_681957e_trial-3.md` and
   `evidence/trials/2026-12-19_c565a41_trial-4.md`, with their evidence in

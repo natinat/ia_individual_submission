@@ -1,0 +1,57 @@
+{
+  "source": "state.json and synthesis_request.json",
+  "configuration": {
+    "model": "gpt-6-luna",
+    "max_queries": 1,
+    "max_results_per_query": 9,
+    "max_selected": 9,
+    "max_api_calls": 40,
+    "max_tokens": 100000,
+    "max_output_tokens": 6000,
+    "min_citations": 0,
+    "year_from": null,
+    "year_to": null
+  },
+  "queries": [
+    "What factors impact the sleeping habits of children aged 1-5 years?"
+  ],
+  "search_history": [
+    {
+      "query": "What factors impact the sleeping habits of children aged 1-5 years?",
+      "status": "completed",
+      "results_count": 9,
+      "attempts": 1
+    }
+  ],
+  "selected_publication_ids": [
+    "W2160736856",
+    "W2141896733",
+    "W1987129472",
+    "W1833913644",
+    "W4406330260",
+    "W2494160728",
+    "W3128266088",
+    "W4283687417",
+    "W4408558013"
+  ],
+  "excluded": [],
+  "synthesis_request": {
+    "model": "gpt-6-luna",
+    "temperature": 0,
+    "reasoning": {
+      "effort": "none"
+    },
+    "max_output_tokens": 6000,
+    "publication_ids_in_input": [
+      "W1833913644",
+      "W1987129472",
+      "W2141896733",
+      "W2160736856",
+      "W2494160728",
+      "W3128266088",
+      "W4283687417",
+      "W4406330260",
+      "W4408558013"
+    ]
+  }
+}

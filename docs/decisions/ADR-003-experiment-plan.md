@@ -125,6 +125,7 @@ The 5-point margin is a practical judgement, not a statistical one. With about 2
   - The model complies with the sufficiency definitions only in part (trial 4, ADR-006).
   - `gpt-6-luna` has no dated snapshot, so the model behind the alias may change.
   - OpenAlex results may change over time, so the runs cannot be repeated exactly.
+  - The verifier compares bibliographic fields as Crossref returns them, so a fault in Crossref's own record counts as a conflict in the bibliography counts of the system that cites the publication. Trial 5 found one: a Crossref title with a mis-encoded apostrophe ("Childrenâ€™s" for "Children’s"). The report shows both values side by side, so a reader can see the cause.
 
 ## Validation
 
@@ -134,6 +135,13 @@ The tools and the changes to both systems are tested offline, on synthetic data 
 
 - `tests/test_experiment_tools.py`: the rubric for both audiences; sampling, missing types and blinding of the review sheet; the judge's inputs, schema, prompt and ledger; the freeze check, run order, settings, fresh cache and re-run rule of `run_experiment.py`; the statistics, and each branch of the decision rule, with missing statement types and ties
 - `tests/test_experiment_changes.py`: the evidence cap and its tie rule, the reports and verifier with the cap, the baseline's selection of 9, the progress log leaving state and reports unchanged, and the experiment's Crossref cache
+
+Live trial 5 (`evidence/trials/2026-12-19_940f42f_trial-5.md`) ran `run_experiment.py` in dry-run mode on one trial-only question, with the frozen settings and a new, empty Crossref cache:
+
+- The baseline ran one query, the question text, with 9 results, and passed 9 publications to its synthesis
+- The progress lines in the terminal match `run_log.txt` for both systems, with no personal paths
+- The venue rule applied once in each system, and every Crossref lookup records its date
+- The cap of 9 was not reached (7 screened relevant), so it is tested offline only
 
 ## References
 

@@ -1,0 +1,60 @@
+[    0.0 s] Assessment reserve: kept (start-up estimate 4 calls, 55701 tokens)
+[    3.0 s] Plan: 2 subquestions, 2 search queries
+[    3.0 s]   subq1: Which child-level factors, including developmental, health, and behavioral characteristics, impact the sleeping habits of children aged 1–5 years?
+[    3.0 s]   subq2: Which family, caregiving, and environmental factors impact the sleeping habits of children aged 1–5 years?
+[    3.0 s]   query for subq1: preschool children sleep habits child development health behavior factors ages 1 5
+[    3.0 s]   query for subq2: children aged 1-5 sleep habits family caregiving home environment determinants
+[    4.2 s] Iteration 1 search for subq1: "preschool children sleep habits child development health behavior factors ages 1 5": 3 results
+[    5.4 s] Iteration 1 search for subq2: "children aged 1-5 sleep habits family caregiving home environment determinants": 3 results
+[   11.6 s] Screening batch 1: 4 publications, 3 relevant (subq1 3, subq2 0)
+[   14.2 s] Screening batch 2: 2 publications, 1 relevant (subq1 0, subq2 1)
+[   14.2 s] Iteration 1 coverage (relevant/target): subq1 3/2, subq2 1/2
+[   14.2 s] Iteration 1 decision: requery subq2
+[   15.9 s] Requery: 1 new queries
+[   16.6 s] Iteration 2 search for subq2: "parental bedtime routines caregiver practices household context sleep patterns preschool children ages 1-5": 3 results
+[   19.2 s] Screening batch 3: 3 publications, 3 relevant (subq1 0, subq2 3)
+[   19.2 s] Iteration 2 coverage (relevant/target): subq1 3/2, subq2 4/2
+[   19.2 s] Iteration 2 decision: stop, every subquestion meets the coverage target
+[   19.2 s] Assessment input: 7 of 7 screened-relevant publications (cap of 9 not reached)
+[   26.1 s] Assessment: completed; sufficiency partial (model)
+[   28.6 s] Verification: completed; integrity passed; references verified 7 of 7
+[   28.6 s] Report: ~/ia_individual_submission/reports/trial-5-2026-12-19/Q1/run1/adaptive/run_20261219_192437_630548/report.html
+[    1.4 s] Search: "What factors impact the sleeping habits of children aged 1-5 years?": 9 results
+[    1.5 s] Selection: 9 of 9 retrieved (limit 9, in OpenAlex order); excluded: none
+[    5.4 s] Synthesis: completed
+[    8.5 s] Sufficiency: partial (model)
+[    8.5 s] Verification: completed; integrity passed; references verified 7 of 9
+[    8.5 s] Report: ~/ia_individual_submission/reports/trial-5-2026-12-19/Q1/run1/baseline/report.html
+Welcome to the Academic Research Agent!
+
+Interpreted research request:
+{
+  "research_question": "What factors impact the sleeping habits of children aged 1-5 years?",
+  "min_citations": 0,
+  "year_from": null,
+  "year_to": null
+}
+
+Execution summary
+Status: coverage_met
+Iterations: 2/3
+API calls: 9/40
+Tokens used: 17656/100000
+Run time: 26.15 s, of which API latency 26.03 s
+Verification time: 2.38 s, of which Crossref 2.31 s (7 request(s))
+Estimated LLM cost: $0.0032. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced.
+Estimate check: actual tokens exceeded the estimate in 0 of 6 calls (largest actual/estimate 0.6472).
+Assessment reserve: kept
+Publications: 9
+Unresolved subquestions: None
+State JSON: ~/ia_individual_submission/reports/trial-5-2026-12-19/Q1/run1/adaptive/run_20261219_192437_630548/research_state.json
+Human review CSV: ~/ia_individual_submission/reports/trial-5-2026-12-19/Q1/run1/adaptive/run_20261219_192437_630548/human_review.csv (15 items)
+Report: file://~/ia_individual_submission/reports/trial-5-2026-12-19/Q1/run1/adaptive/run_20261219_192437_630548/report.html
+Verification: completed; integrity passed; references verified 7 of 7
+Comparison manifest: ~/ia_individual_submission/reports/trial-5-2026-12-19/Q1/run1/comparison.json
+adaptive: coverage_met
+adaptive report: file://~/ia_individual_submission/reports/trial-5-2026-12-19/Q1/run1/adaptive/run_20261219_192437_630548/report.html
+baseline: completed
+baseline report: file://~/ia_individual_submission/reports/trial-5-2026-12-19/Q1/run1/baseline/report.html
+Experiment manifest: reports/trial-5-2026-12-19/experiment.json (DRY RUN, not frozen)
+Units: 2; failed: none
