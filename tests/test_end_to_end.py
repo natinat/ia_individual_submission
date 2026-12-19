@@ -299,7 +299,7 @@ def test_every_llm_request_uses_the_shared_model_settings(service):
     chat = [body for path, body in bodies if path.endswith('/chat/completions')]
     assert responses and chat
     assert {body['model'] for _, body in bodies} == {'gpt-6-luna'}
-    assert all(body['temperature'] == 0 and body['reasoning'] == {'effort': 'medium'} for body in responses)
-    assert all(body['temperature'] == 0 and body['reasoning_effort'] == 'medium' for body in chat)
+    assert all(body['temperature'] == 0 and body['reasoning'] == {'effort': 'none'} for body in responses)
+    assert all(body['temperature'] == 0 and body['reasoning_effort'] == 'none' for body in chat)
     assessment = [b for b in responses if b['text']['format']['name'] == 'BaselineSynthesis']
     assert [b['max_output_tokens'] for b in assessment] == [6000]

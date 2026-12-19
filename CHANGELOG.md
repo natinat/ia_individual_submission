@@ -65,6 +65,9 @@ for provenance.
 
 ### Changed
 
+- Reasoning effort is `none` for every LLM call (was `medium`): `gpt-6-luna`
+  rejects temperature 0 at its default effort (R-016, ADR-005). Live smoke
+  calls, with their scripts, are in `evidence/trials/2026-12-19_4285176_smoke/`.
 - Every LLM call uses `gpt-6-luna` instead of the deprecated `gpt-4o-mini`
   (ADR-005), named once as `DEFAULT_MODEL` in `agent/api_usage.py`, with
   temperature 0 and reasoning effort `medium` sent explicitly. The final-call

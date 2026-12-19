@@ -11,6 +11,7 @@ ADR-001).
 |--------|----------|
 | `tests/` | Output of `python -m pytest -q tests`: the console output (`.txt`) and JUnit XML (`.xml`). |
 | `runs/` | Selected outputs of live agent or baseline runs, such as state JSON, reports and logs. |
+| `trials/` | Live trial runs and smoke calls that check the pipeline before an experiment, with the scripts that produced them. |
 | `comparisons/` | Selected outputs of baseline-versus-adaptive comparisons, such as `comparison.json` and the reports it lists. |
 
 ## Naming
