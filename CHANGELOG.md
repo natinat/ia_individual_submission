@@ -181,6 +181,11 @@ for provenance.
 
 ### Changed
 
+- ADR-003 Validation records the freeze: the tag `experiment-v1` on the
+  merge commit of PR #14, the hashes of the questions, the rubric and the judge
+  prompt, the sampling seed 20261220 and the freeze check. ADR-003 gains an
+  Amendment history section.
+  ([PR #15](https://github.com/natinat/ia_individual_submission/pull/15))
 - `docs/remediation_log.md`: R-002 (still Open) also records that the README
   title and opening description describe the group project; to be fixed in the
   README rewrite.
