@@ -171,4 +171,4 @@ Wilson, E.B. (1927) 'Probable inference, the law of succession, and statistical 
 
 | Date | What changed | Why | PR |
 |------|--------------|-----|----|
-| 2026-12-20 | Validation records the freeze: the `experiment-v1` tag and its commit, the hashes of `questions.json`, the rubric and the judge prompt, the sampling seed and the freeze check. The plan is unchanged. | The record the plan required at the freeze. | <THIS-PR> |
+| 2026-12-20 | Validation records the freeze: the `experiment-v1` tag and its commit, the hashes of `questions.json`, the rubric and the judge prompt, the sampling seed and the freeze check. The plan is unchanged. | The record the plan required at the freeze. | [PR #15](https://github.com/natinat/ia_individual_submission/pull/15) |
