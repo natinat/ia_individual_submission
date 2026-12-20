@@ -133,7 +133,15 @@ The 5-point margin is a practical judgement, not a statistical one. With about 2
 
 ## Validation
 
-To be completed at the freeze: the `experiment-v1` tag, the hashes of `questions.json`, the rubric file and the judge prompt, and the sampling seed.
+The freeze, recorded on 2026-12-20:
+
+- Tag: `experiment-v1` (annotated), on commit `d174ca9a20b779e3e617e8a133d30f07d23d88ab`, the merge commit of PR #14
+- `evaluation/experiment/questions.json`: SHA-256 `442e85535d6e591226815eaa1b4c6149d7e5ed2a60baedab6789d52e9e19c4de`
+- `evaluation/experiment/rubric.md`: SHA-256 `513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc`
+- Judge prompt (`PROMPT_SHA256` in `report_judge.py`): SHA-256 `f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4`
+- Sampling seed: 20261220
+- Freeze check at the tag (`run_experiment.py --plan`, which runs nothing): `clean` true, `tag_commit` the commit above, `frozen` true
+
 
 The tools and the changes to both systems are tested offline, on synthetic data with known answers, before any experiment data exists:
 
@@ -158,3 +166,9 @@ Newcombe, R.G. (1998) 'Interval estimation for the difference between independen
 Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G.S., Turc, I. and Reitter, D. (2023) 'Measuring attribution in natural language generation models', *Computational Linguistics*, 49(4), pp. 777–840. Available at: https://doi.org/10.1162/coli_a_00486.
 
 Wilson, E.B. (1927) 'Probable inference, the law of succession, and statistical inference', *Journal of the American Statistical Association*, 22(158), pp. 209–212. Available at: https://doi.org/10.1080/01621459.1927.10502953.
+
+## Amendment history
+
+| Date | What changed | Why | PR |
+|------|--------------|-----|----|
+| 2026-12-20 | Validation records the freeze: the `experiment-v1` tag and its commit, the hashes of `questions.json`, the rubric and the judge prompt, the sampling seed and the freeze check. The plan is unchanged. | The record the plan required at the freeze. | <THIS-PR> |
