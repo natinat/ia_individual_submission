@@ -109,6 +109,7 @@ def test_missing_abstract_retention_is_opt_in(monkeypatch, retain):
     if retain:
         assert papers[1]['abstract'] == ''
     assert 'has_abstract:true' in get.call_args.kwargs['params']['filter']
+    assert 'language:en' in get.call_args.kwargs['params']['filter'].split(',')
 
 
 @pytest.mark.parametrize('payload', [None, [], 'unexpected', {}, {'error': 'private'},

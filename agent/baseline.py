@@ -16,13 +16,13 @@ from agent.api_usage import (COST_NOTE, DEFAULT_LIMITS, DEFAULT_MODEL, REASONING
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.sufficiency import SUFFICIENCY_FORMAT_VERSION
 from agent.fixed_search import prepare_queries, select_publications
-from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
+from agent.openalex_retrieval import ALLOWED_WORK_TYPES, LANGUAGE, MAX_ABSTRACT_WORDS, retrieve_publications
 from agent.report_finalise import run_time_text, verification_time_text
 from agent.verifier import evidence_snapshot
 from agent.progress import Progress, silent
 
 ADAPTIVE_BASE_COMMIT = "32fb556e30d59e2a6e995e23b5c464494af7658d"
-RETRIEVAL_POLICY = {"work_types": ALLOWED_WORK_TYPES, "has_abstract": True,
+RETRIEVAL_POLICY = {"work_types": ALLOWED_WORK_TYPES, "has_abstract": True, "language": LANGUAGE,
                     "max_abstract_words": MAX_ABSTRACT_WORDS,
                     "selection": "first eligible in query order, then provider rank"}
 

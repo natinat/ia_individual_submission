@@ -55,8 +55,9 @@ for provenance.
   workflow only) and `--quiet`.
 - References: Cohen (1960), Newcombe (1998), Rashkin et al. (2023) and
   Wilson (1927), cited in ADR-003.
-- A price row for `gpt-6-sol`, the offline judge's model, from a third-party
-  pricing page (Emergent, 2026), for its cost estimates.
+- A price row for `gpt-6-sol`, the offline judge's model, from OpenAI's model
+  page (OpenAI, no date), for its cost estimates. Cache writes are not
+  modelled: the ledger records cached reads only.
 - The evaluation README describes how to run and resume the offline judge, its
   call and token limits, its recorded cost, and why it has no estimate check.
   The judge's command prints the run's estimated cost.
@@ -160,6 +161,10 @@ for provenance.
 
 ### Changed
 
+- Shared OpenAlex retrieval keeps English publications only (`language:en`),
+  for both workflows; the baseline records it in its retrieval policy. The
+  cost note now says OpenAlex and Crossref requests are not priced *here*,
+  since OpenAlex requests can cost money.
 - Both systems write their final report from at most 9 publications (ADR-003).
   The baseline's selection limit is 9 (was 8), in OpenAlex order. The
   adaptive assessment gets at most 9 of the screened-relevant publications,

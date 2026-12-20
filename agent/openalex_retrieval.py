@@ -17,6 +17,10 @@ ALLOWED_WORK_TYPES = [
     "peer-review", "preprint", "report", "review", "software-paper",
 ]
 MAX_ABSTRACT_WORDS = 300
+# English only, for both workflows: the judges, the synthesis and the human review
+# all read abstracts in English. OpenAlex detects the language from the title and
+# the start of the abstract, so a misdetected record can still slip through.
+LANGUAGE = "en"
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 
@@ -152,7 +156,7 @@ def retrieve_publications(
     if retry_delay < 0:
         raise ValueError("retry_delay must be non-negative")
 
-    filters = ["has_abstract:true", f"type:{'|'.join(ALLOWED_WORK_TYPES)}"]
+    filters = ["has_abstract:true", f"type:{'|'.join(ALLOWED_WORK_TYPES)}", f"language:{LANGUAGE}"]
     if min_citations > 0:
         filters.append(f"cited_by_count:>{min_citations - 1}")
     if year_from is not None:

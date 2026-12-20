@@ -202,7 +202,7 @@ The baseline output directory must not already exist; use a new comparison direc
 
 These runs compare complete workflows, including different evidence selection and synthesis methods. They do not isolate search quality. The verifier checks both systems the same way, but not whether a source supports a claim; use the report, saved abstracts and human-review CSV for qualitative review.
 
-Shared retrieval retains its existing OpenAlex `has_abstract:true` filter. The baseline additionally retains any returned records whose reconstructed abstract is empty so it can document their exclusion. The adaptive workflow continues to discard those records by default.
+Shared retrieval retains its existing OpenAlex `has_abstract:true` filter and keeps English publications only (`language:en`). The baseline additionally retains any returned records whose reconstructed abstract is empty so it can document their exclusion. The adaptive workflow continues to discard those records by default.
 
 OpenAlex HTTP-success responses are validated before publication data reaches either workflow. A valid `results: []` means an empty search. Invalid JSON, a missing/non-array `results` field, excess results, invalid work IDs/titles or malformed consumed metadata raise `OpenAlexResponseError`. The whole affected batch is rejected rather than silently dropping malformed records or passing a partial batch to the judges. Optional metadata may be missing/null, and extra API fields are ignored. Validation failures are not retried; they propagate into the normal failure snapshots, with error text limited to field names and result indices rather than response contents. HTTP timeouts/retries and per-attempt request accounting remain unchanged.
 

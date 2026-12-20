@@ -31,17 +31,17 @@ This ADR fixes the experiment before any experiment data exists: the systems and
 | ID | Field | Research question |
 |----|-------|-------------------|
 | Q1 | Health | What factors are associated with burnout among hospital nurses? |
-| Q2 | Education | How are differences in laboratory access, tutoring hours and school meal programmes associated with attendance and course completion among secondary school students? |
+| Q2 | Education | How do Free School Meals affect attendance in UK secondary schools? |
 | Q3 | Health | How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK? |
 | Q4 | Technology | What factors influence employees' compliance with cybersecurity policies in organisations? |
 
 - The questions were written by the repository owner, with wording edits suggested by Claude.
 - They are of similar scope and answerable from abstracts.
-- They vary in question type as well as field, so the comparison does not rest on one question type: factors (Q1, Q4), relationships between named measures (Q2) and the effect of an event over time (Q3).
+- They vary in question type as well as field, so the comparison does not rest on one question type: factors (Q1, Q4), the effect of a policy (Q2) and the effect of an event over time (Q3).
 - None of the four appears in any earlier evaluation or trial: not the sleep question of the trials, and none of the questions or subquestions of the screening, planner, sufficiency or relevance datasets. This avoids development bias, since the prompts were developed on those questions.
 - A fifth candidate, on generative AI and critical thinking, was excluded because it was used in the screening evaluation.
 
-**Settings.** Both systems use the frozen defaults: 3 iterations (adaptive only), 40 API calls, 100,000 tokens, 3 results per query for the adaptive agent, a 6,000-token allowance for the final call, `gpt-6-luna` at temperature 0 with reasoning effort `none`, and `--structured-input`. The baseline makes 1 query with 9 results and selects at most 9 publications.
+**Settings.** Both systems use the frozen defaults: 3 iterations (adaptive only), 40 API calls, 100,000 tokens, 3 results per query for the adaptive agent, a 6,000-token allowance for the final call, `gpt-6-luna` at temperature 0 with reasoning effort `none`, and `--structured-input`. Both retrieve English publications only (OpenAlex `language:en`), alongside the existing abstract and work-type filters. The baseline makes 1 query with 9 results and selects at most 9 publications.
 
 **Progress log.** Both systems print one line per step while running and save the same lines as `run_log.txt` in each run's folder: the plan, each search, each screening batch, each coverage decision (including the assessment reserve), the publications passed to the assessment, the sufficiency level, the verifier's outcome and the report path. The log only reports; a run's state and reports are the same with or without it. Paths in the log follow the evidence redaction rule.
 
