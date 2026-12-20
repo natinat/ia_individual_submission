@@ -61,6 +61,11 @@ for provenance.
 - The evaluation README describes how to run and resume the offline judge, its
   call and token limits, its recorded cost, and why it has no estimate check.
   The judge's command prints the run's estimated cost.
+- Live trial 6 (`evidence/trials/2026-12-20_aee6822_trial-6.md`, with its
+  evidence in `evidence/trials/trial-6-2026-12-20/`): OpenAlex result counts
+  for the trial question's four queries, with and without the English-only
+  filter. OpenAlex accepts the filter; it removed 1.5% to 5.9% of matches, and
+  the smallest count with it was 1,220. Counts only, no LLM calls.
 - Live trial 5 (`evidence/trials/2026-12-19_940f42f_trial-5.md`, with its
   evidence in `evidence/trials/trial-5-2026-12-19/`): one adaptive and one
   baseline run through `run_experiment.py` in dry-run mode, with a new Crossref
