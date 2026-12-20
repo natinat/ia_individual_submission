@@ -161,6 +161,8 @@ for provenance.
 
 ### Changed
 
+- `CLAUDE.md`: a Reporting section (short replies, details in files, only the
+  lines that matter quoted, every needed decision listed at a STOP).
 - Shared OpenAlex retrieval keeps English publications only (`language:en`),
   for both workflows; the baseline records it in its retrieval policy. The
   cost note now says OpenAlex and Crossref requests are not priced *here*,

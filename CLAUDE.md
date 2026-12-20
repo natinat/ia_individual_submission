@@ -149,6 +149,19 @@ and in cited references.
   confirmed, say so at the STOP and leave it out of the file, rather than
   marking it in the text.
 
+## Reporting
+
+- Keep replies short: at most about 10 lines of summary, then a list of what
+  is needed from the repository owner. Put details in files (reports,
+  evidence) and give their paths instead of pasting their contents.
+- Do not paste large outputs (logs, JSON, test output) into replies; quote
+  only the lines that matter.
+- When checking large files, read only what is needed (search or read the
+  relevant part) rather than the whole file.
+- At a STOP, still list every decision or check needed from the repository
+  owner, even if that makes the reply longer.
+- The repository owner can ask for more detail at any time.
+
 ## Do not touch
 
 - Never edit code under `archive/`. It is kept for reference only.
