@@ -16,7 +16,18 @@ for provenance.
   (`evaluation/experiment/questions.json`), settings, runs, sampling,
   blinding, review, measures and a decision rule fixed before any data. One
   rubric file (`evaluation/experiment/rubric.md`) is the source of both the
-  review-sheet instructions and the LLM judge's prompt.
+  review-sheet instructions and the LLM judge's prompt. Its support rule takes
+  the claim as the unit: each part of the claim needs at least one cited
+  publication that supports it, extra citations do not lower support, and
+  support is scored apart from importance and from the sufficiency level; the
+  sufficiency decision follows the definitions as written. ADR-003 and ADR-006
+  record as a known limitation that the sufficiency definitions are strict for
+  open questions, with a proposed revision as future work; the definitions are
+  unchanged.
+- The dry run of the review and the judge on the trial-4 runs
+  (`evidence/dry-run-2026-12-19/`): the review sheet, two judge smoke calls,
+  the judge on the sample, and the pilot review that led to the rubric's
+  support rule.
 - Experiment tools in `evaluation/experiment/`: `run_experiment.py` (the 24
   runs from the frozen tag, refusing an unclean tree or another commit except
   in a marked dry run, from a new Crossref cache, with one re-run after an

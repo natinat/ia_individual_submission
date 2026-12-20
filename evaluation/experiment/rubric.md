@@ -10,13 +10,22 @@ marker `{{SUFFICIENCY_DEFINITIONS}}` is replaced with the definitions in
 ## Claim support
 <!-- audience: human, judge -->
 
-Judge the statement against all its cited abstracts together, not against each abstract
-on its own and not against your own knowledge of the topic.
+Break the claim into its parts. For each part, ask whether it is supported by at least
+one of the cited publications; different parts may be supported by different
+publications.
 
-- Full: every substantive part of the statement is supported by the cited abstracts,
-  with no distortion or overstatement.
-- Partial: some parts are supported, but a part is unsupported, overstated or imprecise.
-- None: the cited abstracts do not support the statement, or they contradict it.
+- Full: every part is supported.
+- Partial: some parts are supported and some are not.
+- None: no part is supported.
+
+Citations that support no part do not lower the score: citation relevance is assessed
+separately (by the LLM judge).
+
+Judge only whether the claim is supported, not whether it is important or a real gap or
+limitation: if a supported claim seems too strict or unimportant, score its support as it
+is and write the objection in the justification. For the assessment, score whether its
+factual content is supported; whether its sufficiency level is right is judged only in
+the Sufficiency section.
 
 When the level is not Full, the justification names the part that is unsupported,
 overstated or imprecise, or says what the abstracts state instead.
@@ -47,6 +56,9 @@ these definitions:
 {{SUFFICIENCY_DEFINITIONS}}
 
 Agree if the level follows from the definitions and the evidence. Disagree otherwise.
+Judge whether the level follows the sufficiency definitions as written, not your own
+standard. If you find the definitions themselves unrealistic for the question, say so in
+the justification.
 When disagreeing, the justification names the aspect of the research question
 concerned: an aspect that has evidence although the level says it has none, or an
 essential aspect without evidence that the level does not account for.

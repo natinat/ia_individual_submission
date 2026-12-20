@@ -1,0 +1,567 @@
+{
+  "format": 2,
+  "mode": "sample",
+  "source": "review_items.json",
+  "model": "gpt-6-sol",
+  "settings": {
+    "temperature": 0,
+    "reasoning": {
+      "effort": "none"
+    },
+    "max_output_tokens": 1500
+  },
+  "limits": {
+    "max_api_calls": 600,
+    "max_tokens": 3000000
+  },
+  "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+  "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+  "items_sha256": "c5d62d9ef3caa7a21c41dc6f057a21d13f1890edd4b26f65b86ad4faaaf68644",
+  "item_count": 12,
+  "created_at": "2026-12-20T09:31:43.555829+00:00",
+  "status": "complete",
+  "sessions": [
+    {
+      "started_at": "2026-12-20T09:31:43.555952+00:00",
+      "kind": "start",
+      "reason": null,
+      "from_item": "S01",
+      "items_judged": 12,
+      "ended_at": "2026-12-20T09:32:12.026202+00:00"
+    }
+  ],
+  "results": [
+    {
+      "item_id": "S01",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts report age-related changes in sleep patterns but provide limited evidence on whether the associations between factors and sleep differ by age within 1–5. The bedtime-routine and co-sleeping findings in W7170917622 come from a sample aged 3–8, with no separately reported results for children aged 1–5.",
+      "citation_relevance": {
+        "W7170917622": "Relevant",
+        "W2181097785": "Relevant",
+        "W7213763828": "Relevant"
+      }
+    },
+    {
+      "item_id": "S02",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "support": "Full",
+      "justification": "Both abstracts support the stated associations. The ADHD study is cross-sectional, so the statement appropriately avoids inferring a causal direction.",
+      "citation_relevance": {
+        "W4322772441": "Relevant",
+        "W4396522136": "Relevant"
+      }
+    },
+    {
+      "item_id": "S03",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract reports both associations in children aged 1–5, with the parent–child sleep interaction analysis limited to preschoolers. These are associations, not evidence of causation.",
+      "citation_relevance": {
+        "W7213763828": "Relevant"
+      }
+    },
+    {
+      "item_id": "S04",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "support": "Partial",
+      "justification": "The abstracts support studying family and environmental factors alongside child characteristics, and most cited studies cover ages 3–6 rather than the full 1–5 range. However, the claimed gap for ages 1–2 is imprecise: one study includes 30-month-old toddlers, but none includes children aged 1–2. The claimed child-factor coverage gap is also overstated because the abstracts examine ADHD, behavioral and emotional difficulties, age, and sex, although they do not broadly assess child health and developmental characteristics as factors affecting sleep.",
+      "citation_relevance": {
+        "W4396522136": "Relevant",
+        "W4389728809": "Relevant",
+        "W4322772441": "Relevant",
+        "W3118093016": "Relevant",
+        "W2890073106": "Relevant",
+        "W7122717110": "Relevant"
+      }
+    },
+    {
+      "item_id": "S05",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "support": "Partial",
+      "justification": "The abstracts support the listed associations and behavioral-treatment findings, and some samples extend beyond ages 1–5. However, the claim that the evidence supports only a partial answer because it does not cover *all* possible factors is not established: the question does not require an exhaustive inventory, and the supplied abstracts address multiple factors and sleep outcomes across the target age range. The age-range overlap is a limitation, not by itself an unsupported essential aspect.",
+      "citation_relevance": {
+        "W2181097785": "Relevant",
+        "W7213763828": "Relevant",
+        "W4294842975": "Relevant",
+        "W7170917622": "Relevant",
+        "W2113082425": "Relevant"
+      }
+    },
+    {
+      "item_id": "S06",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "support": "Partial",
+      "justification": "The abstracts support the listed child-level associations and family, caregiving, and environmental correlates. They also show limited coverage of child health and developmental factors beyond ADHD and emotional or behavioral difficulties. However, the claim that the evidence does not cover ages 1–2 is imprecise: the toddler study includes children aged 30 months, within the 2-year-old range. Coverage of ages 1–2 is narrow, but the stated age gap does not by itself establish that evidence sufficiency is partial under the supplied definitions.",
+      "citation_relevance": {
+        "W4396522136": "Relevant",
+        "W4389728809": "Relevant",
+        "W4322772441": "Relevant",
+        "W3118093016": "Relevant",
+        "W2890073106": "Relevant",
+        "W7122717110": "Relevant"
+      }
+    },
+    {
+      "item_id": "S07",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The Shanghai abstract ends mid-result, preventing assessment of its complete findings. Several studies use parent questionnaires or reports, whereas the toddler study measures sleep with actigraphy. The abstracts also examine differing sleep and behavioral outcomes, making direct comparison limited.",
+      "citation_relevance": {
+        "W4389728809": "Relevant",
+        "W4322772441": "Relevant",
+        "W4396522136": "Relevant",
+        "W2890073106": "Relevant",
+        "W7122717110": "Relevant",
+        "W3118093016": "Relevant"
+      }
+    },
+    {
+      "item_id": "S08",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts address sleep in relation to ADHD and emotional or behavioral difficulties, but do not provide a broad account of other child-level health or developmental factors across ages 1–5. The ADHD study includes children aged 4–6, and the cohort begins at ages 3–4; neither covers the full age range. The evidence gap is supported, though the abstracts primarily examine sleep disturbances in relation to behavioral outcomes rather than establish those difficulties as causes of sleep habits.",
+      "citation_relevance": {
+        "W4396522136": "Relevant",
+        "W4389728809": "Relevant"
+      }
+    },
+    {
+      "item_id": "S09",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The studies cover different age ranges (3–6, 3–8, 1–5, and 2–5 years) and assess sleep using different measures, including actigraphy, parent reports, and multidimensional profiles. These differences support the recommendation for age-specific analyses across ages 1–5 and clearly defined, comparable sleep outcomes. One study already covers the full 1–5 range, so the recommendation should not be read as claiming that none does.",
+      "citation_relevance": {
+        "W4294842975": "Relevant",
+        "W7170917622": "Relevant",
+        "W7213763828": "Relevant",
+        "W2181097785": "Relevant"
+      }
+    },
+    {
+      "item_id": "S10",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts give age ranges of 3–6 and 3–8 for the two studies. The treatment review discusses infants and young children but reports no age-specific results in its abstract. These differences support the statement that the evidence does not cover every age from 1 to 5 equally.",
+      "citation_relevance": {
+        "W4294842975": "Relevant",
+        "W7170917622": "Relevant",
+        "W2113082425": "Relevant"
+      }
+    },
+    {
+      "item_id": "D01",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "agree": "Disagree",
+      "justification": "The abstracts address child-level, family, caregiving, and environmental factors associated with sleep, supporting a qualified answer to the question as a whole. The 30-month-old toddler study also covers part of the younger age range. Limited coverage of ages 1–2 and of health or developmental factors beyond ADHD is a limitation, but under the stated definitions it does not make the evidence partial; the appropriate level is sufficient."
+    },
+    {
+      "item_id": "D02",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "6bc609cb144495a490c906372678638c993bc90b2e15ce235352802008dcabfd",
+      "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+      "status": "ok",
+      "agree": "Disagree",
+      "justification": "The supplied abstracts address the question’s essential aspect—factors associated with sleep habits in children aged 1–5—including screen time, outdoor play, household income, parent–child sleep interactions, bedtime involvement, and behavioral interventions. The study of sleep profiles covers ages 1–5 directly. The absence of evidence on every possible factor does not make coverage partial under the stated definition; a qualified answer is supported, so the level should be sufficient. Associations and samples extending beyond the age range are limitations to state, not grounds for lowering the level."
+    }
+  ],
+  "usage_summary": {
+    "components": {
+      "report_judge": {
+        "budgeted": true,
+        "calls": 12,
+        "total_tokens": 34460,
+        "input_tokens": 32732,
+        "output_tokens": 1728,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "latency_seconds": 28.134361,
+        "estimated_cost_usd": 0.08274400000000001,
+        "cost_complete": true,
+        "usage_estimated_calls": 0,
+        "estimate_check": {
+          "calls": 0,
+          "estimated_tokens": 0,
+          "actual_tokens": 0,
+          "exceeded_calls": 0,
+          "max_actual_to_estimate": null
+        }
+      }
+    },
+    "budgeted_total": {
+      "calls": 12,
+      "total_tokens": 34460,
+      "latency_seconds": 28.134361,
+      "estimated_cost_usd": 0.08274400000000001,
+      "cost_complete": true
+    },
+    "unbudgeted_total": {
+      "calls": 0,
+      "total_tokens": 0,
+      "latency_seconds": 0,
+      "estimated_cost_usd": null,
+      "cost_complete": true
+    },
+    "run_total": {
+      "calls": 12,
+      "total_tokens": 34460,
+      "latency_seconds": 28.134361,
+      "estimated_cost_usd": 0.08274400000000001,
+      "cost_complete": true
+    },
+    "prices": {
+      "gpt-6-sol": {
+        "source": "https://emergent.sh/learn/gpt-6-sol-pricing",
+        "checked": "2026-12-19"
+      }
+    },
+    "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced."
+  },
+  "usage_ledger": [
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 3.90077,
+      "input_tokens": 2277,
+      "output_tokens": 134,
+      "total_tokens": 2411,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 11288,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.691797,
+      "input_tokens": 1793,
+      "output_tokens": 76,
+      "total_tokens": 1869,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 9287,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.624546,
+      "input_tokens": 1479,
+      "output_tokens": 73,
+      "total_tokens": 1552,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 7511,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 4.09258,
+      "input_tokens": 3511,
+      "output_tokens": 216,
+      "total_tokens": 3727,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 17932,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.465309,
+      "input_tokens": 2910,
+      "output_tokens": 182,
+      "total_tokens": 3092,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 14854,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.53938,
+      "input_tokens": 3567,
+      "output_tokens": 214,
+      "total_tokens": 3781,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 18233,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.06489,
+      "input_tokens": 3515,
+      "output_tokens": 154,
+      "total_tokens": 3669,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 17973,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.133148,
+      "input_tokens": 1919,
+      "output_tokens": 145,
+      "total_tokens": 2064,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 9433,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.994496,
+      "input_tokens": 2586,
+      "output_tokens": 174,
+      "total_tokens": 2760,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 13031,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.70653,
+      "input_tokens": 2101,
+      "output_tokens": 124,
+      "total_tokens": 2225,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 11023,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.062213,
+      "input_tokens": 3466,
+      "output_tokens": 105,
+      "total_tokens": 3571,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 17718,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.858702,
+      "input_tokens": 3608,
+      "output_tokens": 131,
+      "total_tokens": 3739,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 18588,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    }
+  ]
+}

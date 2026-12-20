@@ -4,6 +4,8 @@
 
 Accepted
 
+Note (2026-12-20, dry run of the experiment's review): the definitions are strict for open questions; this is recorded as a known limitation under Consequences, with a proposed revision as future work. The definitions are unchanged.
+
 ## Date
 
 2026-12-19
@@ -84,6 +86,7 @@ When there is no screened-relevant evidence, no model is called, and the level i
 - The sufficiency evaluations cannot run until their format-3 inputs are made.
 - Which aspects are essential is a judgement, so the model and a reviewer may disagree. The Agree / Disagree review measures this.
 - **Known limitations (live trial 4).** The baseline named no specific aspect without evidence, and gave samples extending beyond age 5 as a reason for `partial`, although partial age coverage is a limitation. The adaptive agent counted limited coverage as no evidence. No further prompt changes are made before the experiment; these cases are left to the human Agree / Disagree review.
+- **Known limitation (dry run of the experiment's review).** Read as written, the definitions ask for evidence on every factor and on the exact age range, which is too strict for open questions such as "What factors…": `sufficient` is hard to reach. It is accepted and not changed before the experiment, because both systems share the definitions and the comparison stays fair; the review judges the level against the definitions as written (ADR-003). Future work: "essential aspects are the parts the question names; for open questions, the evidence is sufficient if it identifies several supported factors for the population; sufficient overlap with the target age range counts as covering it."
 
 ## Validation
 
@@ -102,4 +105,6 @@ When there is no screened-relevant evidence, no model is called, and the level i
 
 ## Amendment history
 
-None.
+| Date | What changed | Why | PR |
+|------|--------------|-----|----|
+| 2026-12-20 | A known limitation recorded under Consequences: the definitions are strict for open questions; a revision is proposed as future work. The definitions are unchanged. | The dry run of the experiment's human review (ADR-003). | <THIS-PR> |

@@ -1,0 +1,4 @@
+S01 statement ok | call: ok | in 2160 cached 0 out 127 reasoning 0
+D01 sufficiency ok | call: ok | in 3349 cached 0 out 92 reasoning 0
+Cost: {'calls': 2, 'total_tokens': 5728, 'latency_seconds': 5.691707, 'estimated_cost_usd': 0.013208000000000001, 'cost_complete': True}
+Saved: reports/dry-run-2026-12-19/smoke/smoke_judge.json

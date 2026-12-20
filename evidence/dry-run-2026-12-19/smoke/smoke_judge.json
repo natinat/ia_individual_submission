@@ -1,0 +1,152 @@
+{
+  "created_at": "2026-12-19T18:54:49.856105+00:00",
+  "model": "gpt-6-sol",
+  "settings": {
+    "temperature": 0,
+    "reasoning": {
+      "effort": "none"
+    },
+    "max_output_tokens": 1500
+  },
+  "prompt_sha256": "d85f653692c163de2eb90800c60b3de8e133030c4357b819223fe946f3a6c152",
+  "estimate": {
+    "calls": 2,
+    "request_bytes": 27898,
+    "upper_bound_tokens": 32946,
+    "input_upper_bound_tokens": 29946,
+    "price_known": true,
+    "upper_bound_cost_usd": 0.089892
+  },
+  "results": [
+    {
+      "item_id": "S01",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "d85f653692c163de2eb90800c60b3de8e133030c4357b819223fe946f3a6c152",
+      "rubric_sha256": "dc94ee15d57bd25b73200aae8ecad898c39b22aa744b2e3cb097b9c7926e6ad1",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts report sleep changes at different ages but provide limited evidence on whether the reported factor–sleep associations differ by age within 1–5. The bedtime-routine and co-sleeping descriptions come from a sample of children aged 3–8, without separately reported findings for ages 1–5.",
+      "citation_relevance": {
+        "W7170917622": "Relevant",
+        "W2181097785": "Relevant",
+        "W7213763828": "Relevant"
+      }
+    },
+    {
+      "item_id": "D01",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "d85f653692c163de2eb90800c60b3de8e133030c4357b819223fe946f3a6c152",
+      "rubric_sha256": "dc94ee15d57bd25b73200aae8ecad898c39b22aa744b2e3cb097b9c7926e6ad1",
+      "status": "ok",
+      "agree": "Disagree",
+      "justification": "The supplied abstracts address child-level, family, caregiving, and environmental factors affecting sleep, supporting a qualified answer to the question. Limited coverage of ages 1–2 and of health or developmental factors beyond ADHD and emotional or behavioral difficulties are limitations, not grounds for a partial level: the question does not require evidence for every age or every possible factor."
+    }
+  ],
+  "errors": [],
+  "usage_summary": {
+    "components": {
+      "report_judge": {
+        "budgeted": true,
+        "calls": 2,
+        "total_tokens": 5728,
+        "input_tokens": 5509,
+        "output_tokens": 219,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "latency_seconds": 5.691707,
+        "estimated_cost_usd": 0.013208000000000001,
+        "cost_complete": true,
+        "usage_estimated_calls": 0,
+        "estimate_check": {
+          "calls": 0,
+          "estimated_tokens": 0,
+          "actual_tokens": 0,
+          "exceeded_calls": 0,
+          "max_actual_to_estimate": null
+        }
+      }
+    },
+    "budgeted_total": {
+      "calls": 2,
+      "total_tokens": 5728,
+      "latency_seconds": 5.691707,
+      "estimated_cost_usd": 0.013208000000000001,
+      "cost_complete": true
+    },
+    "unbudgeted_total": {
+      "calls": 0,
+      "total_tokens": 0,
+      "latency_seconds": 0,
+      "estimated_cost_usd": null,
+      "cost_complete": true
+    },
+    "run_total": {
+      "calls": 2,
+      "total_tokens": 5728,
+      "latency_seconds": 5.691707,
+      "estimated_cost_usd": 0.013208000000000001,
+      "cost_complete": true
+    },
+    "prices": {
+      "gpt-6-sol": {
+        "source": "https://emergent.sh/learn/gpt-6-sol-pricing",
+        "checked": "2026-12-19"
+      }
+    },
+    "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced."
+  },
+  "usage_ledger": [
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 3.136453,
+      "input_tokens": 2160,
+      "output_tokens": 127,
+      "total_tokens": 2287,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 10734,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.555254,
+      "input_tokens": 3349,
+      "output_tokens": 92,
+      "total_tokens": 3441,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 17164,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    }
+  ]
+}

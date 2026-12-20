@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "created_at": "2026-12-20T09:17:42.875526+00:00",
+  "dry_run": true,
+  "seed": 20261219,
+  "rubric_sha256": "f3ffec4010a229e44221840e957fabbc10c8267e471bb2c3241e0ac138dec202",
+  "source": [
+    "trial-4-2026-12-19"
+  ],
+  "sheet_sha256": "283b35bc896dec32bdeb3278143b28f360929a440c202c6fcc6512acbe1fab03",
+  "statements": {
+    "S01": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "evidence_gaps",
+      "index": 1,
+      "citation_ids": [
+        "W7170917622",
+        "W2181097785",
+        "W7213763828"
+      ]
+    },
+    "S02": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "claims",
+      "index": 2,
+      "citation_ids": [
+        "W4322772441",
+        "W4396522136"
+      ]
+    },
+    "S03": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "claims",
+      "index": 1,
+      "citation_ids": [
+        "W7213763828"
+      ]
+    },
+    "S04": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "recommendations",
+      "index": 0,
+      "citation_ids": [
+        "W4396522136",
+        "W4389728809",
+        "W4322772441",
+        "W3118093016",
+        "W2890073106",
+        "W7122717110"
+      ]
+    },
+    "S05": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "assessment",
+      "index": 0,
+      "citation_ids": [
+        "W2181097785",
+        "W7213763828",
+        "W4294842975",
+        "W7170917622",
+        "W2113082425"
+      ]
+    },
+    "S06": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "assessment",
+      "index": 0,
+      "citation_ids": [
+        "W4396522136",
+        "W4389728809",
+        "W4322772441",
+        "W3118093016",
+        "W2890073106",
+        "W7122717110"
+      ]
+    },
+    "S07": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "limitations",
+      "index": 2,
+      "citation_ids": [
+        "W4389728809",
+        "W4322772441",
+        "W4396522136",
+        "W2890073106",
+        "W7122717110",
+        "W3118093016"
+      ]
+    },
+    "S08": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "evidence_gaps",
+      "index": 1,
+      "citation_ids": [
+        "W4396522136",
+        "W4389728809"
+      ]
+    },
+    "S09": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "recommendations",
+      "index": 0,
+      "citation_ids": [
+        "W4294842975",
+        "W7170917622",
+        "W7213763828",
+        "W2181097785"
+      ]
+    },
+    "S10": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "limitations",
+      "index": 1,
+      "citation_ids": [
+        "W4294842975",
+        "W7170917622",
+        "W2113082425"
+      ]
+    }
+  },
+  "sufficiency": {
+    "D01": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "level": "partial",
+      "source": "model"
+    },
+    "D02": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "level": "partial",
+      "source": "model"
+    }
+  },
+  "missing": [
+    {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "contradictions",
+      "reason": "no_statement_of_this_type"
+    },
+    {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "contradictions",
+      "reason": "no_statement_of_this_type"
+    }
+  ],
+  "sufficiency_excluded": []
+}
