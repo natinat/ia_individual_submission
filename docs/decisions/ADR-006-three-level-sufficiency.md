@@ -107,4 +107,4 @@ When there is no screened-relevant evidence, no model is called, and the level i
 
 | Date | What changed | Why | PR |
 |------|--------------|-----|----|
-| 2026-12-20 | A known limitation recorded under Consequences (R-024): the definitions are ambiguous for open questions; a revision is proposed as future work. The definitions are unchanged. | The dry run of the experiment's human review (ADR-003). | <THIS-PR> |
+| 2026-12-20 | A known limitation recorded under Consequences (R-024): the definitions are ambiguous for open questions; a revision is proposed as future work. The definitions are unchanged. | The dry run of the experiment's human review (ADR-003). | [PR #14](https://github.com/natinat/ia_individual_submission/pull/14) |
