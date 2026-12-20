@@ -164,7 +164,8 @@ for provenance.
 - `CLAUDE.md`: a Reporting section (short replies, details in files, only the
   lines that matter quoted, every needed decision listed at a STOP).
 - Shared OpenAlex retrieval keeps English publications only (`language:en`),
-  for both workflows; the baseline records it in its retrieval policy. The
+  for both workflows, from one shared filter function (`openalex_filter`); the
+  baseline records it in its retrieval policy. The
   cost note now says OpenAlex and Crossref requests are not priced *here*,
   since OpenAlex requests can cost money.
 - Both systems write their final report from at most 9 publications (ADR-003).

@@ -219,3 +219,8 @@ def test_provider_cannot_exceed_requested_limit(monkeypatch):
     monkeypatch.setattr(retrieval.requests, 'get', Mock(return_value=reply))
     with pytest.raises(retrieval.OpenAlexResponseError, match='more results than requested'):
         retrieval.retrieve_publications('query', max_results=1)
+
+
+def test_shared_filter_keeps_english_only_unless_a_trial_turns_it_off():
+    assert 'language:en' in retrieval.openalex_filter().split(',')
+    assert not any(part.startswith('language:') for part in retrieval.openalex_filter(language=False).split(','))
