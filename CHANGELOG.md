@@ -170,6 +170,9 @@ for provenance.
 
 ### Changed
 
+- `docs/remediation_log.md`: R-002 (still Open) also records that the README
+  title and opening description describe the group project; to be fixed in the
+  README rewrite.
 - `CLAUDE.md`: a Reporting section (short replies, details in files, only the
   lines that matter quoted, every needed decision listed at a STOP).
 - Shared OpenAlex retrieval keeps English publications only (`language:en`),
