@@ -19,15 +19,19 @@ for provenance.
   review-sheet instructions and the LLM judge's prompt. Its support rule takes
   the claim as the unit: each part of the claim needs at least one cited
   publication that supports it, extra citations do not lower support, and
-  support is scored apart from importance and from the sufficiency level; the
+  support is scored apart from importance, and an assessment's sufficiency
+  conclusion is ignored when scoring its support; the
   sufficiency decision follows the definitions as written. ADR-003 and ADR-006
-  record as a known limitation that the sufficiency definitions are strict for
-  open questions, with a proposed revision as future work; the definitions are
-  unchanged.
+  record as a known limitation that the sufficiency definitions are ambiguous
+  for open questions (R-024: the agents read them strictly, the LLM judge
+  leniently), with a proposed revision as future work; the definitions are
+  unchanged. ADR-003 also records that in the dry run the judge was stricter
+  than the human on claim precision and more lenient on sufficiency.
 - The dry run of the review and the judge on the trial-4 runs
   (`evidence/dry-run-2026-12-19/`): the review sheet, two judge smoke calls,
-  the judge on the sample, and the pilot review that led to the rubric's
-  support rule.
+  the judge on the sample under three rubric versions, the side-by-side
+  comparisons with the human labels, and the pilot review that led to the
+  rubric's support rule.
 - Experiment tools in `evaluation/experiment/`: `run_experiment.py` (the 24
   runs from the frozen tag, refusing an unclean tree or another commit except
   in a marked dry run, from a new Crossref cache, with one re-run after an

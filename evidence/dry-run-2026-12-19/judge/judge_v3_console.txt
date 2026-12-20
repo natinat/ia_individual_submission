@@ -1,0 +1,1 @@
+Judge results: reports/dry-run-2026-12-19/judge/judge_sample_v3.json (12 of 12 ok); estimated cost 0.0825 USD (list prices, not a billing figure)

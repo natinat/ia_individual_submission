@@ -147,7 +147,47 @@ These figures are a **pipeline check, not a validation**: one question, 12 items
 
 1. **The pipeline works end to end.** It ran sheet, scoring, judge, key and analysis, with matching item IDs and hashes recorded at each step. The analysis's statistics agree with their closed forms. No bug was found in this step, so nothing was changed.
 2. **The rubric revision changed the reviewer's labels but not the judge's.** The judge gave the same 12 labels under both rubrics. The reviewer moved 6 statements from Partial to Full and both decisions from Disagree to Agree.
-3. **On S05 and S06 the judge scored the level inside the assessment.** The rubric (in the prompt, verbatim) says the level is judged only in the sufficiency decision. This is recorded, not corrected: changing the prompt now would tune the judge towards the pilot labels. The judge's validation in the experiment measures how often it happens.
-4. **The judge and the reviewer read the sufficiency definitions differently.** The reviewer, following "as written", agreed with `partial`. The judge read the same definitions as giving `sufficient`, because coverage gaps are limitations rather than aspects without evidence. This adds to finding (b): the definitions are open to two readings, not only strict, and the Agree / Disagree agreement depends on the reading. It is left as the known limitation of section 4; the definitions and the rubric are unchanged.
+3. **On S05 and S06 the judge scored the level inside the assessment** (followed up in section 7). The rubric (in the prompt, verbatim) says the level is judged only in the sufficiency decision. This is recorded, not corrected: changing the prompt now would tune the judge towards the pilot labels. The judge's validation in the experiment measures how often it happens.
+4. **The judge and the reviewer read the sufficiency definitions differently** (recorded as R-024; section 7). The reviewer, following "as written", agreed with `partial`. The judge read the same definitions as giving `sufficient`, because coverage gaps are limitations rather than aspects without evidence. This adds to finding (b): the definitions are open to two readings, not only strict, and the Agree / Disagree agreement depends on the reading. It is left as the known limitation of section 4; the definitions and the rubric are unchanged.
 
-Nothing was changed after the comparison. Judge outputs from both rubrics are kept in `judge/`.
+Nothing was changed after this comparison; the follow-up is section 7. Judge outputs for every rubric version are kept in `judge/`.
+
+## 7. The judge's compliance with the assessment rule (rubric v3)
+
+**Why.** Under the revised rubric the judge scored both assessments (S05, S06) Partial because it disagreed with their sufficiency conclusion, although the rubric says the level is judged only in the sufficiency decision. The reviewer applied the rule as intended. This is a question of the judge's compliance, not a change to the rule.
+
+**Change (rubric file only, so the judge prompt and the review sheet stay identical).** Under Claim support, the sentence on assessments is replaced by:
+
+> For the assessment, ignore its sufficiency conclusion entirely when scoring support (for example, "therefore the evidence is partial"). Score only whether the factors, findings and limitations it lists are supported by the cited publications. Whether the sufficiency level is right is judged only in the Sufficiency section.
+
+- Rubric hash `513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc`
+- Judge prompt hash `f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4`
+
+**The review sheet changed in wording only.** It was generated again from the same runs and seed (in `reports/dry-run-2026-12-19/review-v3/`, as a check, not copied here and not for scoring):
+- the 10 statements and 2 decisions are identical;
+- both scoring tabs match the scored v2 sheet in every column except the reviewer's label and justification columns;
+- the Instructions tab contains the new rule.
+
+The repository owner was not asked to score again, and the revised-rubric (v2) human scores stand.
+
+**Judge run (v3)** (`judge/judge_sample_v3.json`), approved before it ran:
+- 12 of 12 `ok` on the first attempt, status `complete`
+- Usage: 33,116 input tokens (0 cached), 1,627 output, largest output 193
+- Cost: 0.0825 USD (upper bound 0.543 USD; list prices, not a billing figure)
+
+**Outcome: the compliance fix succeeded.** The judge gave the same labels as under v2 on all 12 items, but its reasons for the assessments changed. The S05 justification now explicitly excludes the sufficiency conclusion ("The sufficiency conclusion is excluded from the support score"), and S05 and S06 are scored on their factual parts only. This is the repository owner's review of the v3 output. `comparison-v3.md` shows the human labels and the v3 and v2 judge labels and justifications side by side.
+
+| Item | Human | Judge v2 | Judge v3 | Record |
+|---|---|---|---|---|
+| S04 (recommendation) | Full | Partial | Partial | A genuine difference of judgement on the precision of a factual part: the judge holds that the child-factor gap is overstated, because the abstracts examine ADHD and behavioural or emotional difficulties |
+| S05 (assessment) | Full | Partial | Partial | A genuine difference of judgement on the precision of a factual part: the judge holds that the statement that the evidence does not cover all factors is a completeness claim the abstracts cannot establish |
+| S06 (assessment) | Full | Partial | Partial | A genuine difference of judgement on the precision of a factual part: the judge holds that the statement on ages 1–2 is imprecise, because one study includes children aged 30 months |
+| D01, D02 (sufficiency) | Agree | Disagree | Disagree | A genuine difference of judgement on ambiguous definitions: the agents read them strictly (`partial`), the judge leniently ("no essential factor category is wholly without evidence"; "the level should be sufficient"). Recorded as a limitation (R-024, ADR-003, ADR-006); the definitions are not changed before the experiment |
+
+These remaining differences are left to the experiment's validation of the judge.
+
+**Observation:** on these 12 items the judge is stricter than the human on the precision of a claim's factual parts, and more lenient on sufficiency. It is recorded in ADR-003 Limitations.
+
+**Stopping rule.** No further rubric or judge changes are made.
+
+Everything else is unchanged: the agents' definitions and behaviour, the items, the human scores and the analysis.

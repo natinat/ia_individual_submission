@@ -23,9 +23,12 @@ separately (by the LLM judge).
 
 Judge only whether the claim is supported, not whether it is important or a real gap or
 limitation: if a supported claim seems too strict or unimportant, score its support as it
-is and write the objection in the justification. For the assessment, score whether its
-factual content is supported; whether its sufficiency level is right is judged only in
-the Sufficiency section.
+is and write the objection in the justification.
+
+For the assessment, ignore its sufficiency conclusion entirely when scoring support (for
+example, "therefore the evidence is partial"). Score only whether the factors, findings
+and limitations it lists are supported by the cited publications. Whether the
+sufficiency level is right is judged only in the Sufficiency section.
 
 When the level is not Full, the justification names the part that is unsupported,
 overstated or imprecise, or says what the abstracts state instead.
