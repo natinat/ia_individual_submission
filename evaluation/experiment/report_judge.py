@@ -11,14 +11,16 @@ key: it takes only review_items.json or the saved runs.
 """
 import argparse
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, create_model
 
-from agent.api_usage import (MODEL_PRICES, APIUsageTracker, IncompleteResponseError, UsageLimits, call_llm,
-                             estimate_tokens, request_bytes, require_complete, summarise_ledger)
+from agent.api_usage import (MODEL_PRICES, APIUsageTracker, BudgetExceededError, IncompleteResponseError,
+                             UsageLimits, call_llm, estimate_tokens, request_bytes, require_complete,
+                             summarise_ledger)
 from agent.sufficiency import PLAIN_WORDS
 from evaluation.experiment import runs as saved_runs
 from evaluation.experiment.rubric import render, rubric_sha256, sha256_text
@@ -142,15 +144,34 @@ def estimate(items):
 
 
 def make_client():
+    # The agents load .env when their modules are imported; the judge imports
+    # none of them, so without this a command-line run had no key (dry run).
+    # It is run from the repository root, like the smoke scripts.
+    from dotenv import load_dotenv
     from openai import OpenAI
+    load_dotenv(Path.cwd() / ".env")
     return OpenAI(max_retries=0, timeout=120)
 
 
-def judge(items, *, client=None, max_calls=500):
-    """One call per item; a failed or invalid response is recorded, not retried."""
+# Hard limits for one judge run, across all its resumed sessions. The judge
+# makes no budget decisions, so these only stop a run that goes far beyond
+# its estimate (about 330 calls and under 1 million tokens for the full run).
+DEFAULT_MAX_API_CALLS = 600
+DEFAULT_MAX_TOKENS = 3_000_000
+
+
+def judge(items, *, client=None, max_calls=DEFAULT_MAX_API_CALLS, max_tokens=DEFAULT_MAX_TOKENS,
+          ledger=None, on_result=None):
+    """One call per item; a failed or invalid response is recorded, not retried.
+
+    `ledger` carries a resumed run's earlier calls, so the limits cover the
+    whole run. A limit is checked before each call; when one is reached the
+    run stops, and the items left have no result. Returns (results, ledger,
+    stopped), where stopped is None or "limit".
+    """
     client = client or make_client()
-    execution = {"api_calls": 0, "tokens_used": 0}
-    tracker = APIUsageTracker(execution, UsageLimits(max_api_calls=max_calls, max_tokens=10_000_000))
+    execution = {"api_calls": 0, "tokens_used": 0, "usage_ledger": list(ledger or [])}
+    tracker = APIUsageTracker(execution, UsageLimits(max_api_calls=max_calls, max_tokens=max_tokens))
     stamp = {"model": JUDGE_MODEL, "settings": SETTINGS, "prompt_sha256": PROMPT_SHA256,
              "rubric_sha256": rubric_sha256()}
     results = []
@@ -163,20 +184,34 @@ def judge(items, *, client=None, max_calls=500):
                                 text_format=schema, temperature=SETTINGS["temperature"],
                                 reasoning=SETTINGS["reasoning"], max_output_tokens=SETTINGS["max_output_tokens"])
             parsed = require_complete(response).model_dump()
+            result = {**base, "status": "ok", **parsed}
+            if item["kind"] == "statement":
+                relevance = {r["publication_id"]: r["relevance"] for r in parsed["citation_relevance"]}
+                if set(relevance) != {c["publication_id"] for c in item["citations"]}:
+                    result = {**base, "status": "invalid_output", "error": "citation_relevance_mismatch"}
+                else:
+                    result["citation_relevance"] = relevance
+        except BudgetExceededError:
+            return results, execution["usage_ledger"], "limit"
         except (IncompleteResponseError, ValidationError) as error:
-            results.append({**base, "status": "invalid_output", "error": type(error).__name__})
-            continue
+            result = {**base, "status": "invalid_output", "error": type(error).__name__}
         except Exception as error:
-            results.append({**base, "status": "failed", "error": type(error).__name__})
-            continue
-        if item["kind"] == "statement":
-            relevance = {r["publication_id"]: r["relevance"] for r in parsed["citation_relevance"]}
-            if set(relevance) != {c["publication_id"] for c in item["citations"]}:
-                results.append({**base, "status": "invalid_output", "error": "citation_relevance_mismatch"})
-                continue
-            parsed["citation_relevance"] = relevance
-        results.append({**base, "status": "ok", **parsed})
-    return results, execution.get("usage_ledger", [])
+            result = {**base, "status": "failed", "error": type(error).__name__}
+        results.append(result)
+        if on_result:
+            on_result(result, execution["usage_ledger"])
+    return results, execution["usage_ledger"], None
+
+
+def _write_atomic(path, data):
+    # A crash while writing leaves the previous complete file, never a partial one.
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _now():
+    return datetime.now(timezone.utc).isoformat()
 
 
 def main(argv=None):
@@ -188,6 +223,12 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--limit", type=int, help="Judge only the first N items (smoke calls).")
     parser.add_argument("--estimate", action="store_true", help="Count calls and tokens; make no call.")
+    parser.add_argument("--max-api-calls", type=int, default=DEFAULT_MAX_API_CALLS,
+                        help=f"Hard limit on calls for the whole run (default {DEFAULT_MAX_API_CALLS}).")
+    parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS,
+                        help=f"Hard limit on tokens for the whole run (default {DEFAULT_MAX_TOKENS:,}).")
+    parser.add_argument("--resume", action="store_true",
+                        help="Continue the run in --output: judge only the items it has no result for.")
     args = parser.parse_args(argv)
     try:
         if args.mode == "sample":
@@ -210,16 +251,75 @@ def main(argv=None):
     if args.estimate:
         print(json.dumps({"model": JUDGE_MODEL, **estimate(items)}, indent=2))
         return 0
-    if args.output.exists():
-        parser.error("The output file exists; choose a new one.")
-    results, ledger = judge(items)
-    output = {"format": 1, "created_at": datetime.now(timezone.utc).isoformat(), "mode": args.mode,
-              "source": source, "model": JUDGE_MODEL, "settings": SETTINGS, "prompt_sha256": PROMPT_SHA256,
-              "rubric_sha256": rubric_sha256(), "results": results,
-              "usage_summary": summarise_ledger(ledger), "usage_ledger": ledger}
-    args.output.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # What makes two sessions one run: a resume must match all of it.
+    header = {"format": 2, "mode": args.mode, "source": source, "model": JUDGE_MODEL, "settings": SETTINGS,
+              "limits": {"max_api_calls": args.max_api_calls, "max_tokens": args.max_tokens},
+              "prompt_sha256": PROMPT_SHA256, "rubric_sha256": rubric_sha256(),
+              "items_sha256": sha256_text(json.dumps(items, sort_keys=True, ensure_ascii=False)),
+              "item_count": len(items)}
+    if args.resume:
+        if not args.output.exists():
+            parser.error(f"Nothing to resume: {args.output} does not exist.")
+        previous = json.loads(args.output.read_text(encoding="utf-8"))
+        differs = [k for k in header if previous.get(k) != json.loads(json.dumps(header[k]))]
+        if differs:
+            parser.error("Refusing to resume: " + ", ".join(differs) + " differ from the run in the output file.")
+        if previous.get("status") == "complete":
+            parser.error("Refusing to resume: the judge run is already complete.")
+        created, results = previous["created_at"], previous["results"]
+        ledger, sessions = previous["usage_ledger"], previous["sessions"]
+        last = sessions[-1] if sessions else {}
+        reason = last.get("stopped") or "the previous process ended without recording a stop"
+    else:
+        if args.output.exists():
+            parser.error("The output file exists; choose a new one, or continue it with --resume.")
+        created, results, ledger, sessions, reason = _now(), [], [], [], None
+    done = {r["item_id"] for r in results}
+    todo = [item for item in items if item["item_id"] not in done]
+    session = {"started_at": _now(), "kind": "resume" if args.resume else "start", "reason": reason,
+               "from_item": todo[0]["item_id"] if todo else None, "items_judged": 0}
+    order = {item["item_id"]: n for n, item in enumerate(items)}
+    current = {"ledger": ledger}
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+
+    def save(status):
+        session["ended_at"] = _now()
+        output = {**header, "created_at": created, "status": status, "sessions": sessions + [session],
+                  "results": sorted(results, key=lambda r: order[r["item_id"]]),
+                  "usage_summary": summarise_ledger(current["ledger"]), "usage_ledger": current["ledger"]}
+        _write_atomic(args.output, output)
+        return output
+
+    def on_result(result, run_ledger):
+        results.append(result)
+        current["ledger"] = list(run_ledger)
+        session["items_judged"] += 1
+        save("running")
+
+    save("running")
+    try:
+        _, run_ledger, stopped = judge(todo, max_calls=args.max_api_calls, max_tokens=args.max_tokens,
+                                       ledger=ledger, on_result=on_result)
+        current["ledger"] = list(run_ledger)
+    except KeyboardInterrupt:
+        session["stopped"] = "interrupted"
+        save("interrupted")
+        print(f"Interrupted after {len(results)} of {len(items)} items. To continue, run the same command "
+              "with --resume.")
+        return 130
+    if stopped:
+        session["stopped"] = "limit"
+        output = save("stopped_at_limit")
+        total = output["usage_summary"]["run_total"]
+        print(f"Stopped at a limit ({total['calls']} calls, {total['total_tokens']} tokens; limits "
+              f"{args.max_api_calls} calls, {args.max_tokens} tokens): {len(results)} of {len(items)} items judged.")
+        return 3
+    output = save("complete")
     ok = sum(r["status"] == "ok" for r in results)
-    print(f"Judge results: {args.output} ({ok} of {len(results)} ok)")
+    cost = output["usage_summary"]["run_total"]["estimated_cost_usd"]
+    print(f"Judge results: {args.output} ({ok} of {len(results)} ok); "
+          + ("estimated cost not known" if cost is None else f"estimated cost {cost:.4f} USD")
+          + " (list prices, not a billing figure)")
     return 0 if ok == len(results) else 1
 
 

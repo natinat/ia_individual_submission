@@ -7,8 +7,11 @@ import pytest
 from openpyxl import load_workbook
 from sklearn.metrics import cohen_kappa_score
 
+from agent.api_usage import summarise_ledger
 from agent.sufficiency import DEFINITIONS
 from evaluation.experiment import analyse, make_review_sheet, report_judge, rubric, run_experiment, runs
+from pathlib import Path
+
 from tests.experiment_fixtures import QUESTIONS, adaptive_state, baseline_state, write_comparison, write_experiment
 
 Z2 = analyse.Z ** 2
@@ -147,7 +150,7 @@ def test_judge_scores_the_human_fields_with_the_rubric_prompt_and_its_own_ledger
     _, result = _items(tmp_path)
     items = report_judge.items_from_file(result["items"])
     fake = FakeResponses(_answer)
-    results, ledger = report_judge.judge(items, client=SimpleNamespace(responses=fake))
+    results, ledger, _ = report_judge.judge(items, client=SimpleNamespace(responses=fake))
     assert len(results) == 24 + 4 and all(r["status"] == "ok" for r in results)
     call = fake.calls[0]
     assert call["model"] == "gpt-6-sol" and call["temperature"] == 0 and call["reasoning"] == {"effort": "none"}
@@ -166,8 +169,44 @@ def test_judge_records_invalid_and_failed_calls_without_retrying(tmp_path):
     def broken(kwargs):
         raise RuntimeError("service down")
 
-    results, ledger = report_judge.judge(items, client=SimpleNamespace(responses=FakeResponses(broken)))
+    results, ledger, _ = report_judge.judge(items, client=SimpleNamespace(responses=FakeResponses(broken)))
     assert [r["status"] for r in results] == ["failed", "failed"] and len(ledger) == 2
+
+
+def test_judge_stops_calling_at_its_call_limit(tmp_path):
+    _, result = _items(tmp_path)
+    items = report_judge.items_from_file(result["items"])[:3]
+    fake = FakeResponses(_answer)
+    results, ledger, stopped = report_judge.judge(items, client=SimpleNamespace(responses=fake), max_calls=1)
+    assert len(fake.calls) == 1 and len(ledger) == 1
+    assert [r["status"] for r in results] == ["ok"] and stopped == "limit"
+    # The limits cover the whole run: an earlier session's calls count.
+    _, _, stopped = report_judge.judge(items, client=SimpleNamespace(responses=fake), max_calls=2, ledger=ledger * 2)
+    assert stopped == "limit" and len(fake.calls) == 1
+    _, _, stopped = report_judge.judge(items, client=SimpleNamespace(responses=fake), max_tokens=960)
+    assert stopped == "limit" and len(fake.calls) == 2
+
+
+def test_judge_output_records_its_total_cost_from_the_ledger(tmp_path, monkeypatch, capsys):
+    _, result = _items(tmp_path)
+    monkeypatch.setattr(report_judge, "make_client", lambda: SimpleNamespace(responses=FakeResponses(_answer)))
+    output = tmp_path / "judge.json"
+    assert report_judge.main(["sample", "--items", str(result["items"]), "--limit", "2",
+                              "--output", str(output)]) == 0
+    saved = json.loads(output.read_text(encoding="utf-8"))
+    total = saved["usage_summary"]["run_total"]
+    # 2 calls of 900 input and 60 output tokens at the gpt-6-sol list prices.
+    assert total["calls"] == 2 and total["cost_complete"] is True
+    assert total["estimated_cost_usd"] == pytest.approx(2 * (900 * 2.00 + 60 * 10.00) / 1_000_000)
+    assert saved["usage_summary"] == summarise_ledger(saved["usage_ledger"])
+    assert "estimated cost 0.0048 USD" in capsys.readouterr().out
+
+
+def test_judge_client_reads_the_key_from_dot_env_in_the_working_directory(tmp_path, monkeypatch):
+    (tmp_path / ".env").write_text("OPENAI_API_KEY='offline-test-dotenv'\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert report_judge.make_client().api_key == "offline-test-dotenv"
 
 
 def test_judge_schema_requires_relevance_for_exactly_the_cited_publications():
@@ -275,6 +314,243 @@ def test_infrastructure_failure_is_rerun_once_and_other_failures_count_as_they_a
     assert rerun["attempts"][1]["rerun_reason"] == "infrastructure_failure"
     assert rerun["outcome"] == "completed"
     assert units["Q2/run1/adaptive"]["outcome"] == "failed" and len(units["Q2/run1/adaptive"]["attempts"]) == 1
+
+
+# --- Resuming after an interruption ---------------------------------------------------
+
+class _Killed(BaseException):
+    """The process dying mid-way (power cut, kill): nothing gets to run a handler."""
+
+
+def _questions_file(tmp_path):
+    path = tmp_path / "questions.json"
+    path.write_text(json.dumps({"format": 1, "questions": QUESTIONS}))
+    return path
+
+
+def _interrupting_runner(calls, stop_at, how):
+    """Like _runner, but the comparison of call `stop_at` stops during or after its adaptive run."""
+    normal = _runner(calls)
+
+    def runner(argv):
+        if len(calls) + 1 != stop_at:
+            return normal(argv)
+        calls.append(argv)
+        directory = Path(argv[argv.index("--output-dir") + 1])
+        write_comparison(directory, argv[argv.index("--question") + 1], 1)
+        comparison = json.loads((directory / "comparison.json").read_text())
+        if how == "ctrl-c":
+            # run_comparison catches Ctrl-C itself, records it and returns 130.
+            comparison["runs"]["adaptive"] = {"status": "interrupted", "exit_code": 130}
+            comparison["runs"]["baseline"] = {"status": "skipped", "reason": "Comparison interrupted during adaptive run"}
+            (directory / "comparison.json").write_text(json.dumps(comparison))
+            return 130
+        # Killed while the baseline was running: the adaptive result is saved.
+        comparison["runs"]["baseline"] = {"status": "running"}
+        (directory / "comparison.json").write_text(json.dumps(comparison))
+        raise _Killed()
+    return runner
+
+
+def _systems(argv):
+    return argv[argv.index("--systems") + 1]
+
+
+def _question_of(argv):
+    return next(q["id"] for q in QUESTIONS if q["question"] == argv[argv.index("--question") + 1])
+
+
+def _final(directory):
+    """What the experiment leaves for the analysis: the counted unit of every run, in run order."""
+    manifest, units = runs.load_experiment(directory)
+    return ({k: manifest[k] for k in ("settings", "run_order", "questions_file", "implementation_version")},
+            [(u["unit"], u["outcome"], u["status"], u["statements"]) for u in units])
+
+
+def test_interrupted_experiment_resumes_to_the_same_result_without_repeating_a_run(tmp_path):
+    questions = _questions_file(tmp_path)
+    run_experiment.run_experiment(tmp_path / "plain", questions, runs=1, runner=_runner([]), check=_frozen())
+    calls = []
+    manifest = run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, check=_frozen(),
+                                             runner=_interrupting_runner(calls, 2, "ctrl-c"))
+    assert manifest["status"] == "interrupted" and len(calls) == 2
+    assert manifest["stops"][-1]["units"] == ["Q2/run1/adaptive"]
+    with pytest.raises(ValueError, match="not complete"):
+        runs.load_experiment(tmp_path / "exp")
+    resumed_calls = []
+    manifest = run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, resume=True, check=_frozen(),
+                                             runner=_runner(resumed_calls))
+    assert manifest["status"] == "complete"
+    # Q1 is never run again; Q2 is run once more, one system at a time, in run order.
+    assert [(_question_of(c), _systems(c)) for c in resumed_calls] == [("Q2", "adaptive"), ("Q2", "baseline")]
+    resume = manifest["resumes"][0]
+    assert resume["from_unit"] == "Q2/run1/adaptive" and resume["reason"].startswith("interrupted")
+    unit = {u["unit"]: u for u in manifest["units"]}["Q2/run1/adaptive"]
+    assert [a["status"] for a in unit["attempts"]] == ["interrupted", "coverage_met"] and unit["counted_attempt"] == 1
+    assert unit["attempts"][1]["rerun_reason"] == "interrupted"
+    assert unit["attempts"][1]["comparison_dir"] == "Q2/run1-resume-adaptive"
+    assert _final(tmp_path / "exp") == _final(tmp_path / "plain")
+
+
+def test_a_run_cut_off_mid_comparison_keeps_its_finished_part_and_redoes_the_rest(tmp_path):
+    questions = _questions_file(tmp_path)
+    run_experiment.run_experiment(tmp_path / "plain", questions, runs=1, runner=_runner([]), check=_frozen())
+    with pytest.raises(_Killed):
+        run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, check=_frozen(),
+                                      runner=_interrupting_runner([], 1, "killed"))
+    saved = json.loads((tmp_path / "exp" / "experiment.json").read_text())
+    assert saved["status"] == "running" and saved["in_progress"]["comparison_dir"] == "Q1/run1"
+    resumed_calls = []
+    manifest = run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, resume=True, check=_frozen(),
+                                             runner=_runner(resumed_calls))
+    # The adaptive run had finished, so only the baseline is run again, into a new folder.
+    assert [(_question_of(c), _systems(c)) for c in resumed_calls] == [("Q1", "baseline"), ("Q2", "both")]
+    units = {u["unit"]: u for u in manifest["units"]}
+    assert [a["status"] for a in units["Q1/run1/adaptive"]["attempts"]] == ["coverage_met"]
+    baseline = units["Q1/run1/baseline"]["attempts"]
+    assert baseline[0]["status"] == "interrupted" and baseline[0]["recorded_status"] == "running"
+    assert baseline[1]["comparison_dir"] == "Q1/run1-resume-baseline"
+    resume = manifest["resumes"][0]
+    assert resume["recovered_in_progress"]["comparison_dir"] == "Q1/run1"
+    assert resume["reason"] == "the previous process ended without recording a stop"
+    assert _final(tmp_path / "exp") == _final(tmp_path / "plain")
+
+
+def test_a_second_interruption_of_the_same_run_stops_for_a_decision(tmp_path):
+    questions = _questions_file(tmp_path)
+    run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, check=_frozen(),
+                                  runner=_interrupting_runner([], 1, "ctrl-c"))
+    manifest = run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, resume=True, check=_frozen(),
+                                             runner=_interrupting_runner([], 1, "ctrl-c"))
+    unit = {u["unit"]: u for u in manifest["units"]}["Q1/run1/adaptive"]
+    assert unit["outcome"] == "needs_decision" and len(unit["attempts"]) == 2
+    calls = []
+    manifest = run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, resume=True, check=_frozen(),
+                                             runner=_runner(calls))
+    assert manifest["status"] == "needs_decision" and calls == []
+    assert run_experiment.EXIT_CODES[manifest["status"]] != 0
+
+
+def test_resume_refuses_anything_that_differs_from_the_run_it_continues(tmp_path, monkeypatch):
+    questions = _questions_file(tmp_path)
+    with pytest.raises(SystemExit, match="does not exist"):
+        run_experiment.run_experiment(tmp_path / "none", questions, runs=1, resume=True, check=_frozen())
+    run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, check=_frozen(),
+                                  runner=_interrupting_runner([], 1, "ctrl-c"))
+    with pytest.raises(SystemExit, match="already exists"):
+        run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, check=_frozen(), runner=_runner([]))
+    with pytest.raises(SystemExit, match="number of runs"):
+        run_experiment.run_experiment(tmp_path / "exp", questions, runs=2, resume=True, check=_frozen(), runner=_runner([]))
+    with pytest.raises(SystemExit, match="run mode"):
+        run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, resume=True, dry_run_unfrozen=True,
+                                      check=_frozen(clean=False, frozen=False), runner=_runner([]))
+    changed = tmp_path / "changed.json"
+    changed.write_text(json.dumps({"format": 1, "questions": QUESTIONS[:1]}))
+    with pytest.raises(SystemExit, match="questions file"):
+        run_experiment.run_experiment(tmp_path / "exp", changed, runs=1, resume=True, check=_frozen(),
+                                      runner=_runner([]))
+    monkeypatch.setitem(run_experiment.SETTINGS, "max_iterations", 4)
+    with pytest.raises(SystemExit, match="settings"):
+        run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, resume=True, check=_frozen(), runner=_runner([]))
+    monkeypatch.undo()
+    monkeypatch.setattr(run_experiment, "implementation_version", lambda: {"git_head": "other"})
+    with pytest.raises(SystemExit, match="code version"):
+        run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, resume=True, check=_frozen(), runner=_runner([]))
+    monkeypatch.undo()
+    run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, resume=True, check=_frozen(), runner=_runner([]))
+    with pytest.raises(SystemExit, match="already complete"):
+        run_experiment.run_experiment(tmp_path / "exp", questions, runs=1, resume=True, check=_frozen(), runner=_runner([]))
+
+
+class _Interrupting(FakeResponses):
+    """A judge client that stops during call `stop_at`, before any response arrives."""
+
+    def __init__(self, stop_at, error):
+        super().__init__(_answer)
+        self.stop_at, self.error, self.started = stop_at, error, 0
+
+    def parse(self, **kwargs):
+        self.started += 1
+        if self.started == self.stop_at:
+            raise self.error()
+        return super().parse(**kwargs)
+
+
+def _judge_main(tmp_path, monkeypatch, client, output, *extra):
+    _, result = _items(tmp_path) if not (tmp_path / "exp").exists() else (None, {"items": tmp_path / "sheet" / "review_items.json"})
+    monkeypatch.setattr(report_judge, "make_client", lambda: SimpleNamespace(responses=client))
+    return report_judge.main(["sample", "--items", str(result["items"]), "--output", str(output), *extra])
+
+
+def _comparable(output):
+    data = json.loads(output.read_text())
+    return data["results"], {k: data[k] for k in ("mode", "model", "settings", "limits", "prompt_sha256",
+                                                  "rubric_sha256", "items_sha256", "item_count")}
+
+
+def test_interrupted_judge_resumes_to_the_same_output_without_duplicate_calls(tmp_path, monkeypatch):
+    assert _judge_main(tmp_path, monkeypatch, FakeResponses(_answer), tmp_path / "plain.json") == 0
+    n = json.loads((tmp_path / "plain.json").read_text())["item_count"]
+    client = _Interrupting(5, KeyboardInterrupt)
+    assert _judge_main(tmp_path, monkeypatch, client, tmp_path / "judge.json") == 130
+    saved = json.loads((tmp_path / "judge.json").read_text())
+    assert saved["status"] == "interrupted" and len(saved["results"]) == 4
+    assert saved["sessions"][-1]["stopped"] == "interrupted"
+    resumed = FakeResponses(_answer)
+    assert _judge_main(tmp_path, monkeypatch, resumed, tmp_path / "judge.json", "--resume") == 0
+    # Every item has exactly one answered call: the 4 saved ones are not called again.
+    assert len(client.calls) + len(resumed.calls) == n and len(resumed.calls) == n - 4
+    assert _comparable(tmp_path / "judge.json") == _comparable(tmp_path / "plain.json")
+    data = json.loads((tmp_path / "judge.json").read_text())
+    assert data["status"] == "complete" and data["usage_summary"]["run_total"]["calls"] == n
+    assert [s["kind"] for s in data["sessions"]] == ["start", "resume"]
+    assert data["sessions"][1]["reason"] == "interrupted"
+    assert data["sessions"][1]["from_item"] == data["results"][4]["item_id"]
+
+
+def test_judge_cut_off_midway_keeps_every_saved_item(tmp_path, monkeypatch):
+    assert _judge_main(tmp_path, monkeypatch, FakeResponses(_answer), tmp_path / "plain.json") == 0
+    with pytest.raises(_Killed):
+        _judge_main(tmp_path, monkeypatch, _Interrupting(3, _Killed), tmp_path / "judge.json")
+    saved = json.loads((tmp_path / "judge.json").read_text())
+    assert saved["status"] == "running" and len(saved["results"]) == 2
+    assert not list(tmp_path.glob("*.tmp"))
+    resumed = FakeResponses(_answer)
+    assert _judge_main(tmp_path, monkeypatch, resumed, tmp_path / "judge.json", "--resume") == 0
+    assert len(resumed.calls) == saved["item_count"] - 2
+    assert _comparable(tmp_path / "judge.json") == _comparable(tmp_path / "plain.json")
+    reason = json.loads((tmp_path / "judge.json").read_text())["sessions"][1]["reason"]
+    assert reason == "the previous process ended without recording a stop"
+
+
+def test_judge_resume_refuses_a_different_run(tmp_path, monkeypatch, capsys):
+    with pytest.raises(SystemExit):
+        _judge_main(tmp_path, monkeypatch, FakeResponses(_answer), tmp_path / "none.json", "--resume")
+    assert _judge_main(tmp_path, monkeypatch, _Interrupting(2, KeyboardInterrupt), tmp_path / "judge.json") == 130
+    for extra, field in ((["--max-api-calls", "10"], "limits"), (["--limit", "3"], "items_sha256")):
+        with pytest.raises(SystemExit):
+            _judge_main(tmp_path, monkeypatch, FakeResponses(_answer), tmp_path / "judge.json", "--resume", *extra)
+        assert field in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        _judge_main(tmp_path, monkeypatch, FakeResponses(_answer), tmp_path / "judge.json")
+    assert "--resume" in capsys.readouterr().err
+    assert _judge_main(tmp_path, monkeypatch, FakeResponses(_answer), tmp_path / "judge.json", "--resume") == 0
+    with pytest.raises(SystemExit):
+        _judge_main(tmp_path, monkeypatch, FakeResponses(_answer), tmp_path / "judge.json", "--resume")
+    assert "already complete" in capsys.readouterr().err
+
+
+def test_judge_limits_have_defaults_are_settable_and_are_recorded(tmp_path, monkeypatch, capsys):
+    assert (report_judge.DEFAULT_MAX_API_CALLS, report_judge.DEFAULT_MAX_TOKENS) == (600, 3_000_000)
+    assert _judge_main(tmp_path, monkeypatch, FakeResponses(_answer), tmp_path / "default.json") == 0
+    assert json.loads((tmp_path / "default.json").read_text())["limits"] == {"max_api_calls": 600,
+                                                                            "max_tokens": 3_000_000}
+    client = FakeResponses(_answer)
+    assert _judge_main(tmp_path, monkeypatch, client, tmp_path / "judge.json", "--max-api-calls", "2") == 3
+    data = json.loads((tmp_path / "judge.json").read_text())
+    assert data["status"] == "stopped_at_limit" and len(client.calls) == 2 and len(data["results"]) == 2
+    assert data["limits"]["max_api_calls"] == 2 and data["sessions"][0]["stopped"] == "limit"
+    assert "Stopped at a limit" in capsys.readouterr().out
 
 
 # --- Statistics --------------------------------------------------------------------
@@ -433,8 +709,8 @@ def test_analysis_end_to_end_on_files(tmp_path):
                ("Partial", "Overstated.") for i in range(1, len(key["statements"]) + 1)]
     _fill(result["sheet"], support, [("Agree", "")] * 4)
     fake = FakeResponses(_answer)
-    sample, _ = report_judge.judge(report_judge.items_from_file(result["items"]), client=SimpleNamespace(responses=fake))
-    everything, _ = report_judge.judge(report_judge.items_from_experiment(units), client=SimpleNamespace(responses=fake))
+    sample, _, _ = report_judge.judge(report_judge.items_from_file(result["items"]), client=SimpleNamespace(responses=fake))
+    everything, _, _ = report_judge.judge(report_judge.items_from_experiment(units), client=SimpleNamespace(responses=fake))
     for name, results in (("sample", sample), ("all", everything)):
         (tmp_path / f"judge_{name}.json").write_text(json.dumps({"results": results}))
     assert analyse.main(["--experiment", str(experiment), "--sheet", str(result["sheet"]), "--key", str(result["key"]),
@@ -448,6 +724,11 @@ def test_analysis_end_to_end_on_files(tmp_path):
     assert results["secondary"]["variation_across_runs"]["Q1/adaptive"]["runs"] == 3
     assert results["secondary"]["cost_ratio_adaptive_to_baseline"] == pytest.approx(4.0)
     assert "Outcome:" in (tmp_path / "out" / "summary.md").read_text()
+    # A judge run that did not finish is refused, not analysed as complete.
+    (tmp_path / "judge_all.json").write_text(json.dumps({"status": "interrupted", "results": everything[:3]}))
+    with pytest.raises(SystemExit):
+        analyse.main(["--experiment", str(experiment), "--sheet", str(result["sheet"]), "--key", str(result["key"]),
+                      "--judge-all", str(tmp_path / "judge_all.json"), "--output-dir", str(tmp_path / "out2")])
 
 
 def test_sheet_reading_reports_unscored_values_and_missing_justifications(tmp_path):

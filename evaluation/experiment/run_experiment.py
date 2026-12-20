@@ -112,8 +112,193 @@ def infrastructure_failure(attempt):
     return attempt["status"] == "failed" and attempt["failure_type"] in INFRASTRUCTURE_ERRORS
 
 
-def run_experiment(directory, questions_path=QUESTIONS_PATH, *, dry_run_unfrozen=False, runs=RUNS_PER_QUESTION,
-                   quiet=False, runner=run_comparison, check=freeze_check):
+# A system's status in comparison.json when it has not finished. "pending" and
+# "skipped" mean it never started, so there is nothing to record; "running"
+# (the process died) and "interrupted" (Ctrl-C) mean it started and left no
+# result that can count.
+NOT_STARTED = {None, "pending", "skipped", "not_requested"}
+UNFINISHED = {"running", "interrupted"}
+COUNTED = ("completed", "failed")
+# Two tries in all for an interrupted unit; after a second interruption the
+# decision is the repository owner's (ADR-003).
+MAX_INTERRUPTED_ATTEMPTS = 2
+
+
+class _Stop(Exception):
+    def __init__(self, status):
+        super().__init__(status)
+        self.status = status
+
+
+def _now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _comparison_runs(comparison_dir):
+    try:
+        return json.loads((Path(comparison_dir) / "comparison.json").read_text(encoding="utf-8")).get("runs", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def _find(manifest, question_id, run, system):
+    name = f"{question_id}/run{run}/{system}"
+    return next((u for u in manifest["units"] if u["unit"] == name), None)
+
+
+def _counted(entry):
+    return entry is not None and entry["outcome"] in COUNTED
+
+
+def _new_dir(directory, question_id, run, systems, label):
+    """A folder no earlier attempt used, so a new attempt never mixes with old output."""
+    names = [f"run{run}"] if label is None else []
+    suffix = "" if len(systems) == 2 else f"-{systems[0]}"
+    names.append(f"run{run}-{label or 'resume'}{suffix}")
+    for name in names:
+        if not (directory / question_id / name).exists():
+            return directory / question_id / name
+    n = 2
+    while (directory / question_id / f"{names[-1]}-{n}").exists():
+        n += 1
+    return directory / question_id / f"{names[-1]}-{n}"
+
+
+def _record(manifest, directory, progress):
+    """Record what one comparison left for each of its systems; return the units interrupted."""
+    runs = _comparison_runs(directory / progress["comparison_dir"])
+    interrupted = []
+    for system in progress["systems"]:
+        record = runs.get(system) or {}
+        if record.get("status") in NOT_STARTED:
+            continue
+        entry = _find(manifest, progress["question_id"], progress["run"], system)
+        if entry is None:
+            entry = {"unit": f"{progress['question_id']}/run{progress['run']}/{system}",
+                     "question_id": progress["question_id"], "run": progress["run"], "system": system,
+                     "attempts": [], "counted_attempt": None, "outcome": "pending"}
+            manifest["units"].append(entry)
+        attempt = _attempt(record, directory / progress["comparison_dir"], directory)
+        if progress.get("rerun_reason"):
+            attempt["rerun_reason"] = progress["rerun_reason"]
+        entry["attempts"].append(attempt)
+        if record.get("status") in UNFINISHED:
+            attempt.update(status="interrupted", recorded_status=record.get("status"))
+            tries = sum(a["status"] == "interrupted" for a in entry["attempts"])
+            entry["outcome"] = "needs_decision" if tries >= MAX_INTERRUPTED_ATTEMPTS else "interrupted"
+            interrupted.append(entry["unit"])
+        elif infrastructure_failure(attempt) and not any(
+                a.get("rerun_reason") == "infrastructure_failure" for a in entry["attempts"]):
+            entry["outcome"] = "infrastructure_failure"
+        else:
+            entry.update(counted_attempt=len(entry["attempts"]) - 1,
+                         outcome="failed" if attempt["status"] == "failed" else "completed")
+    return interrupted
+
+
+def _next_group(manifest, question_id, run):
+    """The systems to run next for one question and run, and why; None when both units count."""
+    entries = {s: _find(manifest, question_id, run, s) for s in SYSTEMS}
+    todo = [s for s in SYSTEMS if not _counted(entries[s])]
+    if not todo:
+        return None
+    if len(todo) == 2 and entries["adaptive"] is None and entries["baseline"] is None:
+        return SYSTEMS, None
+    system = todo[0]
+    entry = entries[system]
+    if entry is not None and entry["outcome"] == "needs_decision":
+        raise _Stop("needs_decision")
+    reason = {"infrastructure_failure": "infrastructure_failure", "interrupted": "interrupted"}.get(
+        entry["outcome"] if entry else None)
+    return (system,), reason
+
+
+def _unit_order(manifest):
+    order = {name: i for i, name in enumerate(manifest["run_order"])}
+    manifest["units"].sort(key=lambda u: order[u["unit"]])
+
+
+def _questions_record(questions_path):
+    path = Path(questions_path).resolve()
+    return {"path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else path.name,
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def _new_manifest(directory, questions_path, freeze, runs):
+    questions = load_questions(questions_path)
+    directory.mkdir(parents=True, exist_ok=False)
+    cache = directory / "crossref-cache"
+    cache.mkdir()
+    manifest = {
+        "format": 1, "created_at": _now(),
+        "frozen": freeze["frozen"], "dry_run": not freeze["frozen"],
+        "freeze_check": freeze, "implementation_version": implementation_version(),
+        "settings": SETTINGS, "runs_per_question": runs,
+        "questions_file": _questions_record(questions_path),
+        "questions": questions,
+        # A new, empty cache: no lookup is reused from the trials (ADR-003).
+        "crossref_cache": str(cache.relative_to(directory)),
+        "rerun_rule": "A run that failed with an infrastructure error and produced no output is repeated "
+                      "once; any run that completes, including one that fails a check, counts as it is.",
+        "interruption_rule": "A run interrupted before it finished is tried once more on resume; after a "
+                             "second interruption the experiment stops for the repository owner to decide.",
+        "run_order": [f"{q}/run{r}/{s}" for r, q, s in run_order(questions, runs)],
+        "status": "running", "units": [], "in_progress": None, "stops": [], "resumes": [],
+    }
+    if manifest["dry_run"]:
+        (directory / DRY_RUN_NOTICE).write_text(
+            "Dry run: not run from the frozen tag experiment-v1 with a clean tree. Not experiment data.\n",
+            encoding="utf-8")
+    return manifest
+
+
+def _resume_manifest(directory, questions_path, freeze, runs):
+    path = directory / "experiment.json"
+    if not path.exists():
+        raise SystemExit(f"Nothing to resume: {path} does not exist.")
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    if questions_path is None:
+        # A file outside the repository is recorded by name only (no personal paths).
+        questions_path = ROOT / manifest["questions_file"]["path"]
+        if not questions_path.is_file():
+            raise SystemExit(f"Refusing to resume: the questions file {manifest['questions_file']['path']} "
+                             "is not in the repository; pass it with --questions.")
+    # Resuming changes nothing else (ADR-003): the same mode, code, settings,
+    # questions and runs as the run it continues.
+    checks = [
+        (manifest.get("status") != "complete", "the experiment is already complete"),
+        (manifest["dry_run"] == (not freeze["frozen"]), "the run mode differs (frozen or dry run)"),
+        (manifest["implementation_version"] == implementation_version(), "the code version differs"),
+        (manifest["settings"] == json.loads(json.dumps(SETTINGS)), "the settings differ"),
+        (Path(questions_path).exists() and manifest["questions_file"]["sha256"]
+         == hashlib.sha256(Path(questions_path).read_bytes()).hexdigest(), "the questions file differs"),
+        (runs is None or runs == manifest["runs_per_question"], "the number of runs differs"),
+        ("run_order" in manifest and "units" in manifest, "the manifest has no run order"),
+    ]
+    problems = [message for ok, message in checks if not ok]
+    if problems:
+        raise SystemExit("Refusing to resume: " + "; ".join(problems) + ".")
+    manifest.setdefault("stops", [])
+    manifest.setdefault("resumes", [])
+    previous = manifest.get("in_progress")
+    if previous:
+        _record(manifest, directory, previous)
+        manifest["in_progress"] = None
+    last_stop = manifest["stops"][-1] if manifest["stops"] else None
+    if last_stop and last_stop["at"] >= (manifest["resumes"][-1]["resumed_at"] if manifest["resumes"] else ""):
+        reason = f"{last_stop['reason']} ({', '.join(last_stop.get('units') or []) or 'between runs'})"
+    else:
+        reason = "the previous process ended without recording a stop"
+    pending = [name for name in manifest["run_order"]
+               if not _counted(next((u for u in manifest["units"] if u["unit"] == name), None))]
+    manifest["resumes"].append({"resumed_at": _now(), "from_unit": pending[0] if pending else None,
+                                "reason": reason, "recovered_in_progress": previous})
+    manifest["status"] = "running"
+    return manifest
+
+
+def run_experiment(directory, questions_path=None, *, dry_run_unfrozen=False, runs=None,
+                   quiet=False, runner=run_comparison, check=freeze_check, resume=False):
     directory = Path(directory)
     freeze = check()
     if not freeze["frozen"] and not dry_run_unfrozen:
@@ -123,93 +308,112 @@ def run_experiment(directory, questions_path=QUESTIONS_PATH, *, dry_run_unfrozen
         elif freeze["head"] != freeze["tag_commit"]:
             reasons.append(f"HEAD is not the tag {TAG}")
         raise SystemExit("Refusing to run the experiment: " + "; ".join(reasons) + ".")
-    questions = load_questions(questions_path)
-    directory.mkdir(parents=True, exist_ok=False)
-    cache = directory / "crossref-cache"
-    cache.mkdir()
-    manifest = {
-        "format": 1, "created_at": datetime.now(timezone.utc).isoformat(),
-        "frozen": freeze["frozen"], "dry_run": not freeze["frozen"],
-        "freeze_check": freeze, "implementation_version": implementation_version(),
-        "settings": SETTINGS, "runs_per_question": runs,
-        "questions_file": {"path": str(Path(questions_path).resolve().relative_to(ROOT))
-                           if Path(questions_path).resolve().is_relative_to(ROOT) else Path(questions_path).name,
-                           "sha256": hashlib.sha256(Path(questions_path).read_bytes()).hexdigest()},
-        "questions": questions,
-        # A new, empty cache: no lookup is reused from the trials (ADR-003).
-        "crossref_cache": str(cache.relative_to(directory)),
-        "rerun_rule": "A run that failed with an infrastructure error and produced no output is repeated "
-                      "once; any run that completes, including one that fails a check, counts as it is.",
-        "run_order": [f"{q}/run{r}/{s}" for r, q, s in run_order(questions, runs)],
-        "units": [],
-    }
-    if manifest["dry_run"]:
-        (directory / DRY_RUN_NOTICE).write_text(
-            "Dry run: not run from the frozen tag experiment-v1 with a clean tree. Not experiment data.\n",
-            encoding="utf-8")
+    if resume:
+        manifest = _resume_manifest(directory, questions_path, freeze, runs)
+    else:
+        if directory.exists():
+            raise SystemExit(f"Refusing to run the experiment: {directory} already exists; "
+                             "choose a new folder, or resume it with --resume.")
+        manifest = _new_manifest(directory, questions_path or QUESTIONS_PATH, freeze,
+                                 RUNS_PER_QUESTION if runs is None else runs)
     path = directory / "experiment.json"
 
     def save():
-        path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        _unit_order(manifest)
+        manifest["finished_at"] = _now()
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(tmp, path)
 
     save()
     previous = os.environ.get(CACHE_DIR_VARIABLE)
-    os.environ[CACHE_DIR_VARIABLE] = str(cache.resolve())
-    by_id = {q["id"]: q for q in questions}
+    os.environ[CACHE_DIR_VARIABLE] = str((directory / manifest["crossref_cache"]).resolve())
+    by_id = {q["id"]: q for q in manifest["questions"]}
     try:
-        for run in range(1, runs + 1):
-            for question_id in by_id:
-                comparison_dir = directory / question_id / f"run{run}"
-                comparison_dir.parent.mkdir(exist_ok=True)
-                runner(comparison_arguments(by_id[question_id]["question"], comparison_dir, quiet=quiet))
-                records = json.loads((comparison_dir / "comparison.json").read_text(encoding="utf-8"))["runs"]
-                for system in SYSTEMS:
-                    attempts = [_attempt(records[system], comparison_dir, directory)]
-                    if infrastructure_failure(attempts[0]):
-                        retry_dir = directory / question_id / f"run{run}-rerun-{system}"
-                        runner(comparison_arguments(by_id[question_id]["question"], retry_dir, system, quiet))
-                        retry = json.loads((retry_dir / "comparison.json").read_text(encoding="utf-8"))["runs"]
-                        attempts.append({**_attempt(retry[system], retry_dir, directory),
-                                         "rerun_reason": "infrastructure_failure"})
-                    counted = attempts[-1]
-                    manifest["units"].append({
-                        "unit": f"{question_id}/run{run}/{system}", "question_id": question_id, "run": run,
-                        "system": system, "attempts": attempts, "counted_attempt": len(attempts) - 1,
-                        "outcome": "failed" if counted["status"] == "failed" else "completed"})
+        for run in range(1, manifest["runs_per_question"] + 1):
+            for question_id, question in by_id.items():
+                while (group := _next_group(manifest, question_id, run)) is not None:
+                    systems, reason = group
+                    label = {None: None, "infrastructure_failure": "rerun"}.get(reason, "resume")
+                    comparison_dir = _new_dir(directory, question_id, run, systems, label)
+                    comparison_dir.parent.mkdir(exist_ok=True)
+                    manifest["in_progress"] = {
+                        "question_id": question_id, "run": run, "systems": list(systems),
+                        "comparison_dir": str(comparison_dir.relative_to(directory)),
+                        "rerun_reason": reason, "started_at": _now()}
                     save()
+                    runner(comparison_arguments(question["question"], comparison_dir,
+                                                "both" if len(systems) == 2 else systems[0], quiet))
+                    interrupted = _record(manifest, directory, manifest["in_progress"])
+                    manifest["in_progress"] = None
+                    if interrupted:
+                        manifest["stops"].append({"at": _now(), "reason": "interrupted", "units": interrupted})
+                        raise _Stop("interrupted")
+                    save()
+        manifest["status"] = "complete"
+    except _Stop as stop:
+        manifest["status"] = stop.status
+        if stop.status == "needs_decision":
+            manifest["stops"].append({"at": _now(), "reason": "interrupted twice; the decision is the "
+                                      "repository owner's",
+                                      "units": [u["unit"] for u in manifest["units"]
+                                                if u["outcome"] == "needs_decision"]})
+    except KeyboardInterrupt:
+        # Ctrl-C outside a comparison (which records its own interruption).
+        if manifest["in_progress"]:
+            units = _record(manifest, directory, manifest["in_progress"])
+            manifest["in_progress"] = None
+        else:
+            units = []
+        manifest["status"] = "interrupted"
+        manifest["stops"].append({"at": _now(), "reason": "interrupted", "units": units})
     finally:
         if previous is None:
             os.environ.pop(CACHE_DIR_VARIABLE, None)
         else:
             os.environ[CACHE_DIR_VARIABLE] = previous
-        manifest["finished_at"] = datetime.now(timezone.utc).isoformat()
         save()
     return manifest
 
 
+EXIT_CODES = {"complete": 0, "interrupted": 130, "needs_decision": 2}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--output-dir", type=Path, required=True, help="New directory for the experiment.")
-    parser.add_argument("--questions", type=Path, default=QUESTIONS_PATH)
-    parser.add_argument("--runs", type=int, default=RUNS_PER_QUESTION, help="Runs per question per system.")
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--output-dir", type=Path, help="New directory for the experiment.")
+    target.add_argument("--resume", type=Path, metavar="DIR",
+                        help="Continue an interrupted experiment in DIR, skipping every run already counted.")
+    parser.add_argument("--questions", type=Path, help="Default: evaluation/experiment/questions.json "
+                        "(on --resume: the file the experiment recorded).")
+    parser.add_argument("--runs", type=int, help=f"Runs per question per system (default {RUNS_PER_QUESTION}).")
     parser.add_argument("--plan", action="store_true", help="Print the run order and settings; run nothing.")
     parser.add_argument("--dry-run-unfrozen", action="store_true",
                         help="Dry run only: run without the frozen tag; every output is marked as a dry run.")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
     if args.plan:
-        questions = load_questions(args.questions)
+        questions = load_questions(args.questions or QUESTIONS_PATH)
         print(json.dumps({"settings": SETTINGS, "freeze_check": freeze_check(),
-                          "run_order": [f"{q}/run{r}/{s}" for r, q, s in run_order(questions, args.runs)]},
-                         indent=2))
+                          "run_order": [f"{q}/run{r}/{s}" for r, q, s in
+                                        run_order(questions, args.runs or RUNS_PER_QUESTION)]}, indent=2))
         return 0
-    manifest = run_experiment(args.output_dir, args.questions, dry_run_unfrozen=args.dry_run_unfrozen,
-                              runs=args.runs, quiet=args.quiet)
+    directory = args.resume or args.output_dir
+    manifest = run_experiment(directory, args.questions, dry_run_unfrozen=args.dry_run_unfrozen,
+                              runs=args.runs, quiet=args.quiet, resume=args.resume is not None)
     failed = [u["unit"] for u in manifest["units"] if u["outcome"] == "failed"]
-    print(f"Experiment manifest: {args.output_dir / 'experiment.json'}"
+    counted = sum(_counted(u) for u in manifest["units"])
+    print(f"Experiment manifest: {directory / 'experiment.json'}"
           + (" (DRY RUN, not frozen)" if manifest["dry_run"] else ""))
-    print(f"Units: {len(manifest['units'])}; failed: {', '.join(failed) or 'none'}")
-    return 0
+    print(f"Status: {manifest['status']}; units counted: {counted} of {len(manifest['run_order'])}; "
+          f"failed: {', '.join(failed) or 'none'}")
+    if manifest["status"] == "interrupted":
+        print(f"Interrupted. To continue: python -m evaluation.experiment.run_experiment --resume {directory}"
+              + (" --dry-run-unfrozen" if manifest["dry_run"] else ""))
+    elif manifest["status"] == "needs_decision":
+        print("Stopped: " + manifest["stops"][-1]["reason"] + ": " + ", ".join(manifest["stops"][-1]["units"]))
+    return EXIT_CODES[manifest["status"]]
 
 
 if __name__ == "__main__":

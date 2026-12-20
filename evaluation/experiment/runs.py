@@ -128,10 +128,15 @@ def load_experiment(directory):
     """Every unit of an experiment, from its experiment.json (run_experiment.py)."""
     directory = Path(directory)
     manifest = json.loads((directory / "experiment.json").read_text(encoding="utf-8"))
+    # Older manifests (trial 5) have no status; they were only written complete.
+    if manifest.get("status", "complete") != "complete":
+        raise ValueError(f"The experiment is not complete (status {manifest['status']}); "
+                         "resume it with run_experiment.py --resume first.")
     questions = {q["id"]: q for q in manifest["questions"]}
     units = []
     for entry in manifest["units"]:
-        attempt = entry["attempts"][entry["counted_attempt"]] if entry.get("attempts") else {}
+        counted = entry.get("counted_attempt")
+        attempt = entry["attempts"][counted] if entry.get("attempts") and counted is not None else {}
         path = attempt.get("state_path")
         base = {"unit": entry["unit"], "question_id": entry["question_id"], "run": entry["run"],
                 "system": entry["system"], "field": questions[entry["question_id"]].get("field"),

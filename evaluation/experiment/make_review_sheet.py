@@ -194,7 +194,10 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.experiment:
-        manifest, units = saved_runs.load_experiment(args.experiment)
+        try:
+            manifest, units = saved_runs.load_experiment(args.experiment)
+        except ValueError as error:
+            parser.error(str(error))
         dry_run, source_text = manifest.get("dry_run", True), str(args.experiment.name)
     else:
         units, dry_run, source_text = saved_runs.load_comparisons(args.comparison), True, [

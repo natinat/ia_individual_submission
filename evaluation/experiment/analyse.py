@@ -444,7 +444,10 @@ def main(argv=None):
                         help="Analyse even if some items are not scored (dry run only).")
     args = parser.parse_args(argv)
     if args.experiment:
-        manifest, units = saved_runs.load_experiment(args.experiment)
+        try:
+            manifest, units = saved_runs.load_experiment(args.experiment)
+        except ValueError as error:
+            parser.error(str(error))
         dry_run = manifest.get("dry_run", True)
     else:
         units, dry_run = saved_runs.load_comparisons(args.comparison), True
@@ -454,7 +457,13 @@ def main(argv=None):
     if unscored and not args.allow_incomplete:
         parser.error(f"{len(unscored)} item(s) are not scored or have an invalid value; see the sheet.")
     load = lambda path: json.loads(path.read_text(encoding="utf-8")) if path else None
-    results = compute(units, key, human, load(args.judge_sample), load(args.judge_all), dry_run=dry_run)
+    judge_sample, judge_all = load(args.judge_sample), load(args.judge_all)
+    for name, data in (("--judge-sample", judge_sample), ("--judge-all", judge_all)):
+        # Older judge files (format 1) have no status; they were only written complete.
+        if data is not None and data.get("status", "complete") != "complete":
+            parser.error(f"{name}: the judge run is not complete (status {data['status']}); "
+                         "resume it with report_judge.py --resume first.")
+    results = compute(units, key, human, judge_sample, judge_all, dry_run=dry_run)
     results["inputs"] = {"sheet_sha256": _sha(args.sheet), "key_sha256": _sha(args.key),
                          "judge_sample_sha256": _sha(args.judge_sample), "judge_all_sha256": _sha(args.judge_all)}
     args.output_dir.mkdir(parents=True, exist_ok=False)

@@ -203,6 +203,22 @@ The supplied old workbook uses prose evidence. Reading it requires explicit `--l
 
 `evidence_scenarios_v2.json` contains explicitly synthetic abstracts and extracted evidence for coverage with gaps, no evidence, conflicting findings and complementary comparative evidence; `evidence_scenarios.json` preserves the prior fixtures. Their boolean sufficiency labels were hypotheses for inspection, not independently validated accuracy targets. Both files are yes/no format and are refused by the current evaluator, which needs assessment format 3 with an `expected_evidence_sufficiency` level per case (ADR-006). Legacy action labels are not translated into sufficiency labels.
 
+## Experiment report judge (ADR-003)
+
+`evaluation/experiment/report_judge.py` is the offline LLM judge of the experiment (`gpt-6-sol`). It runs after the experiment, never inside a run, and makes paid calls; `--estimate` counts the calls and an upper bound on tokens and cost without making any.
+
+```bash
+python -m evaluation.experiment.report_judge sample --items OUT/review_items.json --estimate --output judge_sample.json
+python -m evaluation.experiment.report_judge sample --items OUT/review_items.json --output judge_sample.json
+# After an interruption, the same command with --resume:
+python -m evaluation.experiment.report_judge sample --items OUT/review_items.json --output judge_sample.json --resume
+```
+
+- **Saving and resuming.** The output file is rewritten after every item, in one step, so an interruption loses at most the call in progress. `--resume` continues the run in the output file and judges only the items it has no result for; it refuses unless the mode, source, items, model, settings, limits, prompt and rubric are the same. The file's `status` is `complete` only when every item is judged, `sessions` records when each session started, from which item and why, and `analyse.py` refuses a judge file that is not complete.
+- **Limits.** A judge run, across all its sessions, stops at 600 API calls or 3,000,000 tokens by default, set with `--max-api-calls` and `--max-tokens` and recorded in the output (`limits`). The limits are checked before every call, so a run can pass the token limit by at most one call. They sit well above the expected full run (about 330 calls and under 1 million tokens for 24 runs, from the dry run), so they only stop a run that goes far beyond its estimate; the run then stops with status `stopped_at_limit`, and the items left have no result.
+- **Cost.** The output file records `usage_summary`, derived from its own usage ledger (component `report_judge`), with the run's estimated cost from list prices; the command also prints it. It is not a billing figure.
+- **No estimate check, by design.** The agents compare each call's estimated tokens with its actual tokens because the estimates drive the assessment reserve (ADR-002), a budget decision inside a run. The judge makes no budget decisions, so its ledger records no per-call estimate and has no estimate check. Its upper bound is used only before a run, to ask for approval.
+
 ## Preserved legacy experiments
 
 The following retain their historical judges, fixtures, rubrics and methodology. Their modules are safe to import; API calls occur only when executing `main()`.

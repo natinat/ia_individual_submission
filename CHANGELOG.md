@@ -20,11 +20,17 @@ for provenance.
 - Experiment tools in `evaluation/experiment/`: `run_experiment.py` (the 24
   runs from the frozen tag, refusing an unclean tree or another commit except
   in a marked dry run, from a new Crossref cache, with one re-run after an
-  infrastructure failure), `make_review_sheet.py` (sampling with a recorded
-  seed, blinding, the review sheet, the judge's items and a separate key),
-  `report_judge.py` (the offline LLM judge, `gpt-6-sol`, with its own usage
-  ledger component `report_judge`) and `analyse.py` (every measure and the
-  decision rule). Tests on synthetic data with known answers:
+  infrastructure failure; it stops on an interruption and continues with
+  `--resume`, keeping every counted run and trying an interrupted run once
+  more), `make_review_sheet.py` (sampling with a recorded seed, blinding, the
+  review sheet, the judge's items and a separate key), `report_judge.py` (the
+  offline LLM judge, `gpt-6-sol`, with its own usage ledger component
+  `report_judge`; it reads the API key from `.env` in the working directory,
+  saves its output after every item, continues with
+  `--resume`, and stops at a limit of 600 calls or 3,000,000 tokens per run by
+  default, set with `--max-api-calls` and `--max-tokens`) and `analyse.py`
+  (every measure and the decision rule; it refuses an experiment or judge run
+  that has not finished). Tests on synthetic data with known answers:
   `tests/test_experiment_tools.py`, `tests/test_experiment_changes.py`.
 - A progress log for both systems: one line per step on stderr and in
   `run_log.txt` in each run's folder, with paths redacted as in evidence.
@@ -36,6 +42,9 @@ for provenance.
   Wilson (1927), cited in ADR-003.
 - A price row for `gpt-6-sol`, the offline judge's model, from a third-party
   pricing page (Emergent, 2026), for its cost estimates.
+- The evaluation README describes how to run and resume the offline judge, its
+  call and token limits, its recorded cost, and why it has no estimate check.
+  The judge's command prints the run's estimated cost.
 - Live trial 5 (`evidence/trials/2026-12-19_940f42f_trial-5.md`, with its
   evidence in `evidence/trials/trial-5-2026-12-19/`): one adaptive and one
   baseline run through `run_experiment.py` in dry-run mode, with a new Crossref
