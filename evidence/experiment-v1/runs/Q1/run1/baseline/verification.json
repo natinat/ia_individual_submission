@@ -1,0 +1,1210 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "crossref",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "Across hospital-nurse samples, work-related stressors and adverse work conditions are repeatedly associated with burnout. Reported factors include role overload, job conflict, role ambiguity or boundary problems, stressful work environments, inadequate staffing and resources, poor operating conditions, and poor staff management.",
+      "citation_ids": [
+        "W1512523506",
+        "W3129157447",
+        "W4403258127",
+        "W4281256443"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "Workplace relationships and support may matter, but findings are not uniform: supervisor support was associated with lower depersonalization and greater personal accomplishment in one study, while that study found no buffering effect of work support on the stress–burnout relationship. Another study identifies lack of support and poor communication as reported contributors.",
+      "citation_ids": [
+        "W1512523506",
+        "W2012516971",
+        "W4403258127",
+        "W4281256443"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "Emotional labor and emotional-labor stress are associated with burnout: surface acting was indirectly associated with burnout through stress, while naturally felt emotional expression was negatively associated with burnout. These cross-sectional associations do not establish causal effects.",
+      "citation_ids": [
+        "W2989611879"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "claims",
+      "text": "Individual and demographic factors are also associated with burnout dimensions in some samples. Studies report associations involving age, experience, professional title, marital or household circumstances, personality traits, and work setting; the direction and relevant burnout dimension vary across studies.",
+      "citation_ids": [
+        "W2012516971",
+        "W4403258127",
+        "W2625925169",
+        "W1968239017"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "claims",
+      "text": "In emergency-department workers, physical violence exposure was associated with high burnout, and younger age and work location were also associated with burnout; the sample included nurses as well as physicians and administrative personnel, so these findings are not nurse-specific.",
+      "citation_ids": [
+        "W2625925169"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstracts do not establish whether the reported associations are causal or how factors change burnout over time; most described designs are cross-sectional, and the abstracts do not report longitudinal tests of these factors.",
+      "citation_ids": [
+        "W1512523506",
+        "W2989611879",
+        "W4403258127",
+        "W1968239017"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "evidence_gaps",
+      "text": "The abstracts provide limited comparable evidence about the relative importance of factors across settings: measures, populations, and reported burnout dimensions differ, and some abstracts are truncated.",
+      "citation_ids": [
+        "W3129157447",
+        "W4281256443",
+        "W1968239017"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "limitations",
+      "text": "The evidence is geographically and contextually varied but uneven: individual studies concern particular hospitals, regions, or specialties, and the emergency-department study combines nurses with other occupational groups.",
+      "citation_ids": [
+        "W2012516971",
+        "W1512523506",
+        "W4403258127",
+        "W2625925169"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "limitations",
+      "text": "Several studies use cross-sectional surveys and convenience samples, limiting causal interpretation and generalizability; the China study also reports a 51% response rate.",
+      "citation_ids": [
+        "W2012516971",
+        "W1512523506",
+        "W2989611879",
+        "W4403258127"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "limitations",
+      "text": "The supplied abstracts for the US, Namibia, Cyprus, and Palestinian studies are truncated, so their full reported results and qualifications cannot be assessed from this sample.",
+      "citation_ids": [
+        "W3129157447",
+        "W4281256443",
+        "W1968239017",
+        "W2625925169"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "recommendations",
+      "text": "Future studies could use longitudinal designs and comparable measures to clarify temporal relationships and compare the relative contribution of work conditions, emotional labor, support, and individual factors; the supplied studies are largely cross-sectional and use varied settings and measures.",
+      "citation_ids": [
+        "W1512523506",
+        "W2989611879",
+        "W4403258127",
+        "W1968239017"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C12",
+      "kind": "recommendations",
+      "text": "Future research could examine nurse-specific associations in emergency departments and other distinct hospital settings, since the Palestinian emergency-department sample combines nurses with other workers and the hospital studies cover particular settings.",
+      "citation_ids": [
+        "W2625925169",
+        "W2012516971",
+        "W4403258127"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C13",
+      "kind": "assessment",
+      "text": "The supplied abstracts support a qualified answer to the research question as a whole: they identify work stressors and conditions, emotional labor, support and communication, and some individual or demographic correlates associated with burnout among hospital nurses. The evidence is observational and heterogeneous, so it does not establish causation or a single consistent ranking of factors.",
+      "citation_ids": [
+        "W1512523506",
+        "W2989611879",
+        "W4403258127",
+        "W2012516971"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W2012516971",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W3129157447",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W1512523506",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2989611879",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4403258127",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4281256443",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W1968239017",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2625925169",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W1966282111",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "e4fbff62c1091e5d09d7d5ce4ba1045ee62d021d6a59e56d9fac7d1a6594fb9b",
+  "verifier_version": 3,
+  "system": "baseline",
+  "verification_status": "completed",
+  "integrity_passed": true,
+  "mechanical_checks_passed": true,
+  "rendering_failures": [],
+  "consistency": {
+    "rendered_values": [
+      {
+        "field": "execution_status",
+        "state": "completed",
+        "rendered": "completed",
+        "result": "pass"
+      },
+      {
+        "field": "selected_publications",
+        "state": 9,
+        "rendered": 9,
+        "result": "pass"
+      },
+      {
+        "field": "evidence_sufficiency",
+        "state": "sufficient",
+        "rendered": "sufficient",
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_entries",
+        "state": 9,
+        "rendered": 9,
+        "result": "pass"
+      },
+      {
+        "field": "citations.claims",
+        "state": [
+          [
+            "W1512523506",
+            "W3129157447",
+            "W4403258127",
+            "W4281256443"
+          ],
+          [
+            "W1512523506",
+            "W2012516971",
+            "W4403258127",
+            "W4281256443"
+          ],
+          [
+            "W2989611879"
+          ],
+          [
+            "W2012516971",
+            "W4403258127",
+            "W2625925169",
+            "W1968239017"
+          ],
+          [
+            "W2625925169"
+          ]
+        ],
+        "rendered": [
+          [
+            "W1512523506",
+            "W3129157447",
+            "W4403258127",
+            "W4281256443"
+          ],
+          [
+            "W1512523506",
+            "W2012516971",
+            "W4403258127",
+            "W4281256443"
+          ],
+          [
+            "W2989611879"
+          ],
+          [
+            "W2012516971",
+            "W4403258127",
+            "W2625925169",
+            "W1968239017"
+          ],
+          [
+            "W2625925169"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.evidence_gaps",
+        "state": [
+          [
+            "W1512523506",
+            "W2989611879",
+            "W4403258127",
+            "W1968239017"
+          ],
+          [
+            "W3129157447",
+            "W4281256443",
+            "W1968239017"
+          ]
+        ],
+        "rendered": [
+          [
+            "W1512523506",
+            "W2989611879",
+            "W4403258127",
+            "W1968239017"
+          ],
+          [
+            "W3129157447",
+            "W4281256443",
+            "W1968239017"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.limitations",
+        "state": [
+          [
+            "W2012516971",
+            "W1512523506",
+            "W4403258127",
+            "W2625925169"
+          ],
+          [
+            "W2012516971",
+            "W1512523506",
+            "W2989611879",
+            "W4403258127"
+          ],
+          [
+            "W3129157447",
+            "W4281256443",
+            "W1968239017",
+            "W2625925169"
+          ]
+        ],
+        "rendered": [
+          [
+            "W2012516971",
+            "W1512523506",
+            "W4403258127",
+            "W2625925169"
+          ],
+          [
+            "W2012516971",
+            "W1512523506",
+            "W2989611879",
+            "W4403258127"
+          ],
+          [
+            "W3129157447",
+            "W4281256443",
+            "W1968239017",
+            "W2625925169"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.contradictions",
+        "state": [],
+        "rendered": [],
+        "result": "pass"
+      },
+      {
+        "field": "citations.recommendations",
+        "state": [
+          [
+            "W1512523506",
+            "W2989611879",
+            "W4403258127",
+            "W1968239017"
+          ],
+          [
+            "W2625925169",
+            "W2012516971",
+            "W4403258127"
+          ]
+        ],
+        "rendered": [
+          [
+            "W1512523506",
+            "W2989611879",
+            "W4403258127",
+            "W1968239017"
+          ],
+          [
+            "W2625925169",
+            "W2012516971",
+            "W4403258127"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.assessment",
+        "state": [
+          [
+            "W1512523506",
+            "W2989611879",
+            "W4403258127",
+            "W2012516971"
+          ]
+        ],
+        "rendered": [
+          [
+            "W1512523506",
+            "W2989611879",
+            "W4403258127",
+            "W2012516971"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "reference_lists",
+        "state": {
+          "references": [
+            "W2012516971",
+            "W3129157447",
+            "W1512523506",
+            "W2989611879",
+            "W4403258127",
+            "W4281256443",
+            "W1968239017",
+            "W2625925169"
+          ],
+          "bibliography": [
+            "W1966282111"
+          ]
+        },
+        "rendered": {
+          "references": [
+            "W2012516971",
+            "W3129157447",
+            "W1512523506",
+            "W2989611879",
+            "W4403258127",
+            "W4281256443",
+            "W1968239017",
+            "W2625925169"
+          ],
+          "bibliography": [
+            "W1966282111"
+          ]
+        },
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W2012516971",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W3129157447",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W1512523506",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W2989611879",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4403258127",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4281256443",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W1968239017",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W2625925169",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W1966282111",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "deterministic_rerender",
+        "result": "pass"
+      }
+    ]
+  },
+  "evidence_sufficiency": {
+    "format": 3,
+    "level": "sufficient",
+    "source": "model"
+  },
+  "bibliography": [
+    {
+      "publication_id": "W2012516971",
+      "doi": "10.1111/j.1365-2834.2008.00914.x",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [
+        {
+          "field": "year",
+          "reason": "year_differs_by_one",
+          "openalex": 2008,
+          "crossref": {
+            "published-print": 2009,
+            "issued": 2009
+          }
+        }
+      ],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:26:50.141636+00:00",
+      "source_url": "https://api.crossref.org/works/10.1111/j.1365-2834.2008.00914.x",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "ambiguous",
+        "reason": "year_differs_by_one",
+        "openalex": 2008,
+        "crossref": {
+          "published-print": 2009,
+          "issued": 2009
+        }
+      },
+      "outcome": "unresolved",
+      "reason": "ambiguous_field",
+      "ambiguous_fields": [
+        "year"
+      ]
+    },
+    {
+      "publication_id": "W3129157447",
+      "doi": "10.1001/jamanetworkopen.2020.36469",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:26:50.467849+00:00",
+      "source_url": "https://api.crossref.org/works/10.1001/jamanetworkopen.2020.36469",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2021,
+        "openalex": 2021
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W1512523506",
+      "doi": "10.37464/2007.251.1859",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:26:50.816059+00:00",
+      "source_url": "https://api.crossref.org/works/10.37464/2007.251.1859",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2007,
+        "openalex": 2007
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W2989611879",
+      "doi": "10.1111/jnu.12532",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:26:51.153671+00:00",
+      "source_url": "https://api.crossref.org/works/10.1111/jnu.12532",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2019,
+        "openalex": 2019
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4403258127",
+      "doi": "10.1177/20503121241272636",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:26:51.472256+00:00",
+      "source_url": "https://api.crossref.org/works/10.1177/20503121241272636",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2024,
+        "openalex": 2024
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4281256443",
+      "doi": "10.1111/jonm.13693",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:26:51.811718+00:00",
+      "source_url": "https://api.crossref.org/works/10.1111/jonm.13693",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2022,
+        "openalex": 2022
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W1968239017",
+      "doi": "10.1186/1471-2458-12-457",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:26:52.137793+00:00",
+      "source_url": "https://api.crossref.org/works/10.1186/1471-2458-12-457",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2012,
+        "openalex": 2012
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W2625925169",
+      "doi": "10.1186/s12913-017-2356-3",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:26:52.475468+00:00",
+      "source_url": "https://api.crossref.org/works/10.1186/s12913-017-2356-3",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2017,
+        "openalex": 2017
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W1966282111",
+      "doi": "10.1111/j.1365-2834.2009.01004.x",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:26:52.797033+00:00",
+      "source_url": "https://api.crossref.org/works/10.1111/j.1365-2834.2009.01004.x",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2009,
+        "openalex": 2009
+      },
+      "outcome": "verified"
+    }
+  ],
+  "evidence_set": [
+    "W2012516971",
+    "W3129157447",
+    "W1512523506",
+    "W2989611879",
+    "W4403258127",
+    "W4281256443",
+    "W1968239017",
+    "W2625925169",
+    "W1966282111"
+  ],
+  "citation_integrity": {
+    "status": "pass",
+    "schema_enforces_membership": true,
+    "citations": [
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "W1512523506",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "W3129157447",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "W4403258127",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "W4281256443",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 1,
+        "publication_id": "W1512523506",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 1,
+        "publication_id": "W2012516971",
+        "bibliographic_accuracy": "unresolved",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 1,
+        "publication_id": "W4403258127",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 1,
+        "publication_id": "W4281256443",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 2,
+        "publication_id": "W2989611879",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 3,
+        "publication_id": "W2012516971",
+        "bibliographic_accuracy": "unresolved",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 3,
+        "publication_id": "W4403258127",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 3,
+        "publication_id": "W2625925169",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 3,
+        "publication_id": "W1968239017",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 4,
+        "publication_id": "W2625925169",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W1512523506",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W2989611879",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W4403258127",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W1968239017",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 1,
+        "publication_id": "W3129157447",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 1,
+        "publication_id": "W4281256443",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 1,
+        "publication_id": "W1968239017",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W2012516971",
+        "bibliographic_accuracy": "unresolved",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W1512523506",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W4403258127",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W2625925169",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W2012516971",
+        "bibliographic_accuracy": "unresolved",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W1512523506",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W2989611879",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W4403258127",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W3129157447",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W4281256443",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W1968239017",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W2625925169",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W1512523506",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W2989611879",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W4403258127",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W1968239017",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 1,
+        "publication_id": "W2625925169",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 1,
+        "publication_id": "W2012516971",
+        "bibliographic_accuracy": "unresolved",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 1,
+        "publication_id": "W4403258127",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W1512523506",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W2989611879",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4403258127",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W2012516971",
+        "bibliographic_accuracy": "unresolved",
+        "result": "pass"
+      }
+    ]
+  },
+  "crossref": {
+    "pool": "polite",
+    "requests": 9,
+    "cache_hits": 0,
+    "time_budget_seconds": 60
+  },
+  "metrics": {
+    "citation_integrity": {
+      "citations": 44,
+      "failures": 0,
+      "failures_by_kind": {}
+    },
+    "bibliography": {
+      "references": 9,
+      "verified": 8,
+      "conflict_found": 0,
+      "unresolved": 1,
+      "not_checked": 0,
+      "unresolved_by_reason": {
+        "ambiguous_field": 1
+      }
+    },
+    "conflicts_by_field": {},
+    "ambiguous_by_field": {
+      "year": 1
+    },
+    "notes_by_reason": {},
+    "rendering_failures": 0
+  },
+  "elapsed_seconds": 3.029
+}

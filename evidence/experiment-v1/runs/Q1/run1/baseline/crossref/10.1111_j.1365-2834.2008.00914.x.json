@@ -1,0 +1,480 @@
+{
+  "doi": "10.1111/j.1365-2834.2008.00914.x",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:26:50.141636+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          14
+        ]
+      ],
+      "date-time": "2026-11-14T10:49:19Z",
+      "timestamp": 1794653359984,
+      "version": "4.9.1"
+    },
+    "reference-count": 30,
+    "publisher": "Hindawi Limited",
+    "issue": "3",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2015,
+              9,
+              1
+            ]
+          ],
+          "date-time": "2015-09-01T00:00:00Z",
+          "timestamp": 1441065600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 2344,
+        "URL": "http://doi.wiley.com/10.1002/tdm_license_1.1"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2009,
+          4
+        ]
+      ]
+    },
+    "DOI": "10.1111/j.1365-2834.2008.00914.x",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2008,
+          9,
+          8
+        ]
+      ],
+      "date-time": "2008-09-08T12:52:22Z",
+      "timestamp": 1220878342000
+    },
+    "page": "294-301",
+    "source": "Crossref",
+    "is-referenced-by-count": 47,
+    "title": [
+      "Burnout among hospital nurses in China"
+    ],
+    "prefix": "10.1155",
+    "volume": "17",
+    "author": [
+      {
+        "given": "FRANCES",
+        "family": "LIN",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "WINSOME",
+        "family": "St JOHN",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "CAROL",
+        "family": "McVEIGH",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "98",
+    "reference": [
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB1",
+        "doi-asserted-by": "crossref",
+        "first-page": "46",
+        "DOI": "10.1177/090756829300100106",
+        "article-title": "Prejudice and danger: the only-child in China",
+        "volume": "1",
+        "author": "Bakken",
+        "year": "1993",
+        "journal-title": "Childhood"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB2",
+        "doi-asserted-by": "crossref",
+        "first-page": "272",
+        "DOI": "10.1080/08870449408407486",
+        "article-title": "Quality of life in health care professionals: burnout and its associated factors in HIV/AIDS related care",
+        "volume": "9",
+        "author": "Bennett",
+        "year": "1994",
+        "journal-title": "Psychology and Health"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB3",
+        "doi-asserted-by": "crossref",
+        "first-page": "742",
+        "DOI": "10.1046/j.1365-2648.1994.20040742.x",
+        "article-title": "Nurses’ creativity, tedium and burnout during one year of clinical supervision and implementation of individually planned nursing care: comparisons between a ward for severely demented patients and a similar control ward",
+        "volume": "20",
+        "author": "Berg",
+        "year": "1994",
+        "journal-title": "Journal of Advanced Nursing"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB4",
+        "first-page": "43",
+        "article-title": "Job satisfaction, propensity to leave and burnout in RNS and RNAs: a multivariate perspective",
+        "volume": "7",
+        "author": "Cameron",
+        "year": "1994",
+        "journal-title": "Canadian Journal of Administration"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB5",
+        "doi-asserted-by": "crossref",
+        "first-page": "381",
+        "DOI": "10.1177/0020872805053461",
+        "article-title": "Chinese culture, social work education and research",
+        "volume": "48",
+        "author": "Chan",
+        "year": "2005",
+        "journal-title": "International Social Work"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB6",
+        "doi-asserted-by": "crossref",
+        "first-page": "570",
+        "DOI": "10.1111/j.1467-9507.2004.00284.x",
+        "article-title": "Self-perceptions of social competence and self-worth in Chinese children: relations with social and school performance",
+        "volume": "13",
+        "author": "Chen",
+        "year": "2004",
+        "journal-title": "Social Development"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB7",
+        "doi-asserted-by": "crossref",
+        "first-page": "47",
+        "DOI": "10.1177/0950017007073615",
+        "article-title": "‘Husband’s career first’: renegotiating career and family commitment among migrant Chinese academic couples in Britain",
+        "volume": "21",
+        "author": "Cooke",
+        "year": "2007",
+        "journal-title": "Work, Employment and Society"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB8",
+        "doi-asserted-by": "crossref",
+        "first-page": "105",
+        "DOI": "10.3928/0022-0124-19930501-05",
+        "article-title": "Job burnout in RN to BSN students: relationships to life stress, time commitments, and support for returning to school",
+        "volume": "24",
+        "author": "Dick",
+        "year": "1993",
+        "journal-title": "Journal of Continual Education in Nursing"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB9",
+        "doi-asserted-by": "crossref",
+        "first-page": "443",
+        "DOI": "10.1016/0020-7489(95)00006-J",
+        "article-title": "Psychosocial determinants of burnout in geriatric nursing",
+        "volume": "32",
+        "author": "Duquette",
+        "year": "1995",
+        "journal-title": "International Journal of Nursing Studies"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB10",
+        "doi-asserted-by": "crossref",
+        "first-page": "97",
+        "DOI": "10.1097/00006199-198403000-00013",
+        "article-title": "Head nurses leadership style with staff nurse burnout and job satisfaction in neonatal care units",
+        "volume": "33",
+        "author": "Duxbury",
+        "year": "1984",
+        "journal-title": "Nursing Research"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB11",
+        "volume-title": "Stress, Burnout and Coping Strategies of Nurses Practicing in Two State Public Psychiatric Hospitals in the New York Metropolitan Area",
+        "author": "Foster",
+        "year": "2003"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB12",
+        "volume-title": "The High Cost of High Achievement",
+        "author": "Freudenberger",
+        "year": "1980"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB13",
+        "doi-asserted-by": "crossref",
+        "first-page": "241",
+        "DOI": "10.1097/00002800-200509000-00007",
+        "article-title": "Hospital nurse staffing and patient mortality, emotional exhaustion and job dissatisfaction",
+        "volume": "19",
+        "author": "Halm",
+        "year": "2005",
+        "journal-title": "Clinical Nurse Specialist"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB14",
+        "doi-asserted-by": "crossref",
+        "first-page": "9",
+        "DOI": "10.1177/1084822304268154",
+        "article-title": "Job satisfaction among nurses in China",
+        "volume": "17",
+        "author": "Hu",
+        "year": "2004",
+        "journal-title": "Home Health Care Management and Practice"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB15",
+        "first-page": "141",
+        "article-title": "Burnout of female and male nurses in a shift work",
+        "volume": "36",
+        "author": "Kandolin",
+        "year": "1993",
+        "journal-title": "Economics"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB16",
+        "volume-title": "The Cost of Caring",
+        "author": "Maslach",
+        "year": "1982"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB17",
+        "volume-title": "Maslach Burnout Inventory Manual",
+        "author": "Maslach",
+        "year": "1996"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB18",
+        "first-page": "483",
+        "article-title": "Job stress and coping strategies among nurses",
+        "volume": "42",
+        "author": "Mcabee",
+        "year": "1994",
+        "journal-title": "Association of Occupational-Health Nurses Standards Journal"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB19",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1097/00003727-198402000-00004",
+        "article-title": "Professional burnout: some major costs",
+        "volume": "6",
+        "author": "Paine",
+        "year": "1984",
+        "journal-title": "Family and Community Health"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB20",
+        "volume-title": "Burnout in Front Line Nurses in Caring of the Terminally Ill",
+        "author": "Pang",
+        "year": "1997"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB21",
+        "doi-asserted-by": "crossref",
+        "first-page": "108",
+        "DOI": "10.3928/0022-0124-20050501-08",
+        "article-title": "Innovative approaches to reducing nurses’ distractions during medication administration",
+        "volume": "36",
+        "author": "Pape",
+        "year": "2005",
+        "journal-title": "Journal of Continuing Education in Nursing"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB22",
+        "doi-asserted-by": "crossref",
+        "first-page": "29",
+        "DOI": "10.1111/j.1471-6712.1993.tb00158.x",
+        "article-title": "Nurse turnover with special reference to factors relating to nursing itself",
+        "volume": "7",
+        "author": "Persson",
+        "year": "1993",
+        "journal-title": "Scandinavian Journal of Caring Science"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB23",
+        "volume-title": "Career Burnout: Causes and Cures",
+        "author": "Pines",
+        "year": "1988"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB24",
+        "doi-asserted-by": "crossref",
+        "first-page": "69",
+        "DOI": "10.1016/8755-7223(93)90069-O",
+        "article-title": "Burnout in hospital nurses: a comparison of acquired immunodeficiency syndrome, oncology, general medical and intensive care unit nurse samples",
+        "volume": "9",
+        "author": "Servellen",
+        "year": "1993",
+        "journal-title": "Journal of Professional Nursing"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB25",
+        "first-page": "16",
+        "article-title": "Nursing in China: historical development, current issues and future challenges",
+        "volume": "5",
+        "author": "Smith",
+        "year": "2004",
+        "journal-title": "International Journal of Nursing Studies"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB26",
+        "doi-asserted-by": "crossref",
+        "first-page": "443",
+        "DOI": "10.1002/(SICI)1098-240X(199710)20:5<443::AID-NUR8>3.0.CO;2-O",
+        "article-title": "Nurses’ job satisfaction, absenteeism, and turnover after implementing a special care unit practice model",
+        "volume": "20",
+        "author": "Song",
+        "year": "1997",
+        "journal-title": "Research in Nursing & Health"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB27",
+        "volume-title": "Nursing Leadership and Management: Concepts and Practice",
+        "author": "Tappen",
+        "year": "1995"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB28",
+        "volume-title": "Essentials of Nursing Leadership and Management",
+        "author": "Tappen",
+        "year": "1998"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB29",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1007/978-1-4684-9969-8",
+        "volume-title": "Psychology and Productivity",
+        "author": "Whitney",
+        "year": "1988"
+      },
+      {
+        "key": "10.1111/j.1365-2834.2008.00914.x-BIB30",
+        "doi-asserted-by": "crossref",
+        "first-page": "376",
+        "DOI": "10.1097/00004630-199305000-00013",
+        "article-title": "Hardiness, stress and burnout among intensive care nurses",
+        "volume": "14",
+        "author": "Wright",
+        "year": "1993",
+        "journal-title": "Journal of Burn Care & Rehabilitation"
+      }
+    ],
+    "container-title": [
+      "Journal of Nursing Management"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Fj.1365-2834.2008.00914.x",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://onlinelibrary.wiley.com/wol1/doi/10.1111/j.1365-2834.2008.00914.x/fullpdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          9
+        ]
+      ],
+      "date-time": "2023-02-09T15:38:59Z",
+      "timestamp": 1675957139000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://onlinelibrary.wiley.com/doi/10.1111/j.1365-2834.2008.00914.x"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2009,
+          4
+        ]
+      ]
+    },
+    "references-count": 30,
+    "journal-issue": {
+      "issue": "3",
+      "published-print": {
+        "date-parts": [
+          [
+            2009,
+            4
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1111/j.1365-2834.2008.00914.x",
+    "relation": {},
+    "ISSN": [
+      "0966-0429",
+      "1365-2834"
+    ],
+    "issn-type": [
+      {
+        "value": "0966-0429",
+        "type": "print"
+      },
+      {
+        "value": "1365-2834",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2009,
+          4
+        ]
+      ]
+    }
+  }
+}

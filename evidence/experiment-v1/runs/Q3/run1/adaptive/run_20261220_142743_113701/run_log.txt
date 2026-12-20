@@ -1,0 +1,21 @@
+[    0.0 s] Assessment reserve: kept (start-up estimate 4 calls, 55788 tokens)
+[    2.1 s] Plan: 2 subquestions, 2 search queries
+[    2.1 s]   subq1: How did uptake of routine vaccinations change during the COVID-19 pandemic across age groups in the UK?
+[    2.1 s]   subq2: How did changes in uptake of routine vaccinations during the COVID-19 pandemic vary across age groups and routine vaccine types in the UK, and what pandemic-related factors were associated with those changes?
+[    2.1 s]   query for subq1: COVID-19 pandemic routine vaccination uptake coverage age groups United Kingdom UK
+[    2.1 s]   query for subq2: COVID-19 routine vaccine uptake age-specific vaccine type UK England Scotland Wales Northern Ireland service disruption access
+[    3.2 s] Iteration 1 search for subq1: "COVID-19 pandemic routine vaccination uptake coverage age groups United Kingdom UK": 3 results
+[    4.3 s] Iteration 1 search for subq2: "COVID-19 routine vaccine uptake age-specific vaccine type UK England Scotland Wales Northern Ireland service disruption access": 3 results
+[    8.2 s] Screening batch 1: 4 publications, 2 relevant (subq1 2, subq2 0)
+[   10.9 s] Screening batch 2: 2 publications, 0 relevant (subq1 0, subq2 0)
+[   10.9 s] Iteration 1 coverage (relevant/target): subq1 2/2, subq2 0/2
+[   10.9 s] Iteration 1 decision: requery subq2
+[   12.8 s] Requery: 1 new queries
+[   13.7 s] Iteration 2 search for subq2: "COVID-19 routine immunisation uptake age-specific vaccine coverage UK interrupted time series service access lockdown": 3 results
+[   16.3 s] Screening batch 3: 2 publications, 2 relevant (subq1 0, subq2 2)
+[   16.3 s] Iteration 2 coverage (relevant/target): subq1 2/2, subq2 3/2
+[   16.3 s] Iteration 2 decision: stop, every subquestion meets the coverage target
+[   16.3 s] Assessment input: 4 of 4 screened-relevant publications (cap of 9 not reached)
+[   21.0 s] Assessment: completed; sufficiency partial (model)
+[   22.4 s] Verification: completed; integrity passed; references verified 4 of 4
+[   22.4 s] Report: ~/ia_individual_submission/reports/experiment-v1/Q3/run1/adaptive/run_20261220_142743_113701/report.html

@@ -1,0 +1,388 @@
+{
+  "doi": "10.1111/jnu.12532",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:26:51.153671+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          19
+        ]
+      ],
+      "date-time": "2026-12-19T00:02:50Z",
+      "timestamp": 1797638570728,
+      "version": "4.11.3"
+    },
+    "reference-count": 30,
+    "publisher": "Wiley",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2019,
+              11,
+              23
+            ]
+          ],
+          "date-time": "2019-11-23T00:00:00Z",
+          "timestamp": 1574467200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "sigmapubs.onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "J of Nursing Scholarship"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          1
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:sec>\n                    <jats:title>Purpose</jats:title>\n                    <jats:p>This study aimed to examine the associations among emotional labor strategies, stress from emotional labor, and burnout in nurses.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Design</jats:title>\n                    <jats:p>We employed a descriptive cross‐sectional design. Data were collected from May to November 2018 in South Korea using structured questionnaires. Participants were 303 nurses from 27 hospitals, who were recruited by convenience sampling.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Methods</jats:title>\n                    <jats:p>Emotional labor strategies (surface acting, deep acting, and expression of naturally felt emotions), stress, and burnout were self‐reported. A path analysis using structural equation modeling was performed to examine the associations among the study variables.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Findings</jats:title>\n                    <jats:p>Bivariate analyses revealed that surface acting was positively correlated with stress and burnout, deep acting was negatively correlated with burnout, and naturally felt emotions were negatively correlated with stress and burnout. The path analysis revealed that surface acting was positively associated with stress, naturally felt emotions were negatively associated with burnout, and the stress from emotional labor was positively associated with burnout. Although surface acting was not directly associated with burnout, it was indirectly associated through stress.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Conclusions</jats:title>\n                    <jats:p>Surface acting involves regulation and suppression of one’s felt emotions. The findings of this study suggest that hospitals need to reduce expectations for surface acting to reduce nurses’ stress and burnout. Organizational efforts to provide interventions that improve nurses’ ability to manage their emotions in interactions with patients might effectively foster nurses’ well‐being.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Clinical Relevance</jats:title>\n                    <jats:p>Surface acting might contribute to nurses’ burnout, and naturally felt emotions might reduce nurses’ burnout. Nurse managers should thus provide opportunities to discuss the utilized emotional labor strategies and encourage appropriate responses depending on the patient context. Programs that promote emotional competence may reduce the adverse effects associated with nurses’ emotional labor and foster effective coping strategies.</jats:p>\n                  </jats:sec>",
+    "DOI": "10.1111/jnu.12532",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2019,
+          11,
+          23
+        ]
+      ],
+      "date-time": "2019-11-23T03:03:50Z",
+      "timestamp": 1574478230000
+    },
+    "page": "105-112",
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 119,
+    "title": [
+      "Emotional Labor Strategies, Stress, and Burnout Among Hospital Nurses: A Path Analysis"
+    ],
+    "prefix": "10.1111",
+    "volume": "52",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-6633-5167",
+        "authenticated-orcid": false,
+        "given": "Ji‐Soo",
+        "family": "Kim",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "<i>Lambda Alpha‐at‐Large</i> Associate Professor College of Nursing Gachon University Incheon Republic of Korea"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2019,
+          11,
+          23
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_2_6_2_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4040/jkan.2017.47.6.770"
+      },
+      {
+        "key": "e_1_2_6_3_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1348/096317903769647229"
+      },
+      {
+        "key": "e_1_2_6_4_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.11111/jkana.2018.24.2.161"
+      },
+      {
+        "key": "e_1_2_6_5_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1365-2834.2011.01305.x"
+      },
+      {
+        "key": "e_1_2_6_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijnurstu.2017.02.008"
+      },
+      {
+        "key": "e_1_2_6_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jvb.2004.02.001"
+      },
+      {
+        "key": "e_1_2_6_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0021725"
+      },
+      {
+        "key": "e_1_2_6_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/BRM.41.4.1149"
+      },
+      {
+        "key": "e_1_2_6_10_1",
+        "volume-title": "Compassion fatigue: Coping with secondary traumatic stress disorder in those who treat the traumatized",
+        "author": "Figley C. R.",
+        "year": "1995"
+      },
+      {
+        "key": "e_1_2_6_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1891/1061-3749.8.2.161"
+      },
+      {
+        "key": "e_1_2_6_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jan.12612"
+      },
+      {
+        "key": "e_1_2_6_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/30040678"
+      },
+      {
+        "key": "e_1_2_6_14_1",
+        "volume-title": "The managed heart",
+        "author": "Hochschild A. R.",
+        "year": "1983"
+      },
+      {
+        "key": "e_1_2_6_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10705519909540118"
+      },
+      {
+        "key": "e_1_2_6_16_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3349/ymj.2018.59.2.187"
+      },
+      {
+        "key": "e_1_2_6_17_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jan.12185"
+      },
+      {
+        "key": "e_1_2_6_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.11111/jkana.2015.21.5.542"
+      },
+      {
+        "key": "e_1_2_6_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jcm.2016.02.012"
+      },
+      {
+        "key": "e_1_2_6_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.anr.2018.02.002"
+      },
+      {
+        "key": "e_1_2_6_21_1",
+        "volume-title": "Research methodology",
+        "author": "Lee H. Y.",
+        "year": "2012"
+      },
+      {
+        "key": "e_1_2_6_22_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.11111/jkana.2016.22.1.22"
+      },
+      {
+        "key": "e_1_2_6_23_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jan.12906"
+      },
+      {
+        "key": "e_1_2_6_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.11111/jkana.2016.22.3.260"
+      },
+      {
+        "key": "e_1_2_6_25_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.sbspro.2015.04.912"
+      },
+      {
+        "key": "e_1_2_6_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/heapol/czv102"
+      },
+      {
+        "key": "e_1_2_6_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4040/jkan.2017.47.5.676"
+      },
+      {
+        "key": "e_1_2_6_28_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.nedt.2012.12.008"
+      },
+      {
+        "key": "e_1_2_6_29_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijnurstu.2014.03.003"
+      },
+      {
+        "key": "e_1_2_6_30_1",
+        "volume-title": "The concise ProQOL manual",
+        "author": "Stamm B. H.",
+        "year": "2010"
+      },
+      {
+        "key": "e_1_2_6_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijnss.2018.08.001"
+      }
+    ],
+    "container-title": [
+      "Journal of Nursing Scholarship"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/jnu.12532",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/full-xml/10.1111/jnu.12532",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://sigmapubs.onlinelibrary.wiley.com/doi/pdf/10.1111/jnu.12532",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          9,
+          4
+        ]
+      ],
+      "date-time": "2023-09-04T00:27:52Z",
+      "timestamp": 1693787272000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://sigmapubs.onlinelibrary.wiley.com/doi/10.1111/jnu.12532"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2019,
+          11,
+          23
+        ]
+      ]
+    },
+    "references-count": 30,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2020,
+            1
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1111/jnu.12532"
+    ],
+    "URL": "https://doi.org/10.1111/jnu.12532",
+    "archive": [
+      "Portico"
+    ],
+    "relation": {},
+    "ISSN": [
+      "1527-6546",
+      "1547-5069"
+    ],
+    "issn-type": [
+      {
+        "value": "1527-6546",
+        "type": "print"
+      },
+      {
+        "value": "1547-5069",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          11,
+          23
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2019-10-20",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2019-11-23",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  }
+}

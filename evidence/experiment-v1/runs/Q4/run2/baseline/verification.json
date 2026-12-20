@@ -1,0 +1,1123 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "crossref",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "Employee perceptions and motivation are associated with compliance: negative judgments of policy legitimacy mediate relationships between management support and compliance, and between cybersecurity inconvenience and compliance. A separate study found ethical factors had the greatest reported influence, followed by legislative, technical, and administrative factors.",
+      "citation_ids": [
+        "W4384929775",
+        "W4384913526"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "Individual capabilities and awareness are recurring correlates. In a Kenyan bank-employee study, self-efficacy, normative pressure, punishment certainty, age, and prior computer experience were reported as direct influences on compliance behaviour; the abstract also reports partial mediation by top-management commitment. A multi-study framework study identified awareness, self-efficacy, experience and involvement, attitudes, threat appraisal, and policy-related factors, with awareness explaining substantial variance in its regression models.",
+      "citation_ids": [
+        "W4404936746",
+        "W4413074897"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "Organisational implementation and enforcement also appear relevant: a qualitative case study identified behavioural challenges and enforcement limitations as contributors to non-compliance, while phishing exercises and policy-development processes were used to support enforcement. A Namibian study reported employee unawareness of policy existence and barriers to enforcement, and its proposed framework emphasized leadership and employee engagement.",
+      "citation_ids": [
+        "W4402173110",
+        "W4409474207"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "claims",
+      "text": "Individual differences may relate to risky cybersecurity behaviour, a related but not identical outcome to policy compliance: among employed UK respondents, Internet addiction and attentional and motor impulsivity predicted more risky behaviour, while positive cybersecurity attitudes and non-planning impulsivity were negatively related to it.",
+      "citation_ids": [
+        "W2729876077"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstracts do not establish how the identified factors compare or interact across organisational settings, nor do they provide a common measure that would allow their relative influence on policy compliance to be compared.",
+      "citation_ids": [
+        "W4384913526",
+        "W4404936746",
+        "W4384929775",
+        "W4402173110"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "evidence_gaps",
+      "text": "The healthcare systematic-review abstract describes its aims and methods but is truncated before reporting review findings, so it does not provide usable abstract-level results about which factors influence employee policy compliance in healthcare.",
+      "citation_ids": [
+        "W3191656082"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "evidence_gaps",
+      "text": "The comparative policy study concerns policy content and variation across sectors, rather than employee compliance outcomes; it therefore does not show how those policy differences affect compliance.",
+      "citation_ids": [
+        "W4206370054"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "limitations",
+      "text": "The evidence uses varied outcomes and designs: some studies directly examine policy compliance, while the UK study examines risky cybersecurity behaviour. Findings about risky behaviour should not be treated as direct evidence about policy compliance.",
+      "citation_ids": [
+        "W2729876077",
+        "W4384913526",
+        "W4404936746"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "limitations",
+      "text": "Several findings are based on surveys or reported relationships, and the abstracts do not establish causal effects. The Kenyan study used a purposive sample of 75 bank employees, while the Saudi study surveyed 245 government employees; these settings and samples limit how broadly their results can be generalized.",
+      "citation_ids": [
+        "W4404936746",
+        "W4384913526"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "limitations",
+      "text": "The qualitative organisational studies provide context-specific findings, including a case study and a Namibian study involving 21 participants across five organisations; the abstracts do not establish that these findings generalize across organisations.",
+      "citation_ids": [
+        "W4402173110",
+        "W4409474207"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "limitations",
+      "text": "The awareness framework study reports explained variance and correlating factors, but the abstract does not establish that increasing awareness causes improved policy compliance.",
+      "citation_ids": [
+        "W4413074897"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C12",
+      "kind": "recommendations",
+      "text": "Future studies could use consistent, direct measures of policy compliance across organisational settings to compare the relative contributions of employee perceptions, individual capabilities, and organisational enforcement, which are examined with differing designs and outcomes in the supplied studies.",
+      "citation_ids": [
+        "W4384929775",
+        "W4384913526",
+        "W4404936746",
+        "W4402173110"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C13",
+      "kind": "recommendations",
+      "text": "Future research could report healthcare review findings specifically on employee policy compliance, since the supplied review abstract describes its scope but does not provide results.",
+      "citation_ids": [
+        "W3191656082"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C14",
+      "kind": "recommendations",
+      "text": "Longitudinal or intervention-based work could test whether changes in awareness, legitimacy perceptions, or enforcement produce changes in compliance, because the supplied abstracts report associations, mediation, or framework development rather than establishing causal effects.",
+      "citation_ids": [
+        "W4384929775",
+        "W4413074897",
+        "W4402173110"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C15",
+      "kind": "assessment",
+      "text": "The supplied abstracts answer some aspects of the question: they identify employee perceptions, ethical and individual factors, and organisational enforcement and implementation as relevant to compliance or related cybersecurity behaviour. They do not provide evidence for a complete, comparable account of how these factors influence compliance across organisational contexts; the healthcare review abstract also supplies no findings. Thus at least the cross-context comparison and healthcare-specific compliance aspects have no usable supporting results in this sample.",
+      "citation_ids": [
+        "W4384929775",
+        "W4384913526",
+        "W4404936746",
+        "W4402173110",
+        "W4409474207",
+        "W3191656082"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W4402173110",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4384913526",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4404936746",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4409474207",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4384929775",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4206370054",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4413074897",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W3191656082",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2729876077",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "b262fb0ee683c0677c3e648d3374208b3beb5997226fc3d06ce179231972c13e",
+  "verifier_version": 3,
+  "system": "baseline",
+  "verification_status": "completed",
+  "integrity_passed": true,
+  "mechanical_checks_passed": true,
+  "rendering_failures": [],
+  "consistency": {
+    "rendered_values": [
+      {
+        "field": "execution_status",
+        "state": "completed",
+        "rendered": "completed",
+        "result": "pass"
+      },
+      {
+        "field": "selected_publications",
+        "state": 9,
+        "rendered": 9,
+        "result": "pass"
+      },
+      {
+        "field": "evidence_sufficiency",
+        "state": "partial",
+        "rendered": "partial",
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_entries",
+        "state": 9,
+        "rendered": 9,
+        "result": "pass"
+      },
+      {
+        "field": "citations.claims",
+        "state": [
+          [
+            "W4384929775",
+            "W4384913526"
+          ],
+          [
+            "W4404936746",
+            "W4413074897"
+          ],
+          [
+            "W4402173110",
+            "W4409474207"
+          ],
+          [
+            "W2729876077"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4384929775",
+            "W4384913526"
+          ],
+          [
+            "W4404936746",
+            "W4413074897"
+          ],
+          [
+            "W4402173110",
+            "W4409474207"
+          ],
+          [
+            "W2729876077"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.evidence_gaps",
+        "state": [
+          [
+            "W4384913526",
+            "W4404936746",
+            "W4384929775",
+            "W4402173110"
+          ],
+          [
+            "W3191656082"
+          ],
+          [
+            "W4206370054"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4384913526",
+            "W4404936746",
+            "W4384929775",
+            "W4402173110"
+          ],
+          [
+            "W3191656082"
+          ],
+          [
+            "W4206370054"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.limitations",
+        "state": [
+          [
+            "W2729876077",
+            "W4384913526",
+            "W4404936746"
+          ],
+          [
+            "W4404936746",
+            "W4384913526"
+          ],
+          [
+            "W4402173110",
+            "W4409474207"
+          ],
+          [
+            "W4413074897"
+          ]
+        ],
+        "rendered": [
+          [
+            "W2729876077",
+            "W4384913526",
+            "W4404936746"
+          ],
+          [
+            "W4404936746",
+            "W4384913526"
+          ],
+          [
+            "W4402173110",
+            "W4409474207"
+          ],
+          [
+            "W4413074897"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.contradictions",
+        "state": [],
+        "rendered": [],
+        "result": "pass"
+      },
+      {
+        "field": "citations.recommendations",
+        "state": [
+          [
+            "W4384929775",
+            "W4384913526",
+            "W4404936746",
+            "W4402173110"
+          ],
+          [
+            "W3191656082"
+          ],
+          [
+            "W4384929775",
+            "W4413074897",
+            "W4402173110"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4384929775",
+            "W4384913526",
+            "W4404936746",
+            "W4402173110"
+          ],
+          [
+            "W3191656082"
+          ],
+          [
+            "W4384929775",
+            "W4413074897",
+            "W4402173110"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.assessment",
+        "state": [
+          [
+            "W4384929775",
+            "W4384913526",
+            "W4404936746",
+            "W4402173110",
+            "W4409474207",
+            "W3191656082"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4384929775",
+            "W4384913526",
+            "W4404936746",
+            "W4402173110",
+            "W4409474207",
+            "W3191656082"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "reference_lists",
+        "state": {
+          "references": [
+            "W4402173110",
+            "W4384913526",
+            "W4404936746",
+            "W4409474207",
+            "W4384929775",
+            "W4206370054",
+            "W4413074897",
+            "W3191656082",
+            "W2729876077"
+          ],
+          "bibliography": []
+        },
+        "rendered": {
+          "references": [
+            "W4402173110",
+            "W4384913526",
+            "W4404936746",
+            "W4409474207",
+            "W4384929775",
+            "W4206370054",
+            "W4413074897",
+            "W3191656082",
+            "W2729876077"
+          ],
+          "bibliography": []
+        },
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4402173110",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4384913526",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4404936746",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4409474207",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4384929775",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4206370054",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4413074897",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W3191656082",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W2729876077",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "deterministic_rerender",
+        "result": "pass"
+      }
+    ]
+  },
+  "evidence_sufficiency": {
+    "format": 3,
+    "level": "partial",
+    "source": "model"
+  },
+  "bibliography": [
+    {
+      "publication_id": "W4402173110",
+      "doi": "10.60097/acig/191942",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:28:16.843174+00:00",
+      "source_url": "https://api.crossref.org/works/10.60097/acig/191942",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2024,
+        "openalex": 2024
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4384913526",
+      "doi": "10.4236/iim.2023.154013",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:28:17.198256+00:00",
+      "source_url": "https://api.crossref.org/works/10.4236/iim.2023.154013",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2023,
+        "openalex": 2023
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4404936746",
+      "doi": "10.18535/ijsrm/v12i12.em02",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:28:17.529555+00:00",
+      "source_url": "https://api.crossref.org/works/10.18535/ijsrm/v12i12.em02",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2024,
+        "openalex": 2024
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4409474207",
+      "doi": "10.51519/journalisi.v7i1.927",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:28:17.860700+00:00",
+      "source_url": "https://api.crossref.org/works/10.51519/journalisi.v7i1.927",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2025,
+        "openalex": 2025
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4384929775",
+      "doi": "10.1111/isj.12460",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:28:18.178373+00:00",
+      "source_url": "https://api.crossref.org/works/10.1111/isj.12460",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2023,
+        "openalex": 2023
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4206370054",
+      "doi": "10.3390/s22020538",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:28:18.591294+00:00",
+      "source_url": "https://api.crossref.org/works/10.3390/s22020538",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2022,
+        "openalex": 2022
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4413074897",
+      "doi": "10.1155/hbe2/1025045",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:28:08.177514+00:00",
+      "source_url": "https://api.crossref.org/works/10.1155/hbe2/1025045",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2025,
+        "openalex": 2025
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W3191656082",
+      "doi": "10.3390/s21155119",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:28:18.919559+00:00",
+      "source_url": "https://api.crossref.org/works/10.3390/s21155119",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2021,
+        "openalex": 2021
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W2729876077",
+      "doi": "10.1016/j.heliyon.2017.e00346",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:28:19.259230+00:00",
+      "source_url": "https://api.crossref.org/works/10.1016/j.heliyon.2017.e00346",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2017,
+        "openalex": 2017
+      },
+      "outcome": "verified"
+    }
+  ],
+  "evidence_set": [
+    "W4402173110",
+    "W4384913526",
+    "W4404936746",
+    "W4409474207",
+    "W4384929775",
+    "W4206370054",
+    "W4413074897",
+    "W3191656082",
+    "W2729876077"
+  ],
+  "citation_integrity": {
+    "status": "pass",
+    "schema_enforces_membership": true,
+    "citations": [
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "W4384929775",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "W4384913526",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 1,
+        "publication_id": "W4404936746",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 1,
+        "publication_id": "W4413074897",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 2,
+        "publication_id": "W4402173110",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 2,
+        "publication_id": "W4409474207",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 3,
+        "publication_id": "W2729876077",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W4384913526",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W4404936746",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W4384929775",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W4402173110",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 1,
+        "publication_id": "W3191656082",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 2,
+        "publication_id": "W4206370054",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W2729876077",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W4384913526",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W4404936746",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W4404936746",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W4384913526",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W4402173110",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W4409474207",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 3,
+        "publication_id": "W4413074897",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W4384929775",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W4384913526",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W4404936746",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W4402173110",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 1,
+        "publication_id": "W3191656082",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 2,
+        "publication_id": "W4384929775",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 2,
+        "publication_id": "W4413074897",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 2,
+        "publication_id": "W4402173110",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4384929775",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4384913526",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4404936746",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4402173110",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4409474207",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W3191656082",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      }
+    ]
+  },
+  "crossref": {
+    "pool": "polite",
+    "requests": 0,
+    "cache_hits": 9,
+    "time_budget_seconds": 60
+  },
+  "metrics": {
+    "citation_integrity": {
+      "citations": 35,
+      "failures": 0,
+      "failures_by_kind": {}
+    },
+    "bibliography": {
+      "references": 9,
+      "verified": 9,
+      "conflict_found": 0,
+      "unresolved": 0,
+      "not_checked": 0,
+      "unresolved_by_reason": {}
+    },
+    "conflicts_by_field": {},
+    "ambiguous_by_field": {},
+    "notes_by_reason": {},
+    "rendering_failures": 0
+  },
+  "elapsed_seconds": 0.03
+}

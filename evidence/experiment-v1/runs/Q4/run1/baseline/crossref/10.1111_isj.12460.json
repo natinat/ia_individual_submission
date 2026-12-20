@@ -1,0 +1,781 @@
+{
+  "doi": "10.1111/isj.12460",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:28:18.178373+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          18
+        ]
+      ],
+      "date-time": "2026-11-18T02:08:31Z",
+      "timestamp": 1794967711275,
+      "version": "4.9.1"
+    },
+    "reference-count": 100,
+    "publisher": "Wiley",
+    "issue": "6",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              7,
+              19
+            ]
+          ],
+          "date-time": "2023-07-19T00:00:00Z",
+          "timestamp": 1689724800000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100000155",
+        "name": "Social Sciences and Humanities Research Council of Canada",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "435‐2021‐0437"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "435‐2021‐0437"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000155",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Information Systems Journal"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          11
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title><jats:p>Managers who oversee cybersecurity policies commonly rely on managerial encouragement (e.g., rewards) and employee characteristics (e.g., attitude) to drive compliant behaviour. However, whereas some cybersecurity initiatives are perceived as reasonable by employees, others are viewed as a ‘waste of time’. This research introduces employee judgements of <jats:italic>cybersecurity legitimacy</jats:italic> as a new angle for understanding employee compliance with cybersecurity policies over time. Drawing on theory from the organisational legitimacy and cybersecurity literature, we conduct a three‐wave survey of 529 employees and find that, for each separate wave, negative legitimacy judgements mediate the relationship between management support and compliance, as well as between cybersecurity inconvenience and compliance. Our results provide support for cybersecurity legitimacy as an important influence on employee compliance with cybersecurity initiatives. This is significant because it highlights to managers the importance of not simply expecting compliant employee behaviour to follow from the introduction of cybersecurity initiatives, but that employees need to be convinced that the initiatives are fair and reasonable. Interestingly, we did not find sufficient support for our expectation that the increased likelihood of a cybersecurity incident will moderate the legitimacy‐policy compliance relationship. This result suggests that the legitimacy perceptions of employees are unyielding to differences in the risk characteristics of the cybersecurity incidents facing organisations.</jats:p>",
+    "DOI": "10.1111/isj.12460",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          7,
+          20
+        ]
+      ],
+      "date-time": "2023-07-20T04:29:15Z",
+      "timestamp": 1689827355000
+    },
+    "page": "1396-1422",
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 22,
+    "title": [
+      "‘What a waste of time’: An examination of cybersecurity legitimacy"
+    ],
+    "prefix": "10.1111",
+    "volume": "33",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-5819-3074",
+        "authenticated-orcid": false,
+        "given": "W. Alec",
+        "family": "Cram",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Accounting &amp; Finance University of Waterloo  Waterloo Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0286-5772",
+        "authenticated-orcid": false,
+        "given": "John",
+        "family": "D'Arcy",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Lerner College of Business and Economics University of Delaware  Newark Delaware USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          7,
+          19
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_2_10_2_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.25300/MISQ/2018/13157"
+      },
+      {
+        "key": "e_1_2_10_3_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0021-9010.91.1.221"
+      },
+      {
+        "key": "e_1_2_10_4_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1287/orsc.1.2.177"
+      },
+      {
+        "key": "e_1_2_10_5_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2393203"
+      },
+      {
+        "key": "e_1_2_10_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08874417.2017.1318687"
+      },
+      {
+        "key": "e_1_2_10_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3130515.3130519"
+      },
+      {
+        "key": "e_1_2_10_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.112.3.400"
+      },
+      {
+        "key": "e_1_2_10_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2003.09.002"
+      },
+      {
+        "key": "e_1_2_10_10_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511777899.014"
+      },
+      {
+        "key": "e_1_2_10_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5465/amr.2013.0318"
+      },
+      {
+        "key": "e_1_2_10_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4135/9781526402257"
+      },
+      {
+        "key": "e_1_2_10_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/25750690"
+      },
+      {
+        "key": "e_1_2_10_14_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1287/isre.1120.0446"
+      },
+      {
+        "key": "e_1_2_10_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/15536548.2005.10855772"
+      },
+      {
+        "key": "e_1_2_10_16_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2753/MIS0742-1222290305"
+      },
+      {
+        "key": "e_1_2_10_17_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.25300/MISQ/2019/15117"
+      },
+      {
+        "key": "e_1_2_10_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1057/s41303-017-0059-9"
+      },
+      {
+        "key": "e_1_2_10_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1108/IMCS-08-2013-0057"
+      },
+      {
+        "key": "e_1_2_10_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1287/isre.1070.0160"
+      },
+      {
+        "key": "e_1_2_10_21_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/isj.12173"
+      },
+      {
+        "key": "e_1_2_10_22_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4135/9781849200387.n2"
+      },
+      {
+        "key": "e_1_2_10_23_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.17705/1jais.00581"
+      },
+      {
+        "key": "e_1_2_10_24_1",
+        "first-page": "1",
+        "volume-title": "Advances in organizational justice",
+        "author": "Folger R.",
+        "year": "2001"
+      },
+      {
+        "key": "e_1_2_10_25_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/002224378101800104"
+      },
+      {
+        "key": "e_1_2_10_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1108/IntR-12-2017-0515"
+      },
+      {
+        "key": "e_1_2_10_27_1",
+        "volume-title": "Structural equation modeling",
+        "author": "Gaskin J.",
+        "year": "2020"
+      },
+      {
+        "key": "e_1_2_10_28_1",
+        "unstructured": "Gaskin J. &James M.(2019).Johnson‐Neyman plot analysis plugin for AMOS: Gaskination's StatWiki."
+      },
+      {
+        "key": "e_1_2_10_29_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0305-0483(00)00021-9"
+      },
+      {
+        "key": "e_1_2_10_30_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TPC.2014.2374011"
+      },
+      {
+        "key": "e_1_2_10_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/014920639602200405"
+      },
+      {
+        "key": "e_1_2_10_32_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1504/IJMDA.2017.087624"
+      },
+      {
+        "key": "e_1_2_10_33_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/BRM.41.3.924"
+      },
+      {
+        "key": "e_1_2_10_34_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11747-014-0403-8"
+      },
+      {
+        "key": "e_1_2_10_35_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1057/ejis.2009.6"
+      },
+      {
+        "key": "e_1_2_10_36_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5465/amr.2014.0330"
+      },
+      {
+        "key": "e_1_2_10_37_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0049124183011003003"
+      },
+      {
+        "key": "e_1_2_10_38_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1287/isre.2021.1059"
+      },
+      {
+        "key": "e_1_2_10_39_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10705519909540118"
+      },
+      {
+        "key": "e_1_2_10_40_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1540-5915.2012.00361.x"
+      },
+      {
+        "key": "e_1_2_10_41_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1833358317700255"
+      },
+      {
+        "key": "e_1_2_10_42_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1108/OIR-11-2015-0358"
+      },
+      {
+        "key": "e_1_2_10_43_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2011.10.007"
+      },
+      {
+        "key": "e_1_2_10_44_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10580530.2015.1117868"
+      },
+      {
+        "key": "e_1_2_10_45_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/25750691"
+      },
+      {
+        "key": "e_1_2_10_46_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/deci.12328"
+      },
+      {
+        "key": "e_1_2_10_47_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.25300/MISQ/2015/39.1.06"
+      },
+      {
+        "key": "e_1_2_10_48_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1914185"
+      },
+      {
+        "key": "e_1_2_10_49_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.25300/MISQ/2018/11492"
+      },
+      {
+        "key": "e_1_2_10_50_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1287/isre.2018.0827"
+      },
+      {
+        "key": "e_1_2_10_51_1",
+        "volume-title": "Exploring determinants of different information security behaviors",
+        "author": "Kinnunen S.",
+        "year": "2016"
+      },
+      {
+        "key": "e_1_2_10_52_1",
+        "volume-title": "Principles and practice of structural equation modeling",
+        "author": "Kline R. B.",
+        "year": "2016"
+      },
+      {
+        "key": "e_1_2_10_53_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4018/ijec.2015100101"
+      },
+      {
+        "key": "e_1_2_10_54_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.31234/osf.io/5yv2u"
+      },
+      {
+        "key": "e_1_2_10_55_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2096455"
+      },
+      {
+        "key": "e_1_2_10_56_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2232928"
+      },
+      {
+        "key": "e_1_2_10_57_1",
+        "volume-title": "Private truths, public lies: The social consequences of preference falsification",
+        "author": "Kuran T.",
+        "year": "1995"
+      },
+      {
+        "key": "e_1_2_10_58_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/isj.12037"
+      },
+      {
+        "key": "e_1_2_10_59_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/25148781"
+      },
+      {
+        "key": "e_1_2_10_60_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0021-9010.86.1.114"
+      },
+      {
+        "key": "e_1_2_10_61_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5465/amj.2011.0008"
+      },
+      {
+        "key": "e_1_2_10_62_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/isj.12043"
+      },
+      {
+        "key": "e_1_2_10_63_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/isj.12063"
+      },
+      {
+        "key": "e_1_2_10_64_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15328007sem1103_2"
+      },
+      {
+        "key": "e_1_2_10_65_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/07421222.2017.1394083"
+      },
+      {
+        "key": "e_1_2_10_66_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/226550"
+      },
+      {
+        "key": "e_1_2_10_67_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.25300/MISQ/2018/13853"
+      },
+      {
+        "key": "e_1_2_10_68_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2753/MIS0742-1222300106"
+      },
+      {
+        "key": "e_1_2_10_69_1",
+        "first-page": "248",
+        "volume-title": "Psychometric theory",
+        "author": "Nunnally J. C.",
+        "year": "1994"
+      },
+      {
+        "key": "e_1_2_10_70_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.17705/1jais.00586"
+      },
+      {
+        "key": "e_1_2_10_71_1",
+        "unstructured": "Pahnila S. Karjalainen M. &Siponen M.(2013).Information security behavior: Towards multi‐stage models[Conference presentation]. Pacific Asia Conference on Information Systems Jeju Island South Korea."
+      },
+      {
+        "key": "e_1_2_10_72_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Pahnila S. Siponen M. &Mahmood A.(2007).Employees' behavior towards IS security policy compliance[Conference presentation]. Proceedings of the 40th Hawaii International Conference on System Sciences Waikoloa HI.",
+        "DOI": "10.1109/HICSS.2007.206"
+      },
+      {
+        "key": "e_1_2_10_73_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jbef.2017.12.004"
+      },
+      {
+        "key": "e_1_2_10_74_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/25148783"
+      },
+      {
+        "key": "e_1_2_10_75_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jesp.2017.01.006"
+      },
+      {
+        "key": "e_1_2_10_76_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0021-9010.88.5.879"
+      },
+      {
+        "key": "e_1_2_10_77_1",
+        "unstructured": "Ponemon Institute. (2020).Cost of a data breach report. Retrieved fromhttps://www.ibm.com/security/data-breach"
+      },
+      {
+        "key": "e_1_2_10_78_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.25300/MISQ/2018/13275"
+      },
+      {
+        "key": "e_1_2_10_79_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5465/amj.2007.24160889"
+      },
+      {
+        "key": "e_1_2_10_80_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1530-9134.2011.00315.x"
+      },
+      {
+        "key": "e_1_2_10_81_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1094428107307168"
+      },
+      {
+        "key": "e_1_2_10_82_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/07421222.2020.1790187"
+      },
+      {
+        "key": "e_1_2_10_83_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2392880"
+      },
+      {
+        "key": "e_1_2_10_84_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1464-0597.2009.00416.x"
+      },
+      {
+        "key": "e_1_2_10_85_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.im.2022.103597"
+      },
+      {
+        "key": "e_1_2_10_86_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2015.01.002"
+      },
+      {
+        "key": "e_1_2_10_87_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/07421222.2019.1705512"
+      },
+      {
+        "key": "e_1_2_10_88_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/25750688"
+      },
+      {
+        "key": "e_1_2_10_89_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.im.2011.07.002"
+      },
+      {
+        "key": "e_1_2_10_90_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/258788"
+      },
+      {
+        "key": "e_1_2_10_91_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5465/annals.2015.0101"
+      },
+      {
+        "key": "e_1_2_10_92_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2189/asqu.2005.50.1.35"
+      },
+      {
+        "key": "e_1_2_10_93_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5465/amr.2010.0227"
+      },
+      {
+        "key": "e_1_2_10_94_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5465/amj.2005.19573114"
+      },
+      {
+        "key": "e_1_2_10_95_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.im.2012.04.002"
+      },
+      {
+        "key": "e_1_2_10_96_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Verizon. (2020).2020 Data breach investigations report. Retrieved fromhttps://enterprise.verizon.com/resources/reports/dbir/",
+        "DOI": "10.1016/S1361-3723(20)30059-2"
+      },
+      {
+        "key": "e_1_2_10_97_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11747-015-0455-4"
+      },
+      {
+        "key": "e_1_2_10_98_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/599250"
+      },
+      {
+        "key": "e_1_2_10_99_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1094428110366036"
+      },
+      {
+        "key": "e_1_2_10_100_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/isj.12271"
+      },
+      {
+        "key": "e_1_2_10_101_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/651257"
+      }
+    ],
+    "container-title": [
+      "Information Systems Journal"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/isj.12460",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          10,
+          12
+        ]
+      ],
+      "date-time": "2023-10-12T01:01:36Z",
+      "timestamp": 1697072496000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://onlinelibrary.wiley.com/doi/10.1111/isj.12460"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          7,
+          19
+        ]
+      ]
+    },
+    "references-count": 100,
+    "journal-issue": {
+      "issue": "6",
+      "published-print": {
+        "date-parts": [
+          [
+            2023,
+            11
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1111/isj.12460"
+    ],
+    "URL": "https://doi.org/10.1111/isj.12460",
+    "archive": [
+      "Portico"
+    ],
+    "relation": {},
+    "ISSN": [
+      "1350-1917",
+      "1365-2575"
+    ],
+    "issn-type": [
+      {
+        "value": "1350-1917",
+        "type": "print"
+      },
+      {
+        "value": "1365-2575",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          7,
+          19
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2022-05-17",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2023-07-05",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2023-07-19",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  }
+}

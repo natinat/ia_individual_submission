@@ -1,0 +1,884 @@
+{
+  "format": 1,
+  "dry_run": false,
+  "primary_citation_recall": {
+    "systems": {
+      "adaptive": {
+        "full": 12,
+        "reviewed": 20,
+        "recall": 0.6,
+        "wilson_95": [
+          0.38658150076225317,
+          0.7811934676271829
+        ]
+      },
+      "baseline": {
+        "full": 18,
+        "reviewed": 20,
+        "recall": 0.9,
+        "wilson_95": [
+          0.6989663547715129,
+          0.9721335187862318
+        ]
+      }
+    },
+    "difference_pp": -30.0,
+    "difference_exact": "-30/1",
+    "newcombe_95_pp": [
+      -52.52791609301131,
+      -2.936075815836281
+    ],
+    "per_question": {
+      "Q1": {
+        "adaptive": {
+          "full": 2,
+          "reviewed": 5,
+          "recall": 0.4,
+          "wilson_95": [
+            0.117620774232648,
+            0.7692757187239869
+          ]
+        },
+        "baseline": {
+          "full": 4,
+          "reviewed": 5,
+          "recall": 0.8,
+          "wilson_95": [
+            0.3755346297625254,
+            0.9637758913675697
+          ]
+        },
+        "adaptive_higher": false
+      },
+      "Q2": {
+        "adaptive": {
+          "full": 3,
+          "reviewed": 5,
+          "recall": 0.6,
+          "wilson_95": [
+            0.23072428127601302,
+            0.882379225767352
+          ]
+        },
+        "baseline": {
+          "full": 4,
+          "reviewed": 5,
+          "recall": 0.8,
+          "wilson_95": [
+            0.3755346297625254,
+            0.9637758913675697
+          ]
+        },
+        "adaptive_higher": false
+      },
+      "Q3": {
+        "adaptive": {
+          "full": 3,
+          "reviewed": 5,
+          "recall": 0.6,
+          "wilson_95": [
+            0.23072428127601302,
+            0.882379225767352
+          ]
+        },
+        "baseline": {
+          "full": 5,
+          "reviewed": 5,
+          "recall": 1.0,
+          "wilson_95": [
+            0.5655175352168255,
+            1.0
+          ]
+        },
+        "adaptive_higher": false
+      },
+      "Q4": {
+        "adaptive": {
+          "full": 4,
+          "reviewed": 5,
+          "recall": 0.8,
+          "wilson_95": [
+            0.3755346297625254,
+            0.9637758913675697
+          ]
+        },
+        "baseline": {
+          "full": 5,
+          "reviewed": 5,
+          "recall": 1.0,
+          "wilson_95": [
+            0.5655175352168255,
+            1.0
+          ]
+        },
+        "adaptive_higher": false
+      }
+    }
+  },
+  "citation_precision_llm_judge": {
+    "adaptive": {
+      "relevant": 301,
+      "judged_citations": 302,
+      "precision": 0.9966887417218543
+    },
+    "baseline": {
+      "relevant": 389,
+      "judged_citations": 391,
+      "precision": 0.9948849104859335
+    },
+    "judge_items_not_ok": 0
+  },
+  "integrity": {
+    "completed_runs": {
+      "adaptive": 12,
+      "baseline": 12
+    },
+    "runs_without_report": [],
+    "integrity_failures": []
+  },
+  "decision": {
+    "conditions": {
+      "recall_margin": {
+        "required_pp": 5,
+        "difference_pp": -30.0,
+        "met": false
+      },
+      "precision_not_lower": {
+        "adaptive": 0.9966887417218543,
+        "baseline": 0.9948849104859335,
+        "met": true
+      },
+      "no_integrity_failures": {
+        "failures": [],
+        "met": true
+      },
+      "per_question": {
+        "required": 3,
+        "adaptive_higher_on": 0,
+        "met": false
+      }
+    },
+    "indicative": false,
+    "confirmed": false,
+    "confirmed_requires": "the indicative conditions and a Newcombe 95% interval above zero",
+    "outcome": "no demonstrated benefit",
+    "not_determined_because": []
+  },
+  "missing_statement_types": {
+    "by_type": {
+      "claims": 0,
+      "evidence_gaps": 0,
+      "limitations": 0,
+      "contradictions": 8,
+      "recommendations": 0,
+      "assessment": 0
+    },
+    "entries": [
+      {
+        "unit": "Q1/run1/adaptive",
+        "system": "adaptive",
+        "question_id": "Q1",
+        "run": 1,
+        "kind": "contradictions",
+        "reason": "no_statement_of_this_type"
+      },
+      {
+        "unit": "Q1/run1/baseline",
+        "system": "baseline",
+        "question_id": "Q1",
+        "run": 1,
+        "kind": "contradictions",
+        "reason": "no_statement_of_this_type"
+      },
+      {
+        "unit": "Q2/run1/adaptive",
+        "system": "adaptive",
+        "question_id": "Q2",
+        "run": 1,
+        "kind": "contradictions",
+        "reason": "no_statement_of_this_type"
+      },
+      {
+        "unit": "Q2/run1/baseline",
+        "system": "baseline",
+        "question_id": "Q2",
+        "run": 1,
+        "kind": "contradictions",
+        "reason": "no_statement_of_this_type"
+      },
+      {
+        "unit": "Q3/run1/adaptive",
+        "system": "adaptive",
+        "question_id": "Q3",
+        "run": 1,
+        "kind": "contradictions",
+        "reason": "no_statement_of_this_type"
+      },
+      {
+        "unit": "Q3/run1/baseline",
+        "system": "baseline",
+        "question_id": "Q3",
+        "run": 1,
+        "kind": "contradictions",
+        "reason": "no_statement_of_this_type"
+      },
+      {
+        "unit": "Q4/run1/adaptive",
+        "system": "adaptive",
+        "question_id": "Q4",
+        "run": 1,
+        "kind": "contradictions",
+        "reason": "no_statement_of_this_type"
+      },
+      {
+        "unit": "Q4/run1/baseline",
+        "system": "baseline",
+        "question_id": "Q4",
+        "run": 1,
+        "kind": "contradictions",
+        "reason": "no_statement_of_this_type"
+      }
+    ]
+  },
+  "sufficiency_excluded": [],
+  "review_problems": [],
+  "secondary": {
+    "human_support_distribution": {
+      "adaptive": {
+        "Full": 12,
+        "Partial": 7,
+        "None": 1
+      },
+      "baseline": {
+        "Full": 18,
+        "Partial": 2,
+        "None": 0
+      }
+    },
+    "sufficiency_levels": {
+      "adaptive": {
+        "partial (model)": 10,
+        "sufficient (model)": 2
+      },
+      "baseline": {
+        "partial (model)": 8,
+        "sufficient (model)": 4
+      }
+    },
+    "human_sufficiency_agree": {
+      "adaptive": {
+        "agree": 3,
+        "reviewed": 4,
+        "rate": 0.75
+      },
+      "baseline": {
+        "agree": 4,
+        "reviewed": 4,
+        "rate": 1.0
+      }
+    },
+    "judge_support_all_statements": {
+      "adaptive": {
+        "Full": 117,
+        "Partial": 16,
+        "None": 0,
+        "share_full": 0.8796992481203008
+      },
+      "baseline": {
+        "Full": 142,
+        "Partial": 13,
+        "None": 0,
+        "share_full": 0.9161290322580645
+      }
+    },
+    "verifier": {
+      "adaptive": {
+        "runs": 12,
+        "integrity_passed": 12,
+        "references": {
+          "references": 55,
+          "verified": 45,
+          "conflict_found": 4,
+          "unresolved": 6,
+          "not_checked": 0
+        },
+        "notes_by_reason": {
+          "author_list_differs": 4
+        }
+      },
+      "baseline": {
+        "runs": 12,
+        "integrity_passed": 12,
+        "references": {
+          "references": 108,
+          "verified": 99,
+          "conflict_found": 0,
+          "unresolved": 9,
+          "not_checked": 0
+        },
+        "notes_by_reason": {
+          "author_list_differs": 3
+        }
+      }
+    },
+    "share_of_selected_cited": {
+      "adaptive": {
+        "mean": 0.9513888888888888,
+        "runs": 12
+      },
+      "baseline": {
+        "mean": 0.7314814814814815,
+        "runs": 12
+      }
+    },
+    "adaptive_coverage": [
+      {
+        "unit": "Q1/run1/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q2/run1/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q3/run1/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q4/run1/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q1/run2/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q2/run2/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q3/run2/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q4/run2/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q1/run3/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q2/run3/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q3/run3/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      },
+      {
+        "unit": "Q4/run3/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      }
+    ],
+    "search_effort_per_run": {
+      "adaptive": [
+        {
+          "unit": "Q1/run1/adaptive",
+          "retrieved_publications": 6,
+          "evidence_passed": 5,
+          "calls": 6,
+          "tokens": 11027,
+          "runtime_seconds": 18.99,
+          "cost_usd": 0.0020043,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q2/run1/adaptive",
+          "retrieved_publications": 7,
+          "evidence_passed": 4,
+          "calls": 9,
+          "tokens": 13052,
+          "runtime_seconds": 20.27,
+          "cost_usd": 0.00226512,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q3/run1/adaptive",
+          "retrieved_publications": 8,
+          "evidence_passed": 4,
+          "calls": 9,
+          "tokens": 15792,
+          "runtime_seconds": 20.99,
+          "cost_usd": 0.00270448,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q4/run1/adaptive",
+          "retrieved_publications": 6,
+          "evidence_passed": 5,
+          "calls": 6,
+          "tokens": 11003,
+          "runtime_seconds": 13.91,
+          "cost_usd": 0.00192582,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q1/run2/adaptive",
+          "retrieved_publications": 6,
+          "evidence_passed": 6,
+          "calls": 6,
+          "tokens": 11946,
+          "runtime_seconds": 16.45,
+          "cost_usd": 0.00212682,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q2/run2/adaptive",
+          "retrieved_publications": 3,
+          "evidence_passed": 2,
+          "calls": 5,
+          "tokens": 6826,
+          "runtime_seconds": 9.93,
+          "cost_usd": 0.00116584,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q3/run2/adaptive",
+          "retrieved_publications": 6,
+          "evidence_passed": 5,
+          "calls": 6,
+          "tokens": 11408,
+          "runtime_seconds": 14.48,
+          "cost_usd": 0.00198381,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q4/run2/adaptive",
+          "retrieved_publications": 6,
+          "evidence_passed": 5,
+          "calls": 6,
+          "tokens": 10662,
+          "runtime_seconds": 12.53,
+          "cost_usd": 0.0012774,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q1/run3/adaptive",
+          "retrieved_publications": 6,
+          "evidence_passed": 6,
+          "calls": 6,
+          "tokens": 12382,
+          "runtime_seconds": 15.21,
+          "cost_usd": 0.00232642,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q2/run3/adaptive",
+          "retrieved_publications": 3,
+          "evidence_passed": 2,
+          "calls": 5,
+          "tokens": 6918,
+          "runtime_seconds": 9.83,
+          "cost_usd": 0.0010804500000000002,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q3/run3/adaptive",
+          "retrieved_publications": 6,
+          "evidence_passed": 5,
+          "calls": 6,
+          "tokens": 12339,
+          "runtime_seconds": 17.27,
+          "cost_usd": 0.00230131,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q4/run3/adaptive",
+          "retrieved_publications": 6,
+          "evidence_passed": 6,
+          "calls": 6,
+          "tokens": 11228,
+          "runtime_seconds": 13.98,
+          "cost_usd": 0.0019724400000000002,
+          "cost_complete": true
+        }
+      ],
+      "baseline": [
+        {
+          "unit": "Q1/run1/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 6244,
+          "runtime_seconds": 7.174929,
+          "cost_usd": 0.0011064,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q2/run1/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 5483,
+          "runtime_seconds": 6.094504,
+          "cost_usd": 0.0009159000000000001,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q3/run1/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 5562,
+          "runtime_seconds": 5.976448,
+          "cost_usd": 0.0009334000000000001,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q4/run1/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 5454,
+          "runtime_seconds": 7.297682,
+          "cost_usd": 0.0010734000000000002,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q1/run2/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 6401,
+          "runtime_seconds": 6.771154,
+          "cost_usd": 0.00073166,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q2/run2/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 5448,
+          "runtime_seconds": 5.699036,
+          "cost_usd": 0.00048791,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q3/run2/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 5571,
+          "runtime_seconds": 5.804322,
+          "cost_usd": 0.0005224600000000001,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q4/run2/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 5380,
+          "runtime_seconds": 6.91234,
+          "cost_usd": 0.00066461,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q1/run3/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 6535,
+          "runtime_seconds": 7.918251,
+          "cost_usd": 0.00079866,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q2/run3/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 5635,
+          "runtime_seconds": 6.159358,
+          "cost_usd": 0.00058141,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q3/run3/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 5453,
+          "runtime_seconds": 5.786615,
+          "cost_usd": 0.00046345999999999996,
+          "cost_complete": true
+        },
+        {
+          "unit": "Q4/run3/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 9,
+          "calls": 2,
+          "tokens": 5370,
+          "runtime_seconds": 7.343586,
+          "cost_usd": 0.00065961,
+          "cost_complete": true
+        }
+      ]
+    },
+    "cost_and_time_by_component": {
+      "adaptive": {
+        "planner_initial": {
+          "calls": 12,
+          "total_tokens": 15666,
+          "latency_seconds": 24.65955,
+          "estimated_cost_usd": 0.0015493800000000002
+        },
+        "openalex": {
+          "calls": 26,
+          "total_tokens": 0,
+          "latency_seconds": 21.097984000000004,
+          "estimated_cost_usd": 0.0
+        },
+        "screening": {
+          "calls": 24,
+          "total_tokens": 60563,
+          "latency_seconds": 71.294476,
+          "estimated_cost_usd": 0.01074102
+        },
+        "assessment": {
+          "calls": 12,
+          "total_tokens": 55320,
+          "latency_seconds": 62.290054999999995,
+          "estimated_cost_usd": 0.010459449999999999
+        },
+        "crossref": {
+          "calls": 30,
+          "total_tokens": 0,
+          "latency_seconds": 9.997394,
+          "estimated_cost_usd": 0.0
+        },
+        "planner_requery": {
+          "calls": 2,
+          "total_tokens": 3034,
+          "latency_seconds": 3.755258,
+          "estimated_cost_usd": 0.00038436000000000004
+        }
+      },
+      "baseline": {
+        "openalex": {
+          "calls": 12,
+          "total_tokens": 0,
+          "latency_seconds": 12.780052999999999,
+          "estimated_cost_usd": 0.0
+        },
+        "baseline_synthesis": {
+          "calls": 12,
+          "total_tokens": 68536,
+          "latency_seconds": 65.514404,
+          "estimated_cost_usd": 0.008938880000000001
+        },
+        "crossref": {
+          "calls": 31,
+          "total_tokens": 0,
+          "latency_seconds": 10.344737,
+          "estimated_cost_usd": 0.0
+        }
+      }
+    },
+    "totals": {
+      "adaptive": {
+        "cost_usd": 0.02313421,
+        "cost_complete": true,
+        "runtime_seconds": 183.84,
+        "cost_per_full_statement_usd": 0.0001977282905982906
+      },
+      "baseline": {
+        "cost_usd": 0.00893888,
+        "cost_complete": true,
+        "runtime_seconds": 78.938225,
+        "cost_per_full_statement_usd": 6.294985915492957e-05
+      }
+    },
+    "cost_ratio_adaptive_to_baseline": 2.5880434685329705,
+    "variation_across_runs": {
+      "Q1/adaptive": {
+        "runs": 3,
+        "mean_pairwise_overlap_of_evidence": 0.2541125541125541,
+        "levels": [
+          "partial",
+          "sufficient",
+          "partial"
+        ],
+        "level_stable": false,
+        "subquestions_meeting_target": [
+          2,
+          2,
+          2
+        ]
+      },
+      "Q1/baseline": {
+        "runs": 3,
+        "mean_pairwise_overlap_of_evidence": 1.0,
+        "levels": [
+          "sufficient",
+          "sufficient",
+          "sufficient"
+        ],
+        "level_stable": true
+      },
+      "Q2/adaptive": {
+        "runs": 3,
+        "mean_pairwise_overlap_of_evidence": 0.3333333333333333,
+        "levels": [
+          "partial",
+          "partial",
+          "partial"
+        ],
+        "level_stable": true,
+        "subquestions_meeting_target": [
+          2,
+          2,
+          2
+        ]
+      },
+      "Q2/baseline": {
+        "runs": 3,
+        "mean_pairwise_overlap_of_evidence": 1.0,
+        "levels": [
+          "partial",
+          "partial",
+          "partial"
+        ],
+        "level_stable": true
+      },
+      "Q3/adaptive": {
+        "runs": 3,
+        "mean_pairwise_overlap_of_evidence": 0.17394179894179893,
+        "levels": [
+          "partial",
+          "partial",
+          "partial"
+        ],
+        "level_stable": true,
+        "subquestions_meeting_target": [
+          2,
+          2,
+          2
+        ]
+      },
+      "Q3/baseline": {
+        "runs": 3,
+        "mean_pairwise_overlap_of_evidence": 1.0,
+        "levels": [
+          "partial",
+          "partial",
+          "partial"
+        ],
+        "level_stable": true
+      },
+      "Q4/adaptive": {
+        "runs": 3,
+        "mean_pairwise_overlap_of_evidence": 0.5833333333333334,
+        "levels": [
+          "sufficient",
+          "partial",
+          "partial"
+        ],
+        "level_stable": false,
+        "subquestions_meeting_target": [
+          2,
+          2,
+          2
+        ]
+      },
+      "Q4/baseline": {
+        "runs": 3,
+        "mean_pairwise_overlap_of_evidence": 1.0,
+        "levels": [
+          "sufficient",
+          "partial",
+          "partial"
+        ],
+        "level_stable": false
+      }
+    }
+  },
+  "llm_judge_validation": {
+    "claim_support": {
+      "n": 40,
+      "agreement": 0.8,
+      "cohen_kappa": 0.36633663366336655,
+      "confusion_matrix_rows_human": {
+        "Full": {
+          "Full": 29,
+          "Partial": 1,
+          "None": 0
+        },
+        "Partial": {
+          "Full": 6,
+          "Partial": 3,
+          "None": 0
+        },
+        "None": {
+          "Full": 0,
+          "Partial": 1,
+          "None": 0
+        }
+      }
+    },
+    "sufficiency": {
+      "n": 8,
+      "agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix_rows_human": {
+        "Agree": {
+          "Agree": 7,
+          "Disagree": 0
+        },
+        "Disagree": {
+          "Agree": 0,
+          "Disagree": 1
+        }
+      },
+      "note": "rests on at most one decision per run-1 report"
+    },
+    "citation_relevance": {
+      "single_citation_statements": 11,
+      "rule": "human Full gives Relevant, None gives Irrelevant; Partial excluded",
+      "per_class": {
+        "Relevant": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 11
+        },
+        "Irrelevant": {
+          "precision": null,
+          "recall": null,
+          "support": 0
+        }
+      },
+      "agreement": 1.0,
+      "multi_citation_statements_unvalidated": 28
+    }
+  },
+  "inputs": {
+    "sheet_sha256": "8fc1f6ce3fe1b8a3cbd6cb60174074dcd194906bcb94e559af794a7e04548a79",
+    "key_sha256": "976eef679876b36f9c91fc688337a5ab43010757cfc1c8c5eba6173121542733",
+    "judge_sample_sha256": "916056f3b6cff645ef15640344459bd1b2f39f8d5c4fd4f308b13ed27e57338e",
+    "judge_all_sha256": "72402be3a2dc9fece6d45816e9a67c95c704d745d9ea83ff532dc9d314511c02"
+  }
+}

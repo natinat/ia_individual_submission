@@ -11,6 +11,15 @@ for provenance.
 
 ### Added
 
+- The results of experiment v1 (ADR-003), in `evidence/experiment-v1/`, with
+  the report `experiment-report.md`: 24 runs from the tag `experiment-v1`, the
+  blind human review of 40 statements and 8 sufficiency decisions, the LLM
+  judge over all statements and over the review sample, and the analysis.
+  Outcome by the pre-registered rule: no demonstrated benefit. Citation recall
+  was adaptive 60.0% and baseline 90.0% (difference −30.0 points, 95%
+  interval −52.5 to −2.9). The report records the departures from the plan:
+  the review began before the judge ran, and two decisions were scored after
+  the first analysis refused the sheet.
 - ADR-003 (Accepted): the experiment plan comparing the adaptive agent with the
   fixed-search baseline (R-006), with its four research questions
   (`evaluation/experiment/questions.json`), settings, runs, sampling with the

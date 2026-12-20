@@ -1,0 +1,761 @@
+{
+  "doi": "10.1590/1518-8345.2550.3022",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:26:42.558548+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          9
+        ]
+      ],
+      "date-time": "2026-10-09T08:51:18Z",
+      "timestamp": 1791535878473,
+      "version": "4.3.4"
+    },
+    "reference-count": 50,
+    "publisher": "FapUNIFESP (SciELO)",
+    "issue": "0",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Rev. Latino-Am. Enfermagem"
+    ],
+    "abstract": "<jats:p>ABSTRACT  Objective: to analyze the factors associated with Burnout Syndrome among nursing workers according to work shift.  Method: cross-sectional study addressing a representative sample of 502 nursing workers from a philanthropic hospital facility. Data were collected using a characterization instrument, the Maslach Burnout Inventory - Human Service Survey and the Demand-Control-Support Questionnaire. Data were analyzed using descriptive statistics and multiple binary logistic regression.  Results: levels of Burnout Syndrome were significantly higher among those working the day shift and associated factors included: high demand; low control; low social support; dissatisfaction with sleep and financial resources; being a nurse; and sedentariness. Professionals working the night shift, having low social support, being dissatisfied with sleep, having children, not having a religion, having worked for a short period in the institution, and being a nursing technician or aid were significantly more likely to experience high levels of the syndrome.  Conclusion: psychosocial factors and factors from the work context, mainly low social support, were associated with the syndrome dimensions among nursing workers of both shifts.</jats:p>",
+    "DOI": "10.1590/1518-8345.2550.3022",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2018,
+          8,
+          8
+        ]
+      ],
+      "date-time": "2018-08-08T15:40:46Z",
+      "timestamp": 1533742846000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 98,
+    "title": [
+      "Burnout Syndrome and shift work among the nursing staff"
+    ],
+    "prefix": "10.1590",
+    "volume": "26",
+    "author": [
+      {
+        "given": "Viviane",
+        "family": "Vidotti",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Hospital Evangélico de Londrina,  Brazil"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Renata Perfeito",
+        "family": "Ribeiro",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Universidade Estadual de Londrina,  Brazil"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Maria José Quina",
+        "family": "Galdino",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Universidade Estadual do Norte do Paraná,  Brazil; Universidade Estadual do Norte do Paraná,  Brazil"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Julia Trevisan",
+        "family": "Martins",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Universidade Estadual de Londrina,  Brazil"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "530",
+    "published-online": {
+      "date-parts": [
+        [
+          2018,
+          8,
+          9
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "issue": "1",
+        "key": "ref1",
+        "doi-asserted-by": "crossref",
+        "first-page": "45",
+        "DOI": "10.1111/nuf.12005",
+        "article-title": "Sleep disturbance in nursing personnel working shifts",
+        "volume": "48",
+        "author": "Korompeli A",
+        "year": "2013",
+        "journal-title": "Nurs Forum"
+      },
+      {
+        "issue": "11",
+        "key": "ref2",
+        "doi-asserted-by": "crossref",
+        "first-page": "1686",
+        "DOI": "10.1016/j.ijnurstu.2015.06.011",
+        "article-title": "Scheduling and shift work characteristics associated with risk for occupational injury in newly licensed registered nurses an observational study",
+        "volume": "52",
+        "author": "Stimpfel AW",
+        "year": "2015",
+        "journal-title": "Int J Nurs Stud"
+      },
+      {
+        "issue": "23-24",
+        "key": "ref3",
+        "doi-asserted-by": "crossref",
+        "first-page": "3309",
+        "DOI": "10.1111/jocn.12524",
+        "article-title": "The impact of shiftwork on health a literature review",
+        "volume": "23",
+        "author": "Matheson A",
+        "year": "2014",
+        "journal-title": "J Clin Nurs"
+      },
+      {
+        "issue": "6",
+        "key": "ref4",
+        "doi-asserted-by": "crossref",
+        "first-page": "566",
+        "DOI": "10.1002/nur.21503",
+        "article-title": "Nurse reported quality of care a measure of hospital quality",
+        "volume": "35",
+        "author": "McHugh MD",
+        "year": "2012",
+        "journal-title": "Res Nurs Health"
+      },
+      {
+        "issue": "1",
+        "key": "ref5",
+        "doi-asserted-by": "crossref",
+        "first-page": "55",
+        "DOI": "10.1590/1983-1447.2014.01.39824",
+        "article-title": "Occupational stressors among nurses working in urgent and emergency care units",
+        "volume": "35",
+        "author": "Pereira DS",
+        "year": "2014",
+        "journal-title": "Rev Gaúcha Enferm"
+      },
+      {
+        "issue": "5",
+        "key": "ref6",
+        "first-page": "530",
+        "article-title": "Investigation of risk factors of psychological acceptance and Burnout syndrome among nurses in China",
+        "volume": "19",
+        "author": "Yao Y",
+        "year": "2013",
+        "journal-title": "Int J Nurs Pract"
+      },
+      {
+        "key": "ref7",
+        "doi-asserted-by": "crossref",
+        "first-page": "99",
+        "DOI": "10.1002/job.4030020205",
+        "article-title": "The measurement of experienced Burnout",
+        "volume": "2",
+        "author": "Maslach C",
+        "year": "1981",
+        "journal-title": "J Occup Behav"
+      },
+      {
+        "issue": "2",
+        "key": "ref8",
+        "first-page": "103",
+        "article-title": "Understanding the Burnout experience recent research and its implications for psychiatry",
+        "volume": "15",
+        "author": "Maslach C",
+        "year": "2016",
+        "journal-title": "Wld Psychiatry"
+      },
+      {
+        "issue": "12",
+        "key": "ref9",
+        "doi-asserted-by": "crossref",
+        "first-page": "1667",
+        "DOI": "10.1016/j.ijnurstu.2013.05.010",
+        "article-title": "The relationship between nurse practice environment, nurse work characteristics, Burnout and job outcome and quality of nursing care a cross-sectional survey",
+        "volume": "50",
+        "author": "Van Bogaert P",
+        "year": "2013",
+        "journal-title": "Int J Nurs Stud"
+      },
+      {
+        "issue": "1",
+        "key": "ref10",
+        "doi-asserted-by": "crossref",
+        "first-page": "135",
+        "DOI": "10.1590/0034-7167-2016-0019",
+        "article-title": "Burnout and depressive symptoms in intensive care nurses relationship analysis",
+        "volume": "71",
+        "author": "Vasconcelos EM",
+        "year": "2018",
+        "journal-title": "Rev Bras Enferm"
+      },
+      {
+        "issue": "22",
+        "key": "ref11",
+        "article-title": "Prevalence of Burnout syndrome in clinical nurses at a hospital of excellence",
+        "volume": "7",
+        "author": "Ribeiro VF",
+        "year": "2014",
+        "journal-title": "Int Arch Med"
+      },
+      {
+        "issue": "9",
+        "key": "ref12",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjopen-2015-008331",
+        "article-title": "Association of 12h shifts and nurses job satisfaction, Burnout and intention to leave findings from a cross-sectional study of 12 European countries",
+        "volume": "5",
+        "author": "Dall'Ora C",
+        "year": "2015",
+        "journal-title": "BMJ Open"
+      },
+      {
+        "key": "ref13",
+        "doi-asserted-by": "crossref",
+        "first-page": "138",
+        "DOI": "10.1016/j.outlook.2013.10.009",
+        "article-title": "Assessing the relationships between nurse work hours/overtime and nurse and patient outcomes systematic literature review",
+        "volume": "62",
+        "author": "Bae SH",
+        "year": "2014",
+        "journal-title": "Nurs Outlook"
+      },
+      {
+        "issue": "8",
+        "key": "ref14",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1371/journal.pone.0070882",
+        "article-title": "Insomnia, excessive sleepiness, excessive fatigue, anxiety, depression and shift work disorder in nurses having less than eleven hours in between shifts",
+        "volume": "8",
+        "author": "Eldevik MF",
+        "year": "2013",
+        "journal-title": "PLoS One"
+      },
+      {
+        "issue": "3",
+        "key": "ref15",
+        "first-page": "325",
+        "article-title": "Psychometrics properties of Maslach Burnout Inventory in a multifunctional sample",
+        "volume": "24",
+        "author": "Carlotto MS",
+        "year": "2007",
+        "journal-title": "Estud Psicol"
+      },
+      {
+        "key": "ref16",
+        "article-title": "Occupational Burnout Syndrome in the nursing context an integrative literature review",
+        "volume": "51",
+        "author": "Medeiros-Costa ME",
+        "year": "2017",
+        "journal-title": "Rev Esc Enferm USP"
+      },
+      {
+        "key": "ref17",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1371/journal.pone.0114987",
+        "article-title": "Evaluating the psychometric properties of the Maslach Burnout Inventory-Human Service Survey (MBI-HSS) among italian nurses how many factors must a research consider?",
+        "volume": "9",
+        "author": "Loera B",
+        "year": "2014",
+        "journal-title": "PLoS ONE"
+      },
+      {
+        "issue": "2",
+        "key": "ref18",
+        "article-title": "Short version of the \"job stress scale\": a Portuguese-language adaptation",
+        "volume": "38",
+        "author": "Alves MGM",
+        "year": "2004",
+        "journal-title": "Rev Saúde Pública"
+      },
+      {
+        "issue": "4",
+        "key": "ref19",
+        "doi-asserted-by": "crossref",
+        "first-page": "89",
+        "DOI": "10.1016/j.burn.2016.09.001",
+        "article-title": "Latent Burnout profiles A new approach to understanding the Burnout experience",
+        "volume": "3",
+        "author": "Leiter MP",
+        "year": "2016",
+        "journal-title": "Burnout Res"
+      },
+      {
+        "issue": "6",
+        "key": "ref20",
+        "doi-asserted-by": "crossref",
+        "first-page": "680",
+        "DOI": "10.1080/13548506.2016.1211717",
+        "article-title": "Gender differences in psychological morbidity, Burnout, job stress and job satisfaction among Chinese neurologists a national cross-sectional study",
+        "volume": "22",
+        "author": "Pu J",
+        "year": "2017",
+        "journal-title": "Psychol Health Med"
+      },
+      {
+        "issue": "9",
+        "key": "ref21",
+        "doi-asserted-by": "crossref",
+        "first-page": "964",
+        "DOI": "10.4088/JCP.13r08765",
+        "article-title": "Physical activity interventions for people with mental illness a systematic review and meta-analysis",
+        "volume": "75",
+        "author": "Rosenbaum S",
+        "year": "2014",
+        "journal-title": "J Clin Psychiatry"
+      },
+      {
+        "issue": "3",
+        "key": "ref22",
+        "first-page": "164",
+        "article-title": "Recommendations for physical activity and health: consensus, controversies, and ambiguities",
+        "volume": "36",
+        "author": "Lima DF",
+        "year": "2014",
+        "journal-title": "Rev Panam Salud Pública"
+      },
+      {
+        "key": "ref23",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1080/10803548.2018.1438839",
+        "article-title": "Effects of physical activity program on weight, physical fitness, occupational stress, job satisfaction, and quality of life of overweight employees in high-tech industries a randomized controlled study",
+        "volume": "21",
+        "author": "Fang YY",
+        "year": "2018",
+        "journal-title": "Int J Occup Saf Ergon"
+      },
+      {
+        "issue": "6",
+        "key": "ref24",
+        "first-page": "1925",
+        "article-title": "Interrelationships between nursing workers' state of nutrition, socio demographic factors, work and health habits",
+        "volume": "20",
+        "author": "Siqueira K",
+        "year": "2015",
+        "journal-title": "Ciênc Saúde Coletiva"
+      },
+      {
+        "key": "ref25",
+        "doi-asserted-by": "crossref",
+        "first-page": "63",
+        "DOI": "10.1590/s1518-8787.2017051006808",
+        "article-title": "Working hours and health in nurses of public hospitals according to gender",
+        "volume": "51",
+        "author": "Fernandes JC",
+        "year": "2017",
+        "journal-title": "Rev Saúde Pública"
+      },
+      {
+        "issue": "2",
+        "key": "ref26",
+        "doi-asserted-by": "crossref",
+        "first-page": "99",
+        "DOI": "10.1002/nur.21774",
+        "article-title": "Age as a risk factor for Burnout syndrome in nursing professionals a meta-analytic study",
+        "volume": "40",
+        "author": "Gómez-Urquiza JL",
+        "year": "2017",
+        "journal-title": "Res Nurs Health"
+      },
+      {
+        "issue": "1",
+        "key": "ref27",
+        "first-page": "21",
+        "article-title": "Evaluation of the factors associated with Burnout of nurses working at a state hospital in turkey",
+        "volume": "4",
+        "author": "Orsal O",
+        "year": "2017",
+        "journal-title": "Nurs Pract Today"
+      },
+      {
+        "issue": "1",
+        "key": "ref28",
+        "doi-asserted-by": "crossref",
+        "first-page": "38",
+        "DOI": "10.1186/1471-2253-13-38",
+        "article-title": "Burnout in intensive care units a consideration of the possible prevalence and frequency of new risk factors a descriptive correlational multicentre study",
+        "volume": "13",
+        "author": "Teixeira C",
+        "year": "2013",
+        "journal-title": "BMC Anesthesiol"
+      },
+      {
+        "key": "ref29",
+        "doi-asserted-by": "crossref",
+        "first-page": "389",
+        "DOI": "10.1146/annurev-orgpsych-031413-091235",
+        "article-title": "Burnout and work engagement the JD-R approach",
+        "volume": "1",
+        "author": "Bakker AB",
+        "year": "2014",
+        "journal-title": "Annu Rev Organ Psychol Organ Behav"
+      },
+      {
+        "issue": "2",
+        "key": "ref30",
+        "doi-asserted-by": "crossref",
+        "first-page": "100",
+        "DOI": "10.1002/smi.2584",
+        "article-title": "Perceived control and psychological contract breach as explanations of the relationships between job insecurity, job strain and coping reactions towards a theoretical integration",
+        "volume": "32",
+        "author": "Vander Elst T",
+        "year": "2016",
+        "journal-title": "Stress Health"
+      },
+      {
+        "issue": "3",
+        "key": "ref31",
+        "doi-asserted-by": "crossref",
+        "first-page": "449",
+        "DOI": "10.1111/j.1365-2834.2011.01311.x",
+        "article-title": "Role stress among first-line nurse managers and registered nurses - a comparative study",
+        "volume": "21",
+        "author": "Johansson G",
+        "year": "2013",
+        "journal-title": "J Nurs Manag"
+      },
+      {
+        "issue": "11",
+        "key": "ref32",
+        "doi-asserted-by": "crossref",
+        "first-page": "1309",
+        "DOI": "10.1037/a0034402",
+        "article-title": "The relationship of change in physical activity with change in depression, anxiety, and Burnout a longitudinal study of Swedish healthcare workers",
+        "volume": "33",
+        "author": "Lindwall M",
+        "year": "2014",
+        "journal-title": "Health Psychol"
+      },
+      {
+        "issue": "1",
+        "key": "ref33",
+        "doi-asserted-by": "crossref",
+        "first-page": "89",
+        "DOI": "10.1007/s00420-015-1054-x",
+        "article-title": "Disentangling longitudinal relations between physical activity, work-related fatigue, and task demands",
+        "volume": "89",
+        "author": "Vries JD",
+        "year": "2016",
+        "journal-title": "Int Arch Occup Environ Health"
+      },
+      {
+        "issue": "6",
+        "key": "ref34",
+        "first-page": "1130",
+        "article-title": "Job satisfaction of nursing staff in a university hospital",
+        "volume": "68",
+        "author": "Bacha AM",
+        "year": "2015",
+        "journal-title": "Rev Bras Enferm"
+      },
+      {
+        "key": "ref35",
+        "doi-asserted-by": "crossref",
+        "first-page": "820610",
+        "DOI": "10.1155/2015/820610",
+        "article-title": "Job strain and self-reported insomnia symptoms among nurses what about the influence of emotional demands and social support?",
+        "volume": "2015",
+        "author": "Portela LF",
+        "year": "2015",
+        "journal-title": "Biomed Res Int"
+      },
+      {
+        "issue": "2",
+        "key": "ref36",
+        "doi-asserted-by": "crossref",
+        "first-page": "211",
+        "DOI": "10.3109/07420528.2011.645752",
+        "article-title": "Sleep, sleepiness, fatigue, and performance of 12-hour-shift nurses",
+        "volume": "29",
+        "author": "Geiger-Brown J",
+        "year": "2012",
+        "journal-title": "Chronobiol Int"
+      },
+      {
+        "issue": "2",
+        "key": "ref37",
+        "first-page": "311",
+        "article-title": "Leisure experience as prevention for Burnout syndrome",
+        "volume": "24",
+        "author": "Maciel RH",
+        "year": "2015",
+        "journal-title": "Psic Rev"
+      },
+      {
+        "issue": "1",
+        "key": "ref38",
+        "doi-asserted-by": "crossref",
+        "first-page": "118",
+        "DOI": "10.1163/15736121-12341276",
+        "article-title": "Assessing the incremental validity of spirituality in predicting nurses' Burnout",
+        "volume": "36",
+        "author": "Galea M",
+        "year": "2014",
+        "journal-title": "Arch Psychol Religion"
+      },
+      {
+        "issue": "3",
+        "key": "ref39",
+        "doi-asserted-by": "crossref",
+        "first-page": "543",
+        "DOI": "10.1590/0104-1169.0284.2586",
+        "article-title": "Professional Burnout, stress and job satisfaction of nursing staff at a university hospital Rev. Latino-Am",
+        "volume": "23",
+        "author": "Portero de la Cruz S",
+        "year": "2015",
+        "journal-title": "Enfermagem"
+      },
+      {
+        "issue": "6",
+        "key": "ref40",
+        "doi-asserted-by": "crossref",
+        "first-page": "319",
+        "DOI": "10.1016/j.apnu.2013.08.004",
+        "article-title": "Exploration of the Burnout syndrome occurrence among mental health nurses in Cyprus",
+        "volume": "27",
+        "author": "Karanikola MN",
+        "year": "2013",
+        "journal-title": "Arch Psychiatr Nurs"
+      },
+      {
+        "key": "ref41",
+        "first-page": "786176",
+        "article-title": "Job satisfaction and Burnout among intensive care unit nurses and physicians",
+        "volume": "2013",
+        "author": "Myhren H",
+        "year": "2013",
+        "journal-title": "Crit Care Res Pract"
+      },
+      {
+        "issue": "2",
+        "key": "ref42",
+        "first-page": "39",
+        "article-title": "Burnout levels in neonatal intensive care nurses and its effects on their quality of live",
+        "volume": "31",
+        "author": "Aytekin A",
+        "year": "2013",
+        "journal-title": "Aust J Adv Nurs"
+      },
+      {
+        "key": "ref43",
+        "doi-asserted-by": "crossref",
+        "first-page": "28",
+        "DOI": "10.1016/j.ijnurstu.2016.01.012",
+        "article-title": "Prevalence and predictors of compassion fatigue, Burnout and compassion satisfaction among oncology nurses a cross sectional survey",
+        "volume": "57",
+        "author": "Yu H",
+        "year": "2016",
+        "journal-title": "Int J Nurs Stud"
+      },
+      {
+        "issue": "4",
+        "key": "ref44",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1371/journal.pone.0061526",
+        "article-title": "Empathy in clinical practice how individual dispositions, gender, and experience moderate empathic concern, Burnout, and emotional distress in physicians",
+        "volume": "8",
+        "author": "Gleichgerrcht E",
+        "year": "2013",
+        "journal-title": "PLoS One"
+      },
+      {
+        "issue": "1",
+        "key": "ref45",
+        "first-page": "68",
+        "article-title": "Burnout syndrome in nursing assistants of a public hospital in the state of São Paulo",
+        "volume": "18",
+        "author": "Ferreira NN",
+        "year": "2015",
+        "journal-title": "Rev Bras Epidemiol"
+      },
+      {
+        "issue": "4",
+        "key": "ref46",
+        "doi-asserted-by": "crossref",
+        "first-page": "436",
+        "DOI": "10.1177/0969733012466002",
+        "article-title": "Intensive care nurses' perception of futility job satisfaction and Burnout dimensions",
+        "volume": "20",
+        "author": "Özden D",
+        "year": "2013",
+        "journal-title": "Nurs Ethics"
+      },
+      {
+        "issue": "2",
+        "key": "ref47",
+        "doi-asserted-by": "crossref",
+        "first-page": "45",
+        "DOI": "10.1016/j.cnre.2015.04.003",
+        "article-title": "The relationship between social support and Burnout among ICU nurses in Shanghai a cross sectional study",
+        "volume": "2",
+        "author": "Li L",
+        "year": "2015",
+        "journal-title": "Chinese Nurs Res"
+      },
+      {
+        "issue": "1",
+        "key": "ref48",
+        "doi-asserted-by": "crossref",
+        "first-page": "84",
+        "DOI": "10.1177/0733464814542465",
+        "article-title": "Stress, social support, and Burnout among long-term care nursing staff",
+        "volume": "35",
+        "author": "Woodhead EL",
+        "year": "2016",
+        "journal-title": "J Appl Gerontol"
+      },
+      {
+        "issue": "11",
+        "key": "ref49",
+        "doi-asserted-by": "crossref",
+        "first-page": "574",
+        "DOI": "10.1097/NNA.0000000000000407",
+        "article-title": "The effect of authentic leadership, person job fit, and civility norms on new graduate nurses' experiences of coworker incivility and Burnout",
+        "volume": "46",
+        "author": "Laschinger HKS",
+        "year": "2016",
+        "journal-title": "J Nurs Adm"
+      },
+      {
+        "issue": "10",
+        "key": "ref50",
+        "doi-asserted-by": "crossref",
+        "first-page": "536",
+        "DOI": "10.1097/NNA.0b013e3182a3e8c9",
+        "article-title": "Relationship of workplace incivility, stress, and Burnout on nurses' turnover intentions and psychological empowerment",
+        "volume": "43",
+        "author": "Oyeleye O",
+        "year": "2013",
+        "journal-title": "J Nurs Adm"
+      }
+    ],
+    "container-title": [
+      "Revista Latino-Americana de Enfermagem"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "http://www.scielo.br/pdf/rlae/v26/0104-1169-rlae-26-e3022.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2018,
+          12,
+          21
+        ]
+      ],
+      "date-time": "2018-12-21T18:14:57Z",
+      "timestamp": 1545416097000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0104-11692018000100337&lng=en&tlng=en"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2018,
+          8,
+          9
+        ]
+      ]
+    },
+    "references-count": 50,
+    "journal-issue": {
+      "issue": "0",
+      "published-online": {
+        "date-parts": [
+          [
+            2018
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0104-11692018000100337"
+    ],
+    "URL": "https://doi.org/10.1590/1518-8345.2550.3022",
+    "relation": {},
+    "ISSN": [
+      "1518-8345"
+    ],
+    "issn-type": [
+      {
+        "value": "1518-8345",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2018,
+          8,
+          9
+        ]
+      ]
+    }
+  }
+}

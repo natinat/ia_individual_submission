@@ -1,0 +1,383 @@
+{
+  "verifier_version": 3,
+  "system": "adaptive",
+  "verification_status": "completed",
+  "integrity_passed": true,
+  "mechanical_checks_passed": true,
+  "rendering_failures": [],
+  "report_structure": "pass",
+  "consistency": {
+    "rendered_values": [
+      {
+        "field": "execution_status",
+        "state": "coverage_met",
+        "rendered": "coverage_met",
+        "result": "pass"
+      },
+      {
+        "field": "coverage_counts",
+        "state": {
+          "subq1": 2,
+          "subq2": 2
+        },
+        "rendered": {
+          "subq1": 2,
+          "subq2": 2
+        },
+        "result": "pass"
+      },
+      {
+        "field": "assessment_status",
+        "state": "completed",
+        "rendered": "completed",
+        "result": "pass"
+      },
+      {
+        "field": "evidence_sufficiency",
+        "state": "partial",
+        "rendered": "partial",
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_entries",
+        "state": 2,
+        "rendered": 2,
+        "result": "pass"
+      },
+      {
+        "field": "not_passed_to_assessment",
+        "state": [],
+        "rendered": [],
+        "result": "pass"
+      },
+      {
+        "field": "citations.claims",
+        "state": [
+          [
+            "https://openalex.org/W3036114656"
+          ]
+        ],
+        "rendered": [
+          [
+            "https://openalex.org/W3036114656"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.evidence_gaps",
+        "state": [
+          [
+            "https://openalex.org/W3036114656",
+            "https://openalex.org/W2493917292"
+          ],
+          [
+            "https://openalex.org/W3036114656",
+            "https://openalex.org/W2493917292"
+          ]
+        ],
+        "rendered": [
+          [
+            "https://openalex.org/W3036114656",
+            "https://openalex.org/W2493917292"
+          ],
+          [
+            "https://openalex.org/W3036114656",
+            "https://openalex.org/W2493917292"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.limitations",
+        "state": [
+          [
+            "https://openalex.org/W3036114656"
+          ],
+          [
+            "https://openalex.org/W2493917292"
+          ]
+        ],
+        "rendered": [
+          [
+            "https://openalex.org/W3036114656"
+          ],
+          [
+            "https://openalex.org/W2493917292"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.contradictions",
+        "state": [],
+        "rendered": [],
+        "result": "pass"
+      },
+      {
+        "field": "citations.recommendations",
+        "state": [
+          [
+            "https://openalex.org/W2493917292"
+          ],
+          [
+            "https://openalex.org/W3036114656",
+            "https://openalex.org/W2493917292"
+          ]
+        ],
+        "rendered": [
+          [
+            "https://openalex.org/W2493917292"
+          ],
+          [
+            "https://openalex.org/W3036114656",
+            "https://openalex.org/W2493917292"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.assessment",
+        "state": [
+          [
+            "https://openalex.org/W3036114656",
+            "https://openalex.org/W2493917292"
+          ]
+        ],
+        "rendered": [
+          [
+            "https://openalex.org/W3036114656",
+            "https://openalex.org/W2493917292"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "reference_lists",
+        "state": {
+          "references": [
+            "https://openalex.org/W3036114656",
+            "https://openalex.org/W2493917292"
+          ],
+          "bibliography": []
+        },
+        "rendered": {
+          "references": [
+            "https://openalex.org/W3036114656",
+            "https://openalex.org/W2493917292"
+          ],
+          "bibliography": []
+        },
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "https://openalex.org/W3036114656",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "https://openalex.org/W2493917292",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "deterministic_rerender",
+        "result": "pass"
+      }
+    ]
+  },
+  "evidence_sufficiency": {
+    "format": 3,
+    "level": "partial",
+    "source": "model"
+  },
+  "bibliography": [
+    {
+      "publication_id": "https://openalex.org/W3036114656",
+      "doi": "10.1016/j.childyouth.2020.105432",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:21.331250+00:00",
+      "source_url": "https://api.crossref.org/works/10.1016/j.childyouth.2020.105432",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2020,
+        "openalex": 2020
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "https://openalex.org/W2493917292",
+      "doi": "10.1920/re.ifs.2024.0669",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year"
+      ],
+      "fields_not_compared": {
+        "venue": "no_openalex_venue"
+      },
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:22.080454+00:00",
+      "source_url": "https://api.crossref.org/works/10.1920/re.ifs.2024.0669",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2012,
+        "openalex": 2012
+      },
+      "outcome": "verified"
+    }
+  ],
+  "evidence_set": [
+    "https://openalex.org/W3036114656",
+    "https://openalex.org/W2493917292"
+  ],
+  "claim_support": "not_checked",
+  "citation_integrity": {
+    "status": "pass",
+    "schema_enforces_membership": true,
+    "citations": [
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "https://openalex.org/W3036114656",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "https://openalex.org/W3036114656",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "https://openalex.org/W2493917292",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 1,
+        "publication_id": "https://openalex.org/W3036114656",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 1,
+        "publication_id": "https://openalex.org/W2493917292",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "https://openalex.org/W3036114656",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "https://openalex.org/W2493917292",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "https://openalex.org/W2493917292",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 1,
+        "publication_id": "https://openalex.org/W3036114656",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 1,
+        "publication_id": "https://openalex.org/W2493917292",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "https://openalex.org/W3036114656",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "https://openalex.org/W2493917292",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      }
+    ]
+  },
+  "online_reference_lookup": "crossref",
+  "crossref": {
+    "pool": "polite",
+    "requests": 0,
+    "cache_hits": 2,
+    "time_budget_seconds": 60
+  },
+  "metrics": {
+    "citation_integrity": {
+      "citations": 12,
+      "failures": 0,
+      "failures_by_kind": {}
+    },
+    "bibliography": {
+      "references": 2,
+      "verified": 2,
+      "conflict_found": 0,
+      "unresolved": 0,
+      "not_checked": 0,
+      "unresolved_by_reason": {}
+    },
+    "conflicts_by_field": {},
+    "ambiguous_by_field": {},
+    "notes_by_reason": {},
+    "rendering_failures": 0
+  },
+  "elapsed_seconds": 0.032
+}

@@ -1,0 +1,973 @@
+{
+  "doi": "10.1186/1471-2458-12-457",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:26:52.137793+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          26
+        ]
+      ],
+      "date-time": "2026-11-26T07:31:30Z",
+      "timestamp": 1795678290655,
+      "version": "4.11.3"
+    },
+    "reference-count": 71,
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2012,
+              6,
+              20
+            ]
+          ],
+          "date-time": "2012-06-20T00:00:00Z",
+          "timestamp": 1340150400000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/2.0"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "BMC Public Health"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2012,
+          12
+        ]
+      ]
+    },
+    "DOI": "10.1186/1471-2458-12-457",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2012,
+          6,
+          28
+        ]
+      ],
+      "date-time": "2012-06-28T11:19:19Z",
+      "timestamp": 1340882359000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 96,
+    "title": [
+      "The factors associated with the burnout syndrome and fatigue in Cypriot nurses: a census report"
+    ],
+    "prefix": "10.1186",
+    "volume": "12",
+    "author": [
+      {
+        "given": "Vasilios",
+        "family": "Raftopoulos",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Andreas",
+        "family": "Charalambous",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Michael",
+        "family": "Talias",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "297",
+    "published-online": {
+      "date-parts": [
+        [
+          2012,
+          6,
+          20
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "issue": "3",
+        "key": "4539_CR1",
+        "first-page": "173",
+        "volume": "35",
+        "author": "A Pavlakis",
+        "year": "1996",
+        "unstructured": "Pavlakis A: Mood Disturbances among nurses. Noseleutike. 1996, 35 (3): 173-179. article in Greek",
+        "journal-title": "Noseleutike"
+      },
+      {
+        "issue": "3",
+        "key": "4539_CR2",
+        "doi-asserted-by": "publisher",
+        "first-page": "396",
+        "DOI": "10.1046/j.1365-2648.2001.01677.x",
+        "volume": "33",
+        "author": "N Payne",
+        "year": "2001",
+        "unstructured": "Payne N: Occupational Stressors and Coping as Determinants of Burnout in Female Hospice Nurses. J Adv Nurs. 2001, 33 (3): 396-405. 10.1046/j.1365-2648.2001.01677.x.",
+        "journal-title": "J Adv Nurs"
+      },
+      {
+        "key": "4539_CR3",
+        "doi-asserted-by": "publisher",
+        "first-page": "273",
+        "DOI": "10.1002/smi.907",
+        "volume": "17",
+        "author": "C Escot",
+        "year": "2001",
+        "unstructured": "Escot C, Artero S, Gandubert C, Boulenger JP, Ritchie K: Stress Levels in Nursing Staff Working in Oncology. Stress Heal. 2001, 17: 273-279. 10.1002/smi.907.",
+        "journal-title": "Stress Heal"
+      },
+      {
+        "key": "4539_CR4",
+        "doi-asserted-by": "publisher",
+        "first-page": "253",
+        "DOI": "10.1016/S0305-4179(98)00010-2",
+        "volume": "24",
+        "author": "WC Steenkamp",
+        "year": "1998",
+        "unstructured": "Steenkamp WC, van der Merwe AE: The Psychosocial Functioning of Nurses in a Burn Unit. Burns. 1998, 24: 253-258. 10.1016/S0305-4179(98)00010-2.",
+        "journal-title": "Burns"
+      },
+      {
+        "issue": "1",
+        "key": "4539_CR5",
+        "doi-asserted-by": "publisher",
+        "first-page": "159",
+        "DOI": "10.1111/j.1540-4560.1974.tb00706.x",
+        "volume": "30",
+        "author": "HJ Freudenberger",
+        "year": "1974",
+        "unstructured": "Freudenberger HJ: Staff burn-out. J Social Issues. 1974, 30 (1): 159-185. 10.1111/j.1540-4560.1974.tb00706.x.",
+        "journal-title": "J Social Issues"
+      },
+      {
+        "key": "4539_CR6",
+        "first-page": "443",
+        "volume": "58",
+        "author": "MR Daley",
+        "year": "1979",
+        "unstructured": "Daley MR: Preventing worker burnout in child welfare. Child Welfare. 1979, 58: 443-450.",
+        "journal-title": "Child Welfare"
+      },
+      {
+        "issue": "6",
+        "key": "4539_CR7",
+        "first-page": "71",
+        "volume": "88",
+        "author": "C Cherniss",
+        "year": "1980",
+        "unstructured": "Cherniss C: “Job Burnout”: Growing Worry for Workers, Bosses. U.S. News & World Report. 1980, 88 (6): 71-72.",
+        "journal-title": "U.S. News & World Report"
+      },
+      {
+        "key": "4539_CR8",
+        "volume-title": "Maslach Burnout Inventory Manual",
+        "author": "C Maslach",
+        "year": "1986",
+        "unstructured": "Maslach C, Jackson SE: Maslach Burnout Inventory Manual. 1986, Palo Alto, CA: Consulting Psychologists Press, 2",
+        "edition": "2"
+      },
+      {
+        "key": "4539_CR9",
+        "first-page": "227",
+        "volume-title": "Social psychology of health and illness",
+        "author": "C Maslach",
+        "year": "1982",
+        "unstructured": "Maslach C, Jackson SE: Burnout in health professions: a social psychological analysis. Social psychology of health and illness. Edited by: Sanders GS, Suls J. 1982, Hillsdale, NJ: Lawrence Erlbaum Associates, 227-251."
+      },
+      {
+        "key": "4539_CR10",
+        "doi-asserted-by": "publisher",
+        "first-page": "23",
+        "DOI": "10.4103/0973-1075.41929",
+        "volume": "14",
+        "author": "BM Sabo",
+        "year": "2008",
+        "unstructured": "Sabo BM: Adverse psychosocial consequences: Compassion fatigue, burnout and vicarious traumatization: Are nurses who provide palliative and hematological cancer care vulnerable?. Indian J Palliat Care. 2008, 14: 23-29. 10.4103/0973-1075.41929.",
+        "journal-title": "Indian J Palliat Care"
+      },
+      {
+        "issue": "3",
+        "key": "4539_CR11",
+        "first-page": "43",
+        "volume": "24",
+        "author": "K Patrick",
+        "year": "2007",
+        "unstructured": "Patrick K: Burnout in nursing. Aust J Adv Nurs. 2007, 24 (3): 43-48.",
+        "journal-title": "Aust J Adv Nurs"
+      },
+      {
+        "key": "4539_CR12",
+        "doi-asserted-by": "publisher",
+        "first-page": "337",
+        "DOI": "10.3109/01612849409006913",
+        "volume": "15",
+        "author": "A Duquette",
+        "year": "1994",
+        "unstructured": "Duquette A, Kerouac S, Sandhu B, et al: Factors related to nursing burnout: a review of empirical knowledge. Issues Ment Health Nurs. 1994, 15: 337-358. 10.3109/01612849409006913.",
+        "journal-title": "Issues Ment Health Nurs"
+      },
+      {
+        "key": "4539_CR13",
+        "doi-asserted-by": "publisher",
+        "first-page": "193",
+        "DOI": "10.1046/j.1365-2850.1997.00057.x",
+        "volume": "4",
+        "author": "MEW Melchior",
+        "year": "1997",
+        "unstructured": "Melchior MEW, Bours GJJW, Schmitz P, Wittich Y: Burnout in psychiatric nursing: a meta-analysis of related variables. J Psychiatr Ment Health Nurs. 1997, 4: 193-201. 10.1046/j.1365-2850.1997.00057.x.",
+        "journal-title": "J Psychiatr Ment Health Nurs"
+      },
+      {
+        "key": "4539_CR14",
+        "volume-title": "Opgebrand: Over de Achtergronden van Werkstress: Het Burnout-Syndroom (Burnout: About the Background of Work Stress: The Burnout Syndrome)",
+        "author": "W Schaufeli",
+        "year": "1990",
+        "unstructured": "Schaufeli W: Opgebrand: Over de Achtergronden van Werkstress: Het Burnout-Syndroom (Burnout: About the Background of Work Stress: The Burnout Syndrome). 1990, the Netherlands: Donker, Rotterdam"
+      },
+      {
+        "key": "4539_CR15",
+        "doi-asserted-by": "publisher",
+        "first-page": "337",
+        "DOI": "10.3109/01612849409006913",
+        "volume": "15",
+        "author": "A Duquette",
+        "year": "1994",
+        "unstructured": "Duquette A, Sandhu BK, Beaudet L: Factors related to nursing burnout: a review of empirical knowledge. Issues Ment Health Nurs. 1994, 15: 337-358. 10.3109/01612849409006913.",
+        "journal-title": "Issues Ment Health Nurs"
+      },
+      {
+        "key": "4539_CR16",
+        "doi-asserted-by": "publisher",
+        "first-page": "561",
+        "DOI": "10.1111/j.1468-3148.2009.00509.x",
+        "volume": "22",
+        "author": "JM Devereux",
+        "year": "2009",
+        "unstructured": "Devereux JM, Hastings RP, Noone S: Staff stress and burnout in intellectual disability services: work stress theory and its application. J Appl Res Intellect Disabil. 2009, 22: 561-573. 10.1111/j.1468-3148.2009.00509.x.",
+        "journal-title": "J Appl Res Intellect Disabil"
+      },
+      {
+        "issue": "2",
+        "key": "4539_CR17",
+        "doi-asserted-by": "publisher",
+        "first-page": "367",
+        "DOI": "10.1016/j.ridd.2008.07.002",
+        "volume": "30",
+        "author": "JM Devereux",
+        "year": "2009",
+        "unstructured": "Devereux JM, Hastings RP, Noone S, Firth A, Totsika V: Special support and coping as mediators or moderators of the impact of work stressors on burnout in intellectual disability support staff. Res Dev Disabil. 2009, 30 (2): 367-377. 10.1016/j.ridd.2008.07.002.",
+        "journal-title": "Res Dev Disabil"
+      },
+      {
+        "key": "4539_CR18",
+        "doi-asserted-by": "publisher",
+        "first-page": "397",
+        "DOI": "10.1146/annurev.psych.52.1.397",
+        "volume": "52",
+        "author": "C Maslach",
+        "year": "2001",
+        "unstructured": "Maslach C, Schaufeli WB, Leiter MP, Maslach C, Schaufeli WB, Leiter MP: Job burnout. Edited by S. T. Fiske, D. L. Schacter, & C. Zahn-Waxler. Annu Rev Psychol. 2001, 52: 397-422. 10.1146/annurev.psych.52.1.397.",
+        "journal-title": "Annu Rev Psychol"
+      },
+      {
+        "key": "4539_CR19",
+        "volume-title": "Treating Compassion Fatigue",
+        "author": "P Valent",
+        "year": "2002",
+        "unstructured": "Valent P: Diagnosis and treatment of helper stresses, traumas, and illnesses. Treating Compassion Fatigue. Edited by: Figley C. 2002, New York: Routledge"
+      },
+      {
+        "issue": "1",
+        "key": "4539_CR20",
+        "doi-asserted-by": "publisher",
+        "first-page": "63",
+        "DOI": "10.1016/j.smrv.2005.05.004",
+        "volume": "10",
+        "author": "J Shen",
+        "year": "2006",
+        "unstructured": "Shen J, Barbera J, Shapiro CM: Distinguishing sleepiness and fatigue: focus on definition and measurement. Sleep Rev. 2006, 10 (1): 63-76. 10.1016/j.smrv.2005.05.004.",
+        "journal-title": "Sleep Rev"
+      },
+      {
+        "issue": "4",
+        "key": "4539_CR21",
+        "first-page": "118",
+        "volume": "22",
+        "author": "C Joinson",
+        "year": "1992",
+        "unstructured": "Joinson C: Coping with compassion fatigue. Nursing. 1992, 22 (4): 118-121.",
+        "journal-title": "Nursing"
+      },
+      {
+        "key": "4539_CR22",
+        "doi-asserted-by": "publisher",
+        "first-page": "191",
+        "DOI": "10.1016/j.apnr.2008.09.003",
+        "volume": "23",
+        "author": "EA Yoder",
+        "year": "2010",
+        "unstructured": "Yoder EA: Compassion fatigue in nurses. Appl Nurs Res. 2010, 23: 191-197. 10.1016/j.apnr.2008.09.003.",
+        "journal-title": "Appl Nurs Res"
+      },
+      {
+        "key": "4539_CR23",
+        "doi-asserted-by": "publisher",
+        "first-page": "71",
+        "DOI": "10.1136/oem.60.suppl_1.i71",
+        "volume": "60",
+        "author": "N Janssen",
+        "year": "2003",
+        "unstructured": "Janssen N, Kant IJ, Swaen GMH, Janssen PPM, Schroer CAP: Fatigue as a predictor of sickness absence: results from the Maastricht cohort study on fatigue at work. Occup Environ Med. 2003, 60: 71-76. 10.1136/oem.60.suppl_1.i71.",
+        "journal-title": "Occup Environ Med"
+      },
+      {
+        "key": "4539_CR24",
+        "doi-asserted-by": "publisher",
+        "first-page": "712",
+        "DOI": "10.1136/oem.59.10.712",
+        "volume": "59",
+        "author": "LG Van Amelsvoort",
+        "year": "2002",
+        "unstructured": "Van Amelsvoort LG, Kant IJ, Beurskens AJ, Schroer CA, Swaen GM: Fatigue as a predictor of work disability. Occup Environ Med. 2002, 59: 712-713. 10.1136/oem.59.10.712.",
+        "journal-title": "Occup Environ Med"
+      },
+      {
+        "key": "4539_CR25",
+        "doi-asserted-by": "publisher",
+        "first-page": "233",
+        "DOI": "10.1046/j.1365-2044.2003.03039.x",
+        "volume": "58",
+        "author": "R Flin",
+        "year": "2003",
+        "unstructured": "Flin R, Fletcher G, McGeorge P, Sutherland A, Patey R: Anaesthetists’ attitudes to teamwork and safety. Anaesthesia. 2003, 58: 233-242. 10.1046/j.1365-2044.2003.03039.x.",
+        "journal-title": "Anaesthesia"
+      },
+      {
+        "issue": "5",
+        "key": "4539_CR26",
+        "doi-asserted-by": "publisher",
+        "first-page": "1281",
+        "DOI": "10.1097/00000542-200211000-00035",
+        "volume": "97",
+        "author": "SK Howard",
+        "year": "2002",
+        "unstructured": "Howard SK, Rosekind MR, Katz JD, Berry AJ: Fatigue in anesthesiology. Implications and strategies for patient and provider safety. Anesthesiology. 2002, 97 (5): 1281-1294. 10.1097/00000542-200211000-00035.",
+        "journal-title": "Anesthesiology"
+      },
+      {
+        "key": "4539_CR27",
+        "doi-asserted-by": "publisher",
+        "first-page": "581",
+        "DOI": "10.1007/BF01857897",
+        "volume": "18",
+        "author": "PA Parker",
+        "year": "1995",
+        "unstructured": "Parker PA, Kulik JA: Burnout, self- and supervisor-related job performance, and absenteeism among nurses. J Behav Med. 1995, 18: 581-599. 10.1007/BF01857897.",
+        "journal-title": "J Behav Med"
+      },
+      {
+        "key": "4539_CR28",
+        "doi-asserted-by": "publisher",
+        "first-page": "1611",
+        "DOI": "10.1016/S0277-9536(98)00207-X",
+        "volume": "47",
+        "author": "M Leiter",
+        "year": "1998",
+        "unstructured": "Leiter M, Harvie P, Frizzell C: The correspondence of patient satisfaction and nurse burnout. Soc Sci Med. 1998, 47: 1611-1617. 10.1016/S0277-9536(98)00207-X.",
+        "journal-title": "Soc Sci Med"
+      },
+      {
+        "issue": "4",
+        "key": "4539_CR29",
+        "doi-asserted-by": "publisher",
+        "first-page": "316",
+        "DOI": "10.1097/01.NCQ.0000336672.02725.a5",
+        "volume": "23",
+        "author": "DM Wolf",
+        "year": "2008",
+        "unstructured": "Wolf DM, Lehman L, Quinlin R, Zullo T, Hoffman L: Effect of patient-centered care on patient satisfaction and quality of care. J Nurs Care Qual. 2008, 23 (4): 316-321. 10.1097/01.NCQ.0000336672.02725.a5.",
+        "journal-title": "J Nurs Care Qual"
+      },
+      {
+        "issue": "23",
+        "key": "4539_CR30",
+        "doi-asserted-by": "publisher",
+        "first-page": "2848",
+        "DOI": "10.1001/jama.296.23.2848",
+        "volume": "296",
+        "author": "SC Bergeson",
+        "year": "2006",
+        "unstructured": "Bergeson SC, Dean JD: A systems approach to patient-centered care. J Am Med Assoc. 2006, 296 (23): 2848-2851. 10.1001/jama.296.23.2848.",
+        "journal-title": "J Am Med Assoc"
+      },
+      {
+        "issue": "5",
+        "key": "4539_CR31",
+        "doi-asserted-by": "publisher",
+        "first-page": "436",
+        "DOI": "10.1016/j.ejon.2008.05.008",
+        "volume": "12",
+        "author": "A Charalambous",
+        "year": "2008",
+        "unstructured": "Charalambous A, Papadopoulos I, Beadsmoore A: Listening to the voices of patients with cancer, their advocates and their nurses: a hermeneutic-phenomenological study of quality nursing care. Eur J Oncol Nurs. 2008, 12 (5): 436-442. 10.1016/j.ejon.2008.05.008.",
+        "journal-title": "Eur J Oncol Nurs"
+      },
+      {
+        "issue": "2",
+        "key": "4539_CR32",
+        "first-page": "247",
+        "volume": "47",
+        "author": "Z Roupa",
+        "year": "2008",
+        "unstructured": "Roupa Z, Raftopoulos V, Tzavelas G, Sapountzi-Krepia D, Kotrotsiou E: Correlation of burnout syndrome and life satisfaction in the oncology nurses. Noseleutike. 2008, 47 (2): 247-255. in Greek",
+        "journal-title": "Noseleutike"
+      },
+      {
+        "key": "4539_CR33",
+        "doi-asserted-by": "publisher",
+        "first-page": "238",
+        "DOI": "10.1186/1472-6963-11-238",
+        "volume": "11",
+        "author": "V Raftopoulos",
+        "year": "2011",
+        "unstructured": "Raftopoulos V, Savva N, Papadopoulou M: Safety culture in the maternity units: a census survey using the Safety Attitudes Questionnaire. BMC Health Serv Res. 2011, 11: 238-10.1186/1472-6963-11-238.",
+        "journal-title": "BMC Health Serv Res"
+      },
+      {
+        "key": "4539_CR34",
+        "doi-asserted-by": "publisher",
+        "first-page": "48",
+        "DOI": "10.1016/S0163-8343(01)00172-4",
+        "volume": "24",
+        "author": "LK Brown",
+        "year": "2002",
+        "unstructured": "Brown LK, Shulz JR, Forsberg AD, King G, Kocik SM, Butler RB: Predictors of Retention among HIV/hemophilia Health Care Professionals. Gen Hosp Psychiatr. 2002, 24: 48-54. 10.1016/S0163-8343(01)00172-4.",
+        "journal-title": "Gen Hosp Psychiatr"
+      },
+      {
+        "issue": "5",
+        "key": "4539_CR35",
+        "doi-asserted-by": "publisher",
+        "first-page": "198",
+        "DOI": "10.3928/08910162-20090416-03",
+        "volume": "57",
+        "author": "H Provan",
+        "year": "2009",
+        "unstructured": "Provan H, Raftopoulos V, Soteriades E: Use of occupational health services in a Cyprus oncology center. AAOHN J. 2009, 57 (5): 198-201. 10.3928/08910162-20090416-03.",
+        "journal-title": "AAOHN J"
+      },
+      {
+        "key": "4539_CR36",
+        "doi-asserted-by": "publisher",
+        "first-page": "382",
+        "DOI": "10.1097/00006199-198611000-00017",
+        "volume": "35",
+        "author": "MR Lynn",
+        "year": "1986",
+        "unstructured": "Lynn MR: Determination and quantification of content validity. Nurs Res. 1986, 35: 382-385.",
+        "journal-title": "Nurs Res"
+      },
+      {
+        "issue": "4",
+        "key": "4539_CR37",
+        "doi-asserted-by": "publisher",
+        "first-page": "213",
+        "DOI": "10.1037/h0026256",
+        "volume": "70",
+        "author": "J Cohen",
+        "year": "1968",
+        "unstructured": "Cohen J: Weighted kappa: nominal scale agreement with provision for scaled disagreement or partial credit. Psychol Bull. 1968, 70 (4): 213-220.",
+        "journal-title": "Psychol Bull"
+      },
+      {
+        "key": "4539_CR38",
+        "volume-title": "From tedium to personal growth",
+        "author": "A Pines",
+        "year": "1981",
+        "unstructured": "Pines A, Burnout AE: From tedium to personal growth. 1981, New York: The Free Press"
+      },
+      {
+        "key": "4539_CR39",
+        "volume-title": "The staff burnout scale for health professionals (SBS-HP)",
+        "author": "WJ Jones",
+        "year": "1980",
+        "unstructured": "Jones WJ: The staff burnout scale for health professionals (SBS-HP). 1980, Park Ridge, IL: London House"
+      },
+      {
+        "key": "4539_CR40",
+        "first-page": "287",
+        "volume-title": "Det Gode arbeidsmiljø: Krav og utfordringer [The good work environment: Demands and challenges]",
+        "author": "S Matthiesen",
+        "year": "2000",
+        "unstructured": "Matthiesen S: Ildsjeler brenner ikke evig - om utbrenthet i arbeidslivet [Enthusiasm does not last forever - about burnout in working life]. Det Gode arbeidsmiljø: Krav og utfordringer [The good work environment: Demands and challenges]. Edited by: Einarsen S, Skogstad A. 2000, Bergen: Fagbokforl, 287-312. 3",
+        "edition": "3"
+      },
+      {
+        "key": "4539_CR41",
+        "doi-asserted-by": "publisher",
+        "first-page": "187",
+        "DOI": "10.1111/j.2044-8341.1994.tb01785.x",
+        "volume": "67",
+        "author": "D Papadatou",
+        "year": "1994",
+        "unstructured": "Papadatou D, Anagnostopoulos F, Monos D: Factors contributing to the development of burnout in oncology nursing. Br J Med Psychol. 1994, 67: 187-199. 10.1111/j.2044-8341.1994.tb01785.x.",
+        "journal-title": "Br J Med Psychol"
+      },
+      {
+        "key": "4539_CR42",
+        "doi-asserted-by": "publisher",
+        "first-page": "63",
+        "DOI": "10.1186/1472-6963-10-63",
+        "volume": "10",
+        "author": "A Pavlakis",
+        "year": "2010",
+        "unstructured": "Pavlakis A, Raftopoulos V, Theodorou M: Burnout syndrome in Cypriot physiotherapists: a national survey. BMC Health Serv Res. 2010, 10: 63-10.1186/1472-6963-10-63.",
+        "journal-title": "BMC Health Serv Res"
+      },
+      {
+        "key": "4539_CR43",
+        "volume-title": "Maslach Burnout Inventory",
+        "author": "C Maslach",
+        "year": "1996",
+        "unstructured": "Maslach C, Jackson SE, Leiter MP: Maslach Burnout Inventory. 1996, Palo Alto, California: Consulting Psychologists Press Inc, 3",
+        "edition": "3"
+      },
+      {
+        "key": "4539_CR44",
+        "doi-asserted-by": "publisher",
+        "first-page": "245",
+        "DOI": "10.1093/fampra/cmn038",
+        "volume": "25",
+        "author": "JK Soler",
+        "year": "2008",
+        "unstructured": "Soler JK, Yaman H, Esteva M, Dodds F, Spiridonova Asenova R, Katic M, Ozavacic Z, Desgranges JP, Moreau A, Lionis C, Kotanyi P, Carelli F, Nowak PR, de Aguiar Sa Azeredo Z, Marklund E, Churchill D, Ungan M: Burnout in European family doctors: the EGPRN Study. Fam Pract. 2008, 25: 245-265. 10.1093/fampra/cmn038.",
+        "journal-title": "Fam Pract"
+      },
+      {
+        "issue": "5",
+        "key": "4539_CR45",
+        "doi-asserted-by": "publisher",
+        "first-page": "360",
+        "DOI": "10.1097/00002820-199610000-00005",
+        "volume": "19",
+        "author": "A Molassiotis",
+        "year": "1996",
+        "unstructured": "Molassiotis A, Haberman M: Evaluation of Burnout and Job Satisfaction in Marrow Transplant Nurses. Cancer Nurs. 1996, 19 (5): 360-367. 10.1097/00002820-199610000-00005.",
+        "journal-title": "Cancer Nurs"
+      },
+      {
+        "issue": "2",
+        "key": "4539_CR46",
+        "doi-asserted-by": "publisher",
+        "first-page": "127",
+        "DOI": "10.1046/j.1365-2850.2000.00279.x",
+        "volume": "7",
+        "author": "B Hannigan",
+        "year": "2000",
+        "unstructured": "Hannigan B, Edwards D, Coyle D, Fothergill A, Burnard P: Burnout in Community Mental Health Nurses: Findings From the All-Wales Stress Study. J Psychiatr Ment Health Nurs. 2000, 7 (2): 127-134. 10.1046/j.1365-2850.2000.00279.x.",
+        "journal-title": "J Psychiatr Ment Health Nurs"
+      },
+      {
+        "issue": "3",
+        "key": "4539_CR47",
+        "doi-asserted-by": "publisher",
+        "first-page": "397",
+        "DOI": "10.1046/j.1365-2648.2001.01770.x",
+        "volume": "34",
+        "author": "M Coffey",
+        "year": "2001",
+        "unstructured": "Coffey M, Coleman M: The Relationship between Support and Stress in Forensic Community Health Nursing. J Adv Nurs. 2001, 34 (3): 397-407. 10.1046/j.1365-2648.2001.01770.x.",
+        "journal-title": "J Adv Nurs"
+      },
+      {
+        "key": "4539_CR48",
+        "volume-title": "Psychometric Theory",
+        "author": "JC Nunnally",
+        "year": "1994",
+        "unstructured": "Nunnally JC, Bernstein IH: Psychometric Theory. 1994, New York: McGraw-Hill, 3",
+        "edition": "3"
+      },
+      {
+        "key": "4539_CR49",
+        "doi-asserted-by": "publisher",
+        "first-page": "284",
+        "DOI": "10.1016/j.iccn.2004.12.003",
+        "volume": "21",
+        "author": "P Carayon",
+        "year": "2005",
+        "unstructured": "Carayon P, Gurses AP: A human factors engineering conceptual framework of nursing workload and patient safety in intensive care units. Intensive Crit Care Nurs. 2005, 21: 284-301. 10.1016/j.iccn.2004.12.003.",
+        "journal-title": "Intensive Crit Care Nurs"
+      },
+      {
+        "issue": "1",
+        "key": "4539_CR50",
+        "doi-asserted-by": "publisher",
+        "first-page": "7",
+        "DOI": "10.1046/j.1365-2850.2000.00258.x",
+        "volume": "7",
+        "author": "D Edwards",
+        "year": "2000",
+        "unstructured": "Edwards D, Burnard P, Coyle D, Fothergill A, Hannigan B: Stress and Burnout in Community Mental Health Nursing: A Review of the Literature. J Psychiatr Ment Health Nurs. 2000, 7 (1): 7-14. 10.1046/j.1365-2850.2000.00258.x.",
+        "journal-title": "J Psychiatr Ment Health Nurs"
+      },
+      {
+        "issue": "4",
+        "key": "4539_CR51",
+        "first-page": "172",
+        "volume": "18",
+        "author": "J Maytum",
+        "year": "2004",
+        "unstructured": "Maytum J, Heiman H, Garwick A: Compassion fatigue and burnout in nurses who work with chronic conditions and their families. J Pediatr Health Care. 2004, 18 (4): 172-179.",
+        "journal-title": "J Pediatr Health Care"
+      },
+      {
+        "issue": "7",
+        "key": "4539_CR52",
+        "doi-asserted-by": "publisher",
+        "first-page": "1500",
+        "DOI": "10.1111/j.1559-1816.2001.tb02685.x",
+        "volume": "31",
+        "author": "BP Buunk",
+        "year": "2001",
+        "unstructured": "Buunk BP, Ybema JF, Van Der Zee K, Schaufeli WB, Gibbons FX: Affect generated by social comparisons among nurses high and low in Burnout. J Appl Psychol. 2001, 31 (7): 1500-1520. 10.1111/j.1559-1816.2001.tb02685.x.",
+        "journal-title": "J Appl Psychol"
+      },
+      {
+        "issue": "1",
+        "key": "4539_CR53",
+        "doi-asserted-by": "publisher",
+        "first-page": "71",
+        "DOI": "10.5172/conu.11.1.71",
+        "volume": "11",
+        "author": "L Hall",
+        "year": "2001",
+        "unstructured": "Hall L: Burnout: Results of an Empirical Study of New Zealand Nurses. Contemp Nurse. 2001, 11 (1): 71-83. 10.5172/conu.11.1.71.",
+        "journal-title": "Contemp Nurse"
+      },
+      {
+        "key": "4539_CR54",
+        "doi-asserted-by": "publisher",
+        "first-page": "231",
+        "DOI": "10.1097/00006199-198507000-00012",
+        "volume": "34",
+        "author": "A Keane",
+        "year": "1985",
+        "unstructured": "Keane A, DuCette J, Adler C: Stress in I.C.U and non I.C.U nurses. Nurs Res. 1985, 34: 231-236.",
+        "journal-title": "Nurs Res"
+      },
+      {
+        "key": "4539_CR55",
+        "doi-asserted-by": "publisher",
+        "first-page": "95",
+        "DOI": "10.1016/S0020-7489(99)00069-3",
+        "volume": "37",
+        "author": "N Schmitz",
+        "year": "2000",
+        "unstructured": "Schmitz N, Neumann W, Oppermann R: Stress, burnout and locus of control in German nurses. Int J Nurs Stud. 2000, 37: 95-99. 10.1016/S0020-7489(99)00069-3.",
+        "journal-title": "Int J Nurs Stud"
+      },
+      {
+        "key": "4539_CR56",
+        "doi-asserted-by": "publisher",
+        "first-page": "321",
+        "DOI": "10.1002/nur.4770080404",
+        "volume": "8",
+        "author": "JG Kelly",
+        "year": "1985",
+        "unstructured": "Kelly JG, Cross DG: Stress, Coping Behaviors and Recommendations for Intensive Care and Medical Surgical Ward Registered Nurses. Res Nurs Health. 1985, 8: 321-328. 10.1002/nur.4770080404.",
+        "journal-title": "Res Nurs Health"
+      },
+      {
+        "issue": "2",
+        "key": "4539_CR57",
+        "doi-asserted-by": "publisher",
+        "first-page": "31",
+        "DOI": "10.1097/00012272-198201000-00007",
+        "volume": "4",
+        "author": "J Maloney",
+        "year": "1982",
+        "unstructured": "Maloney J: Job Stress and it Consequences in a Group of Intensive Care and Non-Intensive Care Nurses. Adv Nurs Sci. 1982, 4 (2): 31-42.",
+        "journal-title": "Adv Nurs Sci"
+      },
+      {
+        "issue": "3",
+        "key": "4539_CR58",
+        "doi-asserted-by": "publisher",
+        "first-page": "169",
+        "DOI": "10.1016/8755-7223(93)90069-O",
+        "volume": "9",
+        "author": "G Van Servellen",
+        "year": "1993",
+        "unstructured": "Van Servellen G, Leake B: Burn-out in Hospital Nurses: A Comparison of Acquired Immune Deficiency Syndrome, Oncology, General Medical and Intensive Care Unit Nurse Samples. J Prof Nurs. 1993, 9 (3): 169-177. 10.1016/8755-7223(93)90069-O.",
+        "journal-title": "J Prof Nurs"
+      },
+      {
+        "key": "4539_CR59",
+        "volume-title": "Alberta Nurse Survey Final Report. (Report No. 02-01-TR)",
+        "author": "P Giovannetti",
+        "year": "2002",
+        "unstructured": "Giovannetti P, Estabrooks CA, Hesketh KL: Alberta Nurse Survey Final Report. (Report No. 02-01-TR). 2002, Alberta: Edmonton University of Alberta, Faculty of Nursing"
+      },
+      {
+        "issue": "1",
+        "key": "4539_CR60",
+        "first-page": "216",
+        "volume": "50",
+        "author": "K Jaracz",
+        "year": "2005",
+        "unstructured": "Jaracz K, Górna K, Konieczna J: Burnout, stress and styles of coping among hospital nurses. Roczniki Akademii Medycznej w Białymstoku. 2005, 50 (1): 216-219.",
+        "journal-title": "Roczniki Akademii Medycznej w Białymstoku"
+      },
+      {
+        "issue": "2",
+        "key": "4539_CR61",
+        "doi-asserted-by": "publisher",
+        "first-page": "147",
+        "DOI": "10.1002/nur.4770090210",
+        "volume": "9",
+        "author": "C Bartz",
+        "year": "1986",
+        "unstructured": "Bartz C, Maloney JP: Burnout among Intensive Care Nurses. Res Nurs Health. 1986, 9 (2): 147-153. 10.1002/nur.4770090210.",
+        "journal-title": "Res Nurs Health"
+      },
+      {
+        "issue": "3",
+        "key": "4539_CR62",
+        "first-page": "84",
+        "volume": "9",
+        "author": "DA Chiriboga",
+        "year": "1986",
+        "unstructured": "Chiriboga DA, Bailey J: Stress and burnout among critical care and medical surgical nurses: A comparative study. Crit Care Quart. 1986, 9 (3): 84-92.",
+        "journal-title": "Crit Care Quart"
+      },
+      {
+        "issue": "5",
+        "key": "4539_CR63",
+        "doi-asserted-by": "publisher",
+        "first-page": "577",
+        "DOI": "10.1111/j.1365-2648.1990.tb01857.x",
+        "volume": "15",
+        "author": "MJ Foxall",
+        "year": "1990",
+        "unstructured": "Foxall MJ, Zimmerman L, Standley R, Bene B: A comparison of frequency and sources of nursing job stress perceived by Intensive Care, Hospice and Medical-surgical Nurses. J Adv Nurs. 1990, 15 (5): 577-584. 10.1111/j.1365-2648.1990.tb01857.x.",
+        "journal-title": "J Adv Nurs"
+      },
+      {
+        "key": "4539_CR64",
+        "first-page": "187",
+        "volume": "5",
+        "author": "MA Soupios",
+        "year": "1987",
+        "unstructured": "Soupios MA, Lawry K: Stress on personnel working in a critical care unit. Psychiatr Med. 1987, 5: 187-198.",
+        "journal-title": "Psychiatr Med"
+      },
+      {
+        "key": "4539_CR65",
+        "doi-asserted-by": "publisher",
+        "first-page": "316",
+        "DOI": "10.1097/00075198-200208000-00008",
+        "volume": "8",
+        "author": "Y Donchin",
+        "year": "2002",
+        "unstructured": "Donchin Y, Seagull FJ: The hostile environment of the intensive care unit. Curr Opin Crit Care. 2002, 8: 316-320. 10.1097/00075198-200208000-00008.",
+        "journal-title": "Curr Opin Crit Care"
+      },
+      {
+        "issue": "7237",
+        "key": "4539_CR66",
+        "doi-asserted-by": "publisher",
+        "first-page": "745",
+        "DOI": "10.1136/bmj.320.7237.745",
+        "volume": "320",
+        "author": "JB Sexton",
+        "year": "2000",
+        "unstructured": "Sexton JB, Thomas EJ, Helmreich RL: Error, stress, and teamwork in medicine and aviation: Cross sectional surveys. BMJ. 2000, 320 (7237): 745-749. 10.1136/bmj.320.7237.745.",
+        "journal-title": "BMJ"
+      },
+      {
+        "key": "4539_CR67",
+        "volume-title": "Correlates of fatigue in critical care nurses [PhD dissertation]",
+        "author": "J Ruggiero",
+        "year": "2002",
+        "unstructured": "Ruggiero J: Correlates of fatigue in critical care nurses [PhD dissertation]. 2002, Newark, NJ: Rutgers, the State University of New Jersey, UMI no. 3043635"
+      },
+      {
+        "issue": "4",
+        "key": "4539_CR68",
+        "first-page": "89",
+        "volume": "33",
+        "author": "LR Zboril-Benson",
+        "year": "2002",
+        "unstructured": "Zboril-Benson LR: Why nurses are calling in sick: The impact of health-care restructuring. Can J Nurs Res. 2002, 33 (4): 89-107.",
+        "journal-title": "Can J Nurs Res"
+      },
+      {
+        "key": "4539_CR69",
+        "volume-title": "Antecedents and consequences of work-related nurse fatigue: A preliminary evidence-based model [PhD dissertation]",
+        "author": "MJ Schaffner",
+        "year": "2006",
+        "unstructured": "Schaffner MJ: Antecedents and consequences of work-related nurse fatigue: A preliminary evidence-based model [PhD dissertation]. 2006, Charleston, SC, UMI no: Medical University of South Carolina, 3254253"
+      },
+      {
+        "issue": "3",
+        "key": "4539_CR70",
+        "doi-asserted-by": "publisher",
+        "first-page": "107",
+        "DOI": "10.1016/j.colegn.2011.04.002",
+        "volume": "18",
+        "author": "K Yates",
+        "year": "2011",
+        "unstructured": "Yates K, Usher K, Kelly J: The dual roles of rural midwives: the potential for role conflict and impact on retention. Collegian. 2011, 18 (3): 107-113. 10.1016/j.colegn.2011.04.002.",
+        "journal-title": "Collegian"
+      },
+      {
+        "issue": "suppl 1",
+        "key": "4539_CR71",
+        "doi-asserted-by": "publisher",
+        "first-page": "i59",
+        "DOI": "10.1136/qshc.2005.015974",
+        "volume": "15",
+        "author": "B Karsh",
+        "year": "2006",
+        "unstructured": "Karsh B, Holden RJ, Alper SJ, Or CK: A human factors engineering paradigm for patient safety designing to support the performance of the health care professional. Qual Saf Healthcare. 2006, 15 (suppl 1): i59-i65.",
+        "journal-title": "Qual Saf Healthcare"
+      }
+    ],
+    "container-title": [
+      "BMC Public Health"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://link.springer.com/article/10.1186/1471-2458-12-457/fulltext.html",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://link.springer.com/content/pdf/10.1186/1471-2458-12-457.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://link.springer.com/content/pdf/10.1186/1471-2458-12-457",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      },
+      {
+        "URL": "http://link.springer.com/content/pdf/10.1186/1471-2458-12-457.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2019,
+          1,
+          21
+        ]
+      ],
+      "date-time": "2019-01-21T23:01:26Z",
+      "timestamp": 1548111686000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://bmcpublichealth.biomedcentral.com/articles/10.1186/1471-2458-12-457"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2012,
+          6,
+          20
+        ]
+      ]
+    },
+    "references-count": 71,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2012,
+            12
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "4539"
+    ],
+    "URL": "https://doi.org/10.1186/1471-2458-12-457",
+    "relation": {},
+    "ISSN": [
+      "1471-2458"
+    ],
+    "issn-type": [
+      {
+        "value": "1471-2458",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2012,
+          6,
+          20
+        ]
+      ]
+    },
+    "article-number": "457"
+  }
+}

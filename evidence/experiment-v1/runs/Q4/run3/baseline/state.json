@@ -1,0 +1,2014 @@
+{
+  "schema_version": 2,
+  "system": "fixed_search_baseline",
+  "synthesis_format_version": 3,
+  "implementation_version": {
+    "git_head": "d174ca9a20b779e3e617e8a133d30f07d23d88ab",
+    "source_sha256": "bff10f5215ad690a097868d293ad93e3444c2e0428899ce0f4d4afb1ce716c62",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "research_question": "What factors influence employees' compliance with cybersecurity policies in organisations?",
+  "queries": [
+    "What factors influence employees' compliance with cybersecurity policies in organisations?"
+  ],
+  "configuration": {
+    "model": "gpt-6-luna",
+    "max_queries": 1,
+    "max_results_per_query": 9,
+    "max_selected": 9,
+    "max_api_calls": 40,
+    "max_tokens": 100000,
+    "max_output_tokens": 6000,
+    "min_citations": 0,
+    "year_from": null,
+    "year_to": null
+  },
+  "adaptive_base_commit": "32fb556e30d59e2a6e995e23b5c464494af7658d",
+  "retrieval_policy": {
+    "work_types": [
+      "article",
+      "book-chapter",
+      "conference-paper",
+      "dissertation",
+      "peer-review",
+      "preprint",
+      "report",
+      "review",
+      "software-paper"
+    ],
+    "has_abstract": true,
+    "language": "en",
+    "max_abstract_words": 300,
+    "selection": "first eligible in query order, then provider rank"
+  },
+  "prompt_sha256": "bf08c21badfefddf067f1e920196993b2447dbf47852ad0a1e722daf90f3ef12",
+  "search_history": [
+    {
+      "query": "What factors influence employees' compliance with cybersecurity policies in organisations?",
+      "status": "completed",
+      "results_count": 9,
+      "attempts": 1
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "W4402173110",
+      "title": "An Analysis of Cybersecurity Policy Compliance in Organisations",
+      "abstract": "In the contemporary digital landscape, cyber-attacks and incidents have placed cyber-security at the forefront of priorities in organisations. As organisations face cyber risks, it becomes imperative to implement and comply with various cyber-security policies. However, due to factors such as policy complexity and resistance from employees, compliance can be a challenging task. The study, which took a comprehensive approach, investigated the variables that affect an organisation's adherence to cyber-security policies. The findings of this study provide insights into the challenges and factors influencing compliance with cyber-security policies in organisations. A case study design was chosen as part of a qualitative approach to answer the research question. For data gathering, semi-structured interviews were performed, and existing documents were also considered when available to supplement interviews. The gathered data was meticulously organised, coded, and analysed using the Actor-Network Theory perspective, with a focus on its four moments of translation: problematisation, interessement, enrolment, and mobilisation. The analysis revealed that insider threats and phishing attempts are the two cyber threats that affect organisations; behavioural challenges and enforcement limitations are factors that influence and contribute to the non-compliance of cyber-security policy; phishing exercises and policy development processes are used to enforce cyber-security policies.",
+      "authors": [
+        "Hugues Okigui",
+        "Johannes C. Cronjé",
+        "Errol Francke"
+      ],
+      "publication_year": 2024,
+      "doi": "10.60097/acig/191942",
+      "venue": "Applied Cybersecurity & Internet Governance",
+      "work_type": "article",
+      "cited_by_count": 8,
+      "url": "https://openalex.org/W4402173110",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4384913526",
+      "title": "Factors Influencing Employees on Compliance with Cybersecurity Policies and Their Implications for Protection of Information and Technology Assets in Saudi Arabia",
+      "abstract": "In the current digital era, it is difficult to preserve the confidentiality, integrity, and availability of an organization’s information and technology assets against cyber attacks. Organizations cannot rely solely on technical solutions for defense, since many cyber attacks attempt to exploit non-technical vulnerabilities such as how well employees comply with the organization’s cybersecurity policies. This study surveyed 245 randomly selected employees of government organizations in the Kingdom of Saudi Arabia with an electronically distributed questionnaire about factors that influence employees’ compliance with cybersecurity policies. The study found that ethical factors had the most influence on employee compliance with cybersecurity policies, followed in decreasing order of influence by legislative factors, technical factors, and administrative factors.",
+      "authors": [
+        "Sami Saad Alsemairi"
+      ],
+      "publication_year": 2023,
+      "doi": "10.4236/iim.2023.154013",
+      "venue": "Intelligent Information Management",
+      "work_type": "article",
+      "cited_by_count": 5,
+      "url": "https://openalex.org/W4384913526",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4404936746",
+      "title": "Factors That Influence Cybersecurity Compliance Behaviours by Bank Employees: A Case of Banks Operating In Kenya",
+      "abstract": "Digitization of transactions in Banks has developed exponentially since the advent of the internet technology. This has brought about efficiency and high quality service delivery at all times. However, cyber threats also continue to grow exponentially in spite of various initiatives to counter the threats. There are numerous technology initiatives to address the issue of cyber threats but the problem still persists. There is very limited research on how to leverage on human behaviours to effectively improve Cyber security compliance behaviours in Banks. Investigating Cyber security Compliance behaviours in Banks has therefore become inevitable. The main purpose of this study was to determine the factors that influence cyber security compliance behaviours in banks operating in Kenya. This was accomplished using a model that was based on an integration of three theories: Institutional Theory, the Protection Motivational Theory (PMT) and the General Deterrence Theory (GDT). In order to empirically test the relationships between the independent and dependent variables, data were collected from 75 purposively selected bank employees in Kenya. The Research was carried out using the mixed (both quantitative and qualitative) approach and survey tools used to collect data were verified for reliability and validity before being used. Data analysis was carried out using SPSS Version 25.0, MS Excel 2013, and WarpPLS (SEM) Version 7.0. The findings of our study indicate that the direct paths from the independent variables “Normative pressure” (p = 0.026, β = 0.213), “Self-Efficacy” (p < 0.001, β = 0.440), “Punishment certainty” (p = 0.024, β = 0.217), “Age” (p = 0.013, β = 0.243), “Prior experience with computers” (p = 0.004, β = -0.284) were found to have a positive, direct and significant influence on a bank employee cyber security compliance behaviours. “Top management commitment” was found to partially mediate between self-efficacy and Cyber security compliance [Truncated]",
+      "authors": [
+        "Leonard Wafula Wakoli"
+      ],
+      "publication_year": 2024,
+      "doi": "10.18535/ijsrm/v12i12.em02",
+      "venue": "International Journal of Scientific Research and Management (IJSRM)",
+      "work_type": "article",
+      "cited_by_count": 3,
+      "url": "https://openalex.org/W4404936746",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4409474207",
+      "title": "Strategic Framework for Cybersecurity Policy Compliance in Namibian Organizations",
+      "abstract": "The Internet and its transformative technologies have become essential to both emerging and established businesses. While organisations benefit from connectivity, they are also increasingly vulnerable to cyber-attacks, underscoring the need for robust monitoring systems and comprehensive cybersecurity policies. In Namibia, many organisations have cybersecurity policies, yet employees are often unaware of existence of such policies. This study aimed to examine the complexities of cybersecurity policies within Namibian organisations and provide a tailored roadmap for developing, implementing, and ensuring compliance with these policies to suit the unique landscape of Namibian businesses. Using a qualitative approach guided by design science research, data was collected from 21 participants, including Information Technology (IT) and security managers as well as employees from five organisations across various sectors in the country. The findings indicated that Namibian organisations are commitment to cybersecurity through comprehensive policies aligned with international standards. However, organisations face impediments that underscore the need for targeted strategies to overcome barriers to policy enforcement. From these finding a framework was designed with strategies and action plans and evaluated by industry experts. The CSPIC framework was considered Good (rating 2) in most areas by the experts. Gaps in existing frameworks such as usability, adoptability, and budget prioritization were addressed by the proposed CSPIC framework. The Cybersecurity Policy Implementation and Compliance (CSPIC) framework's uniqueness lies in its local adaptability, actionable strategies, and emphasis on leadership and employee engagement.",
+      "authors": [
+        "Iyaloo Ndapandula Waiganjo",
+        "Jude Osakwe",
+        "Ambrose Agbon Azeta"
+      ],
+      "publication_year": 2025,
+      "doi": "10.51519/journalisi.v7i1.927",
+      "venue": "Journal of Information Systems and Informatics",
+      "work_type": "article",
+      "cited_by_count": 2,
+      "url": "https://openalex.org/W4409474207",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4384929775",
+      "title": "‘What a waste of time’: An examination of cybersecurity legitimacy",
+      "abstract": "Managers who oversee cybersecurity policies commonly rely on managerial encouragement (e.g., rewards) and employee characteristics (e.g., attitude) to drive compliant behaviour. However, whereas some cybersecurity initiatives are perceived as reasonable by employees, others are viewed as a ‘waste of time’. This research introduces employee judgements of cybersecurity legitimacy as a new angle for understanding employee compliance with cybersecurity policies over time. Drawing on theory from the organisational legitimacy and cybersecurity literature, we conduct a three‐wave survey of 529 employees and find that, for each separate wave, negative legitimacy judgements mediate the relationship between management support and compliance, as well as between cybersecurity inconvenience and compliance. Our results provide support for cybersecurity legitimacy as an important influence on employee compliance with cybersecurity initiatives. This is significant because it highlights to managers the importance of not simply expecting compliant employee behaviour to follow from the introduction of cybersecurity initiatives, but that employees need to be convinced that the initiatives are fair and reasonable. Interestingly, we did not find sufficient support for our expectation that the increased likelihood of a cybersecurity incident will moderate the legitimacy‐policy compliance relationship. This result suggests that the legitimacy perceptions of employees are unyielding to differences in the risk characteristics of the cybersecurity incidents facing organisations.",
+      "authors": [
+        "W. Alec Cram",
+        "John D’Arcy"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1111/isj.12460",
+      "venue": "Information Systems Journal",
+      "work_type": "article",
+      "cited_by_count": 40,
+      "url": "https://openalex.org/W4384929775",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4206370054",
+      "title": "Cybersecurity Enterprises Policies: A Comparative Study",
+      "abstract": "Cybersecurity is a critical issue that must be prioritized not just by enterprises of all kinds, but also by national security. To safeguard an organization's cyberenvironments, information, and communication technologies, many enterprises are investing substantially in cybersecurity these days. One part of the cyberdefense mechanism is building an enterprises' security policies library, for consistent implementation of security controls. Significant and common cybersecurity policies of various enterprises are compared and explored in this study to provide robust and comprehensive cybersecurity knowledge that can be used in various enterprises. Several significant common security policies were identified and discussed in this comprehensive study. This study identified 10 common cybersecurity policy aspects in five enterprises: healthcare, finance, education, aviation, and e-commerce. We aimed to build a strong infrastructure in each business, and investigate the security laws and policies that apply to all businesses in each sector. Furthermore, the findings of this study reveal that the importance of cybersecurity requirements differ across multiple organizations. The choice and applicability of cybersecurity policies are determined by the type of information under control and the security requirements of organizations in relation to these policies.",
+      "authors": [
+        "Alok Mishra",
+        "Yehia Ibrahim Alzoubi",
+        "Asif Qumer Gill",
+        "Memoona Javeria Anwar"
+      ],
+      "publication_year": 2022,
+      "doi": "10.3390/s22020538",
+      "venue": "Sensors",
+      "work_type": "article",
+      "cited_by_count": 169,
+      "url": "https://openalex.org/W4206370054",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4413074897",
+      "title": "The Employee Cybersecurity Awareness Framework",
+      "abstract": "With cyberattack methods becoming increasingly sophisticated and end‐users of targeted technology continuing to be the weakest link, it is crucial to develop more optimal ways to measure and better understand human cybersecurity behaviour risk. Across three studies, a tool consisting of a battery of established questionnaires and other measures to investigate employee cybersecurity vulnerability factors was tested and developed. Study 1 determined key correlating factors including security–self‐efficacy, experience and involvement, awareness and organisational policy, with large effect sizes. A refined tool was deployed in Study 2 amongst a larger sample of employees within a multinational organisation. Exploratory factor analysis determined two latent factors— cybersecurity awareness and psychological ownership. However, 55% of variance within a regression model was explained by cybersecurity awareness alone. Study 3 included an even larger sample employed by multiple organisations—with cybersecurity awareness accounting for 60% of variance. We propose the employee cybersecurity awareness framework (ECAF) with cybersecurity awareness at its core and containing six underlying factors: threat appraisal, information security self‐efficacy, information security awareness, information security attitude, information security operation policy and cybersecurity experience and involvement. The ECAF can be deployed by organisations to optimally measure employee cybersecurity risk factors and determine optimal interventions tailored to risk profiles.",
+      "authors": [
+        "Laura M. Bishop",
+        "Phoebe M. Asquith",
+        "Phillip L. Morgan"
+      ],
+      "publication_year": 2025,
+      "doi": "10.1155/hbe2/1025045",
+      "venue": "Human Behavior and Emerging Technologies",
+      "work_type": "article",
+      "cited_by_count": 26,
+      "url": "https://openalex.org/W4413074897",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3191656082",
+      "title": "Influence of Human Factors on Cyber Security within Healthcare Organisations: A Systematic Review",
+      "abstract": "Background: Cybersecurity is increasingly becoming a prominent concern among healthcare providers in adopting digital technologies for improving the quality of care delivered to patients. The recent reports on cyber attacks, such as ransomware and WannaCry, have brought to life the destructive nature of such attacks upon healthcare. In complement to cyberattacks, which have been targeted against the vulnerabilities of information technology (IT) infrastructures, a new form of cyber attack aims to exploit human vulnerabilities; such attacks are categorised as social engineering attacks. Following an increase in the frequency and ingenuity of attacks launched against hospitals and clinical environments with the intention of causing service disruption, there is a strong need to study the level of awareness programmes and training activities offered to the staff by healthcare organisations. Objective: The objective of this systematic review is to identify commonly encountered factors that cybersecurity postures of a healthcare organisation, resulting from the ignorance of cyber threat to healthcare. The systematic review aims to consolidate the current literature being reported upon human behaviour resulting in security gaps that mitigate the cyber defence strategy adopted by healthcare organisations. Additionally, the paper also reviews the organisational risk assessment methodology implemented and the policies being adopted to strengthen cybersecurity. Methods: The topic of cybersecurity within healthcare and the clinical environment has attracted the interest of several researchers, resulting in a broad range of literature. The inclusion criteria for the articles in the review stem from the scope of the five research questions identified. To this end, we conducted seven search queries across three repositories, namely (i) PubMed®/MED-LINE; (ii) Cumulative Index to Nursing and Allied Health Literature (CINAHL); and (iii) Web of Science (WoS), using key words related to cybersecurity awareness, training, organisation risk assessment methodologies, policies and recommendations adopted as counter measures within health care. These [Truncated]",
+      "authors": [
+        "Sokratis Nifakos",
+        "Krishna Chandramouli",
+        "Charoula Konstantia Nikolaou",
+        "Panagiotis Papachristou",
+        "Sabine Koch",
+        "Emmanouil Panaousis",
+        "Stefano Bonacina"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/s21155119",
+      "venue": "Sensors",
+      "work_type": "review",
+      "cited_by_count": 449,
+      "url": "https://openalex.org/W3191656082",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2729876077",
+      "title": "Human factors in cybersecurity; examining the link between Internet addiction, impulsivity, attitudes towards cybersecurity, and risky cybersecurity behaviours",
+      "abstract": "The present study explored the relationship between risky cybersecurity behaviours, attitudes towards cybersecurity in a business environment, Internet addiction, and impulsivity. 538 participants in part-time or full-time employment in the UK completed an online questionnaire, with responses from 515 being used in the data analysis. The survey included an attitude towards cybercrime and cybersecurity in business scale, a measure of impulsivity, Internet addiction and a 'risky' cybersecurity behaviours scale. The results demonstrated that Internet addiction was a significant predictor for risky cybersecurity behaviours. A positive attitude towards cybersecurity in business was negatively related to risky cybersecurity behaviours. Finally, the measure of impulsivity revealed that both attentional and motor impulsivity were both significant positive predictors of risky cybersecurity behaviours, with non-planning being a significant negative predictor. The results present a further step in understanding the individual differences that may govern good cybersecurity practices, highlighting the need to focus directly on more effective training and awareness mechanisms.",
+      "authors": [
+        "Lee Hadlington"
+      ],
+      "publication_year": 2017,
+      "doi": "10.1016/j.heliyon.2017.e00346",
+      "venue": "Heliyon",
+      "work_type": "article",
+      "cited_by_count": 534,
+      "url": "https://openalex.org/W2729876077",
+      "provider_rank": 9,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "selected_publications": [
+    {
+      "publication_id": "W4402173110",
+      "title": "An Analysis of Cybersecurity Policy Compliance in Organisations",
+      "abstract": "In the contemporary digital landscape, cyber-attacks and incidents have placed cyber-security at the forefront of priorities in organisations. As organisations face cyber risks, it becomes imperative to implement and comply with various cyber-security policies. However, due to factors such as policy complexity and resistance from employees, compliance can be a challenging task. The study, which took a comprehensive approach, investigated the variables that affect an organisation's adherence to cyber-security policies. The findings of this study provide insights into the challenges and factors influencing compliance with cyber-security policies in organisations. A case study design was chosen as part of a qualitative approach to answer the research question. For data gathering, semi-structured interviews were performed, and existing documents were also considered when available to supplement interviews. The gathered data was meticulously organised, coded, and analysed using the Actor-Network Theory perspective, with a focus on its four moments of translation: problematisation, interessement, enrolment, and mobilisation. The analysis revealed that insider threats and phishing attempts are the two cyber threats that affect organisations; behavioural challenges and enforcement limitations are factors that influence and contribute to the non-compliance of cyber-security policy; phishing exercises and policy development processes are used to enforce cyber-security policies.",
+      "authors": [
+        "Hugues Okigui",
+        "Johannes C. Cronjé",
+        "Errol Francke"
+      ],
+      "publication_year": 2024,
+      "doi": "10.60097/acig/191942",
+      "venue": "Applied Cybersecurity & Internet Governance",
+      "work_type": "article",
+      "cited_by_count": 8,
+      "url": "https://openalex.org/W4402173110",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4384913526",
+      "title": "Factors Influencing Employees on Compliance with Cybersecurity Policies and Their Implications for Protection of Information and Technology Assets in Saudi Arabia",
+      "abstract": "In the current digital era, it is difficult to preserve the confidentiality, integrity, and availability of an organization’s information and technology assets against cyber attacks. Organizations cannot rely solely on technical solutions for defense, since many cyber attacks attempt to exploit non-technical vulnerabilities such as how well employees comply with the organization’s cybersecurity policies. This study surveyed 245 randomly selected employees of government organizations in the Kingdom of Saudi Arabia with an electronically distributed questionnaire about factors that influence employees’ compliance with cybersecurity policies. The study found that ethical factors had the most influence on employee compliance with cybersecurity policies, followed in decreasing order of influence by legislative factors, technical factors, and administrative factors.",
+      "authors": [
+        "Sami Saad Alsemairi"
+      ],
+      "publication_year": 2023,
+      "doi": "10.4236/iim.2023.154013",
+      "venue": "Intelligent Information Management",
+      "work_type": "article",
+      "cited_by_count": 5,
+      "url": "https://openalex.org/W4384913526",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4404936746",
+      "title": "Factors That Influence Cybersecurity Compliance Behaviours by Bank Employees: A Case of Banks Operating In Kenya",
+      "abstract": "Digitization of transactions in Banks has developed exponentially since the advent of the internet technology. This has brought about efficiency and high quality service delivery at all times. However, cyber threats also continue to grow exponentially in spite of various initiatives to counter the threats. There are numerous technology initiatives to address the issue of cyber threats but the problem still persists. There is very limited research on how to leverage on human behaviours to effectively improve Cyber security compliance behaviours in Banks. Investigating Cyber security Compliance behaviours in Banks has therefore become inevitable. The main purpose of this study was to determine the factors that influence cyber security compliance behaviours in banks operating in Kenya. This was accomplished using a model that was based on an integration of three theories: Institutional Theory, the Protection Motivational Theory (PMT) and the General Deterrence Theory (GDT). In order to empirically test the relationships between the independent and dependent variables, data were collected from 75 purposively selected bank employees in Kenya. The Research was carried out using the mixed (both quantitative and qualitative) approach and survey tools used to collect data were verified for reliability and validity before being used. Data analysis was carried out using SPSS Version 25.0, MS Excel 2013, and WarpPLS (SEM) Version 7.0. The findings of our study indicate that the direct paths from the independent variables “Normative pressure” (p = 0.026, β = 0.213), “Self-Efficacy” (p < 0.001, β = 0.440), “Punishment certainty” (p = 0.024, β = 0.217), “Age” (p = 0.013, β = 0.243), “Prior experience with computers” (p = 0.004, β = -0.284) were found to have a positive, direct and significant influence on a bank employee cyber security compliance behaviours. “Top management commitment” was found to partially mediate between self-efficacy and Cyber security compliance [Truncated]",
+      "authors": [
+        "Leonard Wafula Wakoli"
+      ],
+      "publication_year": 2024,
+      "doi": "10.18535/ijsrm/v12i12.em02",
+      "venue": "International Journal of Scientific Research and Management (IJSRM)",
+      "work_type": "article",
+      "cited_by_count": 3,
+      "url": "https://openalex.org/W4404936746",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4409474207",
+      "title": "Strategic Framework for Cybersecurity Policy Compliance in Namibian Organizations",
+      "abstract": "The Internet and its transformative technologies have become essential to both emerging and established businesses. While organisations benefit from connectivity, they are also increasingly vulnerable to cyber-attacks, underscoring the need for robust monitoring systems and comprehensive cybersecurity policies. In Namibia, many organisations have cybersecurity policies, yet employees are often unaware of existence of such policies. This study aimed to examine the complexities of cybersecurity policies within Namibian organisations and provide a tailored roadmap for developing, implementing, and ensuring compliance with these policies to suit the unique landscape of Namibian businesses. Using a qualitative approach guided by design science research, data was collected from 21 participants, including Information Technology (IT) and security managers as well as employees from five organisations across various sectors in the country. The findings indicated that Namibian organisations are commitment to cybersecurity through comprehensive policies aligned with international standards. However, organisations face impediments that underscore the need for targeted strategies to overcome barriers to policy enforcement. From these finding a framework was designed with strategies and action plans and evaluated by industry experts. The CSPIC framework was considered Good (rating 2) in most areas by the experts. Gaps in existing frameworks such as usability, adoptability, and budget prioritization were addressed by the proposed CSPIC framework. The Cybersecurity Policy Implementation and Compliance (CSPIC) framework's uniqueness lies in its local adaptability, actionable strategies, and emphasis on leadership and employee engagement.",
+      "authors": [
+        "Iyaloo Ndapandula Waiganjo",
+        "Jude Osakwe",
+        "Ambrose Agbon Azeta"
+      ],
+      "publication_year": 2025,
+      "doi": "10.51519/journalisi.v7i1.927",
+      "venue": "Journal of Information Systems and Informatics",
+      "work_type": "article",
+      "cited_by_count": 2,
+      "url": "https://openalex.org/W4409474207",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4384929775",
+      "title": "‘What a waste of time’: An examination of cybersecurity legitimacy",
+      "abstract": "Managers who oversee cybersecurity policies commonly rely on managerial encouragement (e.g., rewards) and employee characteristics (e.g., attitude) to drive compliant behaviour. However, whereas some cybersecurity initiatives are perceived as reasonable by employees, others are viewed as a ‘waste of time’. This research introduces employee judgements of cybersecurity legitimacy as a new angle for understanding employee compliance with cybersecurity policies over time. Drawing on theory from the organisational legitimacy and cybersecurity literature, we conduct a three‐wave survey of 529 employees and find that, for each separate wave, negative legitimacy judgements mediate the relationship between management support and compliance, as well as between cybersecurity inconvenience and compliance. Our results provide support for cybersecurity legitimacy as an important influence on employee compliance with cybersecurity initiatives. This is significant because it highlights to managers the importance of not simply expecting compliant employee behaviour to follow from the introduction of cybersecurity initiatives, but that employees need to be convinced that the initiatives are fair and reasonable. Interestingly, we did not find sufficient support for our expectation that the increased likelihood of a cybersecurity incident will moderate the legitimacy‐policy compliance relationship. This result suggests that the legitimacy perceptions of employees are unyielding to differences in the risk characteristics of the cybersecurity incidents facing organisations.",
+      "authors": [
+        "W. Alec Cram",
+        "John D’Arcy"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1111/isj.12460",
+      "venue": "Information Systems Journal",
+      "work_type": "article",
+      "cited_by_count": 40,
+      "url": "https://openalex.org/W4384929775",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4206370054",
+      "title": "Cybersecurity Enterprises Policies: A Comparative Study",
+      "abstract": "Cybersecurity is a critical issue that must be prioritized not just by enterprises of all kinds, but also by national security. To safeguard an organization's cyberenvironments, information, and communication technologies, many enterprises are investing substantially in cybersecurity these days. One part of the cyberdefense mechanism is building an enterprises' security policies library, for consistent implementation of security controls. Significant and common cybersecurity policies of various enterprises are compared and explored in this study to provide robust and comprehensive cybersecurity knowledge that can be used in various enterprises. Several significant common security policies were identified and discussed in this comprehensive study. This study identified 10 common cybersecurity policy aspects in five enterprises: healthcare, finance, education, aviation, and e-commerce. We aimed to build a strong infrastructure in each business, and investigate the security laws and policies that apply to all businesses in each sector. Furthermore, the findings of this study reveal that the importance of cybersecurity requirements differ across multiple organizations. The choice and applicability of cybersecurity policies are determined by the type of information under control and the security requirements of organizations in relation to these policies.",
+      "authors": [
+        "Alok Mishra",
+        "Yehia Ibrahim Alzoubi",
+        "Asif Qumer Gill",
+        "Memoona Javeria Anwar"
+      ],
+      "publication_year": 2022,
+      "doi": "10.3390/s22020538",
+      "venue": "Sensors",
+      "work_type": "article",
+      "cited_by_count": 169,
+      "url": "https://openalex.org/W4206370054",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4413074897",
+      "title": "The Employee Cybersecurity Awareness Framework",
+      "abstract": "With cyberattack methods becoming increasingly sophisticated and end‐users of targeted technology continuing to be the weakest link, it is crucial to develop more optimal ways to measure and better understand human cybersecurity behaviour risk. Across three studies, a tool consisting of a battery of established questionnaires and other measures to investigate employee cybersecurity vulnerability factors was tested and developed. Study 1 determined key correlating factors including security–self‐efficacy, experience and involvement, awareness and organisational policy, with large effect sizes. A refined tool was deployed in Study 2 amongst a larger sample of employees within a multinational organisation. Exploratory factor analysis determined two latent factors— cybersecurity awareness and psychological ownership. However, 55% of variance within a regression model was explained by cybersecurity awareness alone. Study 3 included an even larger sample employed by multiple organisations—with cybersecurity awareness accounting for 60% of variance. We propose the employee cybersecurity awareness framework (ECAF) with cybersecurity awareness at its core and containing six underlying factors: threat appraisal, information security self‐efficacy, information security awareness, information security attitude, information security operation policy and cybersecurity experience and involvement. The ECAF can be deployed by organisations to optimally measure employee cybersecurity risk factors and determine optimal interventions tailored to risk profiles.",
+      "authors": [
+        "Laura M. Bishop",
+        "Phoebe M. Asquith",
+        "Phillip L. Morgan"
+      ],
+      "publication_year": 2025,
+      "doi": "10.1155/hbe2/1025045",
+      "venue": "Human Behavior and Emerging Technologies",
+      "work_type": "article",
+      "cited_by_count": 26,
+      "url": "https://openalex.org/W4413074897",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3191656082",
+      "title": "Influence of Human Factors on Cyber Security within Healthcare Organisations: A Systematic Review",
+      "abstract": "Background: Cybersecurity is increasingly becoming a prominent concern among healthcare providers in adopting digital technologies for improving the quality of care delivered to patients. The recent reports on cyber attacks, such as ransomware and WannaCry, have brought to life the destructive nature of such attacks upon healthcare. In complement to cyberattacks, which have been targeted against the vulnerabilities of information technology (IT) infrastructures, a new form of cyber attack aims to exploit human vulnerabilities; such attacks are categorised as social engineering attacks. Following an increase in the frequency and ingenuity of attacks launched against hospitals and clinical environments with the intention of causing service disruption, there is a strong need to study the level of awareness programmes and training activities offered to the staff by healthcare organisations. Objective: The objective of this systematic review is to identify commonly encountered factors that cybersecurity postures of a healthcare organisation, resulting from the ignorance of cyber threat to healthcare. The systematic review aims to consolidate the current literature being reported upon human behaviour resulting in security gaps that mitigate the cyber defence strategy adopted by healthcare organisations. Additionally, the paper also reviews the organisational risk assessment methodology implemented and the policies being adopted to strengthen cybersecurity. Methods: The topic of cybersecurity within healthcare and the clinical environment has attracted the interest of several researchers, resulting in a broad range of literature. The inclusion criteria for the articles in the review stem from the scope of the five research questions identified. To this end, we conducted seven search queries across three repositories, namely (i) PubMed®/MED-LINE; (ii) Cumulative Index to Nursing and Allied Health Literature (CINAHL); and (iii) Web of Science (WoS), using key words related to cybersecurity awareness, training, organisation risk assessment methodologies, policies and recommendations adopted as counter measures within health care. These [Truncated]",
+      "authors": [
+        "Sokratis Nifakos",
+        "Krishna Chandramouli",
+        "Charoula Konstantia Nikolaou",
+        "Panagiotis Papachristou",
+        "Sabine Koch",
+        "Emmanouil Panaousis",
+        "Stefano Bonacina"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/s21155119",
+      "venue": "Sensors",
+      "work_type": "review",
+      "cited_by_count": 449,
+      "url": "https://openalex.org/W3191656082",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2729876077",
+      "title": "Human factors in cybersecurity; examining the link between Internet addiction, impulsivity, attitudes towards cybersecurity, and risky cybersecurity behaviours",
+      "abstract": "The present study explored the relationship between risky cybersecurity behaviours, attitudes towards cybersecurity in a business environment, Internet addiction, and impulsivity. 538 participants in part-time or full-time employment in the UK completed an online questionnaire, with responses from 515 being used in the data analysis. The survey included an attitude towards cybercrime and cybersecurity in business scale, a measure of impulsivity, Internet addiction and a 'risky' cybersecurity behaviours scale. The results demonstrated that Internet addiction was a significant predictor for risky cybersecurity behaviours. A positive attitude towards cybersecurity in business was negatively related to risky cybersecurity behaviours. Finally, the measure of impulsivity revealed that both attentional and motor impulsivity were both significant positive predictors of risky cybersecurity behaviours, with non-planning being a significant negative predictor. The results present a further step in understanding the individual differences that may govern good cybersecurity practices, highlighting the need to focus directly on more effective training and awareness mechanisms.",
+      "authors": [
+        "Lee Hadlington"
+      ],
+      "publication_year": 2017,
+      "doi": "10.1016/j.heliyon.2017.e00346",
+      "venue": "Heliyon",
+      "work_type": "article",
+      "cited_by_count": 534,
+      "url": "https://openalex.org/W2729876077",
+      "provider_rank": 9,
+      "retrieved_by_queries": [
+        "What factors influence employees' compliance with cybersecurity policies in organisations?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "excluded": [],
+  "synthesis": {
+    "claims": [
+      {
+        "text": "Employee perceptions and motivation are associated with compliance: negative judgments of policy legitimacy mediate relationships between management support and compliance, and between cybersecurity inconvenience and compliance. A separate study found ethical factors had the greatest reported influence, followed by legislative, technical, and administrative factors.",
+        "citation_ids": [
+          "W4384929775",
+          "W4384913526"
+        ]
+      },
+      {
+        "text": "Individual capabilities and awareness are recurring correlates. In a Kenyan bank-employee study, self-efficacy, normative pressure, punishment certainty, age, and prior computer experience were reported as direct influences on compliance behaviour; the abstract also reports partial mediation by top-management commitment. A multi-study framework study identified awareness, self-efficacy, experience and involvement, attitudes, threat appraisal, and policy-related factors, with awareness explaining substantial variance in its regression models.",
+        "citation_ids": [
+          "W4404936746",
+          "W4413074897"
+        ]
+      },
+      {
+        "text": "Organisational implementation and enforcement also appear relevant: a qualitative case study identified behavioural challenges and enforcement limitations as contributors to non-compliance, while phishing exercises and policy-development processes were used to support enforcement. A Namibian study reported employee unawareness of policy existence and barriers to enforcement, and its proposed framework emphasized leadership and employee engagement.",
+        "citation_ids": [
+          "W4402173110",
+          "W4409474207"
+        ]
+      },
+      {
+        "text": "Individual differences may relate to risky cybersecurity behaviour, a related but not identical outcome to policy compliance: among employed UK respondents, Internet addiction and attentional and motor impulsivity predicted more risky behaviour, while positive cybersecurity attitudes and non-planning impulsivity were negatively related to it.",
+        "citation_ids": [
+          "W2729876077"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not establish how the identified factors compare or interact across organisational settings, nor do they provide a common measure that would allow their relative influence to be compared across studies.",
+        "citation_ids": [
+          "W4384913526",
+          "W4404936746",
+          "W4384929775",
+          "W4413074897"
+        ]
+      },
+      {
+        "text": "The healthcare systematic-review abstract describes its aims and methods but is truncated before reporting review findings, so it does not provide usable abstract-level results about which factors influence employee policy compliance in healthcare.",
+        "citation_ids": [
+          "W3191656082"
+        ]
+      },
+      {
+        "text": "The comparative policy study concerns policy content and variation across sectors, rather than employee compliance outcomes; it therefore does not show how those policy differences affect compliance.",
+        "citation_ids": [
+          "W4206370054"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The evidence uses varied designs and outcomes, including qualitative accounts, surveys, a framework-development study, and risky-behaviour measures; findings about risky behaviour should not be treated as direct evidence about policy compliance.",
+        "citation_ids": [
+          "W4402173110",
+          "W4384913526",
+          "W4404936746",
+          "W4413074897",
+          "W2729876077"
+        ]
+      },
+      {
+        "text": "Several findings are based on specific settings and samples, including Saudi government employees, Kenyan bank employees, a Namibian multi-organisation sample, and UK employed respondents, which limits how broadly these abstract-level results can be generalized.",
+        "citation_ids": [
+          "W4384913526",
+          "W4404936746",
+          "W4409474207",
+          "W2729876077"
+        ]
+      },
+      {
+        "text": "The reported relationships do not by themselves establish causal effects. In particular, the Kenyan study reports direct statistical paths and the legitimacy study reports mediation in survey waves, but the abstracts do not establish that changing these factors would cause compliance to change.",
+        "citation_ids": [
+          "W4404936746",
+          "W4384929775",
+          "W4413074897",
+          "W2729876077"
+        ]
+      },
+      {
+        "text": "The Kenyan abstract is truncated after reporting partial mediation, so the full set of findings and qualifications from that study is unavailable in the supplied material.",
+        "citation_ids": [
+          "W4404936746"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficiency": "partial",
+    "assessment": {
+      "text": "The supplied abstracts answer some aspects of the question by identifying employee perceptions, ethical and individual factors, and organisational enforcement and implementation as associated with compliance. They do not provide a sufficiently comparable account of the relative influence or interaction of these factors across organisations, and the healthcare review abstract supplies no results. Thus, at least the cross-setting comparison of factor influence has no supporting evidence in this sample. This is a preliminary abstract-based synthesis, not a full-text review.",
+      "citation_ids": [
+        "W4384913526",
+        "W4404936746",
+        "W4384929775",
+        "W4402173110",
+        "W4409474207",
+        "W3191656082"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future studies could use comparable compliance outcomes across organisational settings to assess whether the reported individual, perceptual, and organisational factors have similar or different associations with compliance.",
+        "citation_ids": [
+          "W4384913526",
+          "W4404936746",
+          "W4384929775",
+          "W4402173110",
+          "W4409474207"
+        ]
+      },
+      {
+        "text": "Future research could report healthcare review findings and directly examine whether awareness, training, and policy implementation relate to employees’ compliance, since the supplied healthcare abstract identifies these topics but does not report results.",
+        "citation_ids": [
+          "W3191656082",
+          "W4413074897",
+          "W4409474207"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "status": "completed",
+    "api_calls": 2,
+    "tokens_used": 5370,
+    "retrieval_calls": 1,
+    "synthesis_calls": 1,
+    "input_tokens": 4134,
+    "output_tokens": 1236,
+    "usage_complete": true,
+    "usage_ledger": [
+      {
+        "component": "openalex",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 1.23815,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "baseline_synthesis",
+        "iteration": null,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 6.06439,
+        "input_tokens": 4134,
+        "output_tokens": 1236,
+        "total_tokens": 5370,
+        "cached_input_tokens": 4131,
+        "reasoning_tokens": 0,
+        "request_bytes": 21982,
+        "estimated_tokens": 29006,
+        "budgeted": true,
+        "usage_estimated": false
+      }
+    ],
+    "api_latency_seconds": 7.30254,
+    "usage_summary": {
+      "components": {
+        "openalex": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "latency_seconds": 1.23815,
+          "estimated_cost_usd": null,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 0,
+            "estimated_tokens": 0,
+            "actual_tokens": 0,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": null
+          }
+        },
+        "baseline_synthesis": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 5370,
+          "input_tokens": 4134,
+          "output_tokens": 1236,
+          "cached_input_tokens": 4131,
+          "reasoning_tokens": 0,
+          "latency_seconds": 6.06439,
+          "estimated_cost_usd": 0.00065961,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 29006,
+            "actual_tokens": 5370,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.1851
+          }
+        }
+      },
+      "budgeted_total": {
+        "calls": 2,
+        "total_tokens": 5370,
+        "latency_seconds": 7.30254,
+        "estimated_cost_usd": 0.00065961,
+        "cost_complete": true
+      },
+      "unbudgeted_total": {
+        "calls": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0,
+        "estimated_cost_usd": null,
+        "cost_complete": true
+      },
+      "run_total": {
+        "calls": 2,
+        "total_tokens": 5370,
+        "latency_seconds": 7.30254,
+        "estimated_cost_usd": 0.00065961,
+        "cost_complete": true
+      },
+      "prices": {
+        "gpt-6-luna": {
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked": "2026-12-19"
+        }
+      },
+      "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+    },
+    "estimated_synthesis_tokens": 29006,
+    "runtime_seconds": 7.343586,
+    "estimated_cost": {
+      "currency": "USD",
+      "kind": "estimate_from_list_prices",
+      "llm": 0.00065961,
+      "retrieval": null,
+      "total": 0.00065961,
+      "prices": {
+        "gpt-6-luna": {
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked": "2026-12-19"
+        }
+      },
+      "note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+    }
+  },
+  "verification": {
+    "status": "needs_human_review",
+    "human_review_required": true,
+    "citation_existence": "pass",
+    "reference_metadata": "copied_from_selected_snapshot",
+    "claim_support": "not_checked",
+    "online_reference_lookup": "crossref",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "kind": "claims",
+        "text": "Employee perceptions and motivation are associated with compliance: negative judgments of policy legitimacy mediate relationships between management support and compliance, and between cybersecurity inconvenience and compliance. A separate study found ethical factors had the greatest reported influence, followed by legislative, technical, and administrative factors.",
+        "citation_ids": [
+          "W4384929775",
+          "W4384913526"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C2",
+        "kind": "claims",
+        "text": "Individual capabilities and awareness are recurring correlates. In a Kenyan bank-employee study, self-efficacy, normative pressure, punishment certainty, age, and prior computer experience were reported as direct influences on compliance behaviour; the abstract also reports partial mediation by top-management commitment. A multi-study framework study identified awareness, self-efficacy, experience and involvement, attitudes, threat appraisal, and policy-related factors, with awareness explaining substantial variance in its regression models.",
+        "citation_ids": [
+          "W4404936746",
+          "W4413074897"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C3",
+        "kind": "claims",
+        "text": "Organisational implementation and enforcement also appear relevant: a qualitative case study identified behavioural challenges and enforcement limitations as contributors to non-compliance, while phishing exercises and policy-development processes were used to support enforcement. A Namibian study reported employee unawareness of policy existence and barriers to enforcement, and its proposed framework emphasized leadership and employee engagement.",
+        "citation_ids": [
+          "W4402173110",
+          "W4409474207"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C4",
+        "kind": "claims",
+        "text": "Individual differences may relate to risky cybersecurity behaviour, a related but not identical outcome to policy compliance: among employed UK respondents, Internet addiction and attentional and motor impulsivity predicted more risky behaviour, while positive cybersecurity attitudes and non-planning impulsivity were negatively related to it.",
+        "citation_ids": [
+          "W2729876077"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C5",
+        "kind": "evidence_gaps",
+        "text": "The supplied abstracts do not establish how the identified factors compare or interact across organisational settings, nor do they provide a common measure that would allow their relative influence to be compared across studies.",
+        "citation_ids": [
+          "W4384913526",
+          "W4404936746",
+          "W4384929775",
+          "W4413074897"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C6",
+        "kind": "evidence_gaps",
+        "text": "The healthcare systematic-review abstract describes its aims and methods but is truncated before reporting review findings, so it does not provide usable abstract-level results about which factors influence employee policy compliance in healthcare.",
+        "citation_ids": [
+          "W3191656082"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C7",
+        "kind": "evidence_gaps",
+        "text": "The comparative policy study concerns policy content and variation across sectors, rather than employee compliance outcomes; it therefore does not show how those policy differences affect compliance.",
+        "citation_ids": [
+          "W4206370054"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C8",
+        "kind": "limitations",
+        "text": "The evidence uses varied designs and outcomes, including qualitative accounts, surveys, a framework-development study, and risky-behaviour measures; findings about risky behaviour should not be treated as direct evidence about policy compliance.",
+        "citation_ids": [
+          "W4402173110",
+          "W4384913526",
+          "W4404936746",
+          "W4413074897",
+          "W2729876077"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C9",
+        "kind": "limitations",
+        "text": "Several findings are based on specific settings and samples, including Saudi government employees, Kenyan bank employees, a Namibian multi-organisation sample, and UK employed respondents, which limits how broadly these abstract-level results can be generalized.",
+        "citation_ids": [
+          "W4384913526",
+          "W4404936746",
+          "W4409474207",
+          "W2729876077"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C10",
+        "kind": "limitations",
+        "text": "The reported relationships do not by themselves establish causal effects. In particular, the Kenyan study reports direct statistical paths and the legitimacy study reports mediation in survey waves, but the abstracts do not establish that changing these factors would cause compliance to change.",
+        "citation_ids": [
+          "W4404936746",
+          "W4384929775",
+          "W4413074897",
+          "W2729876077"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C11",
+        "kind": "limitations",
+        "text": "The Kenyan abstract is truncated after reporting partial mediation, so the full set of findings and qualifications from that study is unavailable in the supplied material.",
+        "citation_ids": [
+          "W4404936746"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C12",
+        "kind": "recommendations",
+        "text": "Future studies could use comparable compliance outcomes across organisational settings to assess whether the reported individual, perceptual, and organisational factors have similar or different associations with compliance.",
+        "citation_ids": [
+          "W4384913526",
+          "W4404936746",
+          "W4384929775",
+          "W4402173110",
+          "W4409474207"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C13",
+        "kind": "recommendations",
+        "text": "Future research could report healthcare review findings and directly examine whether awareness, training, and policy implementation relate to employees’ compliance, since the supplied healthcare abstract identifies these topics but does not report results.",
+        "citation_ids": [
+          "W3191656082",
+          "W4413074897",
+          "W4409474207"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C14",
+        "kind": "assessment",
+        "text": "The supplied abstracts answer some aspects of the question by identifying employee perceptions, ethical and individual factors, and organisational enforcement and implementation as associated with compliance. They do not provide a sufficiently comparable account of the relative influence or interaction of these factors across organisations, and the healthcare review abstract supplies no results. Thus, at least the cross-setting comparison of factor influence has no supporting evidence in this sample. This is a preliminary abstract-based synthesis, not a full-text review.",
+        "citation_ids": [
+          "W4384913526",
+          "W4404936746",
+          "W4384929775",
+          "W4402173110",
+          "W4409474207",
+          "W3191656082"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      }
+    ],
+    "metadata_consistency": [
+      {
+        "publication_id": "W4402173110",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4384913526",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4404936746",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4409474207",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4384929775",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4206370054",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4413074897",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W3191656082",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W2729876077",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      }
+    ],
+    "selection_valid": true,
+    "report_structure": "pass",
+    "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+    "report_sha256": "736b22fe88a633ce8b5ff52d73bc3d1806a788e8adee20a985d67e8ec277f68c",
+    "verifier_version": 3,
+    "system": "baseline",
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "mechanical_checks_passed": true,
+    "rendering_failures": [],
+    "consistency": {
+      "rendered_values": [
+        {
+          "field": "execution_status",
+          "state": "completed",
+          "rendered": "completed",
+          "result": "pass"
+        },
+        {
+          "field": "selected_publications",
+          "state": 9,
+          "rendered": 9,
+          "result": "pass"
+        },
+        {
+          "field": "evidence_sufficiency",
+          "state": "partial",
+          "rendered": "partial",
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_entries",
+          "state": 9,
+          "rendered": 9,
+          "result": "pass"
+        },
+        {
+          "field": "citations.claims",
+          "state": [
+            [
+              "W4384929775",
+              "W4384913526"
+            ],
+            [
+              "W4404936746",
+              "W4413074897"
+            ],
+            [
+              "W4402173110",
+              "W4409474207"
+            ],
+            [
+              "W2729876077"
+            ]
+          ],
+          "rendered": [
+            [
+              "W4384929775",
+              "W4384913526"
+            ],
+            [
+              "W4404936746",
+              "W4413074897"
+            ],
+            [
+              "W4402173110",
+              "W4409474207"
+            ],
+            [
+              "W2729876077"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.evidence_gaps",
+          "state": [
+            [
+              "W4384913526",
+              "W4404936746",
+              "W4384929775",
+              "W4413074897"
+            ],
+            [
+              "W3191656082"
+            ],
+            [
+              "W4206370054"
+            ]
+          ],
+          "rendered": [
+            [
+              "W4384913526",
+              "W4404936746",
+              "W4384929775",
+              "W4413074897"
+            ],
+            [
+              "W3191656082"
+            ],
+            [
+              "W4206370054"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.limitations",
+          "state": [
+            [
+              "W4402173110",
+              "W4384913526",
+              "W4404936746",
+              "W4413074897",
+              "W2729876077"
+            ],
+            [
+              "W4384913526",
+              "W4404936746",
+              "W4409474207",
+              "W2729876077"
+            ],
+            [
+              "W4404936746",
+              "W4384929775",
+              "W4413074897",
+              "W2729876077"
+            ],
+            [
+              "W4404936746"
+            ]
+          ],
+          "rendered": [
+            [
+              "W4402173110",
+              "W4384913526",
+              "W4404936746",
+              "W4413074897",
+              "W2729876077"
+            ],
+            [
+              "W4384913526",
+              "W4404936746",
+              "W4409474207",
+              "W2729876077"
+            ],
+            [
+              "W4404936746",
+              "W4384929775",
+              "W4413074897",
+              "W2729876077"
+            ],
+            [
+              "W4404936746"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.contradictions",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.recommendations",
+          "state": [
+            [
+              "W4384913526",
+              "W4404936746",
+              "W4384929775",
+              "W4402173110",
+              "W4409474207"
+            ],
+            [
+              "W3191656082",
+              "W4413074897",
+              "W4409474207"
+            ]
+          ],
+          "rendered": [
+            [
+              "W4384913526",
+              "W4404936746",
+              "W4384929775",
+              "W4402173110",
+              "W4409474207"
+            ],
+            [
+              "W3191656082",
+              "W4413074897",
+              "W4409474207"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.assessment",
+          "state": [
+            [
+              "W4384913526",
+              "W4404936746",
+              "W4384929775",
+              "W4402173110",
+              "W4409474207",
+              "W3191656082"
+            ]
+          ],
+          "rendered": [
+            [
+              "W4384913526",
+              "W4404936746",
+              "W4384929775",
+              "W4402173110",
+              "W4409474207",
+              "W3191656082"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "reference_lists",
+          "state": {
+            "references": [
+              "W4402173110",
+              "W4384913526",
+              "W4404936746",
+              "W4409474207",
+              "W4384929775",
+              "W4206370054",
+              "W4413074897",
+              "W3191656082",
+              "W2729876077"
+            ],
+            "bibliography": []
+          },
+          "rendered": {
+            "references": [
+              "W4402173110",
+              "W4384913526",
+              "W4404936746",
+              "W4409474207",
+              "W4384929775",
+              "W4206370054",
+              "W4413074897",
+              "W3191656082",
+              "W2729876077"
+            ],
+            "bibliography": []
+          },
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4402173110",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4384913526",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4404936746",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4409474207",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4384929775",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4206370054",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4413074897",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W3191656082",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W2729876077",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "deterministic_rerender",
+          "result": "pass"
+        }
+      ]
+    },
+    "evidence_sufficiency": {
+      "format": 3,
+      "level": "partial",
+      "source": "model"
+    },
+    "bibliography": [
+      {
+        "publication_id": "W4402173110",
+        "doi": "10.60097/acig/191942",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:16.843174+00:00",
+        "source_url": "https://api.crossref.org/works/10.60097/acig/191942",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2024,
+          "openalex": 2024
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4384913526",
+        "doi": "10.4236/iim.2023.154013",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:17.198256+00:00",
+        "source_url": "https://api.crossref.org/works/10.4236/iim.2023.154013",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2023,
+          "openalex": 2023
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4404936746",
+        "doi": "10.18535/ijsrm/v12i12.em02",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:17.529555+00:00",
+        "source_url": "https://api.crossref.org/works/10.18535/ijsrm/v12i12.em02",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2024,
+          "openalex": 2024
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4409474207",
+        "doi": "10.51519/journalisi.v7i1.927",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:17.860700+00:00",
+        "source_url": "https://api.crossref.org/works/10.51519/journalisi.v7i1.927",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2025,
+          "openalex": 2025
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4384929775",
+        "doi": "10.1111/isj.12460",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:18.178373+00:00",
+        "source_url": "https://api.crossref.org/works/10.1111/isj.12460",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2023,
+          "openalex": 2023
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4206370054",
+        "doi": "10.3390/s22020538",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:18.591294+00:00",
+        "source_url": "https://api.crossref.org/works/10.3390/s22020538",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2022,
+          "openalex": 2022
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4413074897",
+        "doi": "10.1155/hbe2/1025045",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:08.177514+00:00",
+        "source_url": "https://api.crossref.org/works/10.1155/hbe2/1025045",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2025,
+          "openalex": 2025
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W3191656082",
+        "doi": "10.3390/s21155119",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:18.919559+00:00",
+        "source_url": "https://api.crossref.org/works/10.3390/s21155119",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2021,
+          "openalex": 2021
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W2729876077",
+        "doi": "10.1016/j.heliyon.2017.e00346",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:19.259230+00:00",
+        "source_url": "https://api.crossref.org/works/10.1016/j.heliyon.2017.e00346",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2017,
+          "openalex": 2017
+        },
+        "outcome": "verified"
+      }
+    ],
+    "evidence_set": [
+      "W4402173110",
+      "W4384913526",
+      "W4404936746",
+      "W4409474207",
+      "W4384929775",
+      "W4206370054",
+      "W4413074897",
+      "W3191656082",
+      "W2729876077"
+    ],
+    "citation_integrity": {
+      "status": "pass",
+      "schema_enforces_membership": true,
+      "citations": [
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "W4384929775",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "W4384913526",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 1,
+          "publication_id": "W4404936746",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 1,
+          "publication_id": "W4413074897",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 2,
+          "publication_id": "W4402173110",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 2,
+          "publication_id": "W4409474207",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 3,
+          "publication_id": "W2729876077",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "W4384913526",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "W4404936746",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "W4384929775",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "W4413074897",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "W3191656082",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 2,
+          "publication_id": "W4206370054",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "W4402173110",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "W4384913526",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "W4404936746",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "W4413074897",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "W2729876077",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "W4384913526",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "W4404936746",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "W4409474207",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "W2729876077",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "W4404936746",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "W4384929775",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "W4413074897",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "W2729876077",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 3,
+          "publication_id": "W4404936746",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W4384913526",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W4404936746",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W4384929775",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W4402173110",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W4409474207",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "W3191656082",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "W4413074897",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "W4409474207",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W4384913526",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W4404936746",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W4384929775",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W4402173110",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W4409474207",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W3191656082",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        }
+      ]
+    },
+    "crossref": {
+      "pool": "polite",
+      "requests": 0,
+      "cache_hits": 9,
+      "time_budget_seconds": 60
+    },
+    "metrics": {
+      "citation_integrity": {
+        "citations": 41,
+        "failures": 0,
+        "failures_by_kind": {}
+      },
+      "bibliography": {
+        "references": 9,
+        "verified": 9,
+        "conflict_found": 0,
+        "unresolved": 0,
+        "not_checked": 0,
+        "unresolved_by_reason": {}
+      },
+      "conflicts_by_field": {},
+      "ambiguous_by_field": {},
+      "notes_by_reason": {},
+      "rendering_failures": 0
+    },
+    "elapsed_seconds": 0.035
+  },
+  "evidence_outcome": {
+    "evidence_sufficiency": "partial",
+    "evidence_sufficiency_source": "model",
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not establish how the identified factors compare or interact across organisational settings, nor do they provide a common measure that would allow their relative influence to be compared across studies.",
+        "citation_ids": [
+          "W4384913526",
+          "W4404936746",
+          "W4384929775",
+          "W4413074897"
+        ]
+      },
+      {
+        "text": "The healthcare systematic-review abstract describes its aims and methods but is truncated before reporting review findings, so it does not provide usable abstract-level results about which factors influence employee policy compliance in healthcare.",
+        "citation_ids": [
+          "W3191656082"
+        ]
+      },
+      {
+        "text": "The comparative policy study concerns policy content and variation across sectors, rather than employee compliance outcomes; it therefore does not show how those policy differences affect compliance.",
+        "citation_ids": [
+          "W4206370054"
+        ]
+      }
+    ],
+    "assessment": {
+      "text": "The supplied abstracts answer some aspects of the question by identifying employee perceptions, ethical and individual factors, and organisational enforcement and implementation as associated with compliance. They do not provide a sufficiently comparable account of the relative influence or interaction of these factors across organisations, and the healthcare review abstract supplies no results. Thus, at least the cross-setting comparison of factor influence has no supporting evidence in this sample. This is a preliminary abstract-based synthesis, not a full-text review.",
+      "citation_ids": [
+        "W4384913526",
+        "W4404936746",
+        "W4384929775",
+        "W4402173110",
+        "W4409474207",
+        "W3191656082"
+      ]
+    },
+    "interpretation": "Model assessment, not independently verified. Empty/failed synthesis is not a supported answer."
+  },
+  "report_files": {
+    "run_dir": "~/ia_individual_submission/reports/experiment-v1/Q4/run3/baseline",
+    "report_draft_md": "~/ia_individual_submission/reports/experiment-v1/Q4/run3/baseline/report_draft.md",
+    "verification_json": "~/ia_individual_submission/reports/experiment-v1/Q4/run3/baseline/verification.json",
+    "report_md": "~/ia_individual_submission/reports/experiment-v1/Q4/run3/baseline/report.md",
+    "report_html": "~/ia_individual_submission/reports/experiment-v1/Q4/run3/baseline/report.html",
+    "report_html_uri": "file://~/ia_individual_submission/reports/experiment-v1/Q4/run3/baseline/report.html"
+  },
+  "limit_compliance": {
+    "api_calls": true,
+    "tokens": true,
+    "selected_publications": true,
+    "iterations": true
+  },
+  "synthesis_evidence": [
+    {
+      "publication_id": "W4402173110",
+      "title": "An Analysis of Cybersecurity Policy Compliance in Organisations",
+      "authors": [
+        "Hugues Okigui",
+        "Johannes C. Cronjé",
+        "Errol Francke"
+      ],
+      "publication_year": 2024,
+      "doi": "10.60097/acig/191942"
+    },
+    {
+      "publication_id": "W4384913526",
+      "title": "Factors Influencing Employees on Compliance with Cybersecurity Policies and Their Implications for Protection of Information and Technology Assets in Saudi Arabia",
+      "authors": [
+        "Sami Saad Alsemairi"
+      ],
+      "publication_year": 2023,
+      "doi": "10.4236/iim.2023.154013"
+    },
+    {
+      "publication_id": "W4404936746",
+      "title": "Factors That Influence Cybersecurity Compliance Behaviours by Bank Employees: A Case of Banks Operating In Kenya",
+      "authors": [
+        "Leonard Wafula Wakoli"
+      ],
+      "publication_year": 2024,
+      "doi": "10.18535/ijsrm/v12i12.em02"
+    },
+    {
+      "publication_id": "W4409474207",
+      "title": "Strategic Framework for Cybersecurity Policy Compliance in Namibian Organizations",
+      "authors": [
+        "Iyaloo Ndapandula Waiganjo",
+        "Jude Osakwe",
+        "Ambrose Agbon Azeta"
+      ],
+      "publication_year": 2025,
+      "doi": "10.51519/journalisi.v7i1.927"
+    },
+    {
+      "publication_id": "W4384929775",
+      "title": "‘What a waste of time’: An examination of cybersecurity legitimacy",
+      "authors": [
+        "W. Alec Cram",
+        "John D’Arcy"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1111/isj.12460"
+    },
+    {
+      "publication_id": "W4206370054",
+      "title": "Cybersecurity Enterprises Policies: A Comparative Study",
+      "authors": [
+        "Alok Mishra",
+        "Yehia Ibrahim Alzoubi",
+        "Asif Qumer Gill",
+        "Memoona Javeria Anwar"
+      ],
+      "publication_year": 2022,
+      "doi": "10.3390/s22020538"
+    },
+    {
+      "publication_id": "W4413074897",
+      "title": "The Employee Cybersecurity Awareness Framework",
+      "authors": [
+        "Laura M. Bishop",
+        "Phoebe M. Asquith",
+        "Phillip L. Morgan"
+      ],
+      "publication_year": 2025,
+      "doi": "10.1155/hbe2/1025045"
+    },
+    {
+      "publication_id": "W3191656082",
+      "title": "Influence of Human Factors on Cyber Security within Healthcare Organisations: A Systematic Review",
+      "authors": [
+        "Sokratis Nifakos",
+        "Krishna Chandramouli",
+        "Charoula Konstantia Nikolaou",
+        "Panagiotis Papachristou",
+        "Sabine Koch",
+        "Emmanouil Panaousis",
+        "Stefano Bonacina"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/s21155119"
+    },
+    {
+      "publication_id": "W2729876077",
+      "title": "Human factors in cybersecurity; examining the link between Internet addiction, impulsivity, attitudes towards cybersecurity, and risky cybersecurity behaviours",
+      "authors": [
+        "Lee Hadlington"
+      ],
+      "publication_year": 2017,
+      "doi": "10.1016/j.heliyon.2017.e00346"
+    }
+  ]
+}

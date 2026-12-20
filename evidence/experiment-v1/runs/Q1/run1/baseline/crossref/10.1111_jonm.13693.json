@@ -1,0 +1,464 @@
+{
+  "doi": "10.1111/jonm.13693",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:26:51.811718+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          23
+        ]
+      ],
+      "date-time": "2026-11-23T23:02:40Z",
+      "timestamp": 1795474960269,
+      "version": "4.11.0"
+    },
+    "reference-count": 31,
+    "publisher": "Wiley",
+    "issue": "7",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              6,
+              1
+            ]
+          ],
+          "date-time": "2022-06-01T00:00:00Z",
+          "timestamp": 1654041600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              6,
+              1
+            ]
+          ],
+          "date-time": "2022-06-01T00:00:00Z",
+          "timestamp": 1654041600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "http://doi.wiley.com/10.1002/tdm_license_1.1"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "J Nursing Management"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2022,
+          10
+        ]
+      ]
+    },
+    "DOI": "10.1111/jonm.13693",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          5,
+          20
+        ]
+      ],
+      "date-time": "2022-05-20T08:03:23Z",
+      "timestamp": 1653033803000
+    },
+    "page": "2982-2991",
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 36,
+    "title": [
+      "Factors contributing to burnout among nurses at a district hospital in Namibia: A qualitative perspective of nurses"
+    ],
+    "prefix": "10.1155",
+    "volume": "30",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-8913-056X",
+        "authenticated-orcid": false,
+        "given": "Daniel Opotamutale",
+        "family": "Ashipala",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of General Nursing Science, School of Nursing and Public Health, Faculty of Health Sciences and Veterinary Medicine University of Namibia (UNAM)  Rundu Namibia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2257-4462",
+        "authenticated-orcid": false,
+        "given": "Tuyenikelao Muudikange",
+        "family": "Nghole",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of General Nursing Science, School of Nursing and Public Health, Faculty of Health Sciences and Veterinary Medicine University of Namibia (UNAM)  Rundu Namibia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2022,
+          6
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_2_14_2_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.burn.2014.04.003"
+      },
+      {
+        "key": "e_1_2_14_3_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/2165079916662050"
+      },
+      {
+        "key": "e_1_2_14_4_1",
+        "volume-title": "Fundamentals of research methodology for health care professionals",
+        "author": "Brink H.",
+        "year": "2018"
+      },
+      {
+        "key": "e_1_2_14_5_1",
+        "first-page": "1",
+        "article-title": "Clinical significance of research. A growing concern",
+        "volume": "24",
+        "author": "Daniel J.",
+        "year": "2018",
+        "journal-title": "Canadian Journal of Nursing Research"
+      },
+      {
+        "key": "e_1_2_14_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0238666"
+      },
+      {
+        "issue": "1",
+        "key": "e_1_2_14_7_1",
+        "first-page": "102",
+        "article-title": "Burnout syndrome impacts on quality of life in nursing professionals: The contribution of perceived social support",
+        "volume": "4",
+        "author": "Fradelos E.",
+        "year": "2019",
+        "journal-title": "Progress in Health"
+      },
+      {
+        "key": "e_1_2_14_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4321/S0213-61632011000400003"
+      },
+      {
+        "key": "e_1_2_14_9_1",
+        "unstructured": "Holdren P. PaulIII D. P. &Coustasse A.(2018).Burnout syndrome in hospital nurses. Paper presented at BHAA International 2015 in Chicago IL."
+      },
+      {
+        "key": "e_1_2_14_10_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0090972"
+      },
+      {
+        "key": "e_1_2_14_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.hsag.2016.10.001"
+      },
+      {
+        "key": "e_1_2_14_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fpsyg.2020.00285"
+      },
+      {
+        "key": "e_1_2_14_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4314/ejhs.v31i3.11"
+      },
+      {
+        "key": "e_1_2_14_14_1",
+        "first-page": "107",
+        "article-title": "Qualitative content analysis: A focus on trustworthiness",
+        "volume": "15",
+        "author": "Lincoln S. Y.",
+        "year": "1985",
+        "journal-title": "Journal of Nursing & Health Sciences"
+      },
+      {
+        "key": "e_1_2_14_15_1",
+        "volume-title": "Global prevalence of burnout in nurses: A systematic review and meta‐analysis (bachelor thesis)",
+        "author": "Ling T. W. M.",
+        "year": "2019"
+      },
+      {
+        "key": "e_1_2_14_16_1",
+        "first-page": "1",
+        "article-title": "Burnout amongst health professionals and its effect on patient safety",
+        "volume": "1",
+        "author": "Lyndon A.",
+        "year": "2018",
+        "journal-title": "Agency for Healthcare Research and Quality"
+      },
+      {
+        "key": "e_1_2_14_17_1",
+        "volume-title": "First steps in research",
+        "author": "Maree K.",
+        "year": "2018"
+      },
+      {
+        "key": "e_1_2_14_18_1",
+        "unstructured": "Meinia S.(2021).The latest evidence on factors impacting nurse retention and job satisfaction. Worldviews on evidence‐based nursing 201–204."
+      },
+      {
+        "key": "e_1_2_14_19_1",
+        "unstructured": "Ministry of Health. andSocial Services. (2020).Country profile‐primary healthcare and family in Namibia.http://www.afro.who.int/sites/default/files/2020"
+      },
+      {
+        "key": "e_1_2_14_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1155/2019/6462472"
+      },
+      {
+        "key": "e_1_2_14_21_1",
+        "volume-title": "Patient safety and quality: An evidence‐based handbook for nurses",
+        "author": "O'Daniel M.",
+        "year": "2008"
+      },
+      {
+        "key": "e_1_2_14_22_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.11124/JBISRIR-D-19-00170"
+      },
+      {
+        "key": "e_1_2_14_23_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4102/sajhrm.v18i0.1138"
+      },
+      {
+        "key": "e_1_2_14_24_1",
+        "volume-title": "Nursing research: Generating and assessing evidence for nursing practice",
+        "author": "Polit D. F.",
+        "year": "2017"
+      },
+      {
+        "key": "e_1_2_14_25_1",
+        "first-page": "86",
+        "article-title": "Study on 1259 nurses job satisfaction and its influencing factors",
+        "volume": "2",
+        "author": "Ren Y. X.",
+        "year": "2020",
+        "journal-title": "Journal of Nursing Management"
+      },
+      {
+        "key": "e_1_2_14_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4102/curationis.v40i1.1695"
+      },
+      {
+        "key": "e_1_2_14_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7326/0003-4819-136-5-200203050-00008"
+      },
+      {
+        "key": "e_1_2_14_28_1",
+        "first-page": "161",
+        "article-title": "Predictors of burnout and job satisfaction among Turkish physicians",
+        "volume": "99",
+        "author": "Thakur A.",
+        "year": "2020",
+        "journal-title": "QJM: An International Journal of Medicine"
+      },
+      {
+        "issue": "2",
+        "key": "e_1_2_14_29_1",
+        "first-page": "71",
+        "article-title": "Examining burnout and job satisfaction of nurses working in pediatric units/Pediatri Kliniklerinde Calisan Hemsirelerde Tukenmislik ve is Doyumunun Incelenmesi",
+        "volume": "15",
+        "author": "Torun T.",
+        "year": "2018",
+        "journal-title": "Journal of Education and Research in Nursing"
+      },
+      {
+        "key": "e_1_2_14_30_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jpsychires.2019.12.015"
+      },
+      {
+        "key": "e_1_2_14_31_1",
+        "unstructured": "World Health Organisation (WHO). (2019).Task shifting: Rational distribution of tasks among health workforce teams global recommendations and guidelineshttp://www.who.int/healthsystems/TTR-Taskshifting.pdf"
+      },
+      {
+        "key": "e_1_2_14_32_1",
+        "first-page": "421",
+        "article-title": "A study on the relationship between nurse job burnout and work stress",
+        "volume": "4",
+        "author": "Zhang Y.",
+        "year": "2018",
+        "journal-title": "Chinese Journal of Health Psychology Sciences"
+      }
+    ],
+    "container-title": [
+      "Journal of Nursing Management"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/jonm.13693",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/full-xml/10.1111/jonm.13693",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/jonm.13693",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          9
+        ]
+      ],
+      "date-time": "2023-02-09T15:39:23Z",
+      "timestamp": 1675957163000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://onlinelibrary.wiley.com/doi/10.1111/jonm.13693"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          6
+        ]
+      ]
+    },
+    "references-count": 31,
+    "journal-issue": {
+      "issue": "7",
+      "published-print": {
+        "date-parts": [
+          [
+            2022,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1111/jonm.13693"
+    ],
+    "URL": "https://doi.org/10.1111/jonm.13693",
+    "archive": [
+      "Portico"
+    ],
+    "relation": {},
+    "ISSN": [
+      "0966-0429",
+      "1365-2834"
+    ],
+    "issn-type": [
+      {
+        "value": "0966-0429",
+        "type": "print"
+      },
+      {
+        "value": "1365-2834",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          6
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2022-04-04",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2022-05-16",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2022-06-01",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  }
+}

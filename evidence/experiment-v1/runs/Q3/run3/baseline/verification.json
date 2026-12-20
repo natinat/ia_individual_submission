@@ -1,0 +1,936 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "crossref",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "For routine childhood and infant vaccinations, the supplied reviews report pandemic-era declines, delays, or interruptions in coverage. A global review found declines among infants and pregnant women, with reported coverage reductions as large as 79%; a separate global pediatric review also describes declines and delays. These findings are not UK-specific.",
+      "citation_ids": [
+        "W4307009126",
+        "W4390197244"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "For UK influenza vaccination, a July 2020 survey found increased stated intention among previously eligible but unvaccinated respondents and substantial intention among newly eligible respondents for the 2020–21 season. Intention was associated with older age, but the study measured intention rather than completed vaccination uptake.",
+      "citation_ids": [
+        "W3133266220"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "The supplied UK evidence on COVID-19 vaccine uptake concerns minority ethnic groups rather than routine non-COVID vaccinations: a rapid review reported lower COVID-19 vaccine uptake and greater hesitancy among minority ethnic groups than White British groups. This does not establish how routine vaccination uptake changed across UK age groups.",
+      "citation_ids": [
+        "W3202351242"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstracts do not provide UK-specific measured changes in routine vaccination uptake across age groups as a whole. In particular, they do not report age-stratified uptake changes for routine childhood, adolescent, and adult vaccines; the UK influenza study reports intention for one season, not completed uptake.",
+      "citation_ids": [
+        "W3133266220",
+        "W4307009126",
+        "W4390197244",
+        "W4378953029"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "evidence_gaps",
+      "text": "The supplied UK MenACWY study models possible effects of reduced uptake but does not quantify observed age-specific changes in vaccination uptake; its reported overall disease and carriage projections also reflect social-mixing effects.",
+      "citation_ids": [
+        "W4378953029"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "limitations",
+      "text": "The UK influenza findings come from a web questionnaire of electronic health-record registrants and concern intended vaccination in 2020–21, so they should not be treated as population-wide observed uptake or as evidence for all routine vaccines and ages.",
+      "citation_ids": [
+        "W3133266220"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "limitations",
+      "text": "The reviews describing routine infant, maternal, or pediatric vaccination disruptions are global syntheses, not UK-specific estimates; their findings cannot establish the size or age distribution of changes in UK uptake.",
+      "citation_ids": [
+        "W4307009126",
+        "W4390197244"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "limitations",
+      "text": "The MenACWY findings are model projections about disease and carriage under scenarios, not direct measurements of pandemic-related uptake changes.",
+      "citation_ids": [
+        "W4378953029"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "recommendations",
+      "text": "Future work should report UK-specific observed uptake, rather than intention alone, by age group and routine vaccine type, including whether missed doses were later recovered; these are not supplied in the abstracts.",
+      "citation_ids": [
+        "W3133266220",
+        "W4307009126",
+        "W4390197244",
+        "W4378953029"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "assessment",
+      "text": "The supplied abstracts support an answer to some aspects: global reviews describe pandemic-era disruption to routine infant and pediatric vaccination, and a UK survey reports increased intention for influenza vaccination among some groups. They do not provide UK-specific observed uptake changes across age groups or a comprehensive account across routine vaccine types, so the evidence is partial for the research question.",
+      "citation_ids": [
+        "W3133266220",
+        "W4307009126",
+        "W4390197244"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W3133266220",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W3202351242",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W3107807236",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4210792408",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4310602720",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4307009126",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4311575271",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4390197244",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4378953029",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "1f2c0ee65ecd0bccddcdd7884b933b476055671792fabc2eabc4988763a6f1c2",
+  "verifier_version": 3,
+  "system": "baseline",
+  "verification_status": "completed",
+  "integrity_passed": true,
+  "mechanical_checks_passed": true,
+  "rendering_failures": [],
+  "consistency": {
+    "rendered_values": [
+      {
+        "field": "execution_status",
+        "state": "completed",
+        "rendered": "completed",
+        "result": "pass"
+      },
+      {
+        "field": "selected_publications",
+        "state": 9,
+        "rendered": 9,
+        "result": "pass"
+      },
+      {
+        "field": "evidence_sufficiency",
+        "state": "partial",
+        "rendered": "partial",
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_entries",
+        "state": 9,
+        "rendered": 9,
+        "result": "pass"
+      },
+      {
+        "field": "citations.claims",
+        "state": [
+          [
+            "W4307009126",
+            "W4390197244"
+          ],
+          [
+            "W3133266220"
+          ],
+          [
+            "W3202351242"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4307009126",
+            "W4390197244"
+          ],
+          [
+            "W3133266220"
+          ],
+          [
+            "W3202351242"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.evidence_gaps",
+        "state": [
+          [
+            "W3133266220",
+            "W4307009126",
+            "W4390197244",
+            "W4378953029"
+          ],
+          [
+            "W4378953029"
+          ]
+        ],
+        "rendered": [
+          [
+            "W3133266220",
+            "W4307009126",
+            "W4390197244",
+            "W4378953029"
+          ],
+          [
+            "W4378953029"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.limitations",
+        "state": [
+          [
+            "W3133266220"
+          ],
+          [
+            "W4307009126",
+            "W4390197244"
+          ],
+          [
+            "W4378953029"
+          ]
+        ],
+        "rendered": [
+          [
+            "W3133266220"
+          ],
+          [
+            "W4307009126",
+            "W4390197244"
+          ],
+          [
+            "W4378953029"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.contradictions",
+        "state": [],
+        "rendered": [],
+        "result": "pass"
+      },
+      {
+        "field": "citations.recommendations",
+        "state": [
+          [
+            "W3133266220",
+            "W4307009126",
+            "W4390197244",
+            "W4378953029"
+          ]
+        ],
+        "rendered": [
+          [
+            "W3133266220",
+            "W4307009126",
+            "W4390197244",
+            "W4378953029"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.assessment",
+        "state": [
+          [
+            "W3133266220",
+            "W4307009126",
+            "W4390197244"
+          ]
+        ],
+        "rendered": [
+          [
+            "W3133266220",
+            "W4307009126",
+            "W4390197244"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "reference_lists",
+        "state": {
+          "references": [
+            "W3133266220",
+            "W3202351242",
+            "W4307009126",
+            "W4390197244",
+            "W4378953029"
+          ],
+          "bibliography": [
+            "W3107807236",
+            "W4210792408",
+            "W4310602720",
+            "W4311575271"
+          ]
+        },
+        "rendered": {
+          "references": [
+            "W3133266220",
+            "W3202351242",
+            "W4307009126",
+            "W4390197244",
+            "W4378953029"
+          ],
+          "bibliography": [
+            "W3107807236",
+            "W4210792408",
+            "W4310602720",
+            "W4311575271"
+          ]
+        },
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W3133266220",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W3202351242",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W3107807236",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4210792408",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4310602720",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4307009126",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4311575271",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4390197244",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4378953029",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "deterministic_rerender",
+        "result": "pass"
+      }
+    ]
+  },
+  "evidence_sufficiency": {
+    "format": 3,
+    "level": "partial",
+    "source": "model"
+  },
+  "bibliography": [
+    {
+      "publication_id": "W3133266220",
+      "doi": "10.2196/26734",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:50.901084+00:00",
+      "source_url": "https://api.crossref.org/works/10.2196/26734",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2021,
+        "openalex": 2021
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W3202351242",
+      "doi": "10.3390/vaccines9101121",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:51.218186+00:00",
+      "source_url": "https://api.crossref.org/works/10.3390/vaccines9101121",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2021,
+        "openalex": 2021
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W3107807236",
+      "doi": "10.1080/21645515.2020.1846397",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:51.539458+00:00",
+      "source_url": "https://api.crossref.org/works/10.1080/21645515.2020.1846397",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2020,
+        "openalex": 2020
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4210792408",
+      "doi": "10.1038/s41598-022-05498-z",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:51.886871+00:00",
+      "source_url": "https://api.crossref.org/works/10.1038/s41598-022-05498-z",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2022,
+        "openalex": 2022
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4310602720",
+      "doi": "10.3855/jidc.17028",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:52.200454+00:00",
+      "source_url": "https://api.crossref.org/works/10.3855/jidc.17028",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2022,
+        "openalex": 2022
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4307009126",
+      "doi": "10.1371/journal.pgph.0000628",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:52.538512+00:00",
+      "source_url": "https://api.crossref.org/works/10.1371/journal.pgph.0000628",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2022,
+        "openalex": 2022
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4311575271",
+      "doi": "10.1038/s41467-022-34995-y",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:52.859572+00:00",
+      "source_url": "https://api.crossref.org/works/10.1038/s41467-022-34995-y",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2022,
+        "openalex": 2022
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4390197244",
+      "doi": "10.5501/wjv.v12.i5.256",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:53.202629+00:00",
+      "source_url": "https://api.crossref.org/works/10.5501/wjv.v12.i5.256",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2023,
+        "openalex": 2023
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4378953029",
+      "doi": "10.1017/s0950268823000870",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [
+        {
+          "field": "authors",
+          "reason": "author_list_differs",
+          "openalex": [
+            "Liza Hadley",
+            "Andromachi Karachaliou",
+            "Hannah Christensen",
+            "Mary Elizabeth Ramsay",
+            "Caroline L. Trotter"
+          ],
+          "crossref": [
+            "Hadley",
+            "Karachaliou Prasinou",
+            "Christensen",
+            "Ramsay",
+            "Trotter"
+          ],
+          "openalex_count": 5,
+          "crossref_count": 5,
+          "differing_positions": [
+            2
+          ]
+        }
+      ],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:53.517758+00:00",
+      "source_url": "https://api.crossref.org/works/10.1017/s0950268823000870",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2023,
+        "openalex": 2023
+      },
+      "outcome": "verified"
+    }
+  ],
+  "evidence_set": [
+    "W3133266220",
+    "W3202351242",
+    "W3107807236",
+    "W4210792408",
+    "W4310602720",
+    "W4307009126",
+    "W4311575271",
+    "W4390197244",
+    "W4378953029"
+  ],
+  "citation_integrity": {
+    "status": "pass",
+    "schema_enforces_membership": true,
+    "citations": [
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "W4307009126",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "W4390197244",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 1,
+        "publication_id": "W3133266220",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 2,
+        "publication_id": "W3202351242",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W3133266220",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W4307009126",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W4390197244",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W4378953029",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 1,
+        "publication_id": "W4378953029",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W3133266220",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W4307009126",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W4390197244",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W4378953029",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W3133266220",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W4307009126",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W4390197244",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W4378953029",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W3133266220",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4307009126",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4390197244",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      }
+    ]
+  },
+  "crossref": {
+    "pool": "polite",
+    "requests": 0,
+    "cache_hits": 9,
+    "time_budget_seconds": 60
+  },
+  "metrics": {
+    "citation_integrity": {
+      "citations": 20,
+      "failures": 0,
+      "failures_by_kind": {}
+    },
+    "bibliography": {
+      "references": 9,
+      "verified": 9,
+      "conflict_found": 0,
+      "unresolved": 0,
+      "not_checked": 0,
+      "unresolved_by_reason": {}
+    },
+    "conflicts_by_field": {},
+    "ambiguous_by_field": {},
+    "notes_by_reason": {
+      "author_list_differs": 1
+    },
+    "rendering_failures": 0
+  },
+  "elapsed_seconds": 0.038
+}

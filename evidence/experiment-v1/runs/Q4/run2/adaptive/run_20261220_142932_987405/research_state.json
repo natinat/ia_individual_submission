@@ -1,0 +1,1283 @@
+{
+  "research_question": "What factors influence employees' compliance with cybersecurity policies in organisations?",
+  "plan": {
+    "research_question": "What factors influence employees' compliance with cybersecurity policies in organisations?",
+    "subquestions": [
+      {
+        "id": "subq1",
+        "question": "What individual-level factors influence employees' compliance with cybersecurity policies in organisations?"
+      },
+      {
+        "id": "subq2",
+        "question": "What organisational and policy-related factors influence employees' compliance with cybersecurity policies in organisations?"
+      }
+    ],
+    "search_queries": [
+      {
+        "query": "employee cybersecurity policy compliance individual factors security awareness attitudes self-efficacy",
+        "subquestion_ids": [
+          "subq1"
+        ]
+      },
+      {
+        "query": "organisational factors information security policy compliance employees management support policy characteristics",
+        "subquestion_ids": [
+          "subq2"
+        ]
+      }
+    ],
+    "reasoning": "The question asks broadly which factors influence employees' compliance with cybersecurity policies in organisations. Subq1 covers employee-level influences, such as awareness, attitudes, and perceived capability. Subq2 covers organisational context and policy characteristics. Together these complementary levels address the stated outcome and setting without adding populations or outcomes."
+  },
+  "plan_history": [
+    {
+      "research_question": "What factors influence employees' compliance with cybersecurity policies in organisations?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "What individual-level factors influence employees' compliance with cybersecurity policies in organisations?"
+        },
+        {
+          "id": "subq2",
+          "question": "What organisational and policy-related factors influence employees' compliance with cybersecurity policies in organisations?"
+        }
+      ],
+      "search_queries": [
+        {
+          "query": "employee cybersecurity policy compliance individual factors security awareness attitudes self-efficacy",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "organisational factors information security policy compliance employees management support policy characteristics",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reasoning": "The question asks broadly which factors influence employees' compliance with cybersecurity policies in organisations. Subq1 covers employee-level influences, such as awareness, attitudes, and perceived capability. Subq2 covers organisational context and policy characteristics. Together these complementary levels address the stated outcome and setting without adding populations or outcomes."
+    }
+  ],
+  "pending_search_queries": [],
+  "search_history": [
+    {
+      "query": "employee cybersecurity policy compliance individual factors security awareness attitudes self-efficacy",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "organisational factors information security policy compliance employees management support policy characteristics",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W4408186131",
+      "title": "Factors influencing employee compliance with information security policies: a systematic literature review of behavioral and technological aspects in cybersecurity",
+      "abstract": "This study investigates the factors influencing employee compliance with information security policies, with a specific focus on the interplay between behavioral and technological elements shaping employee behavior. Compliance with these policies is critical in safeguarding organizational assets in an increasingly digital and interconnected world. Addressing the gap in current literature, this research highlights the integration of behavioral theories into cybersecurity, offering a unique perspective that bridges the human and technological dimensions. Unlike prior studies that predominantly emphasize technical solutions, this work underscores the importance of organizational culture, individual attitudes, and leadership in fostering compliance. The study employs a systematic literature review following the PRISMA methodology, analyzing 2001–2023 publications from leading databases such as ACM Digital Library, IEEE Xplore, ScienceDirect, and Web of Science. This rigorous approach ensures the inclusion of high-quality studies, facilitating a comprehensive analysis of the factors influencing compliance. The findings reveal that perceived effectiveness of security measures, top management support, and organizational culture are pivotal in shaping compliance behaviors. Strategies that combine intrinsic motivators, such as personal responsibility, with extrinsic incentives, like rewards and enforcement, are identified as the most effective. These results have significant implications for practice, particularly in designing cybersecurity awareness programs tailored to individual and contextual differences. Such initiatives can be instrumental for organizations and governments in strengthening security postures across diverse sectors. By addressing both technological vulnerabilities and human behavior, this study contributes to the development of more holistic and sustainable cybersecurity strategies.",
+      "authors": [
+        "Alfonso de Vicente",
+        "Luis Díaz-Marcos",
+        "Oscar AGUADO-TEVAR",
+        "María García de Blanes Sebastián"
+      ],
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1186/s43093-025-00452-7",
+      "venue": "Future Business Journal",
+      "work_type": "review",
+      "cited_by_count": 84,
+      "relevance_score": 4,
+      "relevance_justification": "Directly examines factors influencing employee compliance with information security policies and identifies behavioral and organizational influences relevant to the overall question.",
+      "key_findings": [
+        "A systematic literature review of publications from 2001–2023 identifies perceived effectiveness of security measures, top management support, and organizational culture as pivotal influences on compliance.",
+        "The review highlights personal responsibility alongside rewards and enforcement as effective motivators for compliance."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not specify which individual attitudes or other individual-level factors are most influential, beyond personal responsibility and intrinsic motivation."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4413074897",
+      "title": "The Employee Cybersecurity Awareness Framework",
+      "abstract": "With cyberattack methods becoming increasingly sophisticated and end‐users of targeted technology continuing to be the weakest link, it is crucial to develop more optimal ways to measure and better understand human cybersecurity behaviour risk. Across three studies, a tool consisting of a battery of established questionnaires and other measures to investigate employee cybersecurity vulnerability factors was tested and developed. Study 1 determined key correlating factors including security–self‐efficacy, experience and involvement, awareness and organisational policy, with large effect sizes. A refined tool was deployed in Study 2 amongst a larger sample of employees within a multinational organisation. Exploratory factor analysis determined two latent factors— cybersecurity awareness and psychological ownership. However, 55% of variance within a regression model was explained by cybersecurity awareness alone. Study 3 included an even larger sample employed by multiple organisations—with cybersecurity awareness accounting for 60% of variance. We propose the employee cybersecurity awareness framework (ECAF) with cybersecurity awareness at its core and containing six underlying factors: threat appraisal, information security self‐efficacy, information security awareness, information security attitude, information security operation policy and cybersecurity experience and involvement. The ECAF can be deployed by organisations to optimally measure employee cybersecurity risk factors and determine optimal interventions tailored to risk profiles.",
+      "authors": [
+        "Laura M. Bishop",
+        "Phoebe M. Asquith",
+        "Phillip L. Morgan"
+      ],
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1155/hbe2/1025045",
+      "venue": "Human Behavior and Emerging Technologies",
+      "work_type": "article",
+      "cited_by_count": 26,
+      "relevance_score": 3,
+      "relevance_justification": "Develops and tests a framework for measuring employee cybersecurity risk factors, including individual awareness and self-efficacy, which offers transferable insight into compliance but does not directly measure policy compliance.",
+      "key_findings": [
+        "Across three studies, cybersecurity awareness explained 55% of variance in one employee sample and 60% in a sample spanning multiple organisations.",
+        "The proposed framework includes threat appraisal, information security self-efficacy, awareness, attitude, policy, and cybersecurity experience and involvement as underlying factors."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The framework concerns cybersecurity vulnerability and risk rather than directly testing employees' compliance with cybersecurity policies."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4402208243",
+      "title": "Employee Awareness and Attitudes Towards Cybersecurity Technologies",
+      "abstract": "This study explores employee awareness and attitudes towards cybersecurity technologies. As organizations strive to improve their cybersecurity measures, the human element remains a critical yet often overlooked factor. This research investigates the correlation between employee awareness and the adoption of emerging cybersecurity technologies, the impact of these technologies on cybersecurity incident rates, and the relationship between employee satisfaction and cybersecurity awareness. A qualitative exploration approach was employed, utilizing data from peer-reviewed publications, technology conference proceedings, and industry reports. Surveys of cybersecurity experts and organizational executives were conducted to identify recurring themes and concerns. The findings reveal that increased employee awareness significantly enhances the effectiveness of cybersecurity measures and reduces security incidents. Furthermore, the study highlights the necessity of continuous training and education for employees to maintain a robust cybersecurity posture. The research also emphasizes the importance of integrating cybersecurity technologies into daily operations to enhance their efficacy. This comprehensive examination aims to assist organizations in developing resilient cybersecurity strategies that address both technological and human factors.",
+      "authors": [
+        "Jayanthi Pankajakshan",
+        "Ruchi Maheshwari Bangur"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.29070/1ym5q439",
+      "venue": "Journal of Advances and Scholarly Researches in Allied Education",
+      "work_type": "article",
+      "cited_by_count": 5,
+      "relevance_score": 2,
+      "relevance_justification": "Addresses employee awareness and attitudes toward cybersecurity technologies, but its stated focus is technology adoption and incident rates rather than compliance with organisational policies.",
+      "key_findings": [
+        "The study reports that increased employee awareness enhances cybersecurity measures and reduces security incidents.",
+        "It emphasizes continuous employee training and education and integrating cybersecurity technologies into daily operations."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not directly examine policy compliance or establish how individual factors influence compliance."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4361293176",
+      "title": "Information security policies compliance in a global setting: An employee's perspective",
+      "abstract": "Information security threats have a severe negative impact on enterprises. Organizations rely on employee compliance with information security policies to eliminate or reduce these hazards. The Unified Model of Information Security Policies Compliance (UMISPC) is employed to identify the factors that may affect employees' intention towards compliance with information systems security policy and reactance in a global setting. The study was assessed in two phases. The model's validity and measurement reliability were evaluated in the first phase, while in the second phase, all preliminary model relationships were appraised. This was achieved utilizing structural equation modelling to establish whether the proposed constructs, i.e. neutralization, response efficacy, fear, threat, habit and role values were good predictors for intention or reactance towards compliance with information systems security policy. Participants included 348 employees from 7 nations, i.e. the USA, the UK, Oman, India, Pakistan, Malaysia, and the Philippines. SmartPLS v. 3.3.9 was used for data analysis. The models' measurement reliability and validity were affirmed. Fear and role values have a significant influence on intention toward ISPC. RE significantly predicted threat which in turn significantly predicted fear, and the latter demonstrated a significant effect on reactance as well as Neutralization predicted reactance. In contrast, habit failed to reach a significant influence on intention towards ISPC. The implications are presented, together with proposals for further studies. Our findings are helpful for ISS literature and application by supporting the crucial functions of role values in encouraging employees to behave in a compliant manner. Additionally, it is regarded as the first empirical attempt to estimate intended compliance concerning ISPs in higher education from a worldwide viewpoint.",
+      "authors": [
+        "Mansour Naser Alraja",
+        "Usman Butt",
+        "Maysam F. Abbod"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.1016/j.cose.2023.103208",
+      "venue": "Computers & Security",
+      "work_type": "article",
+      "cited_by_count": 75,
+      "relevance_score": 4,
+      "relevance_justification": "Directly investigates factors associated with employees' intention or reactance toward information security policy compliance across employees in seven countries.",
+      "key_findings": [
+        "In a sample of 348 employees across seven countries, fear and role values significantly influenced intention to comply; habit did not significantly influence compliance intention.",
+        "Response efficacy significantly predicted threat, which predicted fear; fear and neutralization significantly affected reactance."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The abstract reports individual-level predictors and does not specify which organisational or policy-related factors, beyond role values, influence compliance."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4205417788",
+      "title": "Exploring the Influence of Direct and Indirect Factors on Information Security Policy Compliance: A Systematic Literature Review",
+      "abstract": "Information systems security is considered one of the key issues concerning organizations’ management. Despite the massive investment that organizations make to safeguard their systems, there are still many internal security breaches. The increase in insider threats to information systems can be related to the employees’ compliance toward information security policy. Several review papers were conducted to explore information security policy compliance behavior research. However, the literature lacks insight into the positive and negative (direct or indirect) influence of human and organizational theories and their factors influencing information security policy compliance behavior. Therefore, this paper provides a systematic literature review synthesizing the psychological theories, organizational theories, and other internal and external factors on information security policy compliance researches. The results analysis of 87 studies showed that the general deterrence theory, theory of planned behavior, and protection motivation theory are the most frequently used. The influencing factors of theories are mostly similar in the results. Furthermore, information security education, training and awareness, trust, and leadership, among many other internal and external factors, are highly used. This study is one of the first researches that explores the relationship types among the influencing factors; emphasizing the direct and indirect effect, and information security policy compliance behavior. This paper also identifies some gaps in information security policy compliance behavior research and proposes future works. In addition, it provides a theoretical contribution and practical insight in the context of information security policy compliance.",
+      "authors": [
+        "Mada Alassaf",
+        "Ali Alkhalifah"
+      ],
+      "publication_year": 2021,
+      "doi": "https://doi.org/10.1109/access.2021.3132574",
+      "venue": "IEEE Access",
+      "work_type": "review",
+      "cited_by_count": 80,
+      "relevance_score": 4,
+      "relevance_justification": "Directly reviews research on factors influencing employees’ information security policy compliance, a central aspect of the research question. It synthesizes both human and organizational influences.",
+      "key_findings": [
+        "A review of 87 studies found that general deterrence theory, the theory of planned behavior, and protection motivation theory are frequently used to explain policy compliance.",
+        "Information security education, training and awareness, trust, and leadership are among the commonly examined factors; the review also considers direct and indirect relationships between factors and compliance."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": []
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2345064326",
+      "title": "The antecedents of information security policy compliance",
+      "abstract": "Information security is one of the major challenges for organizations that critically depend on information systems to conduct their businesses. Ensuring safety of information and technology resources has become the top priority for many organizations since the consequences of failure can be devastating. Many organizations recognize that their employees, who are often considered as the weakest link in information security, can be a great resource as well to fight against information security-related risks. The key, however, is to ensure that employees comply with information security related rules and regulations of the organization. Therefore, understanding of compliance behavior of an employee is crucial for organizations to effectively leverage their human capital to strengthen their information security. This research aims at identifying antecedences of an employee’s compliance with the information security policy (ISP) of his/her organization. Specifically, we address how employees without any malicious intent choose to comply with requirements of the ISP with regards to protecting the information and technology resources of their organizations. Drawing on the Theory of Planned Behavior, we show an employee’s attitude towards compliance results in his/her intention to comply with the ISP. Of those, Benefit of Compliance and Cost of Non-Compliance are shown to be shaped by positive and negative reinforcing factors; such as, Intrinsic Benefit, Safety of Resources, Rewards and Intrinsic Cost, Vulnerability of Resources, and Sanctions, respectively. We also investigate the role of information security awareness on an employee’s ISP compliance behavior. As expected, we show that information security awareness positively influences attitude towards compliance. We also show that information security awareness positively influences the perception of reinforcing factors and negatively increases perception of the Cost of Compliance. As organizations strive to get their employees to follow their information security rules and regulations, our study sheds light on the role of an employee’s information [Truncated]",
+      "authors": [
+        "Burcu Bulgurcu"
+      ],
+      "publication_year": 2008,
+      "doi": "https://doi.org/10.14288/1.0066478",
+      "venue": "cIRcle (University of British Columbia)",
+      "work_type": "dissertation",
+      "cited_by_count": 8,
+      "relevance_score": 4,
+      "relevance_justification": "Directly investigates antecedents of employees’ information security policy compliance and identifies individual and organizationally relevant factors that shape compliance attitudes and intentions.",
+      "key_findings": [
+        "Drawing on the Theory of Planned Behavior, the study reports that employees’ attitudes toward compliance influence their intention to comply; benefits of compliance and costs of non-compliance are shaped by factors including intrinsic benefits, resource safety, rewards, intrinsic costs, resource vulnerability, and sanctions.",
+        "The abstract reports that information security awareness positively influences attitudes toward compliance and perceptions of reinforcing factors, and increases perceived cost of compliance negatively."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": []
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    }
+  ],
+  "publication_mappings": {},
+  "assessment_results": {
+    "coverage_counts": {
+      "subq1": 2,
+      "subq2": 3
+    },
+    "subquestions_needing_search": [],
+    "justification": "Operational coverage only; semantic evidence assessment pending.",
+    "assessment_format_version": 3,
+    "assessment_status": "completed",
+    "claims": [
+      {
+        "text": "Across the supplied reviews and empirical studies, reported influences on information-security-policy compliance or compliance intention include individual attitudes, awareness, perceived response efficacy, fear, role values, and perceived benefits and costs. In one seven-country study of 348 employees, fear and role values significantly influenced intention to comply, while habit did not; these are associations with intention, not proof of effects on observed compliance.",
+        "citation_ids": [
+          "https://openalex.org/W4361293176",
+          "https://openalex.org/W2345064326"
+        ]
+      },
+      {
+        "text": "Organisational and policy-related factors identified in the supplied reviews include top-management support, organisational culture, leadership, education and training, trust, rewards, and enforcement or sanctions. The reviews synthesise prior research and identify these as relevant factors, but the abstracts do not establish that each has a causal effect.",
+        "citation_ids": [
+          "https://openalex.org/W4408186131",
+          "https://openalex.org/W4205417788",
+          "https://openalex.org/W2345064326"
+        ]
+      },
+      {
+        "text": "A systematic review of 87 studies reports that general deterrence, planned-behaviour, and protection-motivation theories are frequently used to study policy compliance, and that research considers both direct and indirect relationships among influencing factors.",
+        "citation_ids": [
+          "https://openalex.org/W4205417788"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "The retrieved abstracts provide limited direct evidence about how organisational and policy-related factors compare in their influence on employees’ compliance; the reviews list or synthesise factors but do not give a common comparative estimate, and the empirical study chiefly reports individual-level predictors of intention and reactance.",
+        "citation_ids": [
+          "https://openalex.org/W4408186131",
+          "https://openalex.org/W4205417788",
+          "https://openalex.org/W4361293176"
+        ]
+      },
+      {
+        "text": "The employee cybersecurity awareness framework identifies correlates and explains variance in cybersecurity awareness, but its abstract does not directly test policy compliance. It therefore cannot independently establish that its framework factors influence the requested outcome.",
+        "citation_ids": [
+          "https://openalex.org/W4413074897"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The empirical global-setting study measures intention and reactance toward compliance rather than reporting observed compliance behavior; its findings should not be treated as causal effects on actual compliance.",
+        "citation_ids": [
+          "https://openalex.org/W4361293176"
+        ]
+      },
+      {
+        "text": "The antecedents study abstract is truncated, limiting what can be verified about its methods, results, and the full set of reported relationships.",
+        "citation_ids": [
+          "https://openalex.org/W2345064326"
+        ]
+      },
+      {
+        "text": "The awareness-framework studies report variance explained in awareness and vulnerability-related constructs, not policy compliance, so those results are not interchangeable with evidence about compliance.",
+        "citation_ids": [
+          "https://openalex.org/W4413074897"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficiency": "partial",
+    "assessment": {
+      "text": "The supplied abstracts answer part of the question by identifying individual-level factors associated with compliance intention and by naming organisational and policy-related factors examined in reviews. They do not provide sufficiently direct, comparable evidence on the influence of organisational and policy-related factors on employees’ compliance as an outcome; one framework concerns awareness and vulnerability rather than compliance. Thus, at least one important aspect of the question remains without adequate supporting evidence in this retrieved sample.",
+      "citation_ids": [
+        "https://openalex.org/W4361293176",
+        "https://openalex.org/W4408186131",
+        "https://openalex.org/W4205417788",
+        "https://openalex.org/W4413074897"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future studies could measure observed policy compliance alongside compliance intention and assess individual, organisational, and policy-related predictors in the same design, addressing the outcome and comparison limits visible in the supplied abstracts.",
+        "citation_ids": [
+          "https://openalex.org/W4361293176",
+          "https://openalex.org/W4408186131",
+          "https://openalex.org/W4205417788"
+        ]
+      }
+    ],
+    "evidence_sufficiency_source": "model"
+  },
+  "retrieval_diagnostics": {
+    "subq1": {
+      "subquestion_id": "subq1",
+      "retrieved_count": 3,
+      "relevant_count": 2,
+      "screened_count": 3,
+      "relevance_rate": 0.6666666666666666
+    },
+    "subq2": {
+      "subquestion_id": "subq2",
+      "retrieved_count": 3,
+      "relevant_count": 3,
+      "screened_count": 3,
+      "relevance_rate": 1.0
+    }
+  },
+  "budget_reserve": {
+    "reserve_enabled": true,
+    "startup_estimate_tokens": 55770,
+    "startup_estimate_calls": 4,
+    "warnings": [],
+    "checks": [
+      {
+        "step": "retrieval",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 3,
+        "needed_tokens": 16992,
+        "remaining_calls": 39,
+        "remaining_tokens": 98716,
+        "ratio": 0.1625056062191658
+      },
+      {
+        "step": "retrieval",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 4,
+        "needed_tokens": 24565,
+        "remaining_calls": 38,
+        "remaining_tokens": 98716,
+        "ratio": 0.1625056062191658
+      }
+    ],
+    "stopped_retrieval": false,
+    "final_max_output_tokens": 6000,
+    "assessment_estimate_tokens": 11313,
+    "assessment_actual_tokens": 4439,
+    "assessment_usage_estimated": false
+  },
+  "assessment_evidence_ids": [
+    "https://openalex.org/W4408186131",
+    "https://openalex.org/W4413074897",
+    "https://openalex.org/W4361293176",
+    "https://openalex.org/W4205417788",
+    "https://openalex.org/W2345064326"
+  ],
+  "assessment_selection": {
+    "cap": 9,
+    "rule": "highest relevance score; ties in retrieval order",
+    "screened_relevant": 5,
+    "passed": 5,
+    "cap_applied": false,
+    "not_passed_ids": []
+  },
+  "synthesis_evidence": [
+    {
+      "publication_id": "https://openalex.org/W4408186131",
+      "title": "Factors influencing employee compliance with information security policies: a systematic literature review of behavioral and technological aspects in cybersecurity",
+      "authors": [
+        "Alfonso de Vicente",
+        "Luis Díaz-Marcos",
+        "Oscar AGUADO-TEVAR",
+        "María García de Blanes Sebastián"
+      ],
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1186/s43093-025-00452-7"
+    },
+    {
+      "publication_id": "https://openalex.org/W4413074897",
+      "title": "The Employee Cybersecurity Awareness Framework",
+      "authors": [
+        "Laura M. Bishop",
+        "Phoebe M. Asquith",
+        "Phillip L. Morgan"
+      ],
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1155/hbe2/1025045"
+    },
+    {
+      "publication_id": "https://openalex.org/W4361293176",
+      "title": "Information security policies compliance in a global setting: An employee's perspective",
+      "authors": [
+        "Mansour Naser Alraja",
+        "Usman Butt",
+        "Maysam F. Abbod"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.1016/j.cose.2023.103208"
+    },
+    {
+      "publication_id": "https://openalex.org/W4205417788",
+      "title": "Exploring the Influence of Direct and Indirect Factors on Information Security Policy Compliance: A Systematic Literature Review",
+      "authors": [
+        "Mada Alassaf",
+        "Ali Alkhalifah"
+      ],
+      "publication_year": 2021,
+      "doi": "https://doi.org/10.1109/access.2021.3132574"
+    },
+    {
+      "publication_id": "https://openalex.org/W2345064326",
+      "title": "The antecedents of information security policy compliance",
+      "authors": [
+        "Burcu Bulgurcu"
+      ],
+      "publication_year": 2008,
+      "doi": "https://doi.org/10.14288/1.0066478"
+    }
+  ],
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nWhat factors influence employees' compliance with cybersecurity policies in organisations?\n\n## 2. Research Plan\n\n- **subq1:** What individual-level factors influence employees' compliance with cybersecurity policies in organisations?\n- **subq2:** What organisational and policy-related factors influence employees' compliance with cybersecurity policies in organisations?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 2 publication(s) — Meets minimum\n- **subq2:** 3 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Assessment reserve:** before each search, the agent checked that screening its results and the final assessment would still fit in the remaining budget.\n- **Final assessment budget:** estimated 11313 tokens; 4439 tokens used.\n- Limits are application safeguards, not provider or account spending caps.\n\n### API usage by component\n\n| Component | Budgeted | Calls | Input tokens | Cached input | Output tokens | Reasoning | Latency (s) | Est. cost (USD) |\n|---|---|---|---|---|---|---|---|---|\n| planner_initial | yes | 1 | 1087 | 1084 | 197 | 0 | 1.74 | 0.0001 |\n| screening | yes | 2 | 3998 | 3992 | 941 | 0 | 5.27 | 0.0005 |\n| assessment | yes | 1 | 3627 | 1244 | 812 | 0 | 4.20 | 0.0007 |\n| openalex | yes | 2 | n/a | n/a | n/a | n/a | 1.27 | n/a |\n\n- Budgeted calls: 6, tokens: 10662.\n- Estimated LLM cost: $0.0013. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here.\n- Missing usage figures are shown as n/a, not zero.\n\n| Component | Calls with estimate | Estimated tokens | Actual tokens | Exceeded | Max actual/estimate |\n|---|---|---|---|---|---|\n| planner_initial | 1 | 8189 | 1284 | 0 | 0.1568 |\n| screening | 2 | 10010 | 4939 | 0 | 0.5437 |\n| assessment | 1 | 11313 | 4439 | 0 | 0.3924 |\n- Estimate check: actual tokens exceeded the estimate in 0 of 4 calls (largest actual/estimate 0.5437).\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- Across the supplied reviews and empirical studies, reported influences on information-security-policy compliance or compliance intention include individual attitudes, awareness, perceived response efficacy, fear, role values, and perceived benefits and costs. In one seven-country study of 348 employees, fear and role values significantly influenced intention to comply, while habit did not; these are associations with intention, not proof of effects on observed compliance. [https://openalex.org/W4361293176, https://openalex.org/W2345064326]\n- Organisational and policy-related factors identified in the supplied reviews include top-management support, organisational culture, leadership, education and training, trust, rewards, and enforcement or sanctions. The reviews synthesise prior research and identify these as relevant factors, but the abstracts do not establish that each has a causal effect. [https://openalex.org/W4408186131, https://openalex.org/W4205417788, https://openalex.org/W2345064326]\n- A systematic review of 87 studies reports that general deterrence, planned-behaviour, and protection-motivation theories are frequently used to study policy compliance, and that research considers both direct and indirect relationships among influencing factors. [https://openalex.org/W4205417788]\n\n### Evidence gaps\n\n- The retrieved abstracts provide limited direct evidence about how organisational and policy-related factors compare in their influence on employees’ compliance; the reviews list or synthesise factors but do not give a common comparative estimate, and the empirical study chiefly reports individual-level predictors of intention and reactance. [https://openalex.org/W4408186131, https://openalex.org/W4205417788, https://openalex.org/W4361293176]\n- The employee cybersecurity awareness framework identifies correlates and explains variance in cybersecurity awareness, but its abstract does not directly test policy compliance. It therefore cannot independently establish that its framework factors influence the requested outcome. [https://openalex.org/W4413074897]\n\n### Evidence limitations\n\n- The empirical global-setting study measures intention and reactance toward compliance rather than reporting observed compliance behavior; its findings should not be treated as causal effects on actual compliance. [https://openalex.org/W4361293176]\n- The antecedents study abstract is truncated, limiting what can be verified about its methods, results, and the full set of reported relationships. [https://openalex.org/W2345064326]\n- The awareness-framework studies report variance explained in awareness and vulnerability-related constructs, not policy compliance, so those results are not interchangeable with evidence about compliance. [https://openalex.org/W4413074897]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future studies could measure observed policy compliance alongside compliance intention and assess individual, organisational, and policy-related predictors in the same design, addressing the outcome and comparison limits visible in the supplied abstracts. [https://openalex.org/W4361293176, https://openalex.org/W4408186131, https://openalex.org/W4205417788]\n\n### Evidence sufficiency\n\nEvidence sufficiency (model assessment): Partial (the retrieved studies answer some parts of the question, but important parts have no evidence).\n- The supplied abstracts answer part of the question by identifying individual-level factors associated with compliance intention and by naming organisational and policy-related factors examined in reviews. They do not provide sufficiently direct, comparable evidence on the influence of organisational and policy-related factors on employees’ compliance as an outcome; one framework concerns awareness and vulnerability rather than compliance. Thus, at least one important aspect of the question remains without adequate supporting evidence in this retrieved sample. [https://openalex.org/W4361293176, https://openalex.org/W4408186131, https://openalex.org/W4205417788, https://openalex.org/W4413074897]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n### References\n\n- **Factors influencing employee compliance with information security policies: a systematic literature review of behavioral and technological aspects in cybersecurity** — Alfonso de Vicente, Luis Díaz-Marcos, Oscar AGUADO-TEVAR, María García de Blanes Sebastián; 2025  \nOpenAlex ID: https://openalex.org/W4408186131 | DOI: https://doi.org/10.1186/s43093-025-00452-7\n- **The Employee Cybersecurity Awareness Framework** — Laura M. Bishop, Phoebe M. Asquith, Phillip L. Morgan; 2025  \nOpenAlex ID: https://openalex.org/W4413074897 | DOI: https://doi.org/10.1155/hbe2/1025045\n- **Information security policies compliance in a global setting: An employee's perspective** — Mansour Naser Alraja, Usman Butt, Maysam F. Abbod; 2023  \nOpenAlex ID: https://openalex.org/W4361293176 | DOI: https://doi.org/10.1016/j.cose.2023.103208\n- **Exploring the Influence of Direct and Indirect Factors on Information Security Policy Compliance: A Systematic Literature Review** — Mada Alassaf, Ali Alkhalifah; 2021  \nOpenAlex ID: https://openalex.org/W4205417788 | DOI: https://doi.org/10.1109/access.2021.3132574\n- **The antecedents of information security policy compliance** — Burcu Bulgurcu; 2008  \nOpenAlex ID: https://openalex.org/W2345064326 | DOI: https://doi.org/10.14288/1.0066478\n\n### Bibliography\n\nScreened-relevant publications that no statement cites.\n\nNone: every one is cited above.\n\n> References and claim-to-source alignment have not been independently verified.\n",
+  "verification_results": {
+    "verifier_version": 3,
+    "system": "adaptive",
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "mechanical_checks_passed": true,
+    "rendering_failures": [],
+    "report_structure": "pass",
+    "consistency": {
+      "rendered_values": [
+        {
+          "field": "execution_status",
+          "state": "coverage_met",
+          "rendered": "coverage_met",
+          "result": "pass"
+        },
+        {
+          "field": "coverage_counts",
+          "state": {
+            "subq1": 2,
+            "subq2": 3
+          },
+          "rendered": {
+            "subq1": 2,
+            "subq2": 3
+          },
+          "result": "pass"
+        },
+        {
+          "field": "assessment_status",
+          "state": "completed",
+          "rendered": "completed",
+          "result": "pass"
+        },
+        {
+          "field": "evidence_sufficiency",
+          "state": "partial",
+          "rendered": "partial",
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_entries",
+          "state": 5,
+          "rendered": 5,
+          "result": "pass"
+        },
+        {
+          "field": "not_passed_to_assessment",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.claims",
+          "state": [
+            [
+              "https://openalex.org/W4361293176",
+              "https://openalex.org/W2345064326"
+            ],
+            [
+              "https://openalex.org/W4408186131",
+              "https://openalex.org/W4205417788",
+              "https://openalex.org/W2345064326"
+            ],
+            [
+              "https://openalex.org/W4205417788"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W4361293176",
+              "https://openalex.org/W2345064326"
+            ],
+            [
+              "https://openalex.org/W4408186131",
+              "https://openalex.org/W4205417788",
+              "https://openalex.org/W2345064326"
+            ],
+            [
+              "https://openalex.org/W4205417788"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.evidence_gaps",
+          "state": [
+            [
+              "https://openalex.org/W4408186131",
+              "https://openalex.org/W4205417788",
+              "https://openalex.org/W4361293176"
+            ],
+            [
+              "https://openalex.org/W4413074897"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W4408186131",
+              "https://openalex.org/W4205417788",
+              "https://openalex.org/W4361293176"
+            ],
+            [
+              "https://openalex.org/W4413074897"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.limitations",
+          "state": [
+            [
+              "https://openalex.org/W4361293176"
+            ],
+            [
+              "https://openalex.org/W2345064326"
+            ],
+            [
+              "https://openalex.org/W4413074897"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W4361293176"
+            ],
+            [
+              "https://openalex.org/W2345064326"
+            ],
+            [
+              "https://openalex.org/W4413074897"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.contradictions",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.recommendations",
+          "state": [
+            [
+              "https://openalex.org/W4361293176",
+              "https://openalex.org/W4408186131",
+              "https://openalex.org/W4205417788"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W4361293176",
+              "https://openalex.org/W4408186131",
+              "https://openalex.org/W4205417788"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.assessment",
+          "state": [
+            [
+              "https://openalex.org/W4361293176",
+              "https://openalex.org/W4408186131",
+              "https://openalex.org/W4205417788",
+              "https://openalex.org/W4413074897"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W4361293176",
+              "https://openalex.org/W4408186131",
+              "https://openalex.org/W4205417788",
+              "https://openalex.org/W4413074897"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "reference_lists",
+          "state": {
+            "references": [
+              "https://openalex.org/W4408186131",
+              "https://openalex.org/W4413074897",
+              "https://openalex.org/W4361293176",
+              "https://openalex.org/W4205417788",
+              "https://openalex.org/W2345064326"
+            ],
+            "bibliography": []
+          },
+          "rendered": {
+            "references": [
+              "https://openalex.org/W4408186131",
+              "https://openalex.org/W4413074897",
+              "https://openalex.org/W4361293176",
+              "https://openalex.org/W4205417788",
+              "https://openalex.org/W2345064326"
+            ],
+            "bibliography": []
+          },
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W4408186131",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W4413074897",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W4361293176",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W4205417788",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W2345064326",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "deterministic_rerender",
+          "result": "pass"
+        }
+      ]
+    },
+    "evidence_sufficiency": {
+      "format": 3,
+      "level": "partial",
+      "source": "model"
+    },
+    "bibliography": [
+      {
+        "publication_id": "https://openalex.org/W4408186131",
+        "doi": "10.1186/s43093-025-00452-7",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [
+          {
+            "field": "authors",
+            "openalex": "Alfonso de Vicente",
+            "crossref": "Delso-Vicente"
+          }
+        ],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:07.836080+00:00",
+        "source_url": "https://api.crossref.org/works/10.1186/s43093-025-00452-7",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2025,
+          "openalex": 2025
+        },
+        "outcome": "conflict_found"
+      },
+      {
+        "publication_id": "https://openalex.org/W4413074897",
+        "doi": "10.1155/hbe2/1025045",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:08.177514+00:00",
+        "source_url": "https://api.crossref.org/works/10.1155/hbe2/1025045",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2025,
+          "openalex": 2025
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W4361293176",
+        "doi": "10.1016/j.cose.2023.103208",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:08.509417+00:00",
+        "source_url": "https://api.crossref.org/works/10.1016/j.cose.2023.103208",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2023,
+          "openalex": 2023
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W4205417788",
+        "doi": "10.1109/access.2021.3132574",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:08.849364+00:00",
+        "source_url": "https://api.crossref.org/works/10.1109/access.2021.3132574",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2021,
+          "openalex": 2021
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W2345064326",
+        "doi": "10.14288/1.0066478",
+        "source": "crossref",
+        "fields_compared": [],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:28:09.170363+00:00",
+        "source_url": "https://api.crossref.org/works/10.14288/1.0066478",
+        "outcome": "unresolved",
+        "reason": "not_found"
+      }
+    ],
+    "evidence_set": [
+      "https://openalex.org/W4408186131",
+      "https://openalex.org/W4413074897",
+      "https://openalex.org/W4361293176",
+      "https://openalex.org/W4205417788",
+      "https://openalex.org/W2345064326"
+    ],
+    "claim_support": "not_checked",
+    "citation_integrity": {
+      "status": "pass",
+      "schema_enforces_membership": true,
+      "citations": [
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4361293176",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2345064326",
+          "bibliographic_accuracy": "unresolved",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 1,
+          "publication_id": "https://openalex.org/W4408186131",
+          "bibliographic_accuracy": "conflict_found",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 1,
+          "publication_id": "https://openalex.org/W4205417788",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2345064326",
+          "bibliographic_accuracy": "unresolved",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 2,
+          "publication_id": "https://openalex.org/W4205417788",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4408186131",
+          "bibliographic_accuracy": "conflict_found",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4205417788",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4361293176",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "https://openalex.org/W4413074897",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4361293176",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2345064326",
+          "bibliographic_accuracy": "unresolved",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "https://openalex.org/W4413074897",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4361293176",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4408186131",
+          "bibliographic_accuracy": "conflict_found",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4205417788",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4361293176",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4408186131",
+          "bibliographic_accuracy": "conflict_found",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4205417788",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4413074897",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        }
+      ]
+    },
+    "online_reference_lookup": "crossref",
+    "crossref": {
+      "pool": "polite",
+      "requests": 0,
+      "cache_hits": 5,
+      "time_budget_seconds": 60
+    },
+    "metrics": {
+      "citation_integrity": {
+        "citations": 20,
+        "failures": 0,
+        "failures_by_kind": {}
+      },
+      "bibliography": {
+        "references": 5,
+        "verified": 3,
+        "conflict_found": 1,
+        "unresolved": 1,
+        "not_checked": 0,
+        "unresolved_by_reason": {
+          "not_found": 1
+        }
+      },
+      "conflicts_by_field": {
+        "authors": 1
+      },
+      "ambiguous_by_field": {},
+      "notes_by_reason": {},
+      "rendering_failures": 0
+    },
+    "elapsed_seconds": 0.037
+  },
+  "final_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nWhat factors influence employees' compliance with cybersecurity policies in organisations?\n\n## 2. Research Plan\n\n- **subq1:** What individual-level factors influence employees' compliance with cybersecurity policies in organisations?\n- **subq2:** What organisational and policy-related factors influence employees' compliance with cybersecurity policies in organisations?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 2 publication(s) — Meets minimum\n- **subq2:** 3 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Assessment reserve:** before each search, the agent checked that screening its results and the final assessment would still fit in the remaining budget.\n- **Final assessment budget:** estimated 11313 tokens; 4439 tokens used.\n- Limits are application safeguards, not provider or account spending caps.\n\n### API usage by component\n\n| Component | Budgeted | Calls | Input tokens | Cached input | Output tokens | Reasoning | Latency (s) | Est. cost (USD) |\n|---|---|---|---|---|---|---|---|---|\n| planner_initial | yes | 1 | 1087 | 1084 | 197 | 0 | 1.74 | 0.0001 |\n| screening | yes | 2 | 3998 | 3992 | 941 | 0 | 5.27 | 0.0005 |\n| assessment | yes | 1 | 3627 | 1244 | 812 | 0 | 4.20 | 0.0007 |\n| openalex | yes | 2 | n/a | n/a | n/a | n/a | 1.27 | n/a |\n\n- Budgeted calls: 6, tokens: 10662.\n- Estimated LLM cost: $0.0013. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here.\n- Missing usage figures are shown as n/a, not zero.\n\n| Component | Calls with estimate | Estimated tokens | Actual tokens | Exceeded | Max actual/estimate |\n|---|---|---|---|---|---|\n| planner_initial | 1 | 8189 | 1284 | 0 | 0.1568 |\n| screening | 2 | 10010 | 4939 | 0 | 0.5437 |\n| assessment | 1 | 11313 | 4439 | 0 | 0.3924 |\n- Estimate check: actual tokens exceeded the estimate in 0 of 4 calls (largest actual/estimate 0.5437).\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- Across the supplied reviews and empirical studies, reported influences on information-security-policy compliance or compliance intention include individual attitudes, awareness, perceived response efficacy, fear, role values, and perceived benefits and costs. In one seven-country study of 348 employees, fear and role values significantly influenced intention to comply, while habit did not; these are associations with intention, not proof of effects on observed compliance. [https://openalex.org/W4361293176, https://openalex.org/W2345064326]\n- Organisational and policy-related factors identified in the supplied reviews include top-management support, organisational culture, leadership, education and training, trust, rewards, and enforcement or sanctions. The reviews synthesise prior research and identify these as relevant factors, but the abstracts do not establish that each has a causal effect. [https://openalex.org/W4408186131, https://openalex.org/W4205417788, https://openalex.org/W2345064326]\n- A systematic review of 87 studies reports that general deterrence, planned-behaviour, and protection-motivation theories are frequently used to study policy compliance, and that research considers both direct and indirect relationships among influencing factors. [https://openalex.org/W4205417788]\n\n### Evidence gaps\n\n- The retrieved abstracts provide limited direct evidence about how organisational and policy-related factors compare in their influence on employees’ compliance; the reviews list or synthesise factors but do not give a common comparative estimate, and the empirical study chiefly reports individual-level predictors of intention and reactance. [https://openalex.org/W4408186131, https://openalex.org/W4205417788, https://openalex.org/W4361293176]\n- The employee cybersecurity awareness framework identifies correlates and explains variance in cybersecurity awareness, but its abstract does not directly test policy compliance. It therefore cannot independently establish that its framework factors influence the requested outcome. [https://openalex.org/W4413074897]\n\n### Evidence limitations\n\n- The empirical global-setting study measures intention and reactance toward compliance rather than reporting observed compliance behavior; its findings should not be treated as causal effects on actual compliance. [https://openalex.org/W4361293176]\n- The antecedents study abstract is truncated, limiting what can be verified about its methods, results, and the full set of reported relationships. [https://openalex.org/W2345064326]\n- The awareness-framework studies report variance explained in awareness and vulnerability-related constructs, not policy compliance, so those results are not interchangeable with evidence about compliance. [https://openalex.org/W4413074897]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future studies could measure observed policy compliance alongside compliance intention and assess individual, organisational, and policy-related predictors in the same design, addressing the outcome and comparison limits visible in the supplied abstracts. [https://openalex.org/W4361293176, https://openalex.org/W4408186131, https://openalex.org/W4205417788]\n\n### Evidence sufficiency\n\nEvidence sufficiency (model assessment): Partial (the retrieved studies answer some parts of the question, but important parts have no evidence).\n- The supplied abstracts answer part of the question by identifying individual-level factors associated with compliance intention and by naming organisational and policy-related factors examined in reviews. They do not provide sufficiently direct, comparable evidence on the influence of organisational and policy-related factors on employees’ compliance as an outcome; one framework concerns awareness and vulnerability rather than compliance. Thus, at least one important aspect of the question remains without adequate supporting evidence in this retrieved sample. [https://openalex.org/W4361293176, https://openalex.org/W4408186131, https://openalex.org/W4205417788, https://openalex.org/W4413074897]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n### References\n\n- **Factors influencing employee compliance with information security policies: a systematic literature review of behavioral and technological aspects in cybersecurity** — Alfonso de Vicente, Luis Díaz-Marcos, Oscar AGUADO-TEVAR, María García de Blanes Sebastián; 2025  \nOpenAlex ID: https://openalex.org/W4408186131 | DOI: https://doi.org/10.1186/s43093-025-00452-7\n- **The Employee Cybersecurity Awareness Framework** — Laura M. Bishop, Phoebe M. Asquith, Phillip L. Morgan; 2025  \nOpenAlex ID: https://openalex.org/W4413074897 | DOI: https://doi.org/10.1155/hbe2/1025045\n- **Information security policies compliance in a global setting: An employee's perspective** — Mansour Naser Alraja, Usman Butt, Maysam F. Abbod; 2023  \nOpenAlex ID: https://openalex.org/W4361293176 | DOI: https://doi.org/10.1016/j.cose.2023.103208\n- **Exploring the Influence of Direct and Indirect Factors on Information Security Policy Compliance: A Systematic Literature Review** — Mada Alassaf, Ali Alkhalifah; 2021  \nOpenAlex ID: https://openalex.org/W4205417788 | DOI: https://doi.org/10.1109/access.2021.3132574\n- **The antecedents of information security policy compliance** — Burcu Bulgurcu; 2008  \nOpenAlex ID: https://openalex.org/W2345064326 | DOI: https://doi.org/10.14288/1.0066478\n\n### Bibliography\n\nScreened-relevant publications that no statement cites.\n\nNone: every one is cited above.\n\n> References and claim-to-source alignment have not been independently verified.\n\n## Verification\n\n- **Verification status:** `completed`\n- **Integrity passed:** True\n- **Rendering failures:** 0\n- **Citation integrity:** pass\n- **References:** 5 (verified 3, conflict found 1, unresolved 1)\n- Claim support is not checked automatically.\n- https://openalex.org/W4408186131: conflict_found\n- https://openalex.org/W4413074897: verified\n- https://openalex.org/W4361293176: verified\n- https://openalex.org/W4205417788: verified\n- https://openalex.org/W2345064326: unresolved (not_found)\n",
+  "report_files": {
+    "run_dir": "~/ia_individual_submission/reports/experiment-v1/Q4/run2/adaptive/run_20261220_142932_987405",
+    "report_draft_md": "~/ia_individual_submission/reports/experiment-v1/Q4/run2/adaptive/run_20261220_142932_987405/report_draft.md",
+    "verification_json": "~/ia_individual_submission/reports/experiment-v1/Q4/run2/adaptive/run_20261220_142932_987405/verification.json",
+    "report_md": "~/ia_individual_submission/reports/experiment-v1/Q4/run2/adaptive/run_20261220_142932_987405/report.md",
+    "report_html": "~/ia_individual_submission/reports/experiment-v1/Q4/run2/adaptive/run_20261220_142932_987405/report.html",
+    "report_html_uri": "file://~/ia_individual_submission/reports/experiment-v1/Q4/run2/adaptive/run_20261220_142932_987405/report.html"
+  },
+  "human_review_path": "~/ia_individual_submission/reports/experiment-v1/Q4/run2/adaptive/run_20261220_142932_987405/human_review.csv",
+  "execution": {
+    "iteration": 1,
+    "max_iterations": 3,
+    "api_calls": 6,
+    "tokens_used": 10662,
+    "runtime_seconds": 12.53,
+    "api_latency_seconds": 12.476152,
+    "usage_ledger": [
+      {
+        "component": "planner_initial",
+        "iteration": null,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 1.740676,
+        "input_tokens": 1087,
+        "output_tokens": 197,
+        "total_tokens": 1284,
+        "cached_input_tokens": 1084,
+        "reasoning_tokens": 0,
+        "request_bytes": 5665,
+        "estimated_tokens": 8189,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "openalex",
+        "iteration": 1,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.43419,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "openalex",
+        "iteration": 1,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.832437,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "screening",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 3.182938,
+        "input_tokens": 2437,
+        "output_tokens": 614,
+        "total_tokens": 3051,
+        "cached_input_tokens": 2434,
+        "reasoning_tokens": 0,
+        "request_bytes": 13790,
+        "estimated_tokens": 5612,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "screening",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 2.086028,
+        "input_tokens": 1561,
+        "output_tokens": 327,
+        "total_tokens": 1888,
+        "cached_input_tokens": 1558,
+        "reasoning_tokens": 0,
+        "request_bytes": 8693,
+        "estimated_tokens": 4398,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "assessment",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 4.199883,
+        "input_tokens": 3627,
+        "output_tokens": 812,
+        "total_tokens": 4439,
+        "cached_input_tokens": 1244,
+        "reasoning_tokens": 0,
+        "request_bytes": 20504,
+        "estimated_tokens": 11313,
+        "budgeted": true,
+        "usage_estimated": false
+      }
+    ],
+    "usage_summary": {
+      "components": {
+        "planner_initial": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 1284,
+          "input_tokens": 1087,
+          "output_tokens": 197,
+          "cached_input_tokens": 1084,
+          "reasoning_tokens": 0,
+          "latency_seconds": 1.740676,
+          "estimated_cost_usd": 0.00010964,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 8189,
+            "actual_tokens": 1284,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.1568
+          }
+        },
+        "openalex": {
+          "budgeted": true,
+          "calls": 2,
+          "total_tokens": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "latency_seconds": 1.266627,
+          "estimated_cost_usd": null,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 0,
+            "estimated_tokens": 0,
+            "actual_tokens": 0,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": null
+          }
+        },
+        "screening": {
+          "budgeted": true,
+          "calls": 2,
+          "total_tokens": 4939,
+          "input_tokens": 3998,
+          "output_tokens": 941,
+          "cached_input_tokens": 3992,
+          "reasoning_tokens": 0,
+          "latency_seconds": 5.268966,
+          "estimated_cost_usd": 0.0005110199999999999,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 2,
+            "estimated_tokens": 10010,
+            "actual_tokens": 4939,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.5437
+          }
+        },
+        "assessment": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 4439,
+          "input_tokens": 3627,
+          "output_tokens": 812,
+          "cached_input_tokens": 1244,
+          "reasoning_tokens": 0,
+          "latency_seconds": 4.199883,
+          "estimated_cost_usd": 0.0006567400000000001,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 11313,
+            "actual_tokens": 4439,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.3924
+          }
+        }
+      },
+      "budgeted_total": {
+        "calls": 6,
+        "total_tokens": 10662,
+        "latency_seconds": 12.476152,
+        "estimated_cost_usd": 0.0012774,
+        "cost_complete": true
+      },
+      "unbudgeted_total": {
+        "calls": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0,
+        "estimated_cost_usd": null,
+        "cost_complete": true
+      },
+      "run_total": {
+        "calls": 6,
+        "total_tokens": 10662,
+        "latency_seconds": 12.476152,
+        "estimated_cost_usd": 0.0012774,
+        "cost_complete": true
+      },
+      "prices": {
+        "gpt-6-luna": {
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked": "2026-12-19"
+        }
+      },
+      "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+    },
+    "unresolved_subquestion_ids": [],
+    "status": "coverage_met"
+  },
+  "mapping_assessed_ids": []
+}

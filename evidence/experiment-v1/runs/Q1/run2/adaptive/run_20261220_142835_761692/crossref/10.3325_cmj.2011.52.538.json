@@ -1,0 +1,176 @@
+{
+  "doi": "10.3325/cmj.2011.52.538",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:26:41.900058+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          18
+        ]
+      ],
+      "date-time": "2026-10-18T02:23:57Z",
+      "timestamp": 1792290237991,
+      "version": "4.4.0"
+    },
+    "reference-count": 0,
+    "publisher": "Croatian Medical Journals",
+    "issue": "4",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Croat Med J"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2011,
+          8
+        ]
+      ]
+    },
+    "DOI": "10.3325/cmj.2011.52.538",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2011,
+          8,
+          25
+        ]
+      ],
+      "date-time": "2011-08-25T07:00:38Z",
+      "timestamp": 1314255638000
+    },
+    "page": "538-549",
+    "source": "Crossref",
+    "is-referenced-by-count": 56,
+    "title": [
+      "Personality, organizational stress, and attitudes toward work as prospective predictors of professional burnout in hospital nurses"
+    ],
+    "prefix": "10.3325",
+    "volume": "52",
+    "author": [
+      {
+        "given": "Jasna",
+        "family": "Hudek-Knežević",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Barbara",
+        "family": "Kalebić Maglica",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nada",
+        "family": "Krapić",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "1858",
+    "container-title": [
+      "Croatian Medical Journal"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3160701/",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2016,
+          12,
+          21
+        ]
+      ],
+      "date-time": "2016-12-21T17:12:25Z",
+      "timestamp": 1482340345000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3160701/"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2011,
+          8
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "4",
+      "published-print": {
+        "date-parts": [
+          [
+            2011,
+            8
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.3325/cmj.2011.52.538",
+    "relation": {},
+    "ISSN": [
+      "0353-9504",
+      "1332-8166"
+    ],
+    "issn-type": [
+      {
+        "value": "0353-9504",
+        "type": "print"
+      },
+      {
+        "value": "1332-8166",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2011,
+          8
+        ]
+      ]
+    }
+  }
+}

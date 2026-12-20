@@ -1,0 +1,884 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "crossref",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "The supplied evidence does not establish that Free School Meals improve attendance in UK secondary schools. The most directly relevant UK secondary-school study describes a pilot and its implementation, but its abstract reports feasibility and acceptability rather than attendance outcomes.",
+      "citation_ids": [
+        "W4319722934"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "In Scotland, a study of universal free meals for pupils in the first three primary grades found no attendance improvement overall despite increased take-up; an alternative exposure measure produced small positive and negative attendance effects that the authors judged economically insignificant. This is evidence about primary pupils, not secondary schools.",
+      "citation_ids": [
+        "W4403599547"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "A systematic review of universal free-meal studies in economically developed countries reports mixed findings for attendance. Its abstract does not provide a UK-secondary-specific estimate, so it offers broader context rather than a direct answer for the population in the question.",
+      "citation_ids": [
+        "W3135044031"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "claims",
+      "text": "Among 4,620 secondary pupils in Scotland, free-school-meal registration was associated with overall absence and several absence types. This is an association between socioeconomic status/registration and absence, not an estimate of the effect of providing free meals.",
+      "citation_ids": [
+        "W3036114656"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstracts do not report a direct estimate of how Free School Meals affect attendance among UK secondary-school pupils. The secondary-school pilot abstract focuses on implementation and does not state attendance results.",
+      "citation_ids": [
+        "W4319722934"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstracts do not establish whether effects differ by secondary-school age, eligibility status, or type of provision (targeted versus universal) for attendance. The directly relevant secondary-school pilot abstract does not report attendance outcomes, while the Scottish attendance-impact study concerns primary grades.",
+      "citation_ids": [
+        "W4319722934",
+        "W4403599547"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "limitations",
+      "text": "The evidence most directly about universal provision and attendance in the UK concerns Scottish primary pupils, so its findings cannot be assumed to apply to secondary schools.",
+      "citation_ids": [
+        "W4403599547"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "limitations",
+      "text": "The secondary-school UFSM process evaluation involved two intervention schools and reports perceived implementation outcomes, not measured attendance effects.",
+      "citation_ids": [
+        "W4319722934"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "limitations",
+      "text": "The Scottish secondary-pupil study links FSM registration with absence but does not identify a causal effect of meals; registration is treated as a socioeconomic indicator.",
+      "citation_ids": [
+        "W3036114656"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "limitations",
+      "text": "The systematic review reports mixed attendance findings across its included studies, but the supplied abstract does not specify which findings apply to UK secondary schools.",
+      "citation_ids": [
+        "W3135044031"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "recommendations",
+      "text": "Future evaluations of secondary-school meal provision should report attendance outcomes directly and distinguish universal from targeted provision, since the supplied secondary-school pilot abstract reports implementation findings but no attendance estimate.",
+      "citation_ids": [
+        "W4319722934"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C12",
+      "kind": "recommendations",
+      "text": "Future analyses should separate the effect of meal provision from the association between FSM registration and socioeconomic disadvantage, because the Scottish secondary-pupil study reports associations rather than causal effects.",
+      "citation_ids": [
+        "W3036114656"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C13",
+      "kind": "assessment",
+      "text": "The supplied abstracts answer part of the question: they provide mixed broader evidence on universal meals and attendance, a null-to-small attendance result for UK primary pupils, and an association between FSM registration and absence among Scottish secondary pupils. They do not provide evidence estimating the effect of Free School Meals on attendance in UK secondary schools, the question’s essential population-and-outcome combination. Therefore the evidence supports only a partial answer, not a qualified answer to the research question as a whole.",
+      "citation_ids": [
+        "W3135044031",
+        "W4403599547",
+        "W3036114656",
+        "W4319722934"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W4403599547",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W3014136040",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4319722934",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4220881540",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2038582758",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2408706218",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W3036114656",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W3135044031",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2493917292",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "32b7b9e0e37430d3d477a107ba07fd19577d0683c33f3575742306ff83920213",
+  "verifier_version": 3,
+  "system": "baseline",
+  "verification_status": "completed",
+  "integrity_passed": true,
+  "mechanical_checks_passed": true,
+  "rendering_failures": [],
+  "consistency": {
+    "rendered_values": [
+      {
+        "field": "execution_status",
+        "state": "completed",
+        "rendered": "completed",
+        "result": "pass"
+      },
+      {
+        "field": "selected_publications",
+        "state": 9,
+        "rendered": 9,
+        "result": "pass"
+      },
+      {
+        "field": "evidence_sufficiency",
+        "state": "partial",
+        "rendered": "partial",
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_entries",
+        "state": 9,
+        "rendered": 9,
+        "result": "pass"
+      },
+      {
+        "field": "citations.claims",
+        "state": [
+          [
+            "W4319722934"
+          ],
+          [
+            "W4403599547"
+          ],
+          [
+            "W3135044031"
+          ],
+          [
+            "W3036114656"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4319722934"
+          ],
+          [
+            "W4403599547"
+          ],
+          [
+            "W3135044031"
+          ],
+          [
+            "W3036114656"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.evidence_gaps",
+        "state": [
+          [
+            "W4319722934"
+          ],
+          [
+            "W4319722934",
+            "W4403599547"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4319722934"
+          ],
+          [
+            "W4319722934",
+            "W4403599547"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.limitations",
+        "state": [
+          [
+            "W4403599547"
+          ],
+          [
+            "W4319722934"
+          ],
+          [
+            "W3036114656"
+          ],
+          [
+            "W3135044031"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4403599547"
+          ],
+          [
+            "W4319722934"
+          ],
+          [
+            "W3036114656"
+          ],
+          [
+            "W3135044031"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.contradictions",
+        "state": [],
+        "rendered": [],
+        "result": "pass"
+      },
+      {
+        "field": "citations.recommendations",
+        "state": [
+          [
+            "W4319722934"
+          ],
+          [
+            "W3036114656"
+          ]
+        ],
+        "rendered": [
+          [
+            "W4319722934"
+          ],
+          [
+            "W3036114656"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "citations.assessment",
+        "state": [
+          [
+            "W3135044031",
+            "W4403599547",
+            "W3036114656",
+            "W4319722934"
+          ]
+        ],
+        "rendered": [
+          [
+            "W3135044031",
+            "W4403599547",
+            "W3036114656",
+            "W4319722934"
+          ]
+        ],
+        "result": "pass"
+      },
+      {
+        "field": "reference_lists",
+        "state": {
+          "references": [
+            "W4403599547",
+            "W4319722934",
+            "W3036114656",
+            "W3135044031"
+          ],
+          "bibliography": [
+            "W3014136040",
+            "W4220881540",
+            "W2038582758",
+            "W2408706218",
+            "W2493917292"
+          ]
+        },
+        "rendered": {
+          "references": [
+            "W4403599547",
+            "W4319722934",
+            "W3036114656",
+            "W3135044031"
+          ],
+          "bibliography": [
+            "W3014136040",
+            "W4220881540",
+            "W2038582758",
+            "W2408706218",
+            "W2493917292"
+          ]
+        },
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4403599547",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W3014136040",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4319722934",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W4220881540",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W2038582758",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W2408706218",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W3036114656",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W3135044031",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "bibliography_record",
+        "publication_id": "W2493917292",
+        "entries": 1,
+        "result": "pass"
+      },
+      {
+        "field": "deterministic_rerender",
+        "result": "pass"
+      }
+    ]
+  },
+  "evidence_sufficiency": {
+    "format": 3,
+    "level": "partial",
+    "source": "model"
+  },
+  "bibliography": [
+    {
+      "publication_id": "W4403599547",
+      "doi": "10.1016/j.econedurev.2024.102597",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:13.516720+00:00",
+      "source_url": "https://api.crossref.org/works/10.1016/j.econedurev.2024.102597",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2024,
+        "openalex": 2024
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W3014136040",
+      "doi": null,
+      "source": "crossref",
+      "fields_compared": [],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "outcome": "unresolved",
+      "reason": "no_doi"
+    },
+    {
+      "publication_id": "W4319722934",
+      "doi": "10.1186/s12889-023-15082-3",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": null,
+      "cache": true,
+      "retrieved_at": "2026-12-20T13:27:13.846770+00:00",
+      "source_url": "https://api.crossref.org/works/10.1186/s12889-023-15082-3",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2023,
+        "openalex": 2023
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W4220881540",
+      "doi": "10.1186/s12889-022-13034-x",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:27:20.659421+00:00",
+      "source_url": "https://api.crossref.org/works/10.1186/s12889-022-13034-x",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2022,
+        "openalex": 2022
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W2038582758",
+      "doi": "10.1086/671013",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:27:21.009656+00:00",
+      "source_url": "https://api.crossref.org/works/10.1086/671013",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2013,
+        "openalex": 2013
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W2408706218",
+      "doi": null,
+      "source": "crossref",
+      "fields_compared": [],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "outcome": "unresolved",
+      "reason": "no_doi"
+    },
+    {
+      "publication_id": "W3036114656",
+      "doi": "10.1016/j.childyouth.2020.105432",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:27:21.331250+00:00",
+      "source_url": "https://api.crossref.org/works/10.1016/j.childyouth.2020.105432",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-print",
+        "crossref": 2020,
+        "openalex": 2020
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W3135044031",
+      "doi": "10.3390/nu13030911",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue"
+      ],
+      "fields_not_compared": {},
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:27:21.745970+00:00",
+      "source_url": "https://api.crossref.org/works/10.3390/nu13030911",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2021,
+        "openalex": 2021
+      },
+      "outcome": "verified"
+    },
+    {
+      "publication_id": "W2493917292",
+      "doi": "10.1920/re.ifs.2024.0669",
+      "source": "crossref",
+      "fields_compared": [
+        "doi",
+        "title",
+        "authors",
+        "year"
+      ],
+      "fields_not_compared": {
+        "venue": "no_openalex_venue"
+      },
+      "conflicts": [],
+      "ambiguous": [],
+      "notes": [],
+      "pool": "polite",
+      "cache": false,
+      "retrieved_at": "2026-12-20T13:27:22.080454+00:00",
+      "source_url": "https://api.crossref.org/works/10.1920/re.ifs.2024.0669",
+      "title_match": {
+        "result": "match",
+        "rule": "equal_after_normalisation"
+      },
+      "year_match": {
+        "result": "match",
+        "matched_field": "published-online",
+        "crossref": 2012,
+        "openalex": 2012
+      },
+      "outcome": "verified"
+    }
+  ],
+  "evidence_set": [
+    "W4403599547",
+    "W3014136040",
+    "W4319722934",
+    "W4220881540",
+    "W2038582758",
+    "W2408706218",
+    "W3036114656",
+    "W3135044031",
+    "W2493917292"
+  ],
+  "citation_integrity": {
+    "status": "pass",
+    "schema_enforces_membership": true,
+    "citations": [
+      {
+        "item": "claims",
+        "index": 0,
+        "publication_id": "W4319722934",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 1,
+        "publication_id": "W4403599547",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 2,
+        "publication_id": "W3135044031",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "claims",
+        "index": 3,
+        "publication_id": "W3036114656",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 0,
+        "publication_id": "W4319722934",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 1,
+        "publication_id": "W4319722934",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "evidence_gaps",
+        "index": 1,
+        "publication_id": "W4403599547",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 0,
+        "publication_id": "W4403599547",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 1,
+        "publication_id": "W4319722934",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 2,
+        "publication_id": "W3036114656",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "limitations",
+        "index": 3,
+        "publication_id": "W3135044031",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 0,
+        "publication_id": "W4319722934",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "recommendations",
+        "index": 1,
+        "publication_id": "W3036114656",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W3135044031",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4403599547",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W3036114656",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      },
+      {
+        "item": "assessment",
+        "index": 0,
+        "publication_id": "W4319722934",
+        "bibliographic_accuracy": "verified",
+        "result": "pass"
+      }
+    ]
+  },
+  "crossref": {
+    "pool": "polite",
+    "requests": 5,
+    "cache_hits": 2,
+    "time_budget_seconds": 60
+  },
+  "metrics": {
+    "citation_integrity": {
+      "citations": 17,
+      "failures": 0,
+      "failures_by_kind": {}
+    },
+    "bibliography": {
+      "references": 9,
+      "verified": 7,
+      "conflict_found": 0,
+      "unresolved": 2,
+      "not_checked": 0,
+      "unresolved_by_reason": {
+        "no_doi": 2
+      }
+    },
+    "conflicts_by_field": {},
+    "ambiguous_by_field": {},
+    "notes_by_reason": {},
+    "rendering_failures": 0
+  },
+  "elapsed_seconds": 1.764
+}

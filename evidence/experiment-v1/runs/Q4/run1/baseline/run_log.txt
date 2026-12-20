@@ -1,0 +1,6 @@
+[    1.0 s] Search: "What factors influence employees' compliance with cybersecurity policies in organisations?": 9 results
+[    1.1 s] Selection: 9 of 9 retrieved (limit 9, in OpenAlex order); excluded: none
+[    7.3 s] Synthesis: completed
+[   10.1 s] Sufficiency: sufficient (model)
+[   10.1 s] Verification: completed; integrity passed; references verified 9 of 9
+[   10.1 s] Report: ~/ia_individual_submission/reports/experiment-v1/Q4/run1/baseline/report.html

@@ -1,0 +1,6 @@
+[    0.9 s] Search: "How do Free School Meals affect attendance in UK secondary schools?": 9 results
+[    1.0 s] Selection: 9 of 9 retrieved (limit 9, in OpenAlex order); excluded: none
+[    6.2 s] Synthesis: completed
+[    6.2 s] Sufficiency: partial (model)
+[    6.2 s] Verification: completed; integrity passed; references verified 7 of 9
+[    6.2 s] Report: ~/ia_individual_submission/reports/experiment-v1/Q2/run3/baseline/report.html

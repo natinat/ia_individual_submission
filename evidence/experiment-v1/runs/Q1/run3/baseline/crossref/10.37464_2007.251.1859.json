@@ -1,0 +1,169 @@
+{
+  "doi": "10.37464/2007.251.1859",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:26:50.816059+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          12
+        ]
+      ],
+      "date-time": "2026-03-12T13:51:37Z",
+      "timestamp": 1773323497989,
+      "version": "3.50.1"
+    },
+    "reference-count": 0,
+    "publisher": "Australian Nursing and Midwifery Federation",
+    "issue": "1",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Aust J Adv Nurs"
+    ],
+    "abstract": "<jats:p>Objective: The present study extends our knowledge of the main determinants of burnout among nurses working in public hospitals and investigates the impact of work support on the stress‑burnout relationship.\r\nDesign: A cross‑sectional, survey design.\r\nSetting: Data were collected from three public hospitals in south east Queensland, Australia.\r\nSubjects: A convenience sample of 273 nursing staff (235 females, 38 males) participated in the study.\r\nMain outcome measures: The influence of work stressors (ie. job‑specific stressors and role stressors) and work support (ie. supervisor and coworker support) on burnout amongst public hospital nurses.\r\nResults: Overall, nurses reported moderate levels of burnout (emotional exhaustion, depersonalisation and reduced personal accomplishment). Hierarchical regression analyses revealed that socio‑demographic factors play a small, but significant role in predicting burnout. Role Overload, Job Conflicts and Role Boundary contributed to higher levels of Emotional Exhaustion. Role Boundary and Professional Uncertainty contributed to higher levels of Depersonalisation and Role Boundary and Role Ambiguity contributed to lower levels of Personal Accomplishment. Only Supervisor Support had a significant effect on Depersonalisation and Personal Accomplishment. No evidence was found to indicate that work support had a buffering effect on the stress‑burnout relationship.\r\nConclusions: The results highlight the need for organisational interventions to reduce the workload placed on nurses. Supervisors are in a better position than co‑workers to reduce burnout among nurses by clearly outlining the boundaries and expectations of the nursing role.</jats:p>",
+    "DOI": "10.37464/2007.251.1859",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          6,
+          25
+        ]
+      ],
+      "date-time": "2024-06-25T06:05:10Z",
+      "timestamp": 1719295510000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 37,
+    "title": [
+      "Determinants of burnout among public hospital nurses"
+    ],
+    "prefix": "10.37464",
+    "volume": "25",
+    "author": [
+      {
+        "given": "Rebecca",
+        "family": "Spooner-Lane",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Wendy",
+        "family": "Patton",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "member": "23705",
+    "published-online": {
+      "date-parts": [
+        [
+          2007,
+          11,
+          1
+        ]
+      ]
+    },
+    "container-title": [
+      "Australian Journal of Advanced Nursing"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://www.ajan.com.au/index.php/AJAN/article/download/1859/571",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.ajan.com.au/index.php/AJAN/article/download/1859/571",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          6,
+          25
+        ]
+      ],
+      "date-time": "2024-06-25T06:05:11Z",
+      "timestamp": 1719295511000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.ajan.com.au/index.php/AJAN/article/view/1859"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2007,
+          11,
+          1
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "1",
+      "published-online": {
+        "date-parts": [
+          [
+            2024,
+            6,
+            25
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.37464/2007.251.1859",
+    "relation": {},
+    "ISSN": [
+      "1447-4328"
+    ],
+    "issn-type": [
+      {
+        "value": "1447-4328",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2007,
+          11,
+          1
+        ]
+      ]
+    }
+  }
+}

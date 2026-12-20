@@ -1,0 +1,710 @@
+{
+  "doi": "10.1186/s12889-023-15082-3",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:27:13.846770+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          19
+        ]
+      ],
+      "date-time": "2026-11-19T14:41:57Z",
+      "timestamp": 1795099317659,
+      "version": "4.10.3"
+    },
+    "reference-count": 35,
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              2,
+              9
+            ]
+          ],
+          "date-time": "2023-02-09T00:00:00Z",
+          "timestamp": 1675900800000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              2,
+              9
+            ]
+          ],
+          "date-time": "2023-02-09T00:00:00Z",
+          "timestamp": 1675900800000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute of Health Research",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "PHIRST/NIHR131567"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "PHIRST/NIHR131567"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute of Health Research",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "PHIRST/NIHR131567"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "PHIRST/NIHR131567"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute of Health Research",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "PHIRST/NIHR131567"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "PHIRST/NIHR131567"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute of Health Research",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "PHIRST/NIHR131567"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "PHIRST/NIHR131567"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute of Health Research",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "PHIRST/NIHR131567"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "PHIRST/NIHR131567"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute of Health Research",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "PHIRST/NIHR131567"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "PHIRST/NIHR131567"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute of Health Research",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "PHIRST/NIHR131567"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "PHIRST/NIHR131567"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "link.springer.com"
+      ],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "BMC Public Health"
+    ],
+    "abstract": "<jats:title>Abstract</jats:title><jats:sec>\n                <jats:title>Background</jats:title>\n                <jats:p>In the UK, one in five households with children experienced food insecurity in 2022, defined as a household-level economic and social condition of limited or uncertain access to adequate food. Free school meals are a public health intervention aimed at reducing food insecurity amongst children. The provision of universal free school meals (UFSM) to secondary school-aged children is a novel and untested intervention in the UK. This study is a process evaluation of a pilot of UFSM in two secondary schools in England. The aim was to understand the feasibility, acceptability, cost implications and lessons for the implementation of UFSM.</jats:p>\n              </jats:sec><jats:sec>\n                <jats:title>Methods</jats:title>\n                <jats:p>20 parents, 28 students and 8 school staff from two intervention schools participated in online qualitative interviews, as well as 4 staff from non-intervention schools. The Framework Method of thematic analysis was applied. These data were supplemented with student-led observations of school meal times, and school lunch uptake-data and cost information provided by the local authority delivering the pilot.</jats:p>\n              </jats:sec><jats:sec>\n                <jats:title>Results</jats:title>\n                <jats:p>UFSM in secondary schools is a feasible and acceptable intervention, with coherent goals of increased access to a healthy meal, reduced food insecurity and better nutrition. All participants perceived these goals were met. Acceptability was further enhanced by the perception that UFSM were supporting a greater proportion of low-income families than the national, targeted Free School Meal scheme, as well as being easier to implement. Potential barriers to implementation include limited school kitchen and dining infrastructure, meal quality and choice, and increased queuing times. Participants’ concerns that UFSM may benefit middle- and high- income families not in need were not as prevalent as the perception that UFSM was an effective way to support all families with secondary-aged children experiencing food insecurity.</jats:p>\n              </jats:sec><jats:sec>\n                <jats:title>Conclusion</jats:title>\n                <jats:p>This small-scale pilot study suggests that UFSM in secondary schools is feasible and acceptable, but more evidence is required from larger studies on the impact on long-term health, psychosocial and educational outcomes. Future, larger studies should also include detailed economic evaluations so this approach can be compared with other possible interventions.</jats:p>\n              </jats:sec>",
+    "DOI": "10.1186/s12889-023-15082-3",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          9
+        ]
+      ],
+      "date-time": "2023-02-09T17:02:51Z",
+      "timestamp": 1675962171000
+    },
+    "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 26,
+    "title": [
+      "A qualitative process evaluation of universal free school meal provision in two London secondary schools"
+    ],
+    "prefix": "10.1186",
+    "volume": "23",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-5805-2415",
+        "authenticated-orcid": false,
+        "given": "Patricia E.",
+        "family": "Jessiman",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Victoria R.",
+        "family": "Carlisle",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Katie",
+        "family": "Breheny",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Rona",
+        "family": "Campbell",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Russell",
+        "family": "Jago",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Marcus",
+        "family": "Robinson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Steve",
+        "family": "Strong",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Judi",
+        "family": "Kidger",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "297",
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          9
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "15082_CR1",
+        "unstructured": "Food and Agriculture Organization of the United Nations. Rome Declaration on World Food Security. https://www.fao.org/3/w3613e/w3613e00.htm. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR2",
+        "unstructured": "Bramley G, Treanor M, Sosenko F, Littlewood M. State of Hunger: Building the evidence on poverty, destitution, and food insecurity in the UK. https://www.trusselltrust.org/wp-content/uploads/sites/2/2021/05/State-of-Hunger-2021-Report-Final.pdf. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR3",
+        "unstructured": "Bhattacharya A, Shepherd J. Measuring and mitigating child hunger in the UK. https://www.smf.co.uk/wp-content/uploads/2020/12/Measuring-mitigating-child-hunger-Dec-20.pdf. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR4",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Parnham JC, Laverty AA, Majeed A, Vamos EP. Half of children entitled to free school meals did not have access to the scheme during COVID-19 lockdown in the UK.Public Health. 2020 Oct;187:161–164. https://doi.org/10.1016/j.puhe.2020.08.019.",
+        "DOI": "10.1016/j.puhe.2020.08.019"
+      },
+      {
+        "key": "15082_CR5",
+        "unstructured": "The Food Foundation. Food Insecurity Tracking Round 10. https://www.foodfoundation.org.uk/initiatives/food-insecurity-tracking. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR6",
+        "unstructured": "Pattifer K, Patel M. Food Standards Agency Board Meeting – 15 June 2022: Household Food Insecurity. https://www.food.gov.uk/sites/default/files/media/document/FSA%2022-06-09%20-%20Household%20Food%20Insecurity.pdf. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR7",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Landry MJ, van den Berg AE, Asigbee FM, Vandyousefi S, Ghaddar R, Davis JN. Child-report of food insecurity is associated with diet quality in children. Nutrients. 2019 Jul 12;11(7):1574.",
+        "DOI": "10.3390/nu11071574"
+      },
+      {
+        "key": "15082_CR8",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/nu11071574",
+        "author": "SA Norris",
+        "year": "2021",
+        "unstructured": "Norris SA, Frongillo EA, Black MM, Dong Y, Fall C, Lampl M, Liese AD, Naguib M, Prentice A, Rochat T, Stephensen CB. Nutrition in adolescent growth and development. The Lancet. 2021. https://doi.org/10.3390/nu11071574.",
+        "journal-title": "The Lancet"
+      },
+      {
+        "key": "15082_CR9",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Aceves Martins M, Cruickshank M, Fraser C, Brazzelli MG. Child food insecurity in the UK: a rapid review.Public Health Research. 2018 Nov 30.",
+        "DOI": "10.3310/phr06130"
+      },
+      {
+        "key": "15082_CR10",
+        "unstructured": "Scottish Government. Free School Meals. https://www.gov.scot/news/free-school-meals-1/. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR11",
+        "unstructured": "Welsh Government. Universal Free School Meals Roll-out to Commence in September. https://gov.wales/universal-free-school-meals-roll-out-commence-september#:~:text=As%20part%20of%20the%20Co,free%20school%20meal%20by%202024. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR12",
+        "unstructured": "UK Government. Apply for free school meals. https://www.gov.uk/apply-free-school-meals. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR13",
+        "unstructured": "UK Government. Schools, pupils and their characteristics. https://explore-education-statistics.service.gov.uk/find-statistics/school-pupils-and-their-characteristics. Accessed 20 Sept 2022"
+      },
+      {
+        "key": "15082_CR14",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/nu13030911",
+        "author": "JF Cohen",
+        "year": "2021",
+        "unstructured": "Cohen JF, Hecht AA, McLoughlin GM, Turner L, Schwartz MB. Universal school meals and associations with student participation, attendance, academic performance, diet quality, food security, and body mass index: a systematic review. Nutrients. 2021. https://doi.org/10.3390/nu13030911.",
+        "journal-title": "Nutrients"
+      },
+      {
+        "key": "15082_CR15",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1365-277X.2010.01148.x",
+        "author": "L Stevens",
+        "year": "2011",
+        "unstructured": "Stevens L, Nelson M. The contribution of school meals and packed lunch to food consumption and nutrient intakes in UK primary school children from a low income population. J Hum Nutr Dietetics. 2011. https://doi.org/10.1111/j.1365-277X.2010.01148.x.",
+        "journal-title": "J Hum Nutr Dietetics"
+      },
+      {
+        "issue": "10",
+        "key": "15082_CR16",
+        "doi-asserted-by": "publisher",
+        "first-page": "3167",
+        "DOI": "10.1017/S1368980020004875",
+        "volume": "24",
+        "author": "S Spence",
+        "year": "2021",
+        "unstructured": "Spence S, Matthews JN, McSweeney L, Rowland MK, Orango P, Adamson AJ. Implementation of Universal Infant Free School Meals: a pilot study in NE England exploring the impact on Key Stage 1 pupil’s dietary intake. Public Health Nutr. 2021;24(10):3167–75.",
+        "journal-title": "Public Health Nutr"
+      },
+      {
+        "key": "15082_CR17",
+        "unstructured": "https://phirst.nihr.ac.uk/"
+      },
+      {
+        "key": "15082_CR18",
+        "unstructured": "National Institute for Health Research. Proposal for evaluating the London Borough of Hammersmith and Fulham’s (LBHF) Universal Free School Meals (UFSM) provision in two secondary school. https://fundingawards.nihr.ac.uk/award/NIHR133203. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR19",
+        "unstructured": "Eadie D, Ford A, Stead M, Chambers S, Boydell N, Moore L, Anderson A. Process evaluation of the implementation of Universal Free School Meals (UFSM) for P1 to P3: Research with Schools and Local Authorities. http://www.healthscotland.scot/media/1309/universal-free-school-meals-main-report_march-2016.pdf. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR20",
+        "doi-asserted-by": "crossref",
+        "unstructured": "O’Cathain A, Hoddinott P, Lewin S, Thomas KJ, Young B, Adamson J, Jansen YJ, Mills N, Moore G, Donovan JL. Maximising the impact of qualitative research in feasibility studies for randomised controlled trials: guidance for researchers. Pilot and Feasibility Studies. 2015 Dec;1(1):1–3.",
+        "DOI": "10.1186/s40814-015-0026-y"
+      },
+      {
+        "key": "15082_CR21",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Skivington K, Matthews L, Simpson SA, Craig P, Baird J, Blazeby JM, Boyd KA, Craig N, French DP, McIntosh E, Petticrew M. A new framework for developing and evaluating complex interventions: update of Medical Research Council guidance. bmj. 2021. https://doi.org/10.1136/bmj.n2061",
+        "DOI": "10.1136/bmj.n2061"
+      },
+      {
+        "key": "15082_CR22",
+        "unstructured": "Wanless D. Securing good health for the whole population. https://www.southampton.gov.uk/moderngov/documents/s19272/prevention-appx%201%20wanless%20summary.pdf. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR23",
+        "unstructured": "Bickel G, Nord M, Price C, Hamilton W, Cook J. Measuring Food security in the United States: Guide to measuring Household Food Security revised 200. United States Department of Agriculture. https://fns-prod.azureedge.us/sites/default/files/FSGuide.pdf. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR24",
+        "unstructured": "U.S. Department of Agriculture. Food Security in the U.S. Survey Tools. https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-u-s/survey-tools/#household. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR25",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Gale NK, Heath G, Cameron E, Rashid S, Redwood S. Using the framework method for the analysis of qualitative data in multi-disciplinary health research. BMC Med Res Methodol. 2013 Dec;13(1):1–8.",
+        "DOI": "10.1186/1471-2288-13-117"
+      },
+      {
+        "key": "15082_CR26",
+        "volume-title": "Qualitative research practice: a guide for social science students and researchers",
+        "year": "2013",
+        "unstructured": "Ritchie J, Lewis J, Nicholls CM, Ormston R, editors. Qualitative research practice: a guide for social science students and researchers. London: Sage; 2013."
+      },
+      {
+        "key": "15082_CR27",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Sekhon M, Cartwright M, Francis JJ. Acceptability of healthcare interventions: an overview of reviews and development of a theoretical framework. BMC Health Serv Res. 2017 Dec;17(1):1–3.",
+        "DOI": "10.1186/s12913-017-2031-8"
+      },
+      {
+        "key": "15082_CR28",
+        "doi-asserted-by": "publisher",
+        "first-page": "10",
+        "DOI": "10.1186/s13012-021-01171-7",
+        "volume": "17",
+        "author": "M Klaic",
+        "year": "2022",
+        "unstructured": "Klaic M, Kapp S, Hudson P, et al. Implementability of healthcare interventions: an overview of reviews and development of a conceptual framework. Implement Sci. 2022;17:10. https://doi.org/10.1186/s13012-021-01171-7.",
+        "journal-title": "Implement Sci"
+      },
+      {
+        "key": "15082_CR29",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Chambers S, Boydell N, Ford A, Eadie D. Learning from the implementation of Universal Free School Meals in Scotland using Normalisation Process Theory: Lessons for policymakers to engage multiple stakeholders. Food Policy. 2020 Aug 1;95:101936.",
+        "DOI": "10.1016/j.foodpol.2020.101936"
+      },
+      {
+        "key": "15082_CR30",
+        "unstructured": "Ford A, Eadie D, Stead M. Process evaluation of the implementation of Universal Free School Meals: Research with parents. http://www.healthscotland.scot/media/1134/process-evaluation-of-the-implementation-of-universal-free-school-meals-research-with-parents-oct15.pdf. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR31",
+        "unstructured": "Baines E, Blatchford P. School break and lunch times and young people’s social lives: A follow-up national study. Final Report to the Nuffield Foundation (Ref EDU/42402). 2019 May. https://www.nuffieldfoundation.org/wp-content/uploads/2019/05/Final-report-School-break-and-lunch-times-and-young-peoples-lives-A-follow-up-national-study.pdf. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR32",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/nu14142961",
+        "author": "JC Parnham",
+        "year": "2022",
+        "unstructured": "Parnham JC, Chang K, Rauber F, Levy RB, Millett C, Laverty AA, von Hinke S, Vamos EP. The ultra-processed food content of school meals and packed lunches in the United Kingdom. Nutrients. 2022. https://doi.org/10.3390/nu14142961.",
+        "journal-title": "Nutrients"
+      },
+      {
+        "key": "15082_CR33",
+        "unstructured": "Patrick R, Anstey K, Lee T, Power M. Fixing Lunch: The case for expanding free school meals. https://cpag.org.uk/sites/default/files/files/policypost/Fixing_Lunch.pdf. Accessed 02 Aug 2020."
+      },
+      {
+        "key": "15082_CR34",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Morelli CJ, Seaman PT. Universal versus targeted benefits: the distributional effects of free school meals. Environ Plann C Gov Policy. 2005 Aug;23(4):583–98.",
+        "DOI": "10.1068/c0457"
+      },
+      {
+        "key": "15082_CR35",
+        "unstructured": "Sweetland J, Lasko-Skinner R. Food in a Pandemic. https://demos.co.uk/wp-content/uploads/2021/03/Food-in-a-Pandemic.pdf. Accessed 02 Aug 2020."
+      }
+    ],
+    "container-title": [
+      "BMC Public Health"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://link.springer.com/content/pdf/10.1186/s12889-023-15082-3.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://link.springer.com/article/10.1186/s12889-023-15082-3/fulltext.html",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://link.springer.com/content/pdf/10.1186/s12889-023-15082-3.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          13
+        ]
+      ],
+      "date-time": "2023-02-13T15:05:33Z",
+      "timestamp": 1676300733000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://bmcpublichealth.biomedcentral.com/articles/10.1186/s12889-023-15082-3"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          9
+        ]
+      ]
+    },
+    "references-count": 35,
+    "journal-issue": {
+      "issue": "1",
+      "published-online": {
+        "date-parts": [
+          [
+            2023,
+            12
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "15082"
+    ],
+    "URL": "https://doi.org/10.1186/s12889-023-15082-3",
+    "relation": {},
+    "ISSN": [
+      "1471-2458"
+    ],
+    "issn-type": [
+      {
+        "value": "1471-2458",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          9
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "5 October 2022",
+        "order": 1,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "18 January 2023",
+        "order": 2,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "9 February 2023",
+        "order": 3,
+        "name": "first_online",
+        "label": "First Online",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "order": 1,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Declarations"
+        }
+      },
+      {
+        "value": "Ethical approval for the study was awarded by the University of Bristol’s School for Policy Studies Research Ethics Committee in March 2021 (ref. SPSREC/20–21/151), and was conducted in accordance with the Declaration of Helsinki. All participants provided written informed consent; student consent forms were co-signed by parents.",
+        "order": 2,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Ethics approval and consent to participate"
+        }
+      },
+      {
+        "value": "Not applicable.",
+        "order": 3,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Consent for publication"
+        }
+      },
+      {
+        "value": "The authors have no competing interests to declare.",
+        "order": 4,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Competing interests"
+        }
+      }
+    ],
+    "article-number": "300"
+  }
+}

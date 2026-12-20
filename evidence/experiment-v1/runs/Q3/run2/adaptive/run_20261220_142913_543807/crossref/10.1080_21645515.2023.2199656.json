@@ -1,0 +1,614 @@
+{
+  "doi": "10.1080/21645515.2023.2199656",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:29:14.232072+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          18
+        ]
+      ],
+      "date-time": "2026-12-18T22:13:21Z",
+      "timestamp": 1797632001410,
+      "version": "4.11.3"
+    },
+    "reference-count": 45,
+    "publisher": "Informa UK Limited",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              1,
+              2
+            ]
+          ],
+          "date-time": "2023-01-02T00:00:00Z",
+          "timestamp": 1672617600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "name": "funding agencies"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "www.tandfonline.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Human Vaccines &amp; Immunotherapeutics"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          1,
+          2
+        ]
+      ]
+    },
+    "DOI": "10.1080/21645515.2023.2199656",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          4,
+          20
+        ]
+      ],
+      "date-time": "2023-04-20T12:26:05Z",
+      "timestamp": 1681993565000
+    },
+    "update-policy": "https://doi.org/10.1080/tandf_crossmark_01",
+    "source": "Crossref",
+    "is-referenced-by-count": 94,
+    "title": [
+      "Impact of the COVID-19 pandemic on routine vaccine landscape: A global perspective"
+    ],
+    "prefix": "10.1080",
+    "volume": "19",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-3617-2106",
+        "authenticated-orcid": false,
+        "given": "Soumya",
+        "family": "Basu",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Vellore Institute of Technology (VIT)",
+            "place": [
+              "Vellore, India"
+            ]
+          },
+          {
+            "name": "VIT",
+            "place": [
+              "Vellore, India"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5018-4125",
+        "authenticated-orcid": false,
+        "given": "Gayathri",
+        "family": "Ashok",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Vellore Institute of Technology (VIT)",
+            "place": [
+              "Vellore, India"
+            ]
+          },
+          {
+            "name": "SBST, VIT",
+            "place": [
+              "Vellore, India"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7390-9093",
+        "authenticated-orcid": false,
+        "given": "Reetika",
+        "family": "Debroy",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "SBST, VIT",
+            "place": [
+              "Vellore, India"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4800-329X",
+        "authenticated-orcid": false,
+        "given": "Sudha",
+        "family": "Ramaiah",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Vellore Institute of Technology (VIT)",
+            "place": [
+              "Vellore, India"
+            ]
+          },
+          {
+            "name": "SBST, VIT",
+            "place": [
+              "Vellore, India"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1694-305X",
+        "authenticated-orcid": false,
+        "given": "Paul",
+        "family": "Livingstone",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Cardiff Metropolitan University",
+            "place": [
+              "Cardiff, UK"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2216-7488",
+        "authenticated-orcid": false,
+        "given": "Anand",
+        "family": "Anbarasu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Vellore Institute of Technology (VIT)",
+            "place": [
+              "Vellore, India"
+            ]
+          },
+          {
+            "name": "VIT",
+            "place": [
+              "Vellore, India"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "301",
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          4,
+          20
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_4_2_1",
+        "unstructured": "WHO Coronavirus (COVID-19) Dashboard [Internet]. World Health Organization; 2022. https://covid19.who.int/."
+      },
+      {
+        "key": "e_1_3_4_3_1",
+        "unstructured": "WHO. Immunization agenda 2030. A global strategy to leave no one behind. [Internet]. World Health Organization; 2022. http://www.immunizationagenda2030.org/."
+      },
+      {
+        "key": "e_1_3_4_4_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S2214-109X(20)30308-9"
+      },
+      {
+        "key": "e_1_3_4_5_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cmi.2022.12.005"
+      },
+      {
+        "key": "e_1_3_4_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/21645515.2020.1804776"
+      },
+      {
+        "key": "e_1_3_4_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S2214-109X(21)00512-X"
+      },
+      {
+        "key": "e_1_3_4_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/hsr2.516"
+      },
+      {
+        "key": "e_1_3_4_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jog.15503"
+      },
+      {
+        "key": "e_1_3_4_10_1",
+        "unstructured": "WHO. Classification of Omicron (B.1.1.529): SARS-CoV-2 variant of concern [Internet]; 2021. https://www.who.int/news/item/26-11-2021-classification-of-omicron-b.1.1.529-sars-cov-2-variant-of-concern."
+      },
+      {
+        "key": "e_1_3_4_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.nmni.2021.100929"
+      },
+      {
+        "key": "e_1_3_4_12_1",
+        "unstructured": "UNICEF Supply. Impact of COVID-19 on vaccine supplies [Internet]. https://www.unicef.org/supply/stories/impact-covid-19-vaccine-supplies."
+      },
+      {
+        "key": "e_1_3_4_13_1",
+        "unstructured": "World Health Organization. Immunization coverage [Internet]. https://www.who.int/news-room/fact-sheets/detail/immunization-coverage."
+      },
+      {
+        "key": "e_1_3_4_14_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0140-6736(21)00984-3"
+      },
+      {
+        "key": "e_1_3_4_15_1",
+        "unstructured": "World Health Organization. Immunization agenda 2030. 2022;1–58. https://www.who.int/immunization/ia2030_Draft_One_English.pdf?ua=1."
+      },
+      {
+        "key": "e_1_3_4_16_1",
+        "unstructured": "World Health Organization. Diphtheria tetanus toxoid and pertussis (DTP) vaccination coverage [Internet]; 2022. https://immunizationdata.who.int/pages/coverage/dtp.html#:~:text=The highest estimate of coverage management or policies%2C etc."
+      },
+      {
+        "key": "e_1_3_4_17_1",
+        "unstructured": "World Health Organization. Measles vaccination coverage [Internet]; 2022. https://immunizationdata.who.int/pages/coverage/MCV.html?CODE=Global&ANTIGEN=MCV2&YEAR=."
+      },
+      {
+        "key": "e_1_3_4_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.15585/mmwr.mm6945a7"
+      },
+      {
+        "key": "e_1_3_4_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.15585/mmwr.mm6945a7"
+      },
+      {
+        "key": "e_1_3_4_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.lansea.2022.100138"
+      },
+      {
+        "key": "e_1_3_4_21_1",
+        "first-page": "e30666",
+        "article-title": "Impact of the COVID-19 pandemic on the rate of influenza vaccination in a predominately African American pregnant population",
+        "volume": "14",
+        "author": "Shamoun R",
+        "year": "2022",
+        "unstructured": "Shamoun R, Agosta P, Nabati S, Brannan GD, Haglin K, Thomas M. Impact of the COVID-19 pandemic on the rate of influenza vaccination in a predominately African American pregnant population. Cureus [Internet]. 2022;14:e30666. http://www.ncbi.nlm.nih.gov/pubmed/36426337.",
+        "journal-title": "Cureus"
+      },
+      {
+        "key": "e_1_3_4_22_1",
+        "unstructured": "UNICEF Supply. Measles and measles-rubella combination vaccines: supply and demand update; 2022."
+      },
+      {
+        "key": "e_1_3_4_23_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fpubh.2022.907720"
+      },
+      {
+        "key": "e_1_3_4_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jfma.2013.05.010"
+      },
+      {
+        "key": "e_1_3_4_25_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.15585/mmwr.mm6945a7"
+      },
+      {
+        "key": "e_1_3_4_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.lanwpc.2021.100140"
+      },
+      {
+        "key": "e_1_3_4_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/rmv.2190"
+      },
+      {
+        "key": "e_1_3_4_28_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.vaccine.2022.03.027"
+      },
+      {
+        "key": "e_1_3_4_29_1",
+        "unstructured": "World Health Organization. Circulating vaccine-derived polioviruses global update; 2020."
+      },
+      {
+        "key": "e_1_3_4_30_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0140-6736(21)01337-4"
+      },
+      {
+        "key": "e_1_3_4_31_1",
+        "first-page": "35",
+        "article-title": "Measles, mumps, and rubella (MMR) vaccine and COVID-19: a systematic review",
+        "volume": "12",
+        "author": "Taheri Soodejani M",
+        "year": "2021",
+        "unstructured": "Taheri Soodejani M, Basti M, Tabatabaei SM, Rajabkhah K. Measles, mumps, and rubella (MMR) vaccine and COVID-19: a systematic review. Int J Mol Epidemiol Genet [Internet]. 2021;12:35–9. http://www.ncbi.nlm.nih.gov/pubmed/34336136.",
+        "journal-title": "Int J Mol Epidemiol Genet"
+      },
+      {
+        "key": "e_1_3_4_32_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/21645515.2020.1773141"
+      },
+      {
+        "key": "e_1_3_4_33_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1128/mBio.02628-20"
+      },
+      {
+        "key": "e_1_3_4_34_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0950268821000571"
+      },
+      {
+        "key": "e_1_3_4_35_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.15252/emmm.202012661"
+      },
+      {
+        "key": "e_1_3_4_36_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.mehy.2020.110395"
+      },
+      {
+        "key": "e_1_3_4_37_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fimmu.2022.907341"
+      },
+      {
+        "key": "e_1_3_4_38_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/vaccines9121507"
+      },
+      {
+        "key": "e_1_3_4_39_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.vaccine.2020.11.053"
+      },
+      {
+        "key": "e_1_3_4_40_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/apa.15949"
+      },
+      {
+        "key": "e_1_3_4_41_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jgar.2020.07.005"
+      },
+      {
+        "key": "e_1_3_4_42_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1136/bmjgh-2020-004275"
+      },
+      {
+        "key": "e_1_3_4_43_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02648725.2021.1966920"
+      },
+      {
+        "key": "e_1_3_4_44_1",
+        "unstructured": "Immunization. UNICEF data monit. Situat Child Women."
+      },
+      {
+        "key": "e_1_3_4_45_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/scitranslmed.abe0948"
+      },
+      {
+        "key": "e_1_3_4_46_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1136/bmj.n2375"
+      }
+    ],
+    "container-title": [
+      "Human Vaccines &amp; Immunotherapeutics"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.tandfonline.com/doi/pdf/10.1080/21645515.2023.2199656",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          5,
+          9
+        ]
+      ],
+      "date-time": "2025-05-09T14:27:24Z",
+      "timestamp": 1746800844000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.tandfonline.com/doi/full/10.1080/21645515.2023.2199656"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          1,
+          2
+        ]
+      ]
+    },
+    "references-count": 45,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2023,
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1080/21645515.2023.2199656"
+    ],
+    "URL": "https://doi.org/10.1080/21645515.2023.2199656",
+    "relation": {},
+    "ISSN": [
+      "2164-5515",
+      "2164-554X"
+    ],
+    "issn-type": [
+      {
+        "value": "2164-5515",
+        "type": "print"
+      },
+      {
+        "value": "2164-554X",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          1,
+          2
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "The publishing and review policy for this title is described in its Aims & Scope.",
+        "order": 1,
+        "name": "peerreview_statement",
+        "label": "Peer Review Statement"
+      },
+      {
+        "value": "http://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=khvi20",
+        "URL": "http://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=khvi20",
+        "order": 2,
+        "name": "aims_and_scope_url",
+        "label": "Aim & Scope"
+      },
+      {
+        "value": "2022-12-21",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2023-03-16",
+        "order": 1,
+        "name": "revised",
+        "label": "Revised",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2023-04-02",
+        "order": 2,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2023-04-20",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ],
+    "article-number": "2199656"
+  }
+}

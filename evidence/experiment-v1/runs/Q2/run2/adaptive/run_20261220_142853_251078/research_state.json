@@ -1,0 +1,959 @@
+{
+  "research_question": "How do Free School Meals affect attendance in UK secondary schools?",
+  "plan": {
+    "research_question": "How do Free School Meals affect attendance in UK secondary schools?",
+    "subquestions": [
+      {
+        "id": "subq1",
+        "question": "What is the effect of Free School Meals on attendance in UK secondary schools?"
+      },
+      {
+        "id": "subq2",
+        "question": "Through what mechanisms do Free School Meals affect attendance in UK secondary schools?"
+      }
+    ],
+    "search_queries": [
+      {
+        "query": "\"free school meals\" attendance secondary schools UK",
+        "subquestion_ids": [
+          "subq1"
+        ]
+      },
+      {
+        "query": "\"free school meals\" school attendance mechanisms secondary UK",
+        "subquestion_ids": [
+          "subq2"
+        ]
+      }
+    ],
+    "reasoning": "The defining scope is Free School Meals, attendance, and UK secondary schools. Subq1 directly investigates the attendance effect; subq2 examines mechanisms that explain that same effect without changing the population, intervention, or outcome."
+  },
+  "plan_history": [
+    {
+      "research_question": "How do Free School Meals affect attendance in UK secondary schools?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "What is the effect of Free School Meals on attendance in UK secondary schools?"
+        },
+        {
+          "id": "subq2",
+          "question": "Through what mechanisms do Free School Meals affect attendance in UK secondary schools?"
+        }
+      ],
+      "search_queries": [
+        {
+          "query": "\"free school meals\" attendance secondary schools UK",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "\"free school meals\" school attendance mechanisms secondary UK",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reasoning": "The defining scope is Free School Meals, attendance, and UK secondary schools. Subq1 directly investigates the attendance effect; subq2 examines mechanisms that explain that same effect without changing the population, intervention, or outcome."
+    }
+  ],
+  "pending_search_queries": [],
+  "search_history": [
+    {
+      "query": "\"free school meals\" attendance secondary schools UK",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "\"free school meals\" school attendance mechanisms secondary UK",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W3036114656",
+      "title": "Mapping inequalities in school attendance: The relationship between dimensions of socioeconomic status and forms of school absence",
+      "abstract": "In this article, we investigated whether and to what extent various dimensions of socioeconomic background (parental education, parental class, free school meal registration, housing status, and neighborhood deprivation) predict overall school absences and different reasons for absenteeism (truancy, sickness, family holidays and temporary exclusion) among 4,620 secondary school pupils in Scotland. Students were drawn from a sample of the Scottish Longitudinal Study comprising linked Census data and administrative school records. Using fractional logit models and logistic regressions, we found that all dimensions of socioeconomic background were uniquely linked to overall absences. Multiple measures of socioeconomic background were also associated with truancy, sickness-related absence, and temporary exclusion. Social housing and parental education had the most pervasive associations with school absences across all forms of absenteeism. Our findings highlight the need to consider the multidimensionality of socioeconomic background in policy and research decisions on school absenteeism. A more explicit focus on narrowing the socioeconomic gap in absenteeism is required to close the inequality gap in educational and post-school outcomes.",
+      "authors": [
+        "Markus Klein",
+        "Edward M. Sosu",
+        "Shadrach Dare"
+      ],
+      "publication_year": 2020,
+      "doi": "https://doi.org/10.1016/j.childyouth.2020.105432",
+      "venue": "Children and Youth Services Review",
+      "work_type": "article",
+      "cited_by_count": 118,
+      "relevance_score": 4,
+      "relevance_justification": "Directly examines free school meal registration and school absence among secondary pupils in Scotland, providing evidence relevant to the relationship between FSM status and attendance, though it studies registration as a socioeconomic indicator rather than the effect of receiving FSM.",
+      "key_findings": [
+        "Among 4,620 Scottish secondary pupils, free school meal registration and other socioeconomic dimensions were uniquely associated with overall absences; multiple socioeconomic measures were also associated with specific absence types.",
+        "The study uses linked census and administrative school records with fractional logit models and logistic regressions; social housing and parental education had the most pervasive associations across absence types."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract reports associations with FSM registration, not a causal effect of FSM provision on attendance."
+        ],
+        "subq2": [
+          "The abstract does not investigate mechanisms through which FSM provision or registration may affect attendance."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1",
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2493917292",
+      "title": "Evaluation of the Free School Meals Pilot: Impact Report",
+      "abstract": "This report presents evidence on the impact of the Free School Meals pilot on a range of pupil outcomes. It has been prepared on behalf of the Department for Education (DfE) and the Department of Health (DH) by a consortium consisting of the National Centre for Social Research (NatCen), the Institute for Fiscal Studies (IFS) and Susan Purdon of Bryson Purdon Social Research (BPSR). The Free School Meals (FSM) pilot was a two-year programme operating in three local authorities between the autumn of 2009 and summer of 2011, to extend entitlement to free school meals. Under the current rules, pupils are entitled to free school meals if their parents claim means-tested out-of-work benefits (such as Income Support) or Child Tax Credit (and not Working Tax Credit) with an annual income of no more than £16,190. Children who receive a qualifying benefit in their own right are also entitled to receive FSM. 1 Around 80% 2 of children currently eligible for FSM live in out-of work households or with earned income of less than £1,000. Two different approaches to extending FSM provision were tested as part of the pilot. In the local authorities piloting a 'universal' offer (Newham and Durham), all primary school children were offered free school meals. In the third area (Wolverhampton), entitlement was extended to cover pupils in primary and secondary schools whose families were on Working Tax Credit whose annual income did not exceed £16,040 in 2009-10 (uprated to £16,190 in 2010-11). The pilot also included a range of supporting activities in each area to encourage take-up of school meals and to make parents aware of the pilot such as holding talks and taster sessions. The findings of the evaluation should therefore be considered in relation to the whole pilot approach rather than just the provision of [Truncated]",
+      "authors": [
+        "Lorraine Dearden",
+        "Claire Crawford",
+        "Ellen Greaves",
+        "Victoria Brown",
+        "Sarah Kitchen",
+        "Colin Payne",
+        "Susan Purdon",
+        "Emily K. Tanner"
+      ],
+      "publication_year": 2012,
+      "doi": "https://doi.org/10.1920/re.ifs.2024.0669",
+      "venue": null,
+      "work_type": "report",
+      "cited_by_count": 29,
+      "relevance_score": 3,
+      "relevance_justification": "Evaluates a pilot extending free school meal entitlement and includes secondary pupils in one local authority, making it potentially relevant to FSM effects. However, the supplied abstract is truncated before reporting outcomes and does not establish an attendance finding.",
+      "key_findings": [
+        "The report evaluates a two-year FSM entitlement-extension pilot conducted in three local authorities from autumn 2009 to summer 2011.",
+        "The pilot tested universal provision for primary pupils in two authorities and extended eligibility for primary and secondary pupils in Wolverhampton, alongside activities to encourage take-up and inform parents."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The supplied abstract does not report attendance outcomes or the pilot's findings for secondary pupils."
+        ],
+        "subq2": [
+          "The supplied abstract describes supporting activities but does not report whether or how they influenced attendance."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1",
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2616639612",
+      "title": "The Reliability of Free School Meal Eligibility as a Measure of Socio-Economic Disadvantage: Evidence from the Millennium Cohort Study in Wales",
+      "abstract": "Over the last 20 years, the use of administrative data has become central to understanding pupil attainment and school performance. Of most importance has been its use to robustly demonstrate the impact of socio-economic status (SES) on pupil attainment. Much of this analysis in England and Wales has relied on whether pupils are eligible for free school meals (eFSM). However, very little is known about the validity of this measure as a proxy for SES. Using a recent major birth cohort study, this paper examines the relationship between pupils’ eFSM and their more detailed socio-economic circumstances.",
+      "authors": [
+        "Chris Taylor"
+      ],
+      "publication_year": 2017,
+      "doi": "https://doi.org/10.1080/00071005.2017.1330464",
+      "venue": "British Journal of Educational Studies",
+      "work_type": "article",
+      "cited_by_count": 178,
+      "relevance_score": 2,
+      "relevance_justification": "Examines the validity of FSM eligibility as a proxy for socioeconomic disadvantage in Wales, but the supplied abstract does not address school attendance or the effects or mechanisms of FSM provision.",
+      "key_findings": [
+        "The paper examines the relationship between pupils' FSM eligibility and their more detailed socioeconomic circumstances using the Millennium Cohort Study in Wales.",
+        "The abstract identifies limited prior knowledge about the validity of FSM eligibility as a proxy for socioeconomic status; it does not state the study's results."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not examine attendance or estimate an effect of FSM on attendance."
+        ],
+        "subq2": [
+          "The abstract does not investigate mechanisms linking FSM to attendance."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1",
+        "subq2"
+      ]
+    }
+  ],
+  "publication_mappings": {},
+  "assessment_results": {
+    "coverage_counts": {
+      "subq1": 2,
+      "subq2": 2
+    },
+    "subquestions_needing_search": [],
+    "justification": "Operational coverage only; semantic evidence assessment pending.",
+    "assessment_format_version": 3,
+    "assessment_status": "completed",
+    "claims": [
+      {
+        "text": "Among 4,620 secondary pupils in Scotland, free school meal registration was uniquely associated with overall school absences alongside other socioeconomic measures. This is an association, not evidence that providing Free School Meals causes a change in attendance.",
+        "citation_ids": [
+          "https://openalex.org/W3036114656"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not establish the effect of Free School Meal provision on attendance in UK secondary schools: the Scottish study examines registration and absence associations, while the pilot abstract does not report attendance results for secondary pupils.",
+        "citation_ids": [
+          "https://openalex.org/W3036114656",
+          "https://openalex.org/W2493917292"
+        ]
+      },
+      {
+        "text": "The supplied abstracts do not report mechanisms linking Free School Meals to secondary-school attendance. The pilot mentions activities to encourage meal take-up and inform parents, but does not state whether or how these affected attendance.",
+        "citation_ids": [
+          "https://openalex.org/W3036114656",
+          "https://openalex.org/W2493917292"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The Scottish study concerns pupils in Scotland and measures free school meal registration, not the effect of receiving or extending meal provision; its reported findings are observational associations.",
+        "citation_ids": [
+          "https://openalex.org/W3036114656"
+        ]
+      },
+      {
+        "text": "The pilot covered three local authorities and combined entitlement changes with supporting activities. Its abstract describes universal provision in two authorities for primary pupils and an eligibility extension for primary and secondary pupils in the third, limiting what can be inferred from the supplied text about secondary-school provision alone.",
+        "citation_ids": [
+          "https://openalex.org/W2493917292"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficiency": "partial",
+    "assessment": {
+      "text": "The supplied abstracts answer part of the question by showing an association between free school meal registration and overall absences among Scottish secondary pupils. They do not establish the effect of Free School Meal provision on attendance, or provide evidence about mechanisms, so they do not support a qualified answer to the research question as a whole.",
+      "citation_ids": [
+        "https://openalex.org/W3036114656",
+        "https://openalex.org/W2493917292"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future evaluations relevant to this question should report secondary-school attendance outcomes separately and distinguish the effects of meal provision from accompanying activities, since the supplied pilot abstract describes a combined approach but reports no attendance findings.",
+        "citation_ids": [
+          "https://openalex.org/W2493917292"
+        ]
+      },
+      {
+        "text": "Future work addressing mechanisms should directly examine how Free School Meal provision may relate to attendance, because the supplied abstracts report no such mechanism evidence.",
+        "citation_ids": [
+          "https://openalex.org/W3036114656",
+          "https://openalex.org/W2493917292"
+        ]
+      }
+    ],
+    "evidence_sufficiency_source": "model"
+  },
+  "retrieval_diagnostics": {
+    "subq1": {
+      "subquestion_id": "subq1",
+      "retrieved_count": 3,
+      "relevant_count": 2,
+      "screened_count": 3,
+      "relevance_rate": 0.6666666666666666
+    },
+    "subq2": {
+      "subquestion_id": "subq2",
+      "retrieved_count": 3,
+      "relevant_count": 2,
+      "screened_count": 3,
+      "relevance_rate": 0.6666666666666666
+    }
+  },
+  "budget_reserve": {
+    "reserve_enabled": true,
+    "startup_estimate_tokens": 55701,
+    "startup_estimate_calls": 4,
+    "warnings": [],
+    "checks": [
+      {
+        "step": "retrieval",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 3,
+        "needed_tokens": 16947,
+        "remaining_calls": 39,
+        "remaining_tokens": 98740,
+        "ratio": 0.16306630663066307
+      },
+      {
+        "step": "retrieval",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 4,
+        "needed_tokens": 24048,
+        "remaining_calls": 38,
+        "remaining_tokens": 98740,
+        "ratio": 0.16306630663066307
+      }
+    ],
+    "stopped_retrieval": false,
+    "final_max_output_tokens": 6000,
+    "assessment_estimate_tokens": 9525,
+    "assessment_actual_tokens": 2972,
+    "assessment_usage_estimated": false
+  },
+  "assessment_evidence_ids": [
+    "https://openalex.org/W3036114656",
+    "https://openalex.org/W2493917292"
+  ],
+  "assessment_selection": {
+    "cap": 9,
+    "rule": "highest relevance score; ties in retrieval order",
+    "screened_relevant": 2,
+    "passed": 2,
+    "cap_applied": false,
+    "not_passed_ids": []
+  },
+  "synthesis_evidence": [
+    {
+      "publication_id": "https://openalex.org/W3036114656",
+      "title": "Mapping inequalities in school attendance: The relationship between dimensions of socioeconomic status and forms of school absence",
+      "authors": [
+        "Markus Klein",
+        "Edward M. Sosu",
+        "Shadrach Dare"
+      ],
+      "publication_year": 2020,
+      "doi": "https://doi.org/10.1016/j.childyouth.2020.105432"
+    },
+    {
+      "publication_id": "https://openalex.org/W2493917292",
+      "title": "Evaluation of the Free School Meals Pilot: Impact Report",
+      "authors": [
+        "Lorraine Dearden",
+        "Claire Crawford",
+        "Ellen Greaves",
+        "Victoria Brown",
+        "Sarah Kitchen",
+        "Colin Payne",
+        "Susan Purdon",
+        "Emily K. Tanner"
+      ],
+      "publication_year": 2012,
+      "doi": "https://doi.org/10.1920/re.ifs.2024.0669"
+    }
+  ],
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nHow do Free School Meals affect attendance in UK secondary schools?\n\n## 2. Research Plan\n\n- **subq1:** What is the effect of Free School Meals on attendance in UK secondary schools?\n- **subq2:** Through what mechanisms do Free School Meals affect attendance in UK secondary schools?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 2 publication(s) — Meets minimum\n- **subq2:** 2 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Assessment reserve:** before each search, the agent checked that screening its results and the final assessment would still fit in the remaining budget.\n- **Final assessment budget:** estimated 9525 tokens; 2972 tokens used.\n- Limits are application safeguards, not provider or account spending caps.\n\n### API usage by component\n\n| Component | Budgeted | Calls | Input tokens | Cached input | Output tokens | Reasoning | Latency (s) | Est. cost (USD) |\n|---|---|---|---|---|---|---|---|---|\n| planner_initial | yes | 1 | 1087 | 1084 | 173 | 0 | 1.63 | 0.0001 |\n| screening | yes | 1 | 1974 | 0 | 620 | 0 | 3.29 | 0.0005 |\n| assessment | yes | 1 | 2313 | 0 | 659 | 0 | 3.56 | 0.0006 |\n| openalex | yes | 2 | n/a | n/a | n/a | n/a | 1.39 | n/a |\n\n- Budgeted calls: 5, tokens: 6826.\n- Estimated LLM cost: $0.0012. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here.\n- Missing usage figures are shown as n/a, not zero.\n\n| Component | Calls with estimate | Estimated tokens | Actual tokens | Exceeded | Max actual/estimate |\n|---|---|---|---|---|---|\n| planner_initial | 1 | 8166 | 1260 | 0 | 0.1543 |\n| screening | 1 | 4672 | 2594 | 0 | 0.5552 |\n| assessment | 1 | 9525 | 2972 | 0 | 0.312 |\n- Estimate check: actual tokens exceeded the estimate in 0 of 3 calls (largest actual/estimate 0.5552).\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- Among 4,620 secondary pupils in Scotland, free school meal registration was uniquely associated with overall school absences alongside other socioeconomic measures. This is an association, not evidence that providing Free School Meals causes a change in attendance. [https://openalex.org/W3036114656]\n\n### Evidence gaps\n\n- The supplied abstracts do not establish the effect of Free School Meal provision on attendance in UK secondary schools: the Scottish study examines registration and absence associations, while the pilot abstract does not report attendance results for secondary pupils. [https://openalex.org/W3036114656, https://openalex.org/W2493917292]\n- The supplied abstracts do not report mechanisms linking Free School Meals to secondary-school attendance. The pilot mentions activities to encourage meal take-up and inform parents, but does not state whether or how these affected attendance. [https://openalex.org/W3036114656, https://openalex.org/W2493917292]\n\n### Evidence limitations\n\n- The Scottish study concerns pupils in Scotland and measures free school meal registration, not the effect of receiving or extending meal provision; its reported findings are observational associations. [https://openalex.org/W3036114656]\n- The pilot covered three local authorities and combined entitlement changes with supporting activities. Its abstract describes universal provision in two authorities for primary pupils and an eligibility extension for primary and secondary pupils in the third, limiting what can be inferred from the supplied text about secondary-school provision alone. [https://openalex.org/W2493917292]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future evaluations relevant to this question should report secondary-school attendance outcomes separately and distinguish the effects of meal provision from accompanying activities, since the supplied pilot abstract describes a combined approach but reports no attendance findings. [https://openalex.org/W2493917292]\n- Future work addressing mechanisms should directly examine how Free School Meal provision may relate to attendance, because the supplied abstracts report no such mechanism evidence. [https://openalex.org/W3036114656, https://openalex.org/W2493917292]\n\n### Evidence sufficiency\n\nEvidence sufficiency (model assessment): Partial (the retrieved studies answer some parts of the question, but important parts have no evidence).\n- The supplied abstracts answer part of the question by showing an association between free school meal registration and overall absences among Scottish secondary pupils. They do not establish the effect of Free School Meal provision on attendance, or provide evidence about mechanisms, so they do not support a qualified answer to the research question as a whole. [https://openalex.org/W3036114656, https://openalex.org/W2493917292]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n### References\n\n- **Mapping inequalities in school attendance: The relationship between dimensions of socioeconomic status and forms of school absence** — Markus Klein, Edward M. Sosu, Shadrach Dare; 2020  \nOpenAlex ID: https://openalex.org/W3036114656 | DOI: https://doi.org/10.1016/j.childyouth.2020.105432\n- **Evaluation of the Free School Meals Pilot: Impact Report** — Lorraine Dearden, Claire Crawford, Ellen Greaves, Victoria Brown, Sarah Kitchen, Colin Payne, Susan Purdon, Emily K. Tanner; 2012  \nOpenAlex ID: https://openalex.org/W2493917292 | DOI: https://doi.org/10.1920/re.ifs.2024.0669\n\n### Bibliography\n\nScreened-relevant publications that no statement cites.\n\nNone: every one is cited above.\n\n> References and claim-to-source alignment have not been independently verified.\n",
+  "verification_results": {
+    "verifier_version": 3,
+    "system": "adaptive",
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "mechanical_checks_passed": true,
+    "rendering_failures": [],
+    "report_structure": "pass",
+    "consistency": {
+      "rendered_values": [
+        {
+          "field": "execution_status",
+          "state": "coverage_met",
+          "rendered": "coverage_met",
+          "result": "pass"
+        },
+        {
+          "field": "coverage_counts",
+          "state": {
+            "subq1": 2,
+            "subq2": 2
+          },
+          "rendered": {
+            "subq1": 2,
+            "subq2": 2
+          },
+          "result": "pass"
+        },
+        {
+          "field": "assessment_status",
+          "state": "completed",
+          "rendered": "completed",
+          "result": "pass"
+        },
+        {
+          "field": "evidence_sufficiency",
+          "state": "partial",
+          "rendered": "partial",
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_entries",
+          "state": 2,
+          "rendered": 2,
+          "result": "pass"
+        },
+        {
+          "field": "not_passed_to_assessment",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.claims",
+          "state": [
+            [
+              "https://openalex.org/W3036114656"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W3036114656"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.evidence_gaps",
+          "state": [
+            [
+              "https://openalex.org/W3036114656",
+              "https://openalex.org/W2493917292"
+            ],
+            [
+              "https://openalex.org/W3036114656",
+              "https://openalex.org/W2493917292"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W3036114656",
+              "https://openalex.org/W2493917292"
+            ],
+            [
+              "https://openalex.org/W3036114656",
+              "https://openalex.org/W2493917292"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.limitations",
+          "state": [
+            [
+              "https://openalex.org/W3036114656"
+            ],
+            [
+              "https://openalex.org/W2493917292"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W3036114656"
+            ],
+            [
+              "https://openalex.org/W2493917292"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.contradictions",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.recommendations",
+          "state": [
+            [
+              "https://openalex.org/W2493917292"
+            ],
+            [
+              "https://openalex.org/W3036114656",
+              "https://openalex.org/W2493917292"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W2493917292"
+            ],
+            [
+              "https://openalex.org/W3036114656",
+              "https://openalex.org/W2493917292"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.assessment",
+          "state": [
+            [
+              "https://openalex.org/W3036114656",
+              "https://openalex.org/W2493917292"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W3036114656",
+              "https://openalex.org/W2493917292"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "reference_lists",
+          "state": {
+            "references": [
+              "https://openalex.org/W3036114656",
+              "https://openalex.org/W2493917292"
+            ],
+            "bibliography": []
+          },
+          "rendered": {
+            "references": [
+              "https://openalex.org/W3036114656",
+              "https://openalex.org/W2493917292"
+            ],
+            "bibliography": []
+          },
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W3036114656",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W2493917292",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "deterministic_rerender",
+          "result": "pass"
+        }
+      ]
+    },
+    "evidence_sufficiency": {
+      "format": 3,
+      "level": "partial",
+      "source": "model"
+    },
+    "bibliography": [
+      {
+        "publication_id": "https://openalex.org/W3036114656",
+        "doi": "10.1016/j.childyouth.2020.105432",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:21.331250+00:00",
+        "source_url": "https://api.crossref.org/works/10.1016/j.childyouth.2020.105432",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2020,
+          "openalex": 2020
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W2493917292",
+        "doi": "10.1920/re.ifs.2024.0669",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year"
+        ],
+        "fields_not_compared": {
+          "venue": "no_openalex_venue"
+        },
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:22.080454+00:00",
+        "source_url": "https://api.crossref.org/works/10.1920/re.ifs.2024.0669",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2012,
+          "openalex": 2012
+        },
+        "outcome": "verified"
+      }
+    ],
+    "evidence_set": [
+      "https://openalex.org/W3036114656",
+      "https://openalex.org/W2493917292"
+    ],
+    "claim_support": "not_checked",
+    "citation_integrity": {
+      "status": "pass",
+      "schema_enforces_membership": true,
+      "citations": [
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "https://openalex.org/W3036114656",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W3036114656",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2493917292",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "https://openalex.org/W3036114656",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2493917292",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W3036114656",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2493917292",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2493917292",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W3036114656",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2493917292",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W3036114656",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2493917292",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        }
+      ]
+    },
+    "online_reference_lookup": "crossref",
+    "crossref": {
+      "pool": "polite",
+      "requests": 0,
+      "cache_hits": 2,
+      "time_budget_seconds": 60
+    },
+    "metrics": {
+      "citation_integrity": {
+        "citations": 12,
+        "failures": 0,
+        "failures_by_kind": {}
+      },
+      "bibliography": {
+        "references": 2,
+        "verified": 2,
+        "conflict_found": 0,
+        "unresolved": 0,
+        "not_checked": 0,
+        "unresolved_by_reason": {}
+      },
+      "conflicts_by_field": {},
+      "ambiguous_by_field": {},
+      "notes_by_reason": {},
+      "rendering_failures": 0
+    },
+    "elapsed_seconds": 0.032
+  },
+  "final_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nHow do Free School Meals affect attendance in UK secondary schools?\n\n## 2. Research Plan\n\n- **subq1:** What is the effect of Free School Meals on attendance in UK secondary schools?\n- **subq2:** Through what mechanisms do Free School Meals affect attendance in UK secondary schools?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 2 publication(s) — Meets minimum\n- **subq2:** 2 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Assessment reserve:** before each search, the agent checked that screening its results and the final assessment would still fit in the remaining budget.\n- **Final assessment budget:** estimated 9525 tokens; 2972 tokens used.\n- Limits are application safeguards, not provider or account spending caps.\n\n### API usage by component\n\n| Component | Budgeted | Calls | Input tokens | Cached input | Output tokens | Reasoning | Latency (s) | Est. cost (USD) |\n|---|---|---|---|---|---|---|---|---|\n| planner_initial | yes | 1 | 1087 | 1084 | 173 | 0 | 1.63 | 0.0001 |\n| screening | yes | 1 | 1974 | 0 | 620 | 0 | 3.29 | 0.0005 |\n| assessment | yes | 1 | 2313 | 0 | 659 | 0 | 3.56 | 0.0006 |\n| openalex | yes | 2 | n/a | n/a | n/a | n/a | 1.39 | n/a |\n\n- Budgeted calls: 5, tokens: 6826.\n- Estimated LLM cost: $0.0012. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here.\n- Missing usage figures are shown as n/a, not zero.\n\n| Component | Calls with estimate | Estimated tokens | Actual tokens | Exceeded | Max actual/estimate |\n|---|---|---|---|---|---|\n| planner_initial | 1 | 8166 | 1260 | 0 | 0.1543 |\n| screening | 1 | 4672 | 2594 | 0 | 0.5552 |\n| assessment | 1 | 9525 | 2972 | 0 | 0.312 |\n- Estimate check: actual tokens exceeded the estimate in 0 of 3 calls (largest actual/estimate 0.5552).\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- Among 4,620 secondary pupils in Scotland, free school meal registration was uniquely associated with overall school absences alongside other socioeconomic measures. This is an association, not evidence that providing Free School Meals causes a change in attendance. [https://openalex.org/W3036114656]\n\n### Evidence gaps\n\n- The supplied abstracts do not establish the effect of Free School Meal provision on attendance in UK secondary schools: the Scottish study examines registration and absence associations, while the pilot abstract does not report attendance results for secondary pupils. [https://openalex.org/W3036114656, https://openalex.org/W2493917292]\n- The supplied abstracts do not report mechanisms linking Free School Meals to secondary-school attendance. The pilot mentions activities to encourage meal take-up and inform parents, but does not state whether or how these affected attendance. [https://openalex.org/W3036114656, https://openalex.org/W2493917292]\n\n### Evidence limitations\n\n- The Scottish study concerns pupils in Scotland and measures free school meal registration, not the effect of receiving or extending meal provision; its reported findings are observational associations. [https://openalex.org/W3036114656]\n- The pilot covered three local authorities and combined entitlement changes with supporting activities. Its abstract describes universal provision in two authorities for primary pupils and an eligibility extension for primary and secondary pupils in the third, limiting what can be inferred from the supplied text about secondary-school provision alone. [https://openalex.org/W2493917292]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future evaluations relevant to this question should report secondary-school attendance outcomes separately and distinguish the effects of meal provision from accompanying activities, since the supplied pilot abstract describes a combined approach but reports no attendance findings. [https://openalex.org/W2493917292]\n- Future work addressing mechanisms should directly examine how Free School Meal provision may relate to attendance, because the supplied abstracts report no such mechanism evidence. [https://openalex.org/W3036114656, https://openalex.org/W2493917292]\n\n### Evidence sufficiency\n\nEvidence sufficiency (model assessment): Partial (the retrieved studies answer some parts of the question, but important parts have no evidence).\n- The supplied abstracts answer part of the question by showing an association between free school meal registration and overall absences among Scottish secondary pupils. They do not establish the effect of Free School Meal provision on attendance, or provide evidence about mechanisms, so they do not support a qualified answer to the research question as a whole. [https://openalex.org/W3036114656, https://openalex.org/W2493917292]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n### References\n\n- **Mapping inequalities in school attendance: The relationship between dimensions of socioeconomic status and forms of school absence** — Markus Klein, Edward M. Sosu, Shadrach Dare; 2020  \nOpenAlex ID: https://openalex.org/W3036114656 | DOI: https://doi.org/10.1016/j.childyouth.2020.105432\n- **Evaluation of the Free School Meals Pilot: Impact Report** — Lorraine Dearden, Claire Crawford, Ellen Greaves, Victoria Brown, Sarah Kitchen, Colin Payne, Susan Purdon, Emily K. Tanner; 2012  \nOpenAlex ID: https://openalex.org/W2493917292 | DOI: https://doi.org/10.1920/re.ifs.2024.0669\n\n### Bibliography\n\nScreened-relevant publications that no statement cites.\n\nNone: every one is cited above.\n\n> References and claim-to-source alignment have not been independently verified.\n\n## Verification\n\n- **Verification status:** `completed`\n- **Integrity passed:** True\n- **Rendering failures:** 0\n- **Citation integrity:** pass\n- **References:** 2 (verified 2, conflict found 0, unresolved 0)\n- Claim support is not checked automatically.\n- https://openalex.org/W3036114656: verified\n- https://openalex.org/W2493917292: verified\n",
+  "report_files": {
+    "run_dir": "~/ia_individual_submission/reports/experiment-v1/Q2/run2/adaptive/run_20261220_142853_251078",
+    "report_draft_md": "~/ia_individual_submission/reports/experiment-v1/Q2/run2/adaptive/run_20261220_142853_251078/report_draft.md",
+    "verification_json": "~/ia_individual_submission/reports/experiment-v1/Q2/run2/adaptive/run_20261220_142853_251078/verification.json",
+    "report_md": "~/ia_individual_submission/reports/experiment-v1/Q2/run2/adaptive/run_20261220_142853_251078/report.md",
+    "report_html": "~/ia_individual_submission/reports/experiment-v1/Q2/run2/adaptive/run_20261220_142853_251078/report.html",
+    "report_html_uri": "file://~/ia_individual_submission/reports/experiment-v1/Q2/run2/adaptive/run_20261220_142853_251078/report.html"
+  },
+  "human_review_path": "~/ia_individual_submission/reports/experiment-v1/Q2/run2/adaptive/run_20261220_142853_251078/human_review.csv",
+  "execution": {
+    "iteration": 1,
+    "max_iterations": 3,
+    "api_calls": 5,
+    "tokens_used": 6826,
+    "runtime_seconds": 9.93,
+    "api_latency_seconds": 9.879155,
+    "usage_ledger": [
+      {
+        "component": "planner_initial",
+        "iteration": null,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 1.634841,
+        "input_tokens": 1087,
+        "output_tokens": 173,
+        "total_tokens": 1260,
+        "cached_input_tokens": 1084,
+        "reasoning_tokens": 0,
+        "request_bytes": 5642,
+        "estimated_tokens": 8166,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "openalex",
+        "iteration": 1,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.791871,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "openalex",
+        "iteration": 1,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.60262,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "screening",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 3.286426,
+        "input_tokens": 1974,
+        "output_tokens": 620,
+        "total_tokens": 2594,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_bytes": 9896,
+        "estimated_tokens": 4672,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "assessment",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 3.563397,
+        "input_tokens": 2313,
+        "output_tokens": 659,
+        "total_tokens": 2972,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_bytes": 11973,
+        "estimated_tokens": 9525,
+        "budgeted": true,
+        "usage_estimated": false
+      }
+    ],
+    "usage_summary": {
+      "components": {
+        "planner_initial": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 1260,
+          "input_tokens": 1087,
+          "output_tokens": 173,
+          "cached_input_tokens": 1084,
+          "reasoning_tokens": 0,
+          "latency_seconds": 1.634841,
+          "estimated_cost_usd": 0.00009764000000000001,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 8166,
+            "actual_tokens": 1260,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.1543
+          }
+        },
+        "openalex": {
+          "budgeted": true,
+          "calls": 2,
+          "total_tokens": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "latency_seconds": 1.394491,
+          "estimated_cost_usd": null,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 0,
+            "estimated_tokens": 0,
+            "actual_tokens": 0,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": null
+          }
+        },
+        "screening": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 2594,
+          "input_tokens": 1974,
+          "output_tokens": 620,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0,
+          "latency_seconds": 3.286426,
+          "estimated_cost_usd": 0.0005074,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 4672,
+            "actual_tokens": 2594,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.5552
+          }
+        },
+        "assessment": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 2972,
+          "input_tokens": 2313,
+          "output_tokens": 659,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0,
+          "latency_seconds": 3.563397,
+          "estimated_cost_usd": 0.0005608,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 9525,
+            "actual_tokens": 2972,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.312
+          }
+        }
+      },
+      "budgeted_total": {
+        "calls": 5,
+        "total_tokens": 6826,
+        "latency_seconds": 9.879155,
+        "estimated_cost_usd": 0.00116584,
+        "cost_complete": true
+      },
+      "unbudgeted_total": {
+        "calls": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0,
+        "estimated_cost_usd": null,
+        "cost_complete": true
+      },
+      "run_total": {
+        "calls": 5,
+        "total_tokens": 6826,
+        "latency_seconds": 9.879155,
+        "estimated_cost_usd": 0.00116584,
+        "cost_complete": true
+      },
+      "prices": {
+        "gpt-6-luna": {
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked": "2026-12-19"
+        }
+      },
+      "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+    },
+    "unresolved_subquestion_ids": [],
+    "status": "coverage_met"
+  },
+  "mapping_assessed_ids": []
+}
