@@ -19,7 +19,7 @@
 
 ## Departures from the plan
 
-- **Order.** ADR-003 sets the order runs, LLM judge, human review. The repository owner began the human review before the judge ran, and ran the judge when more than half of the review was done. The judge's output was not opened until the review was complete, so the review stayed blind to it, which is what the order is for.
+- **Order.** ADR-003 sets the order runs, LLM judge, human review. The repository owner began the human review before the judge ran, to make sure there were no issues with the data before running the judge, and ran the judge when more than half of the review was done. The judge's output was not opened until the review was complete, so the review stayed blind to it, which is what the order is for.
 - **Two unscored decisions.** The first analysis refused the sheet: sufficiency decisions D06 and D07 had no value. The repository owner scored them and saved the sheet; the analysis then ran. No result had been produced or seen before that.
 - **Scoring time.** The review of 40 statements and 8 decisions took 3.5 hours. The dry run (12 items in 16 minutes) suggested about 75 minutes.
 - **Two columns added to the sheet.** The reviewer added `Reviewer` and `Date` columns to the Statements tab. The analysis does not read them. `Reviewer` held the reviewer's name in 29 rows; in the copy in this folder, a script replaced each of those cells with `R1` and changed no other cell (every other value checked identical). The analysis in this folder was produced from that copy; it is identical to the analysis of the original sheet except for the sheet's hash (`inputs.sheet_sha256`).
@@ -87,8 +87,11 @@ Per question (Full of 5 reviewed):
 ## Limitations
 
 - One reviewer, 20 statements per system; a single statement moves a system's recall by 5 points.
+- The relatively wide Wilson intervals indicate substantial uncertainty due to the small sample size.
+- The 95% Newcombe confidence interval (−52.5 to −2.9 percentage points) indicates a statistically significant deterioration in citation recall for the adaptive agent compared with the baseline, assuming independent observations. However, given the small sample size and potential dependence between statements generated for the same research question, this finding should be treated as preliminary. The pre-registered decision rule has no outcome for a result in this direction, so the formal outcome is “no demonstrated benefit”; the interval is reported so that the direction of the difference is not hidden.
 - No report contained a contradiction, so that statement type is missing for all 8 run-1 reports (recorded, not substituted).
-- The judge's agreement with the reviewer on claim support is moderate (kappa 0.37), and it was more lenient than the reviewer; citation precision rests on the judge, and multi-citation relevance is not validated.
+- Despite the high observed agreement rate (80%), Cohen’s Kappa (κ = 0.37) indicated only fair agreement after accounting for chance, on the benchmarks of Landis and Koch (1977), which its authors present as arbitrary but useful for interpretation. This may partly reflect the uneven distribution of annotation labels, with 75% of statements classified as fully supported by the human reviewer. The small sample size (n = 40) further limits the precision of this estimate.
+- The judge was more lenient than the reviewer on claim support; citation precision rests on the judge, and multi-citation relevance is not validated.
 - The sufficiency definitions are ambiguous for open questions (R-024; ADR-003 Limitations).
 - The comparison is of the two workflows as configured (ADR-003 Settings), not of search quality alone.
 
@@ -102,3 +105,7 @@ Per question (Full of 5 reviewed):
 Every text file was redacted by the rule of `evidence/README.md` (the home path becomes `~`, the hostname `<host>`); the workbook's metadata names no person, and its `Reviewer` cells read `R1` (see Departures from the plan).
 
 Eight raw Crossref records are left out, because the repository's pre-commit secret check matches ordinary hyphenated words in them (a word ending in "risk" followed by a hyphen and more letters, in a paper title and in a URL); they contain no credential. They are the records for DOIs `10.3390/s22020538` (Q4 baseline, runs 1 to 3) and `10.1080/07853890.2021.2009128` (Q3 adaptive, runs 1 to 3), and two files of `runs/crossref-cache/` for the same DOIs. The verifier's results for those references remain in each run's `verification.json`, and the analysis does not read the records, so it still reproduces; those two references cannot be re-checked offline from this folder alone. Running the analysis on this folder, with the command above and these paths, gives `results.json` and `summary.md` identical to the ones here.
+
+## References
+
+Landis, J.R. and Koch, G.G. (1977) ‘The measurement of observer agreement for categorical data’, *Biometrics*, 33(1), pp. 159–174. Available at: https://doi.org/10.2307/2529310.

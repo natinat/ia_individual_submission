@@ -19,7 +19,8 @@ for provenance.
   was adaptive 60.0% and baseline 90.0% (difference −30.0 points, 95%
   interval −52.5 to −2.9). The report records the departures from the plan:
   the review began before the judge ran, and two decisions were scored after
-  the first analysis refused the sheet.
+  the first analysis refused the sheet. Reference: Landis and Koch (1977),
+  for the kappa benchmarks.
 - ADR-003 (Accepted): the experiment plan comparing the adaptive agent with the
   fixed-search baseline (R-006), with its four research questions
   (`evaluation/experiment/questions.json`), settings, runs, sampling with the
