@@ -17,6 +17,10 @@ ALLOWED_WORK_TYPES = [
     "peer-review", "preprint", "report", "review", "software-paper",
 ]
 MAX_ABSTRACT_WORDS = 300
+# English only, for both workflows: the judges, the synthesis and the human review
+# all read abstracts in English. OpenAlex detects the language from the title and
+# the start of the abstract, so a misdetected record can still slip through.
+LANGUAGE = "en"
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 
@@ -116,6 +120,24 @@ def truncate_abstract(abstract, max_words=MAX_ABSTRACT_WORDS):
     return abstract if len(words) <= max_words else " ".join(words[:max_words]) + " [Truncated]"
 
 
+def openalex_filter(min_citations=0, year_from=None, year_to=None, *, language=True):
+    """The OpenAlex filter string shared by both workflows.
+
+    language=False exists only so a trial can count what the English filter
+    removes; retrieval always uses it.
+    """
+    filters = ["has_abstract:true", f"type:{'|'.join(ALLOWED_WORK_TYPES)}"]
+    if language:
+        filters.append(f"language:{LANGUAGE}")
+    if min_citations > 0:
+        filters.append(f"cited_by_count:>{min_citations - 1}")
+    if year_from is not None:
+        filters.append(f"from_publication_date:{year_from}-01-01")
+    if year_to is not None:
+        filters.append(f"to_publication_date:{year_to}-12-31")
+    return ",".join(filters)
+
+
 def retrieve_publications(
     query,
     max_results=50,
@@ -152,14 +174,8 @@ def retrieve_publications(
     if retry_delay < 0:
         raise ValueError("retry_delay must be non-negative")
 
-    filters = ["has_abstract:true", f"type:{'|'.join(ALLOWED_WORK_TYPES)}"]
-    if min_citations > 0:
-        filters.append(f"cited_by_count:>{min_citations - 1}")
-    if year_from is not None:
-        filters.append(f"from_publication_date:{year_from}-01-01")
-    if year_to is not None:
-        filters.append(f"to_publication_date:{year_to}-12-31")
-    params = {"search": query, "filter": ",".join(filters), "per_page": max_results, "page": 1}
+    params = {"search": query, "filter": openalex_filter(min_citations, year_from, year_to),
+              "per_page": max_results, "page": 1}
     api_key = os.getenv("OPENALEX_API_KEY")
     if api_key:
         params["api_key"] = api_key

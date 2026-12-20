@@ -1,0 +1,140 @@
+{
+  "source": "research_state.json",
+  "assessment_selection": {
+    "cap": 9,
+    "rule": "highest relevance score; ties in retrieval order",
+    "screened_relevant": 7,
+    "passed": 7,
+    "cap_applied": false,
+    "not_passed_ids": []
+  },
+  "assessment_evidence_ids": [
+    "https://openalex.org/W4396522136",
+    "https://openalex.org/W4389728809",
+    "https://openalex.org/W4322772441",
+    "https://openalex.org/W7204195799",
+    "https://openalex.org/W2000642163",
+    "https://openalex.org/W2143141903",
+    "https://openalex.org/W2890073106"
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W4396522136",
+      "relevance_score": 4
+    },
+    {
+      "publication_id": "https://openalex.org/W4389728809",
+      "relevance_score": 4
+    },
+    {
+      "publication_id": "https://openalex.org/W4322772441",
+      "relevance_score": 4
+    },
+    {
+      "publication_id": "https://openalex.org/W2343009987",
+      "relevance_score": 2
+    },
+    {
+      "publication_id": "https://openalex.org/W7204195799",
+      "relevance_score": 4
+    },
+    {
+      "publication_id": "https://openalex.org/W7128481858",
+      "relevance_score": 2
+    },
+    {
+      "publication_id": "https://openalex.org/W2000642163",
+      "relevance_score": 4
+    },
+    {
+      "publication_id": "https://openalex.org/W2143141903",
+      "relevance_score": 4
+    },
+    {
+      "publication_id": "https://openalex.org/W2890073106",
+      "relevance_score": 4
+    }
+  ],
+  "search_history": [
+    {
+      "query": "preschool children sleep habits child development health behavior factors ages 1 5",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "children aged 1-5 sleep habits family caregiving home environment determinants",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "parental bedtime routines caregiver practices household context sleep patterns preschool children ages 1-5",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 2,
+      "results_count": 3
+    }
+  ],
+  "budget_reserve": {
+    "reserve_enabled": true,
+    "startup_estimate_tokens": 55701,
+    "startup_estimate_calls": 4,
+    "warnings": [],
+    "checks": [
+      {
+        "step": "retrieval",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 3,
+        "needed_tokens": 17061,
+        "remaining_calls": 39,
+        "remaining_tokens": 98685,
+        "ratio": 0.1635163516351635
+      },
+      {
+        "step": "retrieval",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 4,
+        "needed_tokens": 24835,
+        "remaining_calls": 38,
+        "remaining_tokens": 98685,
+        "ratio": 0.1635163516351635
+      },
+      {
+        "step": "requery",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 4,
+        "needed_tokens": 23673,
+        "remaining_calls": 35,
+        "remaining_tokens": 93031,
+        "ratio": 0.19130087257709985
+      },
+      {
+        "step": "retrieval",
+        "iteration": 2,
+        "allowed": true,
+        "needed_calls": 3,
+        "needed_tokens": 20315,
+        "remaining_calls": 34,
+        "remaining_tokens": 91524,
+        "ratio": 0.19130087257709985
+      }
+    ],
+    "stopped_retrieval": false,
+    "final_max_output_tokens": 6000,
+    "assessment_estimate_tokens": 13612,
+    "assessment_actual_tokens": 6549,
+    "assessment_usage_estimated": false
+  }
+}

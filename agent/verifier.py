@@ -17,6 +17,7 @@ from markdown_it import MarkdownIt
 from agent.crossref import (CrossrefClient, compare_authors, compare_titles, compare_venue,
                             compare_year, normalise_text, well_formed_doi)
 from agent.fixed_search import normal_doi
+from agent.report_write import NOT_PASSED_HEADING
 from agent.sufficiency import LEGACY_VERDICT, SUFFICIENCY_FORMAT_VERSION, parse_sufficiency
 
 # Version 3: no wording checks on the generated text; sufficiency is a level (ADR-004, ADR-006).
@@ -132,11 +133,15 @@ def adaptive_inputs(state):
     rule = levels and status == "no_evidence"
     sufficiency = (sufficiency_view(assessment, levels, rule) if completed or rule
                    else sufficiency_view({}, levels, False))
+    selection = state.get("assessment_selection")
+    # States saved before the cap of ADR-003 have no selection record.
+    left_out = list(selection.get("not_passed_ids") or []) if isinstance(selection, dict) else None
     return {
         "system": "adaptive",
         "evidence": [by_id[i] for i in ids if i in by_id],
         # What the report's bibliography is rendered from, duplicates included.
-        "saved_records": [p for p in state.get("publications", []) if (p.get("relevance_score") or 0) >= 3],
+        "saved_records": [p for p in state.get("publications", []) if (p.get("relevance_score") or 0) >= 3
+                          and p.get("publication_id") not in set(left_out or [])],
         "supplied": state.get("synthesis_evidence"),
         "statements": _statements(assessment) if completed else [],
         "sufficiency": sufficiency,
@@ -147,6 +152,7 @@ def adaptive_inputs(state):
             "assessment_status": status,
             **_expected_sufficiency(sufficiency),
             "bibliography_entries": len(ids),
+            **({} if left_out is None else {"not_passed_to_assessment": left_out}),
         },
     }
 
@@ -207,6 +213,9 @@ def rendered_values(system, markdown):
                                          False if any(p.startswith(LEGACY_VERDICT[False]) for p in verdict) else None)
         values["evidence_sufficiency"] = next(
             (level for level in map(parse_sufficiency, assessment + verdict) if level), None)
+        left_out = sections.get(f"Supporting Publications / {NOT_PASSED_HEADING}", {"items": []})["items"]
+        values["not_passed_to_assessment"] = [m.group(1) for m in (re.search(r"OpenAlex ID:\s*(\S+)", item)
+                                                                   for item in left_out) if m]
     else:
         coverage = sections.get("Evidence Coverage", {"items": []})["items"]
         match = _find(coverage, r"Status:\s*(\S+)$")
@@ -391,7 +400,9 @@ def check_reference(publication, client):
     if client is None:
         return {**record, "outcome": "not_checked", "reason": "lookups_not_run"}
     response = client.lookup(doi)
+    # The date of the lookup itself, also when it came from the cache (ADR-003).
     record.update(pool=response.get("pool"), cache=response.get("source") == "cache",
+                  retrieved_at=response.get("retrieved_at"),
                   source_url=f"https://api.crossref.org/works/{doi}")
     if response["result"] != "found":
         return {**record, "outcome": "unresolved", "reason": response["result"]}
@@ -434,7 +445,7 @@ def check_reference(publication, client):
     compared("year", year, publication.get("publication_year"), year.get("crossref"))
     container = message.get("container-title") or []
     venue = compare_venue(publication.get("venue"), container)
-    compared("venue", venue, publication.get("venue"), container[0] if container else None)
+    compared("venue", venue, publication.get("venue"), venue.get("crossref", container[0] if container else None))
     if record["conflicts"]:
         return {**record, "outcome": "conflict_found"}
     if record["ambiguous"]:
@@ -517,7 +528,14 @@ def failed_verification(system, error):
             "metrics": metrics([], [])}
 
 
+# Set by evaluation/experiment/run_experiment.py, so the experiment starts from
+# an empty cache of its own and the trial cache stays as it is (ADR-003).
+CACHE_DIR_VARIABLE = "CROSSREF_CACHE_DIR"
+
+
 def crossref_client(tracker=None, **kwargs):
+    if os.environ.get(CACHE_DIR_VARIABLE) and "cache_dir" not in kwargs:
+        kwargs["cache_dir"] = os.environ[CACHE_DIR_VARIABLE]
     return CrossrefClient(mailto=os.environ.get("CROSSREF_MAILTO"), tracker=tracker, **kwargs)
 
 

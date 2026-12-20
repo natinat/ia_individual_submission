@@ -1,0 +1,381 @@
+{
+  "format": 1,
+  "dry_run": true,
+  "primary_citation_recall": {
+    "systems": {
+      "adaptive": {
+        "full": 5,
+        "reviewed": 5,
+        "recall": 1.0,
+        "wilson_95": [
+          0.5655175352168255,
+          1.0
+        ]
+      },
+      "baseline": {
+        "full": 5,
+        "reviewed": 5,
+        "recall": 1.0,
+        "wilson_95": [
+          0.5655175352168255,
+          1.0
+        ]
+      }
+    },
+    "difference_pp": 0.0,
+    "difference_exact": "0/1",
+    "newcombe_95_pp": [
+      -43.44824647831745,
+      43.44824647831745
+    ],
+    "per_question": {
+      "Q1": {
+        "adaptive": {
+          "full": 5,
+          "reviewed": 5,
+          "recall": 1.0,
+          "wilson_95": [
+            0.5655175352168255,
+            1.0
+          ]
+        },
+        "baseline": {
+          "full": 5,
+          "reviewed": 5,
+          "recall": 1.0,
+          "wilson_95": [
+            0.5655175352168255,
+            1.0
+          ]
+        },
+        "adaptive_higher": false
+      }
+    }
+  },
+  "citation_precision_llm_judge": null,
+  "integrity": {
+    "completed_runs": {
+      "adaptive": 1,
+      "baseline": 1
+    },
+    "runs_without_report": [],
+    "integrity_failures": []
+  },
+  "decision": {
+    "conditions": {
+      "recall_margin": {
+        "required_pp": 5,
+        "difference_pp": 0.0,
+        "met": false
+      },
+      "precision_not_lower": {
+        "adaptive": null,
+        "baseline": null,
+        "met": null
+      },
+      "no_integrity_failures": {
+        "failures": [],
+        "met": true
+      },
+      "per_question": {
+        "required": 3,
+        "adaptive_higher_on": 0,
+        "met": false
+      }
+    },
+    "indicative": false,
+    "confirmed": false,
+    "confirmed_requires": "the indicative conditions and a Newcombe 95% interval above zero",
+    "outcome": "not determined",
+    "not_determined_because": [
+      "precision_not_lower"
+    ]
+  },
+  "missing_statement_types": {
+    "by_type": {
+      "claims": 0,
+      "evidence_gaps": 0,
+      "limitations": 0,
+      "contradictions": 2,
+      "recommendations": 0,
+      "assessment": 0
+    },
+    "entries": [
+      {
+        "unit": "Q1/run1/adaptive",
+        "system": "adaptive",
+        "question_id": "Q1",
+        "run": 1,
+        "kind": "contradictions",
+        "reason": "no_statement_of_this_type"
+      },
+      {
+        "unit": "Q1/run1/baseline",
+        "system": "baseline",
+        "question_id": "Q1",
+        "run": 1,
+        "kind": "contradictions",
+        "reason": "no_statement_of_this_type"
+      }
+    ]
+  },
+  "sufficiency_excluded": [],
+  "review_problems": [],
+  "secondary": {
+    "human_support_distribution": {
+      "adaptive": {
+        "Full": 5,
+        "Partial": 0,
+        "None": 0
+      },
+      "baseline": {
+        "Full": 5,
+        "Partial": 0,
+        "None": 0
+      }
+    },
+    "sufficiency_levels": {
+      "adaptive": {
+        "partial (model)": 1
+      },
+      "baseline": {
+        "partial (model)": 1
+      }
+    },
+    "human_sufficiency_agree": {
+      "adaptive": {
+        "agree": 1,
+        "reviewed": 1,
+        "rate": 1.0
+      },
+      "baseline": {
+        "agree": 1,
+        "reviewed": 1,
+        "rate": 1.0
+      }
+    },
+    "verifier": {
+      "adaptive": {
+        "runs": 1,
+        "integrity_passed": 1,
+        "references": {
+          "references": 6,
+          "verified": 5,
+          "conflict_found": 0,
+          "unresolved": 1,
+          "not_checked": 0
+        },
+        "notes_by_reason": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "integrity_passed": 1,
+        "references": {
+          "references": 8,
+          "verified": 8,
+          "conflict_found": 0,
+          "unresolved": 0,
+          "not_checked": 0
+        },
+        "notes_by_reason": {
+          "author_list_differs": 1
+        }
+      }
+    },
+    "share_of_selected_cited": {
+      "adaptive": {
+        "mean": 1.0,
+        "runs": 1
+      },
+      "baseline": {
+        "mean": 0.625,
+        "runs": 1
+      }
+    },
+    "adaptive_coverage": [
+      {
+        "unit": "Q1/run1/adaptive",
+        "meeting_target": 2,
+        "subquestions": 2
+      }
+    ],
+    "search_effort_per_run": {
+      "adaptive": [
+        {
+          "unit": "Q1/run1/adaptive",
+          "retrieved_publications": 9,
+          "evidence_passed": 6,
+          "calls": 9,
+          "tokens": 17690,
+          "runtime_seconds": 24.13,
+          "cost_usd": 0.00309493,
+          "cost_complete": true
+        }
+      ],
+      "baseline": [
+        {
+          "unit": "Q1/run1/baseline",
+          "retrieved_publications": 9,
+          "evidence_passed": 8,
+          "calls": 4,
+          "tokens": 5270,
+          "runtime_seconds": 7.734457,
+          "cost_usd": 0.0010278,
+          "cost_complete": true
+        }
+      ]
+    },
+    "cost_and_time_by_component": {
+      "adaptive": {
+        "planner_initial": {
+          "calls": 1,
+          "total_tokens": 1310,
+          "latency_seconds": 2.957497,
+          "estimated_cost_usd": 0.00012117000000000001
+        },
+        "openalex": {
+          "calls": 3,
+          "total_tokens": 0,
+          "latency_seconds": 3.25708,
+          "estimated_cost_usd": 0.0
+        },
+        "screening": {
+          "calls": 3,
+          "total_tokens": 8518,
+          "latency_seconds": 9.072137,
+          "estimated_cost_usd": 0.0015218
+        },
+        "planner_requery": {
+          "calls": 1,
+          "total_tokens": 1517,
+          "latency_seconds": 1.644237,
+          "estimated_cost_usd": 0.00014506
+        },
+        "assessment": {
+          "calls": 1,
+          "total_tokens": 6345,
+          "latency_seconds": 7.046534,
+          "estimated_cost_usd": 0.0013069000000000002
+        },
+        "crossref": {
+          "calls": 2,
+          "total_tokens": 0,
+          "latency_seconds": 0.725247,
+          "estimated_cost_usd": 0.0
+        }
+      },
+      "baseline": {
+        "openalex": {
+          "calls": 3,
+          "total_tokens": 0,
+          "latency_seconds": 2.190509,
+          "estimated_cost_usd": 0.0
+        },
+        "baseline_synthesis": {
+          "calls": 1,
+          "total_tokens": 5270,
+          "latency_seconds": 5.423258,
+          "estimated_cost_usd": 0.0010278
+        }
+      }
+    },
+    "totals": {
+      "adaptive": {
+        "cost_usd": 0.00309493,
+        "cost_complete": true,
+        "runtime_seconds": 24.13
+      },
+      "baseline": {
+        "cost_usd": 0.0010278,
+        "cost_complete": true,
+        "runtime_seconds": 7.734457
+      }
+    },
+    "cost_ratio_adaptive_to_baseline": 3.0112181358240906,
+    "variation_across_runs": {
+      "Q1/adaptive": {
+        "runs": 1,
+        "mean_pairwise_overlap_of_evidence": null,
+        "levels": [
+          "partial"
+        ],
+        "level_stable": true,
+        "subquestions_meeting_target": [
+          2
+        ]
+      },
+      "Q1/baseline": {
+        "runs": 1,
+        "mean_pairwise_overlap_of_evidence": null,
+        "levels": [
+          "partial"
+        ],
+        "level_stable": true
+      }
+    }
+  },
+  "llm_judge_validation": {
+    "claim_support": {
+      "n": 10,
+      "agreement": 0.7,
+      "cohen_kappa": 0.0,
+      "confusion_matrix_rows_human": {
+        "Full": {
+          "Full": 7,
+          "Partial": 3,
+          "None": 0
+        },
+        "Partial": {
+          "Full": 0,
+          "Partial": 0,
+          "None": 0
+        },
+        "None": {
+          "Full": 0,
+          "Partial": 0,
+          "None": 0
+        }
+      }
+    },
+    "sufficiency": {
+      "n": 2,
+      "agreement": 0.0,
+      "cohen_kappa": 0.0,
+      "confusion_matrix_rows_human": {
+        "Agree": {
+          "Agree": 0,
+          "Disagree": 2
+        },
+        "Disagree": {
+          "Agree": 0,
+          "Disagree": 0
+        }
+      },
+      "note": "rests on at most one decision per run-1 report"
+    },
+    "citation_relevance": {
+      "single_citation_statements": 1,
+      "rule": "human Full gives Relevant, None gives Irrelevant; Partial excluded",
+      "per_class": {
+        "Relevant": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1
+        },
+        "Irrelevant": {
+          "precision": null,
+          "recall": null,
+          "support": 0
+        }
+      },
+      "agreement": 1.0,
+      "multi_citation_statements_unvalidated": 9
+    }
+  },
+  "inputs": {
+    "sheet_sha256": "3fe5fd31ae47a2ead0418183a53916fa3be717a63e00ebc314750be4e46e5c9f",
+    "key_sha256": "06f770fed1d9341a9818f35a3307eabf9240ca8aafc82d3caab13cbbab3afd93",
+    "judge_sample_sha256": "4a7d25880b845dbea799d6a0511241395a0d777da7679e5fa21269fd23fac657",
+    "judge_all_sha256": null
+  }
+}

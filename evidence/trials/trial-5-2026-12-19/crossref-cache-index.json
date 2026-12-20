@@ -1,0 +1,101 @@
+{
+  "source": "crossref-cache/ (one entry per file; message bodies omitted)",
+  "entries": [
+    {
+      "doi": "10.3390/ijerph15091923",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:40.006124+00:00"
+    },
+    {
+      "doi": "10.1001/jamanetworkopen.2023.47623",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:38.347769+00:00"
+    },
+    {
+      "doi": "10.1111/jsr.70442",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:39.031906+00:00"
+    },
+    {
+      "doi": "10.5665/sleep.4662",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:39.343133+00:00"
+    },
+    {
+      "doi": "10.3390/children9070965",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:48.191801+00:00"
+    },
+    {
+      "doi": "10.1177/1059840512444133",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:45.854061+00:00"
+    },
+    {
+      "doi": "10.1007/s00431-010-1169-8",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:46.173716+00:00"
+    },
+    {
+      "doi": "10.18662/rrem/15.1/701",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:38.692721+00:00"
+    },
+    {
+      "doi": "10.3390/children8020122",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:47.856976+00:00"
+    },
+    {
+      "doi": "10.1002/icd.1848",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:39.678148+00:00"
+    },
+    {
+      "doi": "10.1093/sleep/33.6.841",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:46.844710+00:00"
+    },
+    {
+      "doi": "10.33192/smj.v76i3.267462",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:38.024950+00:00"
+    },
+    {
+      "doi": "10.3389/fpsyt.2014.00188",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:46.508471+00:00"
+    },
+    {
+      "doi": "10.1177/2192001x251325882",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:48.510228+00:00"
+    },
+    {
+      "doi": "10.1016/j.anpede.2024.503745",
+      "http_status": 200,
+      "result": "found",
+      "retrieved_at": "2026-12-19T18:24:47.178656+00:00"
+    },
+    {
+      "doi": "10.22038/ijp.2016.7285",
+      "http_status": 404,
+      "result": "not_found",
+      "retrieved_at": "2026-12-19T18:24:47.510799+00:00"
+    }
+  ]
+}

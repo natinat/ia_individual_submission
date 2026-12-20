@@ -1,0 +1,6 @@
+[    1.4 s] Search: "What factors impact the sleeping habits of children aged 1-5 years?": 9 results
+[    1.5 s] Selection: 9 of 9 retrieved (limit 9, in OpenAlex order); excluded: none
+[    5.4 s] Synthesis: completed
+[    8.5 s] Sufficiency: partial (model)
+[    8.5 s] Verification: completed; integrity passed; references verified 7 of 9
+[    8.5 s] Report: ~/ia_individual_submission/reports/trial-5-2026-12-19/Q1/run1/baseline/report.html

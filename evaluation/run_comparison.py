@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from agent import api_usage
-from agent.api_usage import DEFAULT_LIMITS, FINAL_CALL_MAX_OUTPUT_TOKENS
+from agent.api_usage import DEFAULT_LIMITS, FINAL_CALL_MAX_OUTPUT_TOKENS, FINAL_EVIDENCE_CAP
 
 # Estimator settings recorded with each comparison, so results can be traced (ADR-002).
 RESERVE_SETTINGS = {name.lower(): getattr(api_usage, name) for name in (
@@ -18,6 +18,9 @@ from agent.baseline import BaselineConfig, implementation_version, run_baseline
 from agent.fixed_search import prepare_queries
 from agent.input_parser import ResearchInput
 from agent.baseline_report import save_adaptive_human_review
+from agent.progress import Progress
+
+SYSTEMS = ('adaptive', 'baseline')
 
 
 def run_adaptive(arguments):
@@ -40,13 +43,21 @@ def build_parser():
     parser.add_argument('--max-api-calls', type=int, default=DEFAULT_LIMITS.max_api_calls, help='Allowance per workflow.')
     parser.add_argument('--max-tokens', type=int, default=DEFAULT_LIMITS.max_tokens, help='Allowance per workflow.')
     parser.add_argument('--max-results-per-query', type=int, default=DEFAULT_LIMITS.max_results_per_query)
+    # The baseline's one query may fetch more results than an adaptive query,
+    # up to the shared evidence cap (ADR-003); the default keeps them equal.
+    parser.add_argument('--baseline-max-results-per-query', type=int,
+                        help='Baseline only; default: --max-results-per-query.')
     parser.add_argument('--max-iterations', type=int, default=DEFAULT_LIMITS.max_iterations, help='Adaptive only.')
     parser.add_argument('--query', action='append', help='Repeat for predefined baseline queries.')
     parser.add_argument('--max-queries', type=int, default=4, help='Baseline only.')
-    parser.add_argument('--max-selected', type=int, default=8, help='Baseline only.')
+    parser.add_argument('--max-selected', type=int, default=FINAL_EVIDENCE_CAP, help='Baseline only.')
     # One output cap for both workflows' final call (ADR-002), recorded in the manifest.
     parser.add_argument('--max-output-tokens', type=int, default=FINAL_CALL_MAX_OUTPUT_TOKENS,
                         help='Final-call output cap for both workflows.')
+    parser.add_argument('--systems', choices=('both', *SYSTEMS), default='both',
+                        help='Run one workflow only, e.g. to repeat a run that produced no output.')
+    parser.add_argument('--quiet', action='store_true',
+                        help='Do not print the progress lines; each run still writes run_log.txt.')
     return parser
 
 
@@ -115,7 +126,9 @@ def main(argv=None):
         config = BaselineConfig(
             **request.model_dump(exclude={'research_question'}),
             max_api_calls=args.max_api_calls, max_tokens=args.max_tokens,
-            max_results_per_query=args.max_results_per_query,
+            max_results_per_query=(args.baseline_max_results_per_query
+                                   if args.baseline_max_results_per_query is not None
+                                   else args.max_results_per_query),
             max_queries=args.max_queries, max_selected=args.max_selected,
             max_output_tokens=args.max_output_tokens)
         queries = prepare_queries(request.research_question, args.query, config.max_queries)
@@ -141,7 +154,9 @@ def main(argv=None):
                               'assessment_reserve': RESERVE_SETTINGS},
         'baseline_settings': {**config.model_dump(), 'queries': queries},
         'comparison_scope': 'Complete workflows; evidence selection and synthesis differ.',
-        'runs': {'adaptive': {'status': 'pending'}, 'baseline': {'status': 'pending'}},
+        'systems_run': list(SYSTEMS) if args.systems == 'both' else [args.systems],
+        'runs': {system: {'status': 'pending'} if args.systems in ('both', system)
+                 else {'status': 'not_requested'} for system in SYSTEMS},
     }
     _write_json(manifest_path, manifest)
     adaptive_args = ['--structured-input', '--question', request.research_question,
@@ -150,10 +165,12 @@ def main(argv=None):
                  'max_tokens', 'max_results_per_query', 'max_output_tokens'):
         if shared[name] is not None:
             adaptive_args.extend(['--' + name.replace('_', '-'), str(shared[name])])
+    if args.quiet:
+        adaptive_args.append('--quiet')
 
     interrupted = False
     try:
-        for system in ('adaptive', 'baseline'):
+        for system in manifest['systems_run']:
             record = manifest['runs'][system]
             record.update(status='running', output_dir=str(destination / system))
             _write_json(manifest_path, manifest)
@@ -165,7 +182,7 @@ def main(argv=None):
                         raise ValueError('Adaptive run produced no saved state')
                 else:
                     state = run_baseline(request.research_question, baseline_dir,
-                                         queries=queries, config=config)
+                                         queries=queries, config=config, progress=Progress(quiet=args.quiet))
                     record.update(status=state['execution']['status'], execution=state['execution'],
                                   usage_summary=state['execution'].get('usage_summary', {}),
                                   state_path=str(baseline_dir / 'state.json'),
@@ -207,7 +224,7 @@ def main(argv=None):
     if interrupted:
         return 130
     return 1 if any(record.get('exit_code') or record['status'] == 'failed'
-                    for record in manifest['runs'].values()) else 0
+                    for record in manifest['runs'].values() if record['status'] != 'not_requested') else 0
 
 
 if __name__ == '__main__':

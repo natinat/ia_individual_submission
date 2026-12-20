@@ -18,6 +18,7 @@ except ImportError:
 import pytest
 
 from agent import main as entry
+from agent.progress import Progress
 from agent.shared_state import ResearchState
 
 
@@ -68,6 +69,8 @@ def test_custom_limits_passed_to_controller(harness):
     assert invoke(harness, "--max-iterations", "3", "--max-api-calls", "12",
                   "--max-tokens", "8000", "--max-results-per-query", "2",
                   "--max-output-tokens", "3000") == 0
+    # The progress log is passed too; it reports and never decides.
+    assert isinstance(harness["controller_init"][0].pop("progress"), Progress)
     assert harness["controller_init"] == [{
         "max_iterations": 3, "max_api_calls": 12,
         "max_tokens": 8000, "max_results_per_query": 2,

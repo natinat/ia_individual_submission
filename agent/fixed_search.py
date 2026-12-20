@@ -1,6 +1,8 @@
 """Non-LLM query preparation and stable, fixed-search evidence selection."""
 import re
 
+from agent.api_usage import FINAL_EVIDENCE_CAP
+
 
 def work_id(value):
     match = re.fullmatch(r"(?:https?://openalex\.org/)?(W\d+)", str(value).strip(), re.I)
@@ -29,8 +31,8 @@ def prepare_queries(question, queries, max_queries):
 
 def select_publications(batches, max_selected):
     """Keep first occurrence, query order and provider rank; never assign scores."""
-    if type(max_selected) is not int or not 1 <= max_selected <= 8:
-        raise ValueError("Select between one and eight publications")
+    if type(max_selected) is not int or not 1 <= max_selected <= FINAL_EVIDENCE_CAP:
+        raise ValueError(f"Select between one and {FINAL_EVIDENCE_CAP} publications")
     records, excluded = [], []
     by_id, by_doi = {}, {}
     for query, publications in batches:

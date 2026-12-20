@@ -1,0 +1,70 @@
+{
+  "run_at": "2026-12-20T11:07:08+00:00",
+  "endpoint": "https://api.openalex.org/works",
+  "rows": [
+    {
+      "source": "baseline",
+      "query": "What factors impact the sleeping habits of children aged 1-5 years?",
+      "language_filter": true,
+      "filter": "has_abstract:true,type:article|book-chapter|conference-paper|dissertation|peer-review|preprint|report|review|software-paper,language:en",
+      "count": 127290,
+      "error": null
+    },
+    {
+      "source": "baseline",
+      "query": "What factors impact the sleeping habits of children aged 1-5 years?",
+      "language_filter": false,
+      "filter": "has_abstract:true,type:article|book-chapter|conference-paper|dissertation|peer-review|preprint|report|review|software-paper",
+      "count": 131163,
+      "error": null
+    },
+    {
+      "source": "adaptive subq1",
+      "query": "preschool children sleep habits child development health behavior factors ages 1 5",
+      "language_filter": true,
+      "filter": "has_abstract:true,type:article|book-chapter|conference-paper|dissertation|peer-review|preprint|report|review|software-paper,language:en",
+      "count": 20276,
+      "error": null
+    },
+    {
+      "source": "adaptive subq1",
+      "query": "preschool children sleep habits child development health behavior factors ages 1 5",
+      "language_filter": false,
+      "filter": "has_abstract:true,type:article|book-chapter|conference-paper|dissertation|peer-review|preprint|report|review|software-paper",
+      "count": 21549,
+      "error": null
+    },
+    {
+      "source": "adaptive subq2",
+      "query": "children aged 1-5 sleep habits family caregiving home environment determinants",
+      "language_filter": true,
+      "filter": "has_abstract:true,type:article|book-chapter|conference-paper|dissertation|peer-review|preprint|report|review|software-paper,language:en",
+      "count": 3311,
+      "error": null
+    },
+    {
+      "source": "adaptive subq2",
+      "query": "children aged 1-5 sleep habits family caregiving home environment determinants",
+      "language_filter": false,
+      "filter": "has_abstract:true,type:article|book-chapter|conference-paper|dissertation|peer-review|preprint|report|review|software-paper",
+      "count": 3374,
+      "error": null
+    },
+    {
+      "source": "adaptive requery subq2",
+      "query": "parental bedtime routines caregiver practices household context sleep patterns preschool children ages 1-5",
+      "language_filter": true,
+      "filter": "has_abstract:true,type:article|book-chapter|conference-paper|dissertation|peer-review|preprint|report|review|software-paper,language:en",
+      "count": 1220,
+      "error": null
+    },
+    {
+      "source": "adaptive requery subq2",
+      "query": "parental bedtime routines caregiver practices household context sleep patterns preschool children ages 1-5",
+      "language_filter": false,
+      "filter": "has_abstract:true,type:article|book-chapter|conference-paper|dissertation|peer-review|preprint|report|review|software-paper",
+      "count": 1238,
+      "error": null
+    }
+  ]
+}

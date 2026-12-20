@@ -11,6 +11,85 @@ for provenance.
 
 ### Added
 
+- ADR-003 (Accepted): the experiment plan comparing the adaptive agent with the
+  fixed-search baseline (R-006), with its four research questions
+  (`evaluation/experiment/questions.json`), settings, runs, sampling with the
+  seed 20261220,
+  blinding, review, measures and a decision rule fixed before any data. One
+  rubric file (`evaluation/experiment/rubric.md`) is the source of both the
+  review-sheet instructions and the LLM judge's prompt. Its support rule takes
+  the claim as the unit: each part of the claim needs at least one cited
+  publication that supports it, extra citations do not lower support, and
+  support is scored apart from importance, and an assessment's sufficiency
+  conclusion is ignored when scoring its support; the
+  sufficiency decision follows the definitions as written. ADR-003 and ADR-006
+  record as a known limitation that the sufficiency definitions are ambiguous
+  for open questions (R-024: the agents read them strictly, the LLM judge
+  leniently), with a proposed revision as future work; the definitions are
+  unchanged. ADR-003 also records that in the dry run the judge was stricter
+  than the human on claim precision and more lenient on sufficiency.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- README: a "Run the experiment (ADR-003)" section with the steps in order
+  (runs, review sheet, judge, human review, analysis), the freeze, the progress
+  log and `--quiet`, resume, and `caffeinate -is` to keep the machine awake.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- The dry run of the review and the judge on the trial-4 runs
+  (`evidence/dry-run-2026-12-19/`): the review sheet, two judge smoke calls,
+  the judge on the sample under three rubric versions, the side-by-side
+  comparisons with the human labels, and the pilot review that led to the
+  rubric's support rule.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- Experiment tools in `evaluation/experiment/`: `run_experiment.py` (the 24
+  runs from the frozen tag, refusing an unclean tree or another commit except
+  in a marked dry run, from a new Crossref cache, with one re-run after an
+  infrastructure failure; it stops on an interruption and continues with
+  `--resume`, keeping every counted run and trying an interrupted run once
+  more), `make_review_sheet.py` (sampling with a recorded seed, blinding, the
+  review sheet, the judge's items and a separate key), `report_judge.py` (the
+  offline LLM judge, `gpt-6-sol`, with its own usage ledger component
+  `report_judge`; it reads the API key from `.env` in the working directory,
+  saves its output after every item, continues with
+  `--resume`, and stops at a limit of 600 calls or 3,000,000 tokens per run by
+  default, set with `--max-api-calls` and `--max-tokens`) and `analyse.py`
+  (every measure and the decision rule; it refuses an experiment or judge run
+  that has not finished). Tests on synthetic data with known answers:
+  `tests/test_experiment_tools.py`, `tests/test_experiment_changes.py`.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- A progress log for both systems: one line per step on stderr and in
+  `run_log.txt` in each run's folder, with paths redacted as in evidence.
+  `--quiet` turns the printing off; the file is always written. A run's state
+  and reports are the same with or without it.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- `run_comparison.py`: `--baseline-max-results-per-query`, `--systems` (run one
+  workflow only) and `--quiet`.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- References: Cohen (1960), Newcombe (1998), Rashkin et al. (2023) and
+  Wilson (1927), cited in ADR-003.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- A price row for `gpt-6-sol`, the offline judge's model, from OpenAI's model
+  page (OpenAI, no date), for its cost estimates. Cache writes are not
+  modelled: the ledger records cached reads only.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- The evaluation README describes how to run and resume the offline judge, its
+  call and token limits, its recorded cost, and why it has no estimate check.
+  The judge's command prints the run's estimated cost.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- Live trial 6 (`evidence/trials/2026-12-20_aee6822_trial-6.md`, with its
+  evidence in `evidence/trials/trial-6-2026-12-20/`): OpenAlex result counts
+  for the trial question's four queries, with and without the English-only
+  filter. OpenAlex accepts the filter; it removed 1.5% to 5.9% of matches, and
+  the smallest count with it was 1,220. Counts only, no LLM calls.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- Live trial 5 (`evidence/trials/2026-12-19_940f42f_trial-5.md`, with its
+  evidence in `evidence/trials/trial-5-2026-12-19/`): one adaptive and one
+  baseline run through `run_experiment.py` in dry-run mode, with a new Crossref
+  cache. The baseline ran its one query with 9 results and synthesised 9
+  publications; the progress log matched the terminal for both systems; the
+  venue rule applied in both; every lookup records its date. The cap of 9 was
+  not reached. A Crossref record with mis-encoded text counted as a title
+  conflict; this is recorded as a limitation in ADR-003.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+
 - Live trials 3 and 4 (`evidence/trials/2026-12-19_681957e_trial-3.md` and
   `evidence/trials/2026-12-19_c565a41_trial-4.md`, with their evidence in
   `evidence/trials/trial-3-2026-12-19/` and `trial-4-2026-12-19/`), on the
@@ -102,6 +181,34 @@ for provenance.
 
 ### Changed
 
+- `docs/remediation_log.md`: R-002 (still Open) also records that the README
+  title and opening description describe the group project; to be fixed in the
+  README rewrite.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- `CLAUDE.md`: a Reporting section (short replies, details in files, only the
+  lines that matter quoted, every needed decision listed at a STOP).
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- Shared OpenAlex retrieval keeps English publications only (`language:en`),
+  for both workflows, from one shared filter function (`openalex_filter`); the
+  baseline records it in its retrieval policy. The
+  cost note now says OpenAlex and Crossref requests are not priced *here*,
+  since OpenAlex requests can cost money.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- Both systems write their final report from at most 9 publications (ADR-003).
+  The baseline's selection limit is 9 (was 8), in OpenAlex order. The
+  adaptive assessment gets at most 9 of the screened-relevant publications,
+  by highest relevance score with ties in retrieval order; the state records
+  the choice (`assessment_selection`), and its `report.md` and `report.html`
+  list any left out under "Not passed to the assessment", which the verifier checks.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- A venue name that contains the other as whole words is verified with the
+  note `venue_contains_other` instead of left unresolved (ADR-004). Each
+  reference in `verification.json` records the date of its Crossref lookup.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
+- The sufficiency definitions are a constant of their own
+  (`agent/sufficiency.DEFINITIONS`), read by the review rubric; the
+  instructions the systems receive are unchanged.
+  ([PR #14](https://github.com/natinat/ia_individual_submission/pull/14))
 - Evidence sufficiency is one of three levels, `sufficient`, `partial` or
   `insufficient`, in both systems (ADR-006, R-022). The shared output schema's
   `evidence_sufficient` (yes/no) is replaced by `evidence_sufficiency`, with

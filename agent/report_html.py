@@ -12,7 +12,8 @@ from agent.fixed_search import work_id
 from agent.report_status import (adaptive_assessment_sentence, adaptive_status_sentence,
                                  baseline_assessment_sentence, baseline_assessment_status,
                                  baseline_status_sentence)
-from agent.report_write import MIN_MAPPED_PUBLICATIONS, coverage_counts
+from agent.report_write import (MIN_MAPPED_PUBLICATIONS, NOT_PASSED_HEADING, assessment_split, coverage_counts,
+                                 not_passed_note)
 from agent.sufficiency import LEGACY_VERDICT, MODEL, NO_EVIDENCE_RULE, PLAIN_WORDS, SUFFICIENCY_FORMAT_VERSION
 
 SECTIONS = (("claims", "Findings"), ("evidence_gaps", "Evidence gaps"), ("limitations", "Limitations"),
@@ -107,6 +108,10 @@ def _reference_item(publication, outcomes):
                else "no DOI in OpenAlex")
         out.append(f'<br><span class="note">Not checked against Crossref: {why}.</span>')
     for note in outcome.get("notes") or []:
+        if note.get("reason") == "venue_contains_other":
+            out.append(f'<br><span class="note">Note (venue): one venue name contains the other. '
+                       f'OpenAlex: {_e(note.get("openalex"))}. Crossref: {_e(note.get("crossref"))}.</span>')
+            continue
         out.append(f'<br><span class="note">Note ({_e(note["field"])}): the lists differ after the first author. '
                    f'OpenAlex: {_e("; ".join(map(str, note.get("openalex") or [])))}. '
                    f'Crossref: {_e("; ".join(map(str, note.get("crossref") or [])))}.</span>')
@@ -235,6 +240,13 @@ def render_html(view):
         for publication in chosen:
             out.extend(_reference_item(publication, outcomes))
         out.append("</ol></section>")
+    if view.get("not_passed"):
+        # Publications the cap kept from the assessment, so none is hidden (ADR-003).
+        out.append(f'<section id="not-passed"><h2>{_e(NOT_PASSED_HEADING)}</h2>')
+        out.append(f"<p>{_e(view.get('not_passed_note'))}</p><ol>")
+        for publication in view["not_passed"]:
+            out.extend(_reference_item(publication, outcomes))
+        out.append("</ol></section>")
     out.append("</main>")
     footer = view.get("footer") or {}
     out.append("<footer>" + " · ".join(f"{_e(k)}: {_e(v)}" for k, v in footer.items()) + "</footer>")
@@ -293,6 +305,7 @@ def adaptive_view(state, verification, inputs, footer):
             "plan": adaptive_plan(state), "coverage": adaptive_coverage(state),
             "statements": inputs["statements"],
             "evidence": inputs["evidence"], "sufficiency": inputs["sufficiency"],
+            "not_passed": assessment_split(state)[1], "not_passed_note": not_passed_note(state),
             "verification": verification, "warnings": list(budget.get("warnings") or []), "footer": footer}
 
 

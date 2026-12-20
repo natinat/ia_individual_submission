@@ -356,11 +356,20 @@ def compare_year(openalex_year, message):
     return {"result": "conflict", "openalex": openalex_year, "crossref": years}
 
 
+def _contains_words(longer, shorter):
+    """Whether the words of `shorter` appear, in order and together, in `longer`."""
+    size = len(shorter)
+    return 0 < size < len(longer) and any(longer[i:i + size] == shorter for i in range(len(longer) - size + 1))
+
+
 def compare_venue(openalex_venue, crossref_venues):
     """A venue that differs is ambiguous, never a conflict on its own (ADR-004).
 
     Venue names differ in form (abbreviations, "Proceedings of ...", series
-    names), so a difference is left for manual review.
+    names), so a difference is left for manual review. One exception: when
+    one normalised name contains the other as whole words (a journal name with
+    a second name or a series added), it is a match with a note, as
+    for a differing author list, since the DOI, title and year also match.
     """
     theirs = [v for v in crossref_venues or [] if v]
     if not openalex_venue:
@@ -371,5 +380,9 @@ def compare_venue(openalex_venue, crossref_venues):
     if any(ours == normalise_text(v) or ours.replace(" ", "") == normalise_text(v).replace(" ", "")
            for v in theirs):
         return {"result": "match"}
+    for venue in theirs:
+        a, b = ours.split(), normalise_text(venue).split()
+        if _contains_words(a, b) or _contains_words(b, a):
+            return {"result": "match", "note": "venue_contains_other", "crossref": venue}
     return {"result": "ambiguous", "reason": "venue_differs", "openalex": openalex_venue,
             "crossref": theirs[0]}

@@ -202,7 +202,7 @@ The baseline output directory must not already exist; use a new comparison direc
 
 These runs compare complete workflows, including different evidence selection and synthesis methods. They do not isolate search quality. The verifier checks both systems the same way, but not whether a source supports a claim; use the report, saved abstracts and human-review CSV for qualitative review.
 
-Shared retrieval retains its existing OpenAlex `has_abstract:true` filter. The baseline additionally retains any returned records whose reconstructed abstract is empty so it can document their exclusion. The adaptive workflow continues to discard those records by default.
+Shared retrieval retains its existing OpenAlex `has_abstract:true` filter and keeps English publications only (`language:en`). The baseline additionally retains any returned records whose reconstructed abstract is empty so it can document their exclusion. The adaptive workflow continues to discard those records by default.
 
 OpenAlex HTTP-success responses are validated before publication data reaches either workflow. A valid `results: []` means an empty search. Invalid JSON, a missing/non-array `results` field, excess results, invalid work IDs/titles or malformed consumed metadata raise `OpenAlexResponseError`. The whole affected batch is rejected rather than silently dropping malformed records or passing a partial batch to the judges. Optional metadata may be missing/null, and extra API fields are ignored. Validation failures are not retried; they propagate into the normal failure snapshots, with error text limited to field names and result indices rather than response contents. HTTP timeouts/retries and per-attempt request accounting remain unchanged.
 
@@ -232,6 +232,39 @@ Checks include:
 - Original exceptions still propagate even if saving partial progress fails.
 
 The local transport tests use the HTTP client dependency already installed with the OpenAI SDK (`httpx2` or `httpx`). The schemas and parsing are exercised locally; model behavior, service availability and live API acceptance remain unverified until a separately approved live test.
+
+## Run the experiment (ADR-003)
+
+The experiment compares the two systems on the four questions of `evaluation/experiment/questions.json`, with the plan, measures and decision rule fixed in [ADR-003](docs/decisions/ADR-003-experiment-plan.md). The runs and the judge make paid API calls. The steps, in order, from the repository root:
+
+```bash
+# 1. The runs: 24 in all, from the tag experiment-v1 with a clean working tree.
+git checkout experiment-v1
+python -m evaluation.experiment.run_experiment --output-dir reports/experiment-v1 --plan   # order and settings; runs nothing
+caffeinate -is python -m evaluation.experiment.run_experiment --output-dir reports/experiment-v1
+# After an interruption, continue the same experiment:
+caffeinate -is python -m evaluation.experiment.run_experiment --resume reports/experiment-v1
+
+# 2. The blinded review sheet from the run-1 reports (seed recorded in ADR-003).
+python -m evaluation.experiment.make_review_sheet --experiment reports/experiment-v1 --seed 20261220 --output-dir reports/experiment-v1-review
+
+# 3. The LLM judge, before the human review: estimate first, then run.
+python -m evaluation.experiment.report_judge all --experiment reports/experiment-v1 --estimate --output reports/experiment-v1-judge/judge_all.json
+python -m evaluation.experiment.report_judge all --experiment reports/experiment-v1 --output reports/experiment-v1-judge/judge_all.json
+python -m evaluation.experiment.report_judge sample --items reports/experiment-v1-review/review_items.json --output reports/experiment-v1-judge/judge_sample.json
+
+# 4. The human review of review_sheet.xlsx, without the judge's output; then the analysis.
+python -m evaluation.experiment.analyse --experiment reports/experiment-v1 --sheet reports/experiment-v1-review/review_sheet.xlsx \
+  --key reports/experiment-v1-review/review_key.json --judge-sample reports/experiment-v1-judge/judge_sample.json \
+  --judge-all reports/experiment-v1-judge/judge_all.json --output-dir reports/experiment-v1-analysis
+```
+
+- **Freeze.** `run_experiment.py` refuses to run unless HEAD is the tag `experiment-v1` and the working tree is clean. `--dry-run-unfrozen` lifts the check for trials; its outputs say so and are not experiment data. The output folder must be new.
+- **Progress log.** Both systems print one line per step and save the same lines as `run_log.txt` in each run's folder. `--quiet` turns the printing off; the file is always written, and a run's state and reports are the same either way.
+- **Resume.** `--resume DIR` keeps every counted run and never redoes it. A run cut off midway is tried once more in a new folder; after a second interruption the experiment stops for a decision (exit code 2). Resume refuses if the code version, settings, questions, number of runs or mode differ, and `experiment.json` records each resume. An infrastructure failure (no output, a service unavailable) is re-run once; any run that completes counts as it is.
+- **Staying awake.** `caffeinate -is` (macOS) keeps the machine from sleeping while the command runs, on mains power; it needs no other setting. Keep the lid open.
+- **Judge.** See [evaluation/README.md](evaluation/README.md#experiment-report-judge-adr-003) for its resume, limits and cost.
+- **Analysis.** `analyse.py` refuses an unfinished experiment or judge file and writes `results.json` and `summary.md`.
 
 ## Evaluations
 

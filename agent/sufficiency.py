@@ -15,9 +15,10 @@ SufficiencyLevel = Literal["sufficient", "partial", "insufficient"]
 # mapped to a level: an old False could mean partial or insufficient (ADR-006).
 SUFFICIENCY_FORMAT_VERSION = 3
 
-INSTRUCTIONS = """EVIDENCE SUFFICIENCY: judge the supplied abstracts against the original
-research question, not the wider literature, and return evidence_sufficiency as one of:
-- "sufficient": the supplied abstracts support a qualified answer to the research
+# The definitions alone, as the offline review and the LLM judge are given them
+# (evaluation/experiment/rubric.md, ADR-003); INSTRUCTIONS adds what the
+# writer of the assessment must do.
+DEFINITIONS = """- "sufficient": the supplied abstracts support a qualified answer to the research
   question as a whole: each essential aspect of the research question is addressed
   by at least one cited publication. Limitations (for example associations only,
   small or narrow samples) may remain and must be stated; they do not lower the
@@ -33,10 +34,16 @@ limitation.
 Partial coverage of the population or age range is a limitation, unless no
 publication covers an essential part of it; only then is that part an aspect
 without evidence.
-Use 'supports a qualified answer to the research question' only when the level is
+"""
+
+INSTRUCTIONS = ("""EVIDENCE SUFFICIENCY: judge the supplied abstracts against the original
+research question, not the wider literature, and return evidence_sufficiency as one of:
+"""
+                + DEFINITIONS
+                + """Use 'supports a qualified answer to the research question' only when the level is
 sufficient. For partial, state which aspects the evidence answers and which have no
 evidence.
-"""
+""")
 
 PLAIN_WORDS = {
     "sufficient": "the retrieved studies are enough for a qualified answer to the whole question",
