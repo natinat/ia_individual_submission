@@ -11,9 +11,10 @@ for provenance.
 
 ### Added
 
-- ADR-003 (Proposed): the experiment plan comparing the adaptive agent with the
-  fixed-search baseline, with its four research questions
-  (`evaluation/experiment/questions.json`), settings, runs, sampling,
+- ADR-003 (Accepted): the experiment plan comparing the adaptive agent with the
+  fixed-search baseline (R-006), with its four research questions
+  (`evaluation/experiment/questions.json`), settings, runs, sampling with the
+  seed 20261220,
   blinding, review, measures and a decision rule fixed before any data. One
   rubric file (`evaluation/experiment/rubric.md`) is the source of both the
   review-sheet instructions and the LLM judge's prompt. Its support rule takes
@@ -27,6 +28,9 @@ for provenance.
   leniently), with a proposed revision as future work; the definitions are
   unchanged. ADR-003 also records that in the dry run the judge was stricter
   than the human on claim precision and more lenient on sufficiency.
+- README: a "Run the experiment (ADR-003)" section with the steps in order
+  (runs, review sheet, judge, human review, analysis), the freeze, the progress
+  log and `--quiet`, resume, and `caffeinate -is` to keep the machine awake.
 - The dry run of the review and the judge on the trial-4 runs
   (`evidence/dry-run-2026-12-19/`): the review sheet, two judge smoke calls,
   the judge on the sample under three rubric versions, the side-by-side
