@@ -19,6 +19,10 @@ for provenance.
 - The labelled citation annotation sheet (`citation_sheet_labelled.xlsx`)
   and its key (`citation_key.json`), in `evidence/experiment-v1/citation-review/`,
   committed before any comparison with the LLM judge (R-025).
+- The comparison of the human citation labels with the LLM judge's
+  (`compare_citations.py`, `comparison.json`) and its results in the experiment
+  report: 110 of 110 citations labelled Relevant by both, Cohen's kappa
+  undefined. ADR-003 records the remaining limitation.
 - Remediation entry R-025 (Open): citation relevance has no human validation
   for multi-citation statements, so citation precision rests on the LLM judge
   alone. The experiment report describes the planned follow-up citation
@@ -379,6 +383,9 @@ for provenance.
 
 - R-025 gave the number of cited statements as 39; all 40 statements of the
   review sample cite at least one publication (12 cite one, 28 several).
+- R-025 (Fixed): citation relevance now has a human validation for every
+  citation in the experiment-v1 review sample, not only single-citation
+  statements.
 - The report verifier no longer checks the wording of the generated text (the
   sufficiency wording and "N studies" counts). These checks were not part of
   the agreed design, where report consistency means the report compared with
