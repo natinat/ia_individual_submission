@@ -1,0 +1,672 @@
+{
+  "format": 1,
+  "created_at": "2026-12-29T10:50:40+00:00",
+  "seed": 20261220,
+  "source_items": "evidence/experiment-v1/review/review_items.json",
+  "source_items_sha256": "9b89b54ba9d39f43ff36eede25a7f19dc45ee3b9d67bd36f9c9cc981923a0b32",
+  "sheet_sha256": "b0f61f4e91cdb3dca87dc8bd5830ef11a43ebdaced06cbf5da56a8ac866adad7",
+  "rows": 110,
+  "statements": 40,
+  "key": [
+    {
+      "item_id": "C001",
+      "statement_item_id": "S13",
+      "statement_type": "recommendation",
+      "publication_id": "W4200012610"
+    },
+    {
+      "item_id": "C002",
+      "statement_item_id": "S19",
+      "statement_type": "recommendation",
+      "publication_id": "W4353070719"
+    },
+    {
+      "item_id": "C003",
+      "statement_item_id": "S02",
+      "statement_type": "limitation",
+      "publication_id": "W4307009126"
+    },
+    {
+      "item_id": "C004",
+      "statement_item_id": "S36",
+      "statement_type": "evidence gap",
+      "publication_id": "W2729876077"
+    },
+    {
+      "item_id": "C005",
+      "statement_item_id": "S36",
+      "statement_type": "evidence gap",
+      "publication_id": "W4384913526"
+    },
+    {
+      "item_id": "C006",
+      "statement_item_id": "S32",
+      "statement_type": "evidence gap",
+      "publication_id": "W4281256443"
+    },
+    {
+      "item_id": "C007",
+      "statement_item_id": "S36",
+      "statement_type": "evidence gap",
+      "publication_id": "W4402173110"
+    },
+    {
+      "item_id": "C008",
+      "statement_item_id": "S33",
+      "statement_type": "assessment",
+      "publication_id": "W2345064326"
+    },
+    {
+      "item_id": "C009",
+      "statement_item_id": "S23",
+      "statement_type": "recommendation",
+      "publication_id": "W4404936746"
+    },
+    {
+      "item_id": "C010",
+      "statement_item_id": "S07",
+      "statement_type": "assessment",
+      "publication_id": "W3036114656"
+    },
+    {
+      "item_id": "C011",
+      "statement_item_id": "S38",
+      "statement_type": "finding",
+      "publication_id": "W1996123498"
+    },
+    {
+      "item_id": "C012",
+      "statement_item_id": "S12",
+      "statement_type": "limitation",
+      "publication_id": "W2800973135"
+    },
+    {
+      "item_id": "C013",
+      "statement_item_id": "S20",
+      "statement_type": "limitation",
+      "publication_id": "W3129157447"
+    },
+    {
+      "item_id": "C014",
+      "statement_item_id": "S40",
+      "statement_type": "assessment",
+      "publication_id": "W1512523506"
+    },
+    {
+      "item_id": "C015",
+      "statement_item_id": "S19",
+      "statement_type": "recommendation",
+      "publication_id": "W4403599547"
+    },
+    {
+      "item_id": "C016",
+      "statement_item_id": "S33",
+      "statement_type": "assessment",
+      "publication_id": "W4361293176"
+    },
+    {
+      "item_id": "C017",
+      "statement_item_id": "S18",
+      "statement_type": "assessment",
+      "publication_id": "W1996123498"
+    },
+    {
+      "item_id": "C018",
+      "statement_item_id": "S30",
+      "statement_type": "assessment",
+      "publication_id": "W4413074897"
+    },
+    {
+      "item_id": "C019",
+      "statement_item_id": "S29",
+      "statement_type": "evidence gap",
+      "publication_id": "W4307009126"
+    },
+    {
+      "item_id": "C020",
+      "statement_item_id": "S23",
+      "statement_type": "recommendation",
+      "publication_id": "W4384929775"
+    },
+    {
+      "item_id": "C021",
+      "statement_item_id": "S18",
+      "statement_type": "assessment",
+      "publication_id": "W2887431845"
+    },
+    {
+      "item_id": "C022",
+      "statement_item_id": "S35",
+      "statement_type": "recommendation",
+      "publication_id": "W4390197244"
+    },
+    {
+      "item_id": "C023",
+      "statement_item_id": "S24",
+      "statement_type": "recommendation",
+      "publication_id": "W1968239017"
+    },
+    {
+      "item_id": "C024",
+      "statement_item_id": "S40",
+      "statement_type": "assessment",
+      "publication_id": "W2989611879"
+    },
+    {
+      "item_id": "C025",
+      "statement_item_id": "S21",
+      "statement_type": "limitation",
+      "publication_id": "W2729876077"
+    },
+    {
+      "item_id": "C026",
+      "statement_item_id": "S30",
+      "statement_type": "assessment",
+      "publication_id": "W4384929775"
+    },
+    {
+      "item_id": "C027",
+      "statement_item_id": "S12",
+      "statement_type": "limitation",
+      "publication_id": "W1996123498"
+    },
+    {
+      "item_id": "C028",
+      "statement_item_id": "S19",
+      "statement_type": "recommendation",
+      "publication_id": "W2408706218"
+    },
+    {
+      "item_id": "C029",
+      "statement_item_id": "S27",
+      "statement_type": "finding",
+      "publication_id": "W2012516971"
+    },
+    {
+      "item_id": "C030",
+      "statement_item_id": "S09",
+      "statement_type": "limitation",
+      "publication_id": "W4403599547"
+    },
+    {
+      "item_id": "C031",
+      "statement_item_id": "S27",
+      "statement_type": "finding",
+      "publication_id": "W1512523506"
+    },
+    {
+      "item_id": "C032",
+      "statement_item_id": "S24",
+      "statement_type": "recommendation",
+      "publication_id": "W2989611879"
+    },
+    {
+      "item_id": "C033",
+      "statement_item_id": "S22",
+      "statement_type": "assessment",
+      "publication_id": "W4220901600"
+    },
+    {
+      "item_id": "C034",
+      "statement_item_id": "S39",
+      "statement_type": "assessment",
+      "publication_id": "W4307009126"
+    },
+    {
+      "item_id": "C035",
+      "statement_item_id": "S06",
+      "statement_type": "limitation",
+      "publication_id": "W4319722934"
+    },
+    {
+      "item_id": "C036",
+      "statement_item_id": "S17",
+      "statement_type": "evidence gap",
+      "publication_id": "W4319722934"
+    },
+    {
+      "item_id": "C037",
+      "statement_item_id": "S26",
+      "statement_type": "finding",
+      "publication_id": "W4307009126"
+    },
+    {
+      "item_id": "C038",
+      "statement_item_id": "S35",
+      "statement_type": "recommendation",
+      "publication_id": "W4307009126"
+    },
+    {
+      "item_id": "C039",
+      "statement_item_id": "S26",
+      "statement_type": "finding",
+      "publication_id": "W4390197244"
+    },
+    {
+      "item_id": "C040",
+      "statement_item_id": "S38",
+      "statement_type": "finding",
+      "publication_id": "W2800973135"
+    },
+    {
+      "item_id": "C041",
+      "statement_item_id": "S13",
+      "statement_type": "recommendation",
+      "publication_id": "W4220901600"
+    },
+    {
+      "item_id": "C042",
+      "statement_item_id": "S07",
+      "statement_type": "assessment",
+      "publication_id": "W4319722934"
+    },
+    {
+      "item_id": "C043",
+      "statement_item_id": "S37",
+      "statement_type": "finding",
+      "publication_id": "W4384929775"
+    },
+    {
+      "item_id": "C044",
+      "statement_item_id": "S23",
+      "statement_type": "recommendation",
+      "publication_id": "W4409474207"
+    },
+    {
+      "item_id": "C045",
+      "statement_item_id": "S23",
+      "statement_type": "recommendation",
+      "publication_id": "W4413074897"
+    },
+    {
+      "item_id": "C046",
+      "statement_item_id": "S36",
+      "statement_type": "evidence gap",
+      "publication_id": "W4409474207"
+    },
+    {
+      "item_id": "C047",
+      "statement_item_id": "S25",
+      "statement_type": "assessment",
+      "publication_id": "W4319722934"
+    },
+    {
+      "item_id": "C048",
+      "statement_item_id": "S40",
+      "statement_type": "assessment",
+      "publication_id": "W4403258127"
+    },
+    {
+      "item_id": "C049",
+      "statement_item_id": "S34",
+      "statement_type": "finding",
+      "publication_id": "W3135044031"
+    },
+    {
+      "item_id": "C050",
+      "statement_item_id": "S10",
+      "statement_type": "evidence gap",
+      "publication_id": "W1970203148"
+    },
+    {
+      "item_id": "C051",
+      "statement_item_id": "S03",
+      "statement_type": "evidence gap",
+      "publication_id": "W4220901600"
+    },
+    {
+      "item_id": "C052",
+      "statement_item_id": "S31",
+      "statement_type": "recommendation",
+      "publication_id": "W2800973135"
+    },
+    {
+      "item_id": "C053",
+      "statement_item_id": "S24",
+      "statement_type": "recommendation",
+      "publication_id": "W1512523506"
+    },
+    {
+      "item_id": "C054",
+      "statement_item_id": "S39",
+      "statement_type": "assessment",
+      "publication_id": "W3133266220"
+    },
+    {
+      "item_id": "C055",
+      "statement_item_id": "S32",
+      "statement_type": "evidence gap",
+      "publication_id": "W3129157447"
+    },
+    {
+      "item_id": "C056",
+      "statement_item_id": "S20",
+      "statement_type": "limitation",
+      "publication_id": "W1968239017"
+    },
+    {
+      "item_id": "C057",
+      "statement_item_id": "S38",
+      "statement_type": "finding",
+      "publication_id": "W2887431845"
+    },
+    {
+      "item_id": "C058",
+      "statement_item_id": "S24",
+      "statement_type": "recommendation",
+      "publication_id": "W4403258127"
+    },
+    {
+      "item_id": "C059",
+      "statement_item_id": "S18",
+      "statement_type": "assessment",
+      "publication_id": "W1970203148"
+    },
+    {
+      "item_id": "C060",
+      "statement_item_id": "S01",
+      "statement_type": "finding",
+      "publication_id": "W4403599547"
+    },
+    {
+      "item_id": "C061",
+      "statement_item_id": "S22",
+      "statement_type": "assessment",
+      "publication_id": "W4200012610"
+    },
+    {
+      "item_id": "C062",
+      "statement_item_id": "S30",
+      "statement_type": "assessment",
+      "publication_id": "W4404936746"
+    },
+    {
+      "item_id": "C063",
+      "statement_item_id": "S32",
+      "statement_type": "evidence gap",
+      "publication_id": "W1968239017"
+    },
+    {
+      "item_id": "C064",
+      "statement_item_id": "S19",
+      "statement_type": "recommendation",
+      "publication_id": "W4319722934"
+    },
+    {
+      "item_id": "C065",
+      "statement_item_id": "S39",
+      "statement_type": "assessment",
+      "publication_id": "W4390197244"
+    },
+    {
+      "item_id": "C066",
+      "statement_item_id": "S16",
+      "statement_type": "evidence gap",
+      "publication_id": "W4353070719"
+    },
+    {
+      "item_id": "C067",
+      "statement_item_id": "S20",
+      "statement_type": "limitation",
+      "publication_id": "W2625925169"
+    },
+    {
+      "item_id": "C068",
+      "statement_item_id": "S02",
+      "statement_type": "limitation",
+      "publication_id": "W4378953029"
+    },
+    {
+      "item_id": "C069",
+      "statement_item_id": "S29",
+      "statement_type": "evidence gap",
+      "publication_id": "W4390197244"
+    },
+    {
+      "item_id": "C070",
+      "statement_item_id": "S08",
+      "statement_type": "recommendation",
+      "publication_id": "W4413074897"
+    },
+    {
+      "item_id": "C071",
+      "statement_item_id": "S03",
+      "statement_type": "evidence gap",
+      "publication_id": "W4200012610"
+    },
+    {
+      "item_id": "C072",
+      "statement_item_id": "S12",
+      "statement_type": "limitation",
+      "publication_id": "W2887431845"
+    },
+    {
+      "item_id": "C073",
+      "statement_item_id": "S04",
+      "statement_type": "finding",
+      "publication_id": "W4220901600"
+    },
+    {
+      "item_id": "C074",
+      "statement_item_id": "S25",
+      "statement_type": "assessment",
+      "publication_id": "W4353070719"
+    },
+    {
+      "item_id": "C075",
+      "statement_item_id": "S33",
+      "statement_type": "assessment",
+      "publication_id": "W4205417788"
+    },
+    {
+      "item_id": "C076",
+      "statement_item_id": "S03",
+      "statement_type": "evidence gap",
+      "publication_id": "W3215262323"
+    },
+    {
+      "item_id": "C077",
+      "statement_item_id": "S36",
+      "statement_type": "evidence gap",
+      "publication_id": "W4404936746"
+    },
+    {
+      "item_id": "C078",
+      "statement_item_id": "S08",
+      "statement_type": "recommendation",
+      "publication_id": "W2345064326"
+    },
+    {
+      "item_id": "C079",
+      "statement_item_id": "S30",
+      "statement_type": "assessment",
+      "publication_id": "W4402173110"
+    },
+    {
+      "item_id": "C080",
+      "statement_item_id": "S33",
+      "statement_type": "assessment",
+      "publication_id": "W4408186131"
+    },
+    {
+      "item_id": "C081",
+      "statement_item_id": "S33",
+      "statement_type": "assessment",
+      "publication_id": "W4413074897"
+    },
+    {
+      "item_id": "C082",
+      "statement_item_id": "S08",
+      "statement_type": "recommendation",
+      "publication_id": "W4361293176"
+    },
+    {
+      "item_id": "C083",
+      "statement_item_id": "S16",
+      "statement_type": "evidence gap",
+      "publication_id": "W4319722934"
+    },
+    {
+      "item_id": "C084",
+      "statement_item_id": "S05",
+      "statement_type": "limitation",
+      "publication_id": "W3215262323"
+    },
+    {
+      "item_id": "C085",
+      "statement_item_id": "S25",
+      "statement_type": "assessment",
+      "publication_id": "W2408706218"
+    },
+    {
+      "item_id": "C086",
+      "statement_item_id": "S11",
+      "statement_type": "limitation",
+      "publication_id": "W4361293176"
+    },
+    {
+      "item_id": "C087",
+      "statement_item_id": "S14",
+      "statement_type": "evidence gap",
+      "publication_id": "W2345064326"
+    },
+    {
+      "item_id": "C088",
+      "statement_item_id": "S16",
+      "statement_type": "evidence gap",
+      "publication_id": "W2408706218"
+    },
+    {
+      "item_id": "C089",
+      "statement_item_id": "S28",
+      "statement_type": "finding",
+      "publication_id": "W4361293176"
+    },
+    {
+      "item_id": "C090",
+      "statement_item_id": "S25",
+      "statement_type": "assessment",
+      "publication_id": "W4403599547"
+    },
+    {
+      "item_id": "C091",
+      "statement_item_id": "S12",
+      "statement_type": "limitation",
+      "publication_id": "W1974303463"
+    },
+    {
+      "item_id": "C092",
+      "statement_item_id": "S15",
+      "statement_type": "recommendation",
+      "publication_id": "W3036114656"
+    },
+    {
+      "item_id": "C093",
+      "statement_item_id": "S18",
+      "statement_type": "assessment",
+      "publication_id": "W1974303463"
+    },
+    {
+      "item_id": "C094",
+      "statement_item_id": "S02",
+      "statement_type": "limitation",
+      "publication_id": "W4390197244"
+    },
+    {
+      "item_id": "C095",
+      "statement_item_id": "S27",
+      "statement_type": "finding",
+      "publication_id": "W4281256443"
+    },
+    {
+      "item_id": "C096",
+      "statement_item_id": "S10",
+      "statement_type": "evidence gap",
+      "publication_id": "W2887431845"
+    },
+    {
+      "item_id": "C097",
+      "statement_item_id": "S38",
+      "statement_type": "finding",
+      "publication_id": "W1970203148"
+    },
+    {
+      "item_id": "C098",
+      "statement_item_id": "S02",
+      "statement_type": "limitation",
+      "publication_id": "W3133266220"
+    },
+    {
+      "item_id": "C099",
+      "statement_item_id": "S40",
+      "statement_type": "assessment",
+      "publication_id": "W2012516971"
+    },
+    {
+      "item_id": "C100",
+      "statement_item_id": "S20",
+      "statement_type": "limitation",
+      "publication_id": "W4281256443"
+    },
+    {
+      "item_id": "C101",
+      "statement_item_id": "S29",
+      "statement_type": "evidence gap",
+      "publication_id": "W4378953029"
+    },
+    {
+      "item_id": "C102",
+      "statement_item_id": "S14",
+      "statement_type": "evidence gap",
+      "publication_id": "W4361293176"
+    },
+    {
+      "item_id": "C103",
+      "statement_item_id": "S39",
+      "statement_type": "assessment",
+      "publication_id": "W4378953029"
+    },
+    {
+      "item_id": "C104",
+      "statement_item_id": "S29",
+      "statement_type": "evidence gap",
+      "publication_id": "W3133266220"
+    },
+    {
+      "item_id": "C105",
+      "statement_item_id": "S21",
+      "statement_type": "limitation",
+      "publication_id": "W4413074897"
+    },
+    {
+      "item_id": "C106",
+      "statement_item_id": "S18",
+      "statement_type": "assessment",
+      "publication_id": "W2800973135"
+    },
+    {
+      "item_id": "C107",
+      "statement_item_id": "S07",
+      "statement_type": "assessment",
+      "publication_id": "W4403599547"
+    },
+    {
+      "item_id": "C108",
+      "statement_item_id": "S27",
+      "statement_type": "finding",
+      "publication_id": "W4403258127"
+    },
+    {
+      "item_id": "C109",
+      "statement_item_id": "S07",
+      "statement_type": "assessment",
+      "publication_id": "W3135044031"
+    },
+    {
+      "item_id": "C110",
+      "statement_item_id": "S30",
+      "statement_type": "assessment",
+      "publication_id": "W4384913526"
+    }
+  ]
+}

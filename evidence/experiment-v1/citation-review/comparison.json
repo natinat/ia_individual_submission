@@ -1,0 +1,104 @@
+{
+  "format": "citation-comparison-v1",
+  "inputs": {
+    "citation_sheet_labelled.xlsx": "89a9071009892edd6cbfa9b84d569746478eeab04a24ac0be08c3893c5951020",
+    "citation_key.json": "5bea0ed586540f9866139d8587a957ac1e15dfa57b7d0f3ec37a816100ea6485",
+    "judge_sample.json": "916056f3b6cff645ef15640344459bd1b2f39f8d5c4fd4f308b13ed27e57338e"
+  },
+  "all": {
+    "pairs": 110,
+    "confusion_human_by_judge": {
+      "Relevant": {
+        "Relevant": 110,
+        "Irrelevant": 0
+      },
+      "Irrelevant": {
+        "Relevant": 0,
+        "Irrelevant": 0
+      }
+    },
+    "agreement": 1.0,
+    "expected_agreement": 1.0,
+    "cohen_kappa": null,
+    "human_precision": {
+      "relevant": 110,
+      "total": 110,
+      "rate": 1.0,
+      "wilson_95": [
+        0.9663,
+        1.0
+      ]
+    }
+  },
+  "single_citation": {
+    "pairs": 12,
+    "confusion_human_by_judge": {
+      "Relevant": {
+        "Relevant": 12,
+        "Irrelevant": 0
+      },
+      "Irrelevant": {
+        "Relevant": 0,
+        "Irrelevant": 0
+      }
+    },
+    "agreement": 1.0,
+    "expected_agreement": 1.0,
+    "cohen_kappa": null,
+    "human_precision": {
+      "relevant": 12,
+      "total": 12,
+      "rate": 1.0,
+      "wilson_95": [
+        0.7575,
+        1.0
+      ]
+    }
+  },
+  "multi_citation": {
+    "pairs": 98,
+    "confusion_human_by_judge": {
+      "Relevant": {
+        "Relevant": 98,
+        "Irrelevant": 0
+      },
+      "Irrelevant": {
+        "Relevant": 0,
+        "Irrelevant": 0
+      }
+    },
+    "agreement": 1.0,
+    "expected_agreement": 1.0,
+    "cohen_kappa": null,
+    "human_precision": {
+      "relevant": 98,
+      "total": 98,
+      "rate": 1.0,
+      "wilson_95": [
+        0.9623,
+        1.0
+      ]
+    }
+  },
+  "disagreements": [],
+  "with_justification": [
+    {
+      "item_id": "C050",
+      "statement_item_id": "S10",
+      "publication_id": "W1970203148",
+      "multi_citation": true,
+      "human": "Relevant",
+      "judge": "Relevant",
+      "human_justification": "While the publication was relevant to one claim, \"Individual correlates differ across burnout dimensions.\" it is not really assessable, since the statement is primarily referring to the collective evidence."
+    },
+    {
+      "item_id": "C063",
+      "statement_item_id": "S32",
+      "publication_id": "W1968239017",
+      "multi_citation": true,
+      "human": "Relevant",
+      "judge": "Relevant",
+      "human_justification": "There is at least one claim in the statement that is relevant, however, the statement was made primarily on the collective evidence, and so assessment is difficult."
+    }
+  ]
+}
