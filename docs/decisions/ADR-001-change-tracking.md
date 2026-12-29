@@ -76,3 +76,5 @@ https://keepachangelog.com/en/1.1.0/ (Accessed: 17 December 2026).
 Nygard, M. (2011) *Documenting architecture decisions*. Available at:
 https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
 (Accessed: 17 December 2026).
+
+🤖 The above documentation was generated with Claude Code with my input, review and edits

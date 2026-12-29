@@ -11,6 +11,10 @@ for provenance.
 
 ### Added
 
+- Remediation entry R-025 (Open): citation relevance has no human validation
+  for multi-citation statements, so citation precision rests on the LLM judge
+  alone. The experiment report describes the planned follow-up citation
+  annotation and its limitations.
 - The results of experiment v1 (ADR-003), in `evidence/experiment-v1/`, with
   the report `experiment-report.md`: 24 runs from the tag `experiment-v1`, the
   blind human review of 40 statements and 8 sufficiency decisions, the LLM
@@ -191,6 +195,13 @@ for provenance.
 
 ### Changed
 
+- All documentation generated with Claude Code was reviewed and edited by the
+  repository owner, and a disclaimer was added to it.
+- Remediation entry R-024 (the ambiguous sufficiency definitions) is withdrawn:
+  it is an accepted limitation, recorded in ADR-006 and ADR-003, not a
+  remediation. The log gains the status **Withdrawn**, and the row and its ID
+  are kept because the dry-run evidence cites it. ADR-003 and ADR-006 no
+  longer cite R-024 and record the change in their Amendment history.
 - ADR-003 Validation records the freeze: the tag `experiment-v1` on the
   merge commit of PR #14, the hashes of the questions, the rubric and the judge
   prompt, the sampling seed 20261220 and the freeze check. ADR-003 gains an
