@@ -149,4 +149,4 @@ https://developers.openai.com/api/docs/models/gpt-6-luna (Accessed: 19 December
 | 2026-12-19 | Live trial 1 results added to Validation; the final-call output allowance stays at 6,000 tokens until the parameter experiment (Decision and Consequences). | Live trial 1 measured the largest final-call output (1,778 tokens) and validated the model change (R-015). | [PR #10](https://github.com/natinat/ia_individual_submission/pull/10) |
 
 
-🤖 The above documentation was generated with Claude Code with my input, review and edits
+🤖 The above documentation was generated with Claude Code with the repository owner's input, review and edits

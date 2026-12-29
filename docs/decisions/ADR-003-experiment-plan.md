@@ -182,4 +182,4 @@ Wilson, E.B. (1927) 'Probable inference, the law of succession, and statistical 
 | 2026-12-29 | A limitation records the result of the citation annotation (R-025): 110 of 110 citations labelled Relevant by both the reviewer and the judge, kappa undefined, and no irrelevant citation in the sample to test the judge's detection of one. The decision rule and its outcome are unchanged. | An accepted limitation is recorded in the ADR, not in the remediation log. | [PR #17](https://github.com/natinat/ia_individual_submission/pull/17) |
 | 2026-12-29 | A Status note records that experiment v1 is complete, with its outcome (no demonstrated benefit) and where the results are. The plan is unchanged. | Records that the plan has been carried out. | [PR #17](https://github.com/natinat/ia_individual_submission/pull/17) |
 
-🤖 The above documentation was generated with Claude Code with my input, review and edits
+🤖 The above documentation was generated with Claude Code with the repository owner's input, review and edits

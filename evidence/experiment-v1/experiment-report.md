@@ -7,7 +7,8 @@
 - The runs and the judge were run by the repository owner, from the repository root, at the tag. The review sheet, the judge estimates and the analysis were produced by Claude Code with the commands below
 
 
-## What was run
+## 1. What was run
+🤖 *This was generated with Claude Code with the repository owner's input, review and edits
 
 | Step | Command | When (UTC) |
 |---|---|---|
@@ -18,9 +19,8 @@
 | Human review | The repository owner scored `review_sheet.xlsx`, blind (3.5 hours) | sheet last saved 17:00 |
 | Analysis | `python -m evaluation.experiment.analyse --experiment reports/experiment-v1 --sheet … --key … --judge-sample … --judge-all … --output-dir reports/experiment-v1-analysis` | after the review |
 
-🤖 The above 2 sections were generated with Claude Code with my input and review
 
-## Method and terms
+## 2. Method and terms
 
 **Systems.** The adaptive agent (plans subquestions, searches OpenAlex, screens, may search again, then writes its report from at most 9 screened-relevant publications) and the fixed-search baseline (one search with the question text, the first 9 results, one synthesis call). Both write the same kinds of statement and are checked by the same verifier.
 
@@ -49,14 +49,14 @@
 - **Overlap:** for two runs of the same question and system, the publications their evidence shares divided by the publications it contains in all; 1.0 is identical evidence.
 - **Decision rule:** the conditions fixed in ADR-003 before any data that give the outcome (indicative benefit, confirmed benefit or no demonstrated benefit).
 
-## Departures from the plan
+## 3. Departures from the plan
 
 - **Order.** ADR-003 sets the order runs, LLM judge, human review. I decided to start with some human reviews before the judge ran, to make sure there were no issues. I then ran the judge when about half of the human review was done. The review was blind, meaning I did not open judge's output until the review was complete.
 - **Scoring time.** The review of 40 statements and 8 decisions took 3.5 hours. The dry run (12 items in 16 minutes) suggested about 75 minutes. My assumption is that the dry run included less variety of questions, and therefore it was quicker to run through the samples.
 - **Two columns added to the sheet.** I have added `Reviewer` and `Date` columns to the Statements tab just for my records. These columns were not part of the analysis. The `Reviewer` column held my name; in the copy in this folder, a script replaced each of those cells with `R1` and changed no other cell.
 
-🤖 The following 3 sections were generated with Claude Code with my input and review
-## Run health
+🤖 The figures in the following tables were generated with Claude Code with the repository owner's input, review and edits
+## 4. Run health
 
 | | Adaptive | Baseline |
 |---|---|---|
@@ -68,7 +68,7 @@
 | Conflicts by field | authors 4 | none |
 | Judge items without a result | 0 | 0 |
 
-## Primary measure: citation recall (human, pooled)
+## 5. Primary measure: citation recall (human, pooled)
 
 | System | Full | Partial | None | Reviewed | Citation recall | 95% Wilson interval |
 |---|---:|---:|---:|---:|---:|---|
@@ -86,7 +86,7 @@ Per question (Full of 5 reviewed):
 | Q3 | 3 | 5 |
 | Q4 | 4 | 5 |
 
-## Decision rule
+## 6. Decision rule
 
 | Condition | Value | Met |
 |---|---|---|
@@ -97,14 +97,14 @@ Per question (Full of 5 reviewed):
 
 **Outcome: no demonstrated benefit.** The rule has no outcome for a result in the other direction; the baseline's recall is higher, and the 95% interval for the difference excludes zero.
 
-## LLM judge against the human labels
+## 7. LLM judge against the human labels
 
 - **Claim support:** agreement between judge and human review stands at 80.0% on 40 statements; Cohen's kappa is 0.37 (Cohen, 1960). Of the 10 statements the human review scored Partial or None, the judge scored 6 Full. The judge scored 1 statement Partial that the human reviewer scored Full.
 - **Sufficiency:** agreement on all 8 decisions (7 Agree, 1 Disagree); this is based on one decision per run-1 report.
 - **Citation relevance:** validated on the 11 single-citation statements (all Relevant, all agreed); the 28 multi-citation statements are not validated (these will be added in the next commit).
 - Over all statements of all runs, the judge scored adaptive 117 of 133 Full (88.0%) and baseline 142 of 155 Full (91.6%), with no None.
 
-## Secondary measures
+## 8. Secondary measures
 
 - **Evidence used.** The adaptive agent retrieved 3 to 8 publications per run (mean 5.75) and passed 2 to 6 to its assessment (mean 4.58); the cap of 9 was never reached. The baseline retrieved and used 9 in every run.
 - **Share of selected publications cited.** Adaptive 95.1%, baseline 73.1% (mean per run).
@@ -113,11 +113,11 @@ Per question (Full of 5 reviewed):
 - **Variation across runs.** When comparing the publications passed to the final call (the adaptive assessment, the baseline synthesis), the baseline agent’s evidence was identical across all three runs of each question (overlap = 1.0), as was its evidence sufficiency assessment. The adaptive agent’s evidence overlap ranged from 0.17 to 0.58 between runs, and its sufficiency assessment varied for Q1 and Q4. This highlights another distinction between the agents, with the baseline demonstrating greater consistency in both evidence selection and sufficiency assessment across repeated runs.
 - **Cost and time.** See Usage below.
 
-## Usage: time, API calls, tokens and cost
+## 9. Usage: time, API calls, tokens and cost
 
 The following covers all 12 runs of each system. Costs are estimates from list prices, not billing figures; OpenAlex and Crossref requests are not priced here. API calls are those counted against each run's budget (LLM and OpenAlex); the verifier's Crossref requests come after the run and are listed apart.
 
-🤖 The figures in the table below were generated by Claude Code with my input and review:
+🤖 The figures in the 3 tables below were generated with Claude Code with the repository owner's input, review and edits:
 
 | | Adaptive | Baseline |
 |---|---:|---:|
@@ -151,12 +151,12 @@ The LLM judge (`gpt-6-sol`):
 
 In all, the experiment's LLM cost was about 1.71 USD: 0.032 for the 24 runs and 1.68 for the judge.
 
-## Observations, not tested
+## 10. Observations, not tested
 
 - The adaptive agent worked with fewer publications than the baseline (a mean of 4.58 compared with 9). It retrieved three results per query and retained between two and six publications following screening. This design decision may have disadvantaged the adaptive agent by limiting the evidence available for synthesis. However, the adaptive agent cited almost all of its retained publications, whereas the baseline cited a smaller proportion. The extent to which evidence volume influenced citation recall was not tested.
 - The adaptive agent’s lower citation recall was largely attributable to a higher number of partially supported statements (7 compared with 2). As the scoring methodology assigns no credit to partially supported statements, even minor unsupported elements result in the entire statement being excluded from the recall numerator.
 
-## Limitations
+## 11. Limitations
 
 - The evaluation relied on a single human reviewer and a sample of 20 statements per agent, making the results sensitive to individual annotation decisions. A single statement can change an agent’s citation recall by five percentage points.
 - The relatively wide Wilson confidence intervals (Wilson, 1927) reflect substantial uncertainty due to the small sample size. Given the educational and exploratory nature of this exercise, this limitation was considered acceptable, although a larger sample would be required to draw more robust conclusions.
@@ -167,7 +167,7 @@ In all, the experiment's LLM cost was about 1.71 USD: 0.032 for the 24 runs and 
 - The sufficiency definitions are ambiguous for open questions (ADR-006 Consequences; ADR-003 Limitations).
 - The comparison is of the two complete workflows as configured (ADR-003 Settings), not of search quality alone.
 
-## Follow-up citation annotation
+## 12. Follow-up citation annotation
 
 To resolve the identified design gap on citation evaluation (R-025), another annotation run was done for each citation in the same sample of statements as Relevant (it supports at least part of the claim) or Irrelevant. The labels were made on a new sheet with no judge labels, system names or earlier support scores, in an order newly shuffled from the recorded seed. These were committed before any comparison with the judge. Agreement between the reviewer and the judge is reported as percentage agreement. Since both the reviewer and the judge labelled every citation Relevant, Cohen's kappa cannot be calculated. The decision rule is unchanged: citation precision remains the judge's measure, and this review only tests how far that measure can be trusted. Precision computed from the human labels is reported as exploratory. Limitations: the review was added after the aggregate results were known (it was blind at the item level only), and it uses a single annotator.
 
@@ -175,9 +175,9 @@ The blank sheet, `citation-review/citation_sheet.xlsx`, has 110 rows: one per st
 
 The labelled sheet, `citation-review/citation_sheet_labelled.xlsx`, and the key, `citation-review/citation_key.json`, were committed before any comparison with the judge. Only the `relevance` and `justification` columns differ from the blank sheet. Labelling took 1 hour 35 minutes.
 
-### Results
+### 12.1. Results
 
-🤖 The figures in the table below were generated by Claude Code with my input and review:
+🤖 The figures in the table below were generated with Claude Code with the repository owner's input, review and edits:
 
 Computed offline by `citation-review/compare_citations.py`, output in `citation-review/comparison.json`.
 
@@ -193,8 +193,9 @@ Computed offline by `citation-review/compare_citations.py`, output in `citation-
 
 Limitations of this result: the sample contained only Relevant scores, and therefore it can confirm that the judge does not label Relevant publications as Irrelevant. However, it did not contain any Irrelevant scores, and so it cannot confirm the judge would not label Irrelevant publications as Relevant. The judge's three Irrelevant labels (one adaptive, two baseline) lie outside the sample and were not reviewed. The decision rule and its outcome are unchanged.
 
-🤖 The following section was generated by Claude Code with my input and review:
-## Evidence in this folder
+## 13. Evidence in this folder
+
+🤖 *This section was generated with Claude Code with the repository owner's input, review and edits
 
 - `runs/`: the experiment record (`experiment.json`), and for every run its `comparison.json`, states, reports (`report.md`, `report.html`), `verification.json`, `run_log.txt`, evidence files and Crossref records; `runs/crossref-cache/` is the experiment's Crossref cache
 - `review/`: `review_sheet.xlsx` (the scored sheet), `review_items.json` and `review_key.json`

@@ -1,0 +1,368 @@
+{
+  "inputs": {
+    "evaluation/data/human_annotations/planner/planner_R1.xlsx": "fe238ae41db0ff58f174822ce2d1c55c981c13bebf14f81f68aecac5d5d23d9a",
+    "evaluation/data/planner_evaluation_sample_evaluated.json": "c48a29937863670136c06623f167c28699ca7d4d6aa12a136159d77677c18090",
+    "evaluation/data/planner_evaluation_sample_requery_evaluated.json": "5cda777a5922e0b46cb5eb07f8c4401e78feac8938455e796f459ff814cae9bf"
+  },
+  "reviewer": [
+    "R1"
+  ],
+  "review_dates": [
+    "2026-11-10",
+    "2026-11-11"
+  ],
+  "scored_output_version": {
+    "RUN1_original": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN1_narrow": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN1_broad": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN1_requery": [
+      "requery_rerun"
+    ],
+    "RUN2_original": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN2_narrow": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN2_broad": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN2_requery": [
+      "requery_rerun"
+    ],
+    "RUN3_original": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN3_narrow": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN3_broad": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN3_requery": [
+      "requery_rerun"
+    ],
+    "RUN4_original": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN4_narrow": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN4_broad": [
+      "first_run",
+      "requery_rerun"
+    ],
+    "RUN4_requery": [
+      "requery_rerun"
+    ]
+  },
+  "structural": {
+    "result_status": {
+      "accepted": 16
+    },
+    "query_count": {
+      "4": 13,
+      "1": 2,
+      "2": 1
+    },
+    "duplicate_query_count": {
+      "0": 16
+    },
+    "repeated_previous_query_count": {
+      "0": 16
+    },
+    "target_coverage": {
+      "1": 16
+    }
+  },
+  "by_mode": {
+    "initial": {
+      "cases": 12,
+      "criteria": {
+        "rq_alignment": {
+          "n": 12,
+          "mean": 4.58,
+          "min": 3,
+          "distribution": {
+            "3": 2,
+            "4": 1,
+            "5": 9
+          }
+        },
+        "subquestion_coverage": {
+          "n": 12,
+          "mean": 4.58,
+          "min": 3,
+          "distribution": {
+            "3": 1,
+            "4": 3,
+            "5": 8
+          }
+        },
+        "subquestion_distinctness": {
+          "n": 12,
+          "mean": 4.92,
+          "min": 4,
+          "distribution": {
+            "4": 1,
+            "5": 11
+          }
+        },
+        "query_usefulness": {
+          "n": 12,
+          "mean": 4.83,
+          "min": 4,
+          "distribution": {
+            "4": 2,
+            "5": 10
+          }
+        },
+        "requery_novelty": {
+          "n": 0
+        }
+      }
+    },
+    "requery": {
+      "cases": 4,
+      "criteria": {
+        "rq_alignment": {
+          "n": 0
+        },
+        "subquestion_coverage": {
+          "n": 0
+        },
+        "subquestion_distinctness": {
+          "n": 0
+        },
+        "query_usefulness": {
+          "n": 0
+        },
+        "requery_novelty": {
+          "n": 4,
+          "mean": 3,
+          "min": 3,
+          "distribution": {
+            "3": 4
+          }
+        }
+      }
+    }
+  },
+  "scores_below_5": [
+    {
+      "case": "RUN1_original",
+      "criterion": "subquestion_coverage",
+      "score": 4,
+      "rationale": "There's a sub question for mediating factors for productivity issues, but not for wellbeing, which makes this unbalanced between the topics of the RS."
+    },
+    {
+      "case": "RUN1_narrow",
+      "criterion": "rq_alignment",
+      "score": 3,
+      "rationale": "The element of 'fully remote' isn't represented in any of the sub-questions. The focus is on 'remote'."
+    },
+    {
+      "case": "RUN1_narrow",
+      "criterion": "subquestion_coverage",
+      "score": 4,
+      "rationale": "Seems like there's a good coverage of potential directions, but missing 'fully remote'"
+    },
+    {
+      "case": "RUN1_requery",
+      "criterion": "requery_novelty",
+      "score": 3,
+      "rationale": "It rephrased the original query, which might work, but isn't ensuring we'll get a new angle to provide new publications."
+    },
+    {
+      "case": "RUN2_original",
+      "criterion": "rq_alignment",
+      "score": 4,
+      "rationale": "The question about technology is too broad and isn't specific to AI."
+    },
+    {
+      "case": "RUN2_narrow",
+      "criterion": "subquestion_distinctness",
+      "score": 4,
+      "rationale": "SQ 1 and 4 somewhat overlap and might produce the same, or similar publications."
+    },
+    {
+      "case": "RUN2_broad",
+      "criterion": "query_usefulness",
+      "score": 4,
+      "rationale": "The challenges query doesn't mention specifically universities, which might lead to a gap, but not necessarily, since it does mention higher education. The rest of the queries are good."
+    },
+    {
+      "case": "RUN2_requery",
+      "criterion": "requery_novelty",
+      "score": 3,
+      "rationale": "It rephrased the original query, which might work, but isn't ensuring we'll get a new angle to provide new publications."
+    },
+    {
+      "case": "RUN3_broad",
+      "criterion": "subquestion_coverage",
+      "score": 4,
+      "rationale": "The SQ are for specific factors, with no question addressing the general possible factors impacting childrens' sleep."
+    },
+    {
+      "case": "RUN3_requery",
+      "criterion": "requery_novelty",
+      "score": 3,
+      "rationale": "It rephrased the original query, which might work, but isn't ensuring we'll get a new angle to provide new publications."
+    },
+    {
+      "case": "RUN4_narrow",
+      "criterion": "rq_alignment",
+      "score": 3,
+      "rationale": "Social media' and 'screen time' are too generic and far from the specific RQ, which is focused on Tiktok"
+    },
+    {
+      "case": "RUN4_narrow",
+      "criterion": "subquestion_coverage",
+      "score": 3,
+      "rationale": "2 of the 4 questions are usable for the RQ"
+    },
+    {
+      "case": "RUN4_narrow",
+      "criterion": "query_usefulness",
+      "score": 4,
+      "rationale": null
+    },
+    {
+      "case": "RUN4_requery",
+      "criterion": "requery_novelty",
+      "score": 3,
+      "rationale": "It rephrased the original query, which might work, but isn't ensuring we'll get a new angle to provide new publications."
+    }
+  ],
+  "per_case": {
+    "RUN1_original": {
+      "rq_alignment": 5,
+      "subquestion_coverage": 4,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 5,
+      "requery_novelty": null
+    },
+    "RUN1_narrow": {
+      "rq_alignment": 3,
+      "subquestion_coverage": 4,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 5,
+      "requery_novelty": null
+    },
+    "RUN1_broad": {
+      "rq_alignment": 5,
+      "subquestion_coverage": 5,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 5,
+      "requery_novelty": null
+    },
+    "RUN1_requery": {
+      "rq_alignment": null,
+      "subquestion_coverage": null,
+      "subquestion_distinctness": null,
+      "query_usefulness": null,
+      "requery_novelty": 3
+    },
+    "RUN2_original": {
+      "rq_alignment": 4,
+      "subquestion_coverage": 5,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 5,
+      "requery_novelty": null
+    },
+    "RUN2_narrow": {
+      "rq_alignment": 5,
+      "subquestion_coverage": 5,
+      "subquestion_distinctness": 4,
+      "query_usefulness": 5,
+      "requery_novelty": null
+    },
+    "RUN2_broad": {
+      "rq_alignment": 5,
+      "subquestion_coverage": 5,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 4,
+      "requery_novelty": null
+    },
+    "RUN2_requery": {
+      "rq_alignment": null,
+      "subquestion_coverage": null,
+      "subquestion_distinctness": null,
+      "query_usefulness": null,
+      "requery_novelty": 3
+    },
+    "RUN3_original": {
+      "rq_alignment": 5,
+      "subquestion_coverage": 5,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 5,
+      "requery_novelty": null
+    },
+    "RUN3_narrow": {
+      "rq_alignment": 5,
+      "subquestion_coverage": 5,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 5,
+      "requery_novelty": null
+    },
+    "RUN3_broad": {
+      "rq_alignment": 5,
+      "subquestion_coverage": 4,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 5,
+      "requery_novelty": null
+    },
+    "RUN3_requery": {
+      "rq_alignment": null,
+      "subquestion_coverage": null,
+      "subquestion_distinctness": null,
+      "query_usefulness": null,
+      "requery_novelty": 3
+    },
+    "RUN4_original": {
+      "rq_alignment": 5,
+      "subquestion_coverage": 5,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 5,
+      "requery_novelty": null
+    },
+    "RUN4_narrow": {
+      "rq_alignment": 3,
+      "subquestion_coverage": 3,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 4,
+      "requery_novelty": null
+    },
+    "RUN4_broad": {
+      "rq_alignment": 5,
+      "subquestion_coverage": 5,
+      "subquestion_distinctness": 5,
+      "query_usefulness": 5,
+      "requery_novelty": null
+    },
+    "RUN4_requery": {
+      "rq_alignment": null,
+      "subquestion_coverage": null,
+      "subquestion_distinctness": null,
+      "query_usefulness": null,
+      "requery_novelty": 3
+    }
+  }
+}

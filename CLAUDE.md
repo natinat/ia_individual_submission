@@ -89,6 +89,17 @@ point to an ADR, e.g. `# See ADR-003`.
 - Keys found in evidence are never redacted. They mean the file must not be
   committed at all: stop and tell the user.
 
+## Prompts and evaluations
+
+- Commit each prompt change together with the evaluation results it
+  produced, one change per commit: the prompt, the inputs, the outputs, any
+  human labels, and in the commit message what changed and why. Commit a
+  prompt version before changing it again, so that no version is lost (R-026).
+- Record what each evaluation round showed and what was decided, in the PR
+  and, for a design decision, in an ADR.
+- Live evaluation runs still need approval first (see Cost), and their
+  outputs go into `evidence/` with the checks under Testing and evidence.
+
 ## Secrets: check before every commit
 
 Before every commit, run this check as a step of its own:

@@ -305,4 +305,4 @@ https://doi.org/10.1609/aimag.v17i3.1232.
 |------|--------------|-----|----|
 | 2026-12-29 | The unbudgeted input-parser call is recorded under Consequences as an accepted limitation, no longer as an open remediation (R-011, withdrawn). The decision and the code are unchanged. | An accepted limitation is recorded in the ADR, not in the remediation log. | [PR #19](https://github.com/natinat/ia_individual_submission/pull/19) |
 
-🤖 The above documentation was generated with Claude Code with my input, review and edits
+🤖 The above documentation was generated with Claude Code with the repository owner's input, review and edits

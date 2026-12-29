@@ -1,0 +1,145 @@
+{
+  "format": "group-phase-screening-comparison-v1",
+  "inputs": {
+    "evaluation/data/human_annotations/screening/screening_bedtime.xlsx": "4189ca3c0eb9459bf50560e9c7a15906450369b111d77863faccdf4bea2e4bc1",
+    "evaluation/data/human_annotations/screening/screening_ai.xlsx": "d05132c31510950ab491edefeacb493adece810af25d72cddef68095729e1c9e"
+  },
+  "threshold": 3,
+  "samples": {
+    "bedtime": {
+      "publications": 12,
+      "relevance": {
+        "compared": 12,
+        "excluded_not_assessable": 0,
+        "confusion": {
+          "tp": 7,
+          "fp": 3,
+          "fn": 0,
+          "tn": 2
+        },
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235,
+        "relevant_agreement": "9 of 12",
+        "exact_score_agreement": "6 of 12",
+        "mean_absolute_error": 0.5833,
+        "judge_higher": 6,
+        "judge_lower": 0
+      },
+      "findings_quality_1_5": {
+        "scored": 12,
+        "not_applicable": 0,
+        "mean": 4.33,
+        "distribution": {
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 4,
+          "5": 7
+        }
+      },
+      "gaps_quality_1_5": {
+        "scored": 12,
+        "not_applicable": 0,
+        "mean": 4.5,
+        "distribution": {
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 9
+        }
+      }
+    },
+    "ai": {
+      "publications": 12,
+      "relevance": {
+        "compared": 11,
+        "excluded_not_assessable": 1,
+        "confusion": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524,
+        "relevant_agreement": "10 of 11",
+        "exact_score_agreement": "6 of 11",
+        "mean_absolute_error": 0.4545,
+        "judge_higher": 2,
+        "judge_lower": 3
+      },
+      "findings_quality_1_5": {
+        "scored": 11,
+        "not_applicable": 1,
+        "mean": 4.91,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 10
+        }
+      },
+      "gaps_quality_1_5": {
+        "scored": 11,
+        "not_applicable": 1,
+        "mean": 4.82,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 9
+        }
+      }
+    }
+  },
+  "pooled": {
+    "publications": 24,
+    "relevance": {
+      "compared": 23,
+      "excluded_not_assessable": 1,
+      "confusion": {
+        "tp": 17,
+        "fp": 3,
+        "fn": 1,
+        "tn": 2
+      },
+      "precision": 0.85,
+      "recall": 0.9444,
+      "f1": 0.8947,
+      "relevant_agreement": "19 of 23",
+      "exact_score_agreement": "12 of 23",
+      "mean_absolute_error": 0.5217,
+      "judge_higher": 8,
+      "judge_lower": 3
+    },
+    "findings_quality_1_5": {
+      "scored": 23,
+      "not_applicable": 1,
+      "mean": 4.61,
+      "distribution": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 5,
+        "5": 17
+      }
+    },
+    "gaps_quality_1_5": {
+      "scored": 23,
+      "not_applicable": 1,
+      "mean": 4.65,
+      "distribution": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 4,
+        "5": 18
+      }
+    }
+  }
+}

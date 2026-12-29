@@ -1,0 +1,94 @@
+{
+  "inputs": {
+    "evaluation/data/relevance-test-1-results.csv": "e65416bf6b38363c79a5dde9dbfd88fb219421b53c0678690b0d9bf23bc6dc5b",
+    "evaluation/data/relevance-test-2-results.csv": "37c48c0b7c8c5256f1d201972b25197ed221729337712c1687a86b1961ef5dba",
+    "evaluation/data/relevance-test-3-zeroshots.results.csv": "2d1c1e87347306df7d36affc6221ef3305f8e5537c84747301d8ffa1f0c948a8",
+    "evaluation/data/relevance-test-3-fewshots.results.csv": "6444fba17e6cf5427578988c2f44685cfe8328b351b521f6a10eae71fda200c9",
+    "evaluation/data/screening_judge_deduplicated_76.xlsx": "27384d3773f3f76d9a77f51e350d9ff6809e3bd35e7d580116e1101e7e16f384",
+    "evaluation/data/human_annotations/assessment/assessment_R1.xlsx": "3e07ab0e8ebe091514756e1cfd39162c3507504dc6f14122aa793319a858d972"
+  },
+  "step_1_relevance": {
+    "test_1": {
+      "publications": 16,
+      "unique_publication_ids": 16,
+      "confusion": {
+        "tp": 5,
+        "fp": 5,
+        "fn": 0,
+        "tn": 6
+      },
+      "relevant_agreement": "11 of 16",
+      "exact_score_agreement": "3 of 16",
+      "precision": 0.5,
+      "recall": 1.0
+    },
+    "test_2": {
+      "publications": 16,
+      "unique_publication_ids": 16,
+      "confusion": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 11
+      },
+      "relevant_agreement": "16 of 16",
+      "exact_score_agreement": "12 of 16",
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "test_3_zero_shot": {
+      "publications": 28,
+      "unique_publication_ids": 28,
+      "confusion": {
+        "tp": 12,
+        "fp": 6,
+        "fn": 2,
+        "tn": 8
+      },
+      "relevant_agreement": "20 of 28",
+      "exact_score_agreement": "9 of 28",
+      "precision": 0.667,
+      "recall": 0.857
+    },
+    "test_3_few_shot": {
+      "publications": 28,
+      "unique_publication_ids": 28,
+      "confusion": {
+        "tp": 10,
+        "fp": 1,
+        "fn": 4,
+        "tn": 13
+      },
+      "relevant_agreement": "23 of 28",
+      "exact_score_agreement": "11 of 28",
+      "precision": 0.909,
+      "recall": 0.714
+    }
+  },
+  "step_2": {
+    "sufficiency_cases": 23,
+    "sufficiency_cases_scored_by_R1": 21,
+    "assessment_scenarios": 10,
+    "assessment_scenarios_with_judge_and_R1": 9,
+    "assessment_agreement": {
+      "revise_search - yes/no": "9 of 9",
+      "review_plan - yes/no": "9 of 9",
+      "final_decision": "9 of 9"
+    },
+    "judge_final_decisions": {
+      "refine_search": 6,
+      "stop": 3
+    },
+    "R1_final_decisions": {
+      "refine_search": 6,
+      "stop": 3
+    },
+    "judge_review_plan": {
+      "no": 9
+    },
+    "R1_revise_plan": {
+      "no": 9
+    },
+    "R1_expected_new_subquestions_given": 7
+  }
+}

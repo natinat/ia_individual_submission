@@ -110,4 +110,4 @@ When there is no screened-relevant evidence, no model is called, and the level i
 | 2026-12-20 | A known limitation recorded under Consequences (R-024): the definitions are ambiguous for open questions; a revision is proposed as future work. The definitions are unchanged. | The dry run of the experiment's human review (ADR-003). | [PR #14](https://github.com/natinat/ia_individual_submission/pull/14) |
 | 2026-12-29 | The references to remediation entry R-024 are removed from the Status note and the known limitation under Consequences; R-024 is withdrawn. The limitation and the definitions are unchanged. | An accepted limitation is recorded in the ADR, not in the remediation log. | [PR #16](https://github.com/natinat/ia_individual_submission/pull/16) |
 
-🤖 The above documentation was generated with Claude Code with my input, review and edits
+🤖 The above documentation was generated with Claude Code with the repository owner's input, review and edits
