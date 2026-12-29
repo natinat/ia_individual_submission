@@ -11,6 +11,13 @@ for provenance.
 
 ### Added
 
+- Remediation entry R-026 (Open): the group-phase evaluation iterations are
+  not recorded in the repository (earlier prompt versions, the results behind
+  several design changes, and what changed between rounds and why). A
+  retrospective record, `docs/evaluation_history.md`, is planned.
+- CLAUDE.md: a section "Prompts and evaluations": each prompt change is
+  committed with the evaluation results it produced, one change per commit,
+  and what each round showed is recorded (R-026).
 - `evidence/tests/rerender_reverify.py`: an offline re-run of the
   deterministic re-render check on saved runs, from the saved state and from
   the state with the verification-time Crossref usage removed, with its output
