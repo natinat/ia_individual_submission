@@ -9,6 +9,10 @@ planned)" is recorded in ADR-005, because ADR-003 is the comparison of the two
 systems. ADR-005 also raises the output allowance from 4,000 to 6,000 tokens.
 The decision recorded here is unchanged.
 
+Note (2026-12-29): the unbudgeted input-parser call is an accepted limitation,
+recorded under Consequences; remediation entry R-011 is withdrawn. The decision
+is unchanged.
+
 ## Date
 
 2026-12-18
@@ -65,7 +69,7 @@ step that would leave too little budget for it.
 
    The totals `api_calls`, `tokens_used` and the API latency are derived from
    the ledger. The input parser's call is recorded but marked as not budgeted
-   (R-011). One shared price setting per model gives the cost estimate.
+   (see Consequences). One shared price setting per model gives the cost estimate.
 2. **Calibrated estimator, one for all calls.** Estimates are made in three
    ways:
    - **Before any LLM call has been observed:** the raw byte bound, which is
@@ -227,9 +231,12 @@ step that would leave too little budget for it.
   from before this change are not directly comparable under tight budgets.
 - The limits are application safeguards, not provider or account spending
   caps.
-- **Not covered:** the input parser's LLM call is recorded in the ledger but
-  is not budgeted (R-011, open). Comparison runs avoid it with
-  `--structured-input`.
+- **Not covered:** the input parser's LLM call runs before the controller's
+  limits apply, so it is not budgeted. This is accepted: the call is recorded
+  in the usage ledger and shown on a separate line in both reports, so a run's
+  total cost stays complete, and comparison and experiment runs use
+  `--structured-input`, so they make no parser call. Budgeting it is possible
+  future work.
 
 ## Validation
 
@@ -291,5 +298,11 @@ https://developers.openai.com/api/docs/models/gpt-4o-mini (Accessed: 18 December
 Zilberstein, S. (1996) 'Using anytime algorithms in intelligent systems', *AI
 Magazine*, 17(3), pp. 73–83. Available at:
 https://doi.org/10.1609/aimag.v17i3.1232.
+
+## Amendment history
+
+| Date | What changed | Why | PR |
+|------|--------------|-----|----|
+| 2026-12-29 | The unbudgeted input-parser call is recorded under Consequences as an accepted limitation, no longer as an open remediation (R-011, withdrawn). The decision and the code are unchanged. | An accepted limitation is recorded in the ADR, not in the remediation log. | <THIS-PR> |
 
 🤖 The above documentation was generated with Claude Code with my input, review and edits

@@ -98,7 +98,8 @@ def parse_research_input(
         },
     ]
     # Recorded in the usage ledger but not budgeted: it runs before the
-    # controller's limits apply (R-011, open). The ledger keeps its cost visible.
+    # controller's limits apply, an accepted limitation (ADR-002, R-011). The
+    # ledger keeps its cost visible.
     started = perf_counter()
     try:
         response = client.beta.chat.completions.parse(
