@@ -220,6 +220,12 @@ for provenance.
 
 ### Changed
 
+- Remediation entry R-011 (the unbudgeted input-parser call) is withdrawn:
+  it is an accepted limitation, recorded in ADR-002, not a remediation. The
+  row and its ID are kept because the reports' usage line, the README and
+  code comments cite it. ADR-002
+  gains a Status note and an Amendment history, and no longer cites R-011.
+  ([PR #19](https://github.com/natinat/ia_individual_submission/pull/19))
 - All documentation generated with Claude Code was reviewed and edited by the
   repository owner, and a disclaimer was added to it.
   ([PR #16](https://github.com/natinat/ia_individual_submission/pull/16))
