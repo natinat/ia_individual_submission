@@ -11,6 +11,10 @@ for provenance.
 
 ### Added
 
+- `evidence/tests/rerender_reverify.py`: an offline re-run of the
+  deterministic re-render check on saved runs, from the saved state and from
+  the state with the verification-time Crossref usage removed, with its output
+  for the experiment-v1 runs and live trials 1 and 2 (R-023).
 - The blank follow-up citation annotation sheet (R-025), in
   `evidence/experiment-v1/citation-review/`: 110 rows, one per statement and
   cited publication of the experiment-v1 review sample, shuffled with the
@@ -387,6 +391,12 @@ for provenance.
 
 ### Fixed
 
+- R-023 (Resolved, no code change): offline re-verification gave false
+  re-render failures. Its cause is corrected: besides later layout changes,
+  the saved state holds the Crossref usage recorded during verification.
+  ADR-004 records that the check is valid at run time and how a saved run is
+  re-verified offline: with its recorded code version, from the state with
+  that usage removed.
 - R-025 gave the number of cited statements as 39; all 40 statements of the
   review sample cite at least one publication (12 cite one, 28 several).
   ([PR #17](https://github.com/natinat/ia_individual_submission/pull/17))

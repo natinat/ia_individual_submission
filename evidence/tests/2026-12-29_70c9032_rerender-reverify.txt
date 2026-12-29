@@ -1,0 +1,47 @@
+# Offline re-run of the deterministic re-render check on saved runs (R-023), 2026-12-29.
+# Script: evidence/tests/rerender_reverify.py. For each run, the report is re-rendered from the saved state, and from the
+# saved state with the verification-time (Crossref) usage removed, and compared with the saved report_draft.md.
+# Inputs: evidence/experiment-v1/runs/ (committed); reports/trial-1-2026-12-19 and reports/trial-2-2026-12-19 (not committed;
+# the trials' reports and verification.json are in evidence/trials/). No API or Crossref calls.
+# Code: each run's recorded code version (report footer, 'Code version'), extracted with git archive into a temporary
+# folder, and main at 70c9032 (the working tree, no uncommitted changes to tracked code).
+#
+# Part 1. experiment-v1 runs, code d174ca9 (recorded code version of all 24 runs; tag experiment-v1).
+# Command: PYTHONPATH=<extracted d174ca9> .venv/bin/python evidence/tests/rerender_reverify.py evidence/experiment-v1/runs/Q*/run*
+evidence/experiment-v1/runs/Q1/run1 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q1/run2 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q1/run3 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q2/run1 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q2/run2 {"adaptive": {"saved_state": "pass", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q2/run3 {"adaptive": {"saved_state": "pass", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q3/run1 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q3/run2 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q3/run3 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q4/run1 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q4/run2 {"adaptive": {"saved_state": "pass", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q4/run3 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+#
+# Part 2. experiment-v1 runs, code main 70c9032.
+# Command: PYTHONPATH=. .venv/bin/python evidence/tests/rerender_reverify.py evidence/experiment-v1/runs/Q*/run*
+evidence/experiment-v1/runs/Q1/run1 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q1/run2 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q1/run3 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q2/run1 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q2/run2 {"adaptive": {"saved_state": "pass", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q2/run3 {"adaptive": {"saved_state": "pass", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q3/run1 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q3/run2 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q3/run3 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q4/run1 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q4/run2 {"adaptive": {"saved_state": "pass", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+evidence/experiment-v1/runs/Q4/run3 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+#
+# Part 3. trial-1, code ccd78dc (its recorded code version), then main 70c9032.
+# Commands: PYTHONPATH=<extracted ccd78dc> ... reports/trial-1-2026-12-19; PYTHONPATH=. ... reports/trial-1-2026-12-19
+reports/trial-1-2026-12-19 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "pass"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "pass"}}
+reports/trial-1-2026-12-19 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "mismatch"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "mismatch"}}
+#
+# Part 4. trial-2, code fda85ff (its recorded code version), then main 70c9032.
+# Commands: PYTHONPATH=<extracted fda85ff> ... reports/trial-2-2026-12-19; PYTHONPATH=. ... reports/trial-2-2026-12-19
+reports/trial-2-2026-12-19 {"adaptive": {"saved_state": "pass", "pre_verification_state": "pass"}, "baseline": {"saved_state": "pass", "pre_verification_state": "pass"}}
+reports/trial-2-2026-12-19 {"adaptive": {"saved_state": "mismatch", "pre_verification_state": "mismatch"}, "baseline": {"saved_state": "mismatch", "pre_verification_state": "mismatch"}}
