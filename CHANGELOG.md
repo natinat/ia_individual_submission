@@ -453,6 +453,10 @@ for provenance.
 
 ### Fixed
 
+- The statuses and test evidence of PR #20, which was merged before its final
+  docs commit was pushed: R-002 and R-026 set to Fixed, the R-013 note and the
+  changelog links name PR #20, with the test evidence for the final docs commit.
+  ([PR #21](https://github.com/natinat/ia_individual_submission/pull/21))
 - R-023 (Resolved, no code change): offline re-verification gave false
   re-render failures. Its cause is corrected: besides later layout changes,
   the saved state holds the Crossref usage recorded during verification.
