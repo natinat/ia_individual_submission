@@ -11,6 +11,11 @@ for provenance.
 
 ### Added
 
+- The blank follow-up citation annotation sheet (R-025), in
+  `evidence/experiment-v1/citation-review/`: 110 rows, one per statement and
+  cited publication of the experiment-v1 review sample, shuffled with the
+  recorded seed, with no system names, judge labels or support scores; built
+  offline by `make_citation_sheet.py` and committed before labelling.
 - Remediation entry R-025 (Open): citation relevance has no human validation
   for multi-citation statements, so citation precision rests on the LLM judge
   alone. The experiment report describes the planned follow-up citation
@@ -369,6 +374,8 @@ for provenance.
 
 ### Fixed
 
+- R-025 gave the number of cited statements as 39; all 40 statements of the
+  review sample cite at least one publication (12 cite one, 28 several).
 - The report verifier no longer checks the wording of the generated text (the
   sufficiency wording and "N studies" counts). These checks were not part of
   the agreed design, where report consistency means the report compared with
