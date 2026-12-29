@@ -15,6 +15,7 @@ for provenance.
   for multi-citation statements, so citation precision rests on the LLM judge
   alone. The experiment report describes the planned follow-up citation
   annotation and its limitations.
+  ([PR #16](https://github.com/natinat/ia_individual_submission/pull/16))
 - The results of experiment v1 (ADR-003), in `evidence/experiment-v1/`, with
   the report `experiment-report.md`: 24 runs from the tag `experiment-v1`, the
   blind human review of 40 statements and 8 sufficiency decisions, the LLM
@@ -25,6 +26,7 @@ for provenance.
   the review began before the judge ran, and two decisions were scored after
   the first analysis refused the sheet. Reference: Landis and Koch (1977),
   for the kappa benchmarks.
+  ([PR #16](https://github.com/natinat/ia_individual_submission/pull/16))
 - ADR-003 (Accepted): the experiment plan comparing the adaptive agent with the
   fixed-search baseline (R-006), with its four research questions
   (`evaluation/experiment/questions.json`), settings, runs, sampling with the
@@ -197,11 +199,13 @@ for provenance.
 
 - All documentation generated with Claude Code was reviewed and edited by the
   repository owner, and a disclaimer was added to it.
+  ([PR #16](https://github.com/natinat/ia_individual_submission/pull/16))
 - Remediation entry R-024 (the ambiguous sufficiency definitions) is withdrawn:
   it is an accepted limitation, recorded in ADR-006 and ADR-003, not a
   remediation. The log gains the status **Withdrawn**, and the row and its ID
   are kept because the dry-run evidence cites it. ADR-003 and ADR-006 no
   longer cite R-024 and record the change in their Amendment history.
+  ([PR #16](https://github.com/natinat/ia_individual_submission/pull/16))
 - ADR-003 Validation records the freeze: the tag `experiment-v1` on the
   merge commit of PR #14, the hashes of the questions, the rubric and the judge
   prompt, the sampling seed 20261220 and the freeze check. ADR-003 gains an
