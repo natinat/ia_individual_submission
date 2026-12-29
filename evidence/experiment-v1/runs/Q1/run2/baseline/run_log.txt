@@ -1,0 +1,6 @@
+[    1.0 s] Search: "What factors are associated with burnout among hospital nurses?": 9 results
+[    1.1 s] Selection: 9 of 9 retrieved (limit 9, in OpenAlex order); excluded: none
+[    6.8 s] Synthesis: completed
+[    6.8 s] Sufficiency: sufficient (model)
+[    6.8 s] Verification: completed; integrity passed; references verified 8 of 9
+[    6.8 s] Report: ~/ia_individual_submission/reports/experiment-v1/Q1/run2/baseline/report.html

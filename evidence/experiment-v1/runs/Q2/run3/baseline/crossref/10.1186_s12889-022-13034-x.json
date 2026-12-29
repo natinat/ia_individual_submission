@@ -1,0 +1,964 @@
+{
+  "doi": "10.1186/s12889-022-13034-x",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:27:20.659421+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          13
+        ]
+      ],
+      "date-time": "2026-12-13T01:36:20Z",
+      "timestamp": 1797125780882,
+      "version": "4.11.3"
+    },
+    "reference-count": 42,
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              3,
+              30
+            ]
+          ],
+          "date-time": "2022-03-30T00:00:00Z",
+          "timestamp": 1648598400000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              3,
+              30
+            ]
+          ],
+          "date-time": "2022-03-30T00:00:00Z",
+          "timestamp": 1648598400000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute for Health Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "Grant Reference Number PD–SPH–2015"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "Grant Reference Number PD–SPH–2015"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute for Health Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "Grant Reference Number PD–SPH–2015"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "Grant Reference Number PD–SPH–2015"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute for Health Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "Grant Reference Number PD–SPH–2015"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "Grant Reference Number PD–SPH–2015"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute for Health Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "Grant Reference Number PD–SPH–2015"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "Grant Reference Number PD–SPH–2015"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute for Health Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "Grant Reference Number PD–SPH–2015"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "Grant Reference Number PD–SPH–2015"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute for Health Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "Grant Reference Number PD–SPH–2015"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "Grant Reference Number PD–SPH–2015"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute for Health Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "Grant Reference Number PD–SPH–2015"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "Grant Reference Number PD–SPH–2015"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute for Health Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "Grant Reference Number PD–SPH–2015"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "Grant Reference Number PD–SPH–2015"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "link.springer.com"
+      ],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "BMC Public Health"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2022,
+          12
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:sec>\n                    <jats:title>Background</jats:title>\n                    <jats:p>There is consistency of evidence on the link between school culture and student health. A positive school culture has been associated with positive child and youth development, effective risk prevention and health promotion efforts, with extensive evidence for the impact on student mental health. Interventions which focus on socio-cultural elements of school life, and which involve students actively in the process, are increasingly understood to be important for student mental health promotion. This qualitative study was undertaken in three UK secondary schools prior to the implementation of a participative action research study bringing students and staff together to identify changes to school culture that might impact student mental health. The aim was to identify how school culture is conceptualised by students, parents and staff in three UK secondary schools. A secondary aim was to explore which components of school culture were perceived to be most important for student mental health.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Methods</jats:title>\n                    <jats:p>Across three schools, 27 staff and seven parents participated in in-depth interviews, and 28 students participated in four focus groups. The Framework Method of thematic analysis was applied.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Results</jats:title>\n                    <jats:p>Respondents identified elements of school culture that aligned into four dimensions; structure and context, organisational and academic, community, and safety and support. There was strong evidence of the interdependence of the four dimensions in shaping the culture of a school.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Conclusions</jats:title>\n                    <jats:p>School staff who seek to shape and improve school culture as a means of promoting student mental health may have better results if this interdependence is acknowledged, and improvements are addressed across all four dimensions.</jats:p>\n                  </jats:sec>",
+    "DOI": "10.1186/s12889-022-13034-x",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          3,
+          30
+        ]
+      ],
+      "date-time": "2022-03-30T00:04:33Z",
+      "timestamp": 1648598673000
+    },
+    "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 52,
+    "title": [
+      "School culture and student mental health: a qualitative study in UK secondary schools"
+    ],
+    "prefix": "10.1186",
+    "volume": "22",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-5805-2415",
+        "authenticated-orcid": false,
+        "given": "Patricia",
+        "family": "Jessiman",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Judi",
+        "family": "Kidger",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Liam",
+        "family": "Spencer",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Emma",
+        "family": "Geijer-Simpson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Greta",
+        "family": "Kaluzeviciute",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Anne–Marie",
+        "family": "Burn",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Naomi",
+        "family": "Leonard",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mark",
+        "family": "Limmer",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "297",
+    "published-online": {
+      "date-parts": [
+        [
+          2022,
+          3,
+          30
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "13034_CR1",
+        "unstructured": "World Health Organization. Global school health initiatives: achieving health and education outcomes: Report of a meeting, Bangkok, Thailand, 23–25 November 2015. World Health Organization; 2017. http://apps.who.int/iris/bitstream/handle/10665/259813/WHO-NMH-PND-17.7-eng.pdf?sequence=1&isAllowed=y. Accessed 24 Feb 2022."
+      },
+      {
+        "issue": "1",
+        "key": "13034_CR2",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1186/s12889-015-1360-y",
+        "volume": "15",
+        "author": "R Langford",
+        "year": "2015",
+        "unstructured": "Langford R, Bonell C, Jones H, Pouliou T, Murphy S, Waters E, Komro K, Gibbs L, Magnus D, Campbell R. The World Health Organization’s Health Promoting Schools framework: a Cochrane systematic review and meta-analysis. BMC Public Health. 2015;15(1):1–5.",
+        "journal-title": "BMC Public Health"
+      },
+      {
+        "issue": "6",
+        "key": "13034_CR3",
+        "doi-asserted-by": "publisher",
+        "first-page": "593",
+        "DOI": "10.1001/archpsyc.62.6.593",
+        "volume": "62",
+        "author": "RC Kessler",
+        "year": "2005",
+        "unstructured": "Kessler RC, Berglund P, Demler O, Jin R, Merikangas KR, Walters EE. Lifetime prevalence and age-of-onset distributions of DSM-IV disorders in the National Comorbidity Survey Replication. Arch Gen Psychiatry. 2005;62(6):593–602.",
+        "journal-title": "Arch Gen Psychiatry"
+      },
+      {
+        "issue": "3",
+        "key": "13034_CR4",
+        "doi-asserted-by": "publisher",
+        "first-page": "1049",
+        "DOI": "10.3390/ijerph17031049",
+        "volume": "17",
+        "author": "C Blewitt",
+        "year": "2020",
+        "unstructured": "Blewitt C, O’Connor A, Morris H, Mousa A, Bergmeier H, Nolan A, Jackson K, Barrett H, Skouteris H. Do curriculum-based social and emotional learning programs in early childhood education and care strengthen teacher outcomes? A systematic literature review. Int J Environ Res Public Health. 2020;17(3):1049.",
+        "journal-title": "Int J Environ Res Public Health"
+      },
+      {
+        "issue": "3",
+        "key": "13034_CR5",
+        "doi-asserted-by": "publisher",
+        "first-page": "255",
+        "DOI": "10.1007/s10935-019-00552-5",
+        "volume": "40",
+        "author": "B Šouláková",
+        "year": "2019",
+        "unstructured": "Šouláková B, Kasal A, Butzer B, Winkler P. Meta-review on the effectiveness of classroom-based psychological interventions aimed at improving student mental health and well-being, and preventing mental illness. J Primary Prevent. 2019;40(3):255–78.",
+        "journal-title": "J Primary Prevent"
+      },
+      {
+        "issue": "1",
+        "key": "13034_CR6",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1186/s12889-021-10245-6",
+        "volume": "21",
+        "author": "MD Wong",
+        "year": "2021",
+        "unstructured": "Wong MD, Dosanjh KK, Jackson NJ, Rünger D, Dudovitz RN. The longitudinal relationship of school climate with adolescent social and emotional health. BMC Public Health. 2021;21(1):1–8.",
+        "journal-title": "BMC Public Health"
+      },
+      {
+        "issue": "9",
+        "key": "13034_CR7",
+        "doi-asserted-by": "publisher",
+        "first-page": "1668",
+        "DOI": "10.1007/s10964-019-01085-0",
+        "volume": "48",
+        "author": "R Feiss",
+        "year": "2019",
+        "unstructured": "Feiss R, Dolinger SB, Merritt M, Reiche E, Martin K, Yanes JA, Thomas CM, Pangelinan M. A systematic review and meta-analysis of school-based stress, anxiety, and depression prevention programs for adolescents. J Youth Adolesc. 2019;48(9):1668–85.",
+        "journal-title": "J Youth Adolesc"
+      },
+      {
+        "issue": "12",
+        "key": "13034_CR8",
+        "doi-asserted-by": "publisher",
+        "first-page": "1011",
+        "DOI": "10.1016/S2215-0366(19)30403-1",
+        "volume": "6",
+        "author": "DM Caldwell",
+        "year": "2019",
+        "unstructured": "Caldwell DM, Davies SR, Hetrick SE, Palmer JC, Caro P, López-López JA, Gunnell D, Kidger J, Thomas J, French C, Stockings E. School-based interventions to prevent anxiety and depression in children and young people: a systematic review and network meta-analysis. The Lancet Psychiatry. 2019;6(12):1011–20.",
+        "journal-title": "The Lancet Psychiatry"
+      },
+      {
+        "issue": "18",
+        "key": "13034_CR9",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.3310/phr07180",
+        "volume": "7",
+        "author": "C Bonell",
+        "year": "2019",
+        "unstructured": "Bonell C, Allen E, Warren E, McGowan J, Bevilacqua L, Jamal F, Sadique Z, Legood R, Wiggins M, Opondo C, Mathiot A. Modifying the secondary school environment to reduce bullying and aggression: the INCLUSIVE cluster RCT. Public Health Research. 2019;7(18):1–64.",
+        "journal-title": "Public Health Research"
+      },
+      {
+        "issue": "1",
+        "key": "13034_CR10",
+        "doi-asserted-by": "crossref",
+        "first-page": "35",
+        "DOI": "10.53841/bpsecp.2010.27.1.35",
+        "volume": "27",
+        "author": "E Hampton",
+        "year": "2010",
+        "unstructured": "Hampton E, Roberts W, Hammond N, Carvalho A. Evaluating the impact of Rtime: An intervention for schools that aims to develop relationships, raise enjoyment and reduce bullying. Educ Child Psychol. 2010;27(1):35.",
+        "journal-title": "Educ Child Psychol"
+      },
+      {
+        "issue": "4",
+        "key": "13034_CR11",
+        "first-page": "12",
+        "volume": "2",
+        "author": "N Kohoulat",
+        "year": "2015",
+        "unstructured": "Kohoulat N, Dehghani MR, Kohoulat N. Perceived school climate and students’ mental health. Int J Sch Health. 2015;2(4):12–7.",
+        "journal-title": "Int J Sch Health"
+      },
+      {
+        "issue": "3",
+        "key": "13034_CR12",
+        "doi-asserted-by": "publisher",
+        "first-page": "357",
+        "DOI": "10.3102/0034654313483907",
+        "volume": "83",
+        "author": "A Thapa",
+        "year": "2013",
+        "unstructured": "Thapa A, Cohen J, Guffey S, Higgins-D’Alessandro A. A review of school climate research. Rev Educ Res. 2013;83(3):357–85.",
+        "journal-title": "Rev Educ Res"
+      },
+      {
+        "key": "13034_CR13",
+        "unstructured": "World Health Organization. Mental Health: Strengthening our response Geneva: World Health Organization. https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response (2018). Accessed 24 Feb 2022."
+      },
+      {
+        "issue": "7",
+        "key": "13034_CR14",
+        "doi-asserted-by": "publisher",
+        "first-page": "647",
+        "DOI": "10.1007/s00127-018-1530-1",
+        "volume": "53",
+        "author": "M O’Reilly",
+        "year": "2018",
+        "unstructured": "O’Reilly M, Svirydzenka N, Adams S, Dogra N. Review of mental health promotion interventions in schools. Soc Psychiatry Psychiatr Epidemiol. 2018;53(7):647–62.",
+        "journal-title": "Soc Psychiatry Psychiatr Epidemiol"
+      },
+      {
+        "issue": "sup1",
+        "key": "13034_CR15",
+        "doi-asserted-by": "publisher",
+        "first-page": "2",
+        "DOI": "10.1080/1754730X.2008.9715740",
+        "volume": "1",
+        "author": "MD Weist",
+        "year": "2008",
+        "unstructured": "Weist MD, Murray M. Advancing school mental health promotion globally. Adv School Ment Health Promot. 2008;1(sup1):2–12.",
+        "journal-title": "Adv School Ment Health Promot"
+      },
+      {
+        "issue": "6",
+        "key": "13034_CR16",
+        "doi-asserted-by": "publisher",
+        "first-page": "1209",
+        "DOI": "10.1016/S0277-9536(02)00120-X",
+        "volume": "56",
+        "author": "WA Markham",
+        "year": "2003",
+        "unstructured": "Markham WA, Aveyard P. A new theory of health promoting schools based on human functioning, school organisation and pedagogic practice. Soc Sci Med. 2003;56(6):1209–20.",
+        "journal-title": "Soc Sci Med"
+      },
+      {
+        "issue": "24",
+        "key": "13034_CR17",
+        "doi-asserted-by": "publisher",
+        "first-page": "242",
+        "DOI": "10.1016/j.healthplace.2013.09.014",
+        "volume": "1",
+        "author": "CP Bonell",
+        "year": "2013",
+        "unstructured": "Bonell CP, Fletcher A, Jamal F, Wells H, Harden A, Murphy S, Thomas J. Theories of how the school environment impacts on student health: systematic review and synthesis. Health Place. 2013;1(24):242–9.",
+        "journal-title": "Health Place"
+      },
+      {
+        "issue": "88",
+        "key": "13034_CR18",
+        "doi-asserted-by": "publisher",
+        "first-page": "121",
+        "DOI": "10.1016/j.ijer.2018.01.012",
+        "volume": "1",
+        "author": "JM Aldridge",
+        "year": "2018",
+        "unstructured": "Aldridge JM, McChesney K. The relationships between school climate and adolescent mental health and wellbeing: a systematic literature review. Int J Educ Res. 2018;1(88):121–45.",
+        "journal-title": "Int J Educ Res"
+      },
+      {
+        "issue": "1",
+        "key": "13034_CR19",
+        "doi-asserted-by": "publisher",
+        "first-page": "180",
+        "DOI": "10.1177/016146810911100108",
+        "volume": "111",
+        "author": "J Cohen",
+        "year": "2009",
+        "unstructured": "Cohen J, McCabe L, Michelli NM, Pickeral T. School climate: research, policy, practice, and teacher education. Teach Coll Rec. 2009;111(1):180–213.",
+        "journal-title": "Teach Coll Rec"
+      },
+      {
+        "issue": "4",
+        "key": "13034_CR20",
+        "doi-asserted-by": "publisher",
+        "first-page": "411",
+        "DOI": "10.1080/00131881.2013.844944",
+        "volume": "55",
+        "author": "D Kohl",
+        "year": "2013",
+        "unstructured": "Kohl D, Recchia S, Steffgen G. Measuring school climate: an overview of measurement scales. Educ Res. 2013;55(4):411–26.",
+        "journal-title": "Educ Res"
+      },
+      {
+        "issue": "2",
+        "key": "13034_CR21",
+        "doi-asserted-by": "publisher",
+        "first-page": "315",
+        "DOI": "10.1007/s10648-015-9319-1",
+        "volume": "28",
+        "author": "MT Wang",
+        "year": "2016",
+        "unstructured": "Wang MT, Degol JL. School climate: a review of the construct, measurement, and impact on student outcomes. Educ Psychol Rev. 2016;28(2):315–52.",
+        "journal-title": "Educ Psychol Rev"
+      },
+      {
+        "issue": "2",
+        "key": "13034_CR22",
+        "doi-asserted-by": "publisher",
+        "first-page": "129",
+        "DOI": "10.1080/09243450802095278",
+        "volume": "19",
+        "author": "LT Schoen",
+        "year": "2008",
+        "unstructured": "Schoen LT, Teddlie C. A new model of school culture: a response to a call for conceptual clarity. Sch Eff Sch Improv. 2008;19(2):129–53.",
+        "journal-title": "Sch Eff Sch Improv"
+      },
+      {
+        "issue": "4",
+        "key": "13034_CR23",
+        "doi-asserted-by": "publisher",
+        "first-page": "505",
+        "DOI": "10.1080/03054985.2011.595552",
+        "volume": "37",
+        "author": "M Van Houtte",
+        "year": "2011",
+        "unstructured": "Van Houtte M, Van Maele D. The black box revelation: in search of conceptual clarity regarding climate and culture in school effectiveness research. Oxf Rev Educ. 2011;37(4):505–24.",
+        "journal-title": "Oxf Rev Educ"
+      },
+      {
+        "issue": "1",
+        "key": "13034_CR24",
+        "doi-asserted-by": "publisher",
+        "first-page": "35",
+        "DOI": "10.1007/s10648-017-9401-y",
+        "volume": "30",
+        "author": "KM Rudasill",
+        "year": "2018",
+        "unstructured": "Rudasill KM, Snyder KE, Levinson H, Adelson JL. Systems view of school climate: a theoretical framework for research. Educ Psychol Rev. 2018;30(1):35–60.",
+        "journal-title": "Educ Psychol Rev"
+      },
+      {
+        "key": "13034_CR25",
+        "unstructured": "Bronfenbrenner U. Ecological systems theory. In: Vasta R., editor. Six theories of child development: revised formulations and current issues. London: Jessica Kingsley; 1992. p. 187–249."
+      },
+      {
+        "key": "13034_CR26",
+        "unstructured": "Baars S, Shaw B, Mulcahy E, Menzies L. School cultures and practices: supporting the attainment of disadvantaged pupils. A qualitative comparison of London and non-London schools. https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/732559/London_Effect_Qual_Research_-_Research_Brief.pdf (2018). Accessed 24 Feb 2022."
+      },
+      {
+        "issue": "4",
+        "key": "13034_CR27",
+        "doi-asserted-by": "publisher",
+        "first-page": "321",
+        "DOI": "10.1080/19361653.2012.714343",
+        "volume": "9",
+        "author": "WW Black",
+        "year": "2012",
+        "unstructured": "Black WW, Fedewa AL, Gonzalez KA. Effects of “Safe School” programs and policies on the social climate for sexual-minority youth: a review of the literature. J LGBT Youth. 2012;9(4):321–39.",
+        "journal-title": "J LGBT Youth"
+      },
+      {
+        "issue": "8",
+        "key": "13034_CR28",
+        "doi-asserted-by": "publisher",
+        "first-page": "1731",
+        "DOI": "10.1007/s10964-018-0866-x",
+        "volume": "47",
+        "author": "JK Day",
+        "year": "2018",
+        "unstructured": "Day JK, Perez-Brumer A, Russell ST. Safe schools? Transgender youth’s school experiences and perceptions of school climate. J Youth Adolesc. 2018;47(8):1731–42.",
+        "journal-title": "J Youth Adolesc"
+      },
+      {
+        "issue": "10",
+        "key": "13034_CR29",
+        "doi-asserted-by": "publisher",
+        "first-page": "1175",
+        "DOI": "10.1007/s10964-010-9540-7",
+        "volume": "39",
+        "author": "JK McGuire",
+        "year": "2010",
+        "unstructured": "McGuire JK, Anderson CR, Toomey RB, Russell ST. School climate for transgender youth: a mixed method investigation of student experiences and school responses. J Youth Adolesc. 2010;39(10):1175–88.",
+        "journal-title": "J Youth Adolesc"
+      },
+      {
+        "key": "13034_CR30",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Peter T, Taylor C, Campbell C. “You can’t break… when you’re already broken”: The importance of school climate to suicidality among LGBTQ youth. J Gay Lesbian Ment Health. 2016;20(3):195–213.",
+        "DOI": "10.1080/19359705.2016.1171188"
+      },
+      {
+        "key": "13034_CR31",
+        "unstructured": "Berg S, Willis-Stewart S, Kendall S. Creating healthy schools and student engagement: The Got Health? Initiative. Revue phénEPS/PHEnex J. 2016;8(1):1–12."
+      },
+      {
+        "issue": "10",
+        "key": "13034_CR32",
+        "doi-asserted-by": "publisher",
+        "first-page": "854",
+        "DOI": "10.1136/jech.2004.028662",
+        "volume": "60",
+        "author": "F Baum",
+        "year": "2006",
+        "unstructured": "Baum F, MacDougall C, Smith D. Participatory action research. J Epidemiol Community Health. 2006;60(10):854.",
+        "journal-title": "J Epidemiol Community Health"
+      },
+      {
+        "key": "13034_CR33",
+        "doi-asserted-by": "publisher",
+        "first-page": "27",
+        "DOI": "10.4324/9780203933671",
+        "volume-title": "Introduction: Connecting people, participation and place. In Participatory action research approaches and methods",
+        "author": "S Kindon",
+        "year": "2007",
+        "unstructured": "Kindon S, Pain R, Kesby M. Introduction: Connecting people, participation and place. In Participatory action research approaches and methods. London: Routledge; 2007. p. 27–32."
+      },
+      {
+        "key": "13034_CR34",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kaluzeviciute G, Jessiman T, Burn AM, Ford T, Geijer-Simpson E, Kidger J, Limmer M, Ramsay SE, Spencer L. participatory action research on school culture and student mental health: a study protocol. Int J Qual Methods. 2021;21(20):16094069211047752.",
+        "DOI": "10.1177/16094069211047753"
+      },
+      {
+        "key": "13034_CR35",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kaluzeviciute G, Jessiman T, Burn A, Ford T, Kidger J, Leonard N, Limmer M, Spencer L. Studying Mental Health in Schools: A Participatory Action Research (PAR) Approach in Public Mental Health. J Concurrent Dis. 2022. https://concurrentdisorders.ca/2022/02/07/studying-mental-health-in-schools-a-participatory-action-research-par-approach-in-public-mental-health/. Accessed 29 Mar 2022.",
+        "DOI": "10.54127/RNUO8607"
+      },
+      {
+        "issue": "6",
+        "key": "13034_CR36",
+        "doi-asserted-by": "publisher",
+        "first-page": "349",
+        "DOI": "10.1093/intqhc/mzm042",
+        "volume": "19",
+        "author": "A Tong",
+        "year": "2007",
+        "unstructured": "Tong A, Sainsbury P, Craig J. Consolidated criteria for reporting qualitative research (COREQ): a 32-item checklist for interviews and focus groups. Int J Qual Health Care. 2007;19(6):349–57.",
+        "journal-title": "Int J Qual Health Care"
+      },
+      {
+        "issue": "1",
+        "key": "13034_CR37",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1186/1471-2288-13-117",
+        "volume": "13",
+        "author": "NK Gale",
+        "year": "2013",
+        "unstructured": "Gale NK, Heath G, Cameron E, Rashid S, Redwood S. Using the framework method for the analysis of qualitative data in multi-disciplinary health research. BMC Med Res Methodol. 2013;13(1):1–8.",
+        "journal-title": "BMC Med Res Methodol"
+      },
+      {
+        "key": "13034_CR38",
+        "volume-title": "Qualitative research practice: a guide for social science students and researchers",
+        "author": "J Ritchie",
+        "year": "2013",
+        "unstructured": "Ritchie J, Lewis J, Nicholls CM, Ormston R. Qualitative research practice: a guide for social science students and researchers. Thousand Oaks: Sage; 2013."
+      },
+      {
+        "key": "13034_CR39",
+        "volume-title": "Qualitative data analysis: a methods sourcebook",
+        "author": "MB Miles",
+        "year": "2020",
+        "unstructured": "Miles MB, Huberman AM, Saldana J. Qualitative data analysis: a methods sourcebook. Thousand Oaks: Sage; 2020."
+      },
+      {
+        "issue": "3",
+        "key": "13034_CR40",
+        "doi-asserted-by": "publisher",
+        "first-page": "565",
+        "DOI": "10.1192/bjp.2019.19",
+        "volume": "215",
+        "author": "J Deighton",
+        "year": "2019",
+        "unstructured": "Deighton J, Lereya ST, Casey P, Patalay P, Humphrey N, Wolpert M. Prevalence of mental health problems in schools: poverty and other risk factors among 28 000 adolescents in England. Br J Psychiatry. 2019;215(3):565–7.",
+        "journal-title": "Br J Psychiatry"
+      },
+      {
+        "key": "13034_CR41",
+        "volume-title": "Transforming Children and Young People’s Mental Health Provision: a Green Paper. (Cm 9523)",
+        "author": "Department for Health & Department for Education",
+        "year": "2017",
+        "unstructured": "Department for Health & Department for Education. Transforming Children and Young People’s Mental Health Provision: a Green Paper. (Cm 9523). London: The Stationery Office; 2017."
+      },
+      {
+        "key": "13034_CR42",
+        "unstructured": "Bernstein B. Class, codes and control, Vol 3: Towards a theory of educational transmission. London: Routledge; 1975."
+      }
+    ],
+    "container-title": [
+      "BMC Public Health"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://link.springer.com/content/pdf/10.1186/s12889-022-13034-x.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://link.springer.com/article/10.1186/s12889-022-13034-x/fulltext.html",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://link.springer.com/content/pdf/10.1186/s12889-022-13034-x.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          1,
+          30
+        ]
+      ],
+      "date-time": "2023-01-30T16:45:54Z",
+      "timestamp": 1675097154000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://bmcpublichealth.biomedcentral.com/articles/10.1186/s12889-022-13034-x"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          3,
+          30
+        ]
+      ]
+    },
+    "references-count": 42,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2022,
+            12
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "13034"
+    ],
+    "URL": "https://doi.org/10.1186/s12889-022-13034-x",
+    "relation": {},
+    "ISSN": [
+      "1471-2458"
+    ],
+    "issn-type": [
+      {
+        "value": "1471-2458",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          3,
+          30
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "10 November 2021",
+        "order": 1,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "18 March 2022",
+        "order": 2,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "30 March 2022",
+        "order": 3,
+        "name": "first_online",
+        "label": "First Online",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "order": 1,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Declarations"
+        }
+      },
+      {
+        "value": "The study received ethical approval from the Faculty of Health and Medicine Research Ethics Committee (FHMREC) at Lancaster University in July 2020 (ref. FHMREC19100) and the research was conducted in accordance with their guidelines.Informed consent was obtained from all individual participants included in the study. For young people under the age of 16 years, written informed consent was also obtained from the parents/carers. Verbal informed consent from all participants was obtained prior to the interview/focus group. This included consent for publication of the findings and the use of anonymised quotations in publications.",
+        "order": 2,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Ethics approval and consent to participate"
+        }
+      },
+      {
+        "value": "Not applicable.",
+        "order": 3,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Consent for publication"
+        }
+      },
+      {
+        "value": "The authors have no competing interests to declare.",
+        "order": 4,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Competing interests"
+        }
+      }
+    ],
+    "article-number": "619"
+  }
+}

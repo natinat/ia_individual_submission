@@ -1,0 +1,845 @@
+{
+  "doi": "10.1371/journal.pgph.0000628",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:27:52.538512+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          5
+        ]
+      ],
+      "date-time": "2026-12-05T16:33:02Z",
+      "timestamp": 1796488382794,
+      "version": "4.11.3"
+    },
+    "reference-count": 65,
+    "publisher": "Public Library of Science (PLoS)",
+    "issue": "10",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              10,
+              21
+            ]
+          ],
+          "date-time": "2022-10-21T00:00:00Z",
+          "timestamp": 1666310400000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100000272",
+        "name": "National Institute for Health Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "NIHR300914"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "NIHR300914"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000272",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100018336",
+        "name": "National Institute for Health Research Health Protection Research Unit",
+        "doi-asserted-by": "publisher",
+        "id": [
+          {
+            "id": "10.13039/100018336",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "www.plosglobalpublichealth.org"
+      ],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "PLOS Glob Public Health"
+    ],
+    "abstract": "<jats:p>Maintaining routine vaccination coverage is essential to avoid outbreaks of vaccine-preventable diseases. We aimed to understand the international impact of the COVID-19 pandemic on routine vaccination in pregnant women and children aged 0-5-years-old. A systematic review of quantitative and mixed methods studies exploring changes in vaccination coverage, vaccination services, and vaccine confidence since the start of the Covid-19 pandemic was conducted. MEDLINE, EMBASE, CINHAL, PsychINFO, Web of Science, Google Scholar, World Health Organisation, UK Government Joint Committee on Vaccination and Immunisation (including EU and US equivalents), and SAGE Journals were searched between 15-17th June 2021. Selected studies included pregnant women, health professionals, and/or infants aged 0-5-years-old including their parents (population); reported on the Covid-19 pandemic (exposure); presented comparisons with pre-COVID-19 pandemic period (comparator) and reported changes in routine maternal and infant vaccination coverage, services, and confidence (outcomes). Sources published only in non-English language were excluded. The Newcastle Ottawa Scale was used to assess study quality and risk of bias (ROB), and a narrative synthesis was undertaken. This review has been registered with PROSPERO (CRD42021262449). 30 studies were included in the review; data from 20 high-income countries (HICs), seven low- and middle-income countries (LMICs), and three regional studies (groups of countries). 18 studies had a low ROB, 12 had a higher risk, however both low and high ROB studies showed similar results. Two studies meeting the inclusion criteria discussed changes in routine vaccinations for pregnant women while 29 studies discussed infants. Both groups experienced declines in vaccination coverage (up to -79%) with larger disruptions in the accessibility and delivery of vaccination services reported within LMICs compared to HICs. Changes in vaccine confidence remained unclear. The COVID-19 pandemic resulted in decreased vaccine coverage and reduced routine vaccination services for pregnant women and infants, impacts on vaccine confidence requires more research.</jats:p>",
+    "DOI": "10.1371/journal.pgph.0000628",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          21
+        ]
+      ],
+      "date-time": "2022-10-21T17:23:51Z",
+      "timestamp": 1666373031000
+    },
+    "page": "e0000628",
+    "update-policy": "https://doi.org/10.1371/journal.pgph.corrections_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 42,
+    "title": [
+      "The impact of the Covid-19 pandemic on the uptake of routine maternal and infant vaccines globally: A systematic review"
+    ],
+    "prefix": "10.1371",
+    "volume": "2",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-3794-3937",
+        "authenticated-orcid": true,
+        "given": "Amira",
+        "family": "Yunusa",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9884-0555",
+        "authenticated-orcid": true,
+        "given": "Christie",
+        "family": "Cabral",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4639-9067",
+        "authenticated-orcid": true,
+        "given": "Emma",
+        "family": "Anderson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "340",
+    "published-online": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          21
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "issue": "suppl 4",
+        "key": "pgph.0000628.ref001",
+        "doi-asserted-by": "crossref",
+        "first-page": "S119",
+        "DOI": "10.1093/cid/ciw550",
+        "article-title": "Pertussis in Young Infants Throughout the World",
+        "volume": "63",
+        "author": "JD Cherry",
+        "year": "2016",
+        "journal-title": "Clinical Infectious Diseases"
+      },
+      {
+        "key": "pgph.0000628.ref002",
+        "first-page": "369",
+        "article-title": "Routine vaccination during covid-19 pandemic response",
+        "author": "S Saxena",
+        "year": "2020",
+        "journal-title": "BMJ"
+      },
+      {
+        "key": "pgph.0000628.ref003",
+        "unstructured": "Vaccines and immunization [Internet]. [cited 2022 Mar 30]. Available from: https://www.who.int/health-topics/vaccines-and-immunization#tab=tab_1"
+      },
+      {
+        "key": "pgph.0000628.ref004",
+        "unstructured": "Whooping cough vaccination in pregnancy—NHS [Internet]. [cited 2022 Mar 30]. Available from: https://www.nhs.uk/pregnancy/keeping-well/whooping-cough-vaccination/"
+      },
+      {
+        "key": "pgph.0000628.ref005",
+        "unstructured": "WHO Coronavirus (COVID-19) Dashboard | WHO Coronavirus (COVID-19) Dashboard With Vaccination Data [Internet]. [cited 2022 Mar 30]. Available from: https://covid19.who.int/"
+      },
+      {
+        "issue": "4",
+        "key": "pgph.0000628.ref006",
+        "doi-asserted-by": "crossref",
+        "first-page": "e448",
+        "DOI": "10.1016/S2214-109X(17)30078-5",
+        "article-title": "Effect of Ebola virus disease on maternal and child health services in Guinea: a retrospective observational cohort study",
+        "volume": "5",
+        "author": "A Delamou",
+        "year": "2017",
+        "journal-title": "Lancet Glob Health"
+      },
+      {
+        "issue": "1",
+        "key": "pgph.0000628.ref007",
+        "article-title": "Impact of the Ebola outbreak on routine immunization in western area, Sierra Leone—a field survey from an Ebola epidemic area",
+        "volume": "17",
+        "author": "X Sun",
+        "year": "2017",
+        "journal-title": "BMC Public Health [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref008",
+        "unstructured": "Vaccination—Our World in Data [Internet]. [cited 2022 Mar 30]. Available from: https://ourworldindata.org/vaccination#citation"
+      },
+      {
+        "issue": "6",
+        "key": "pgph.0000628.ref009",
+        "doi-asserted-by": "crossref",
+        "first-page": "653",
+        "DOI": "10.1093/inthealth/ihz120",
+        "article-title": "Taking stock of global immunisation coverage progress: the gains, the losses and the journey ahead",
+        "volume": "13",
+        "author": "CA Nnaji",
+        "year": "2021",
+        "journal-title": "Int Health"
+      },
+      {
+        "issue": "12",
+        "key": "pgph.0000628.ref010",
+        "doi-asserted-by": "crossref",
+        "first-page": "4292",
+        "DOI": "10.3390/ijerph17124292",
+        "article-title": "Barriers to Accessing Maternal Care in Low Income Countries in Africa: A Systematic Review",
+        "volume": "17",
+        "author": "R Dahab",
+        "year": "2020",
+        "journal-title": "Int J Environ Res Public Health"
+      },
+      {
+        "issue": "Suppl 2",
+        "key": "pgph.0000628.ref011",
+        "first-page": "S49",
+        "article-title": "Health equity: challenges in low income countries",
+        "volume": "9",
+        "author": "CG Orach",
+        "year": "2009",
+        "journal-title": "Afr Health Sci."
+      },
+      {
+        "key": "pgph.0000628.ref012",
+        "unstructured": "Routine immunisation worldwide holds firm despite the pandemic | Gavi, the Vaccine Alliance [Internet]. [cited 2022 Mar 30]. Available from: https://www.gavi.org/vaccineswork/routine-immunisation-worldwide-holds-firm-despite-pandemic"
+      },
+      {
+        "issue": "1",
+        "key": "pgph.0000628.ref013",
+        "doi-asserted-by": "crossref",
+        "first-page": "47",
+        "DOI": "10.1186/s12961-020-00560-6",
+        "article-title": "Exploring why global health needs are unmet by research efforts: the potential influences of geography, industry and publication incentives",
+        "volume": "18",
+        "author": "A Yegros-Yegros",
+        "year": "2020",
+        "journal-title": "Health Res Policy Syst."
+      },
+      {
+        "issue": "1",
+        "key": "pgph.0000628.ref014",
+        "doi-asserted-by": "crossref",
+        "first-page": "47",
+        "DOI": "10.1186/s12961-020-00560-6",
+        "article-title": "Exploring why global health needs are unmet by research efforts: the potential influences of geography, industry and publication incentives",
+        "volume": "18",
+        "author": "A Yegros-Yegros",
+        "year": "2020",
+        "journal-title": "Heal Res policy Syst [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref015",
+        "unstructured": "Cochrane Handbook for Systematic Reviews of Interventions | Cochrane Training [Internet]. [cited 2022 Mar 30]. Available from: https://training.cochrane.org/handbook/current"
+      },
+      {
+        "key": "pgph.0000628.ref016",
+        "article-title": "The impact of patient, intervention, comparison, outcome (PICO) as a search strategy tool on literature search quality: a systematic review",
+        "author": "MB Eriksen",
+        "year": "2018",
+        "journal-title": "Journal of the Medical Library Association"
+      },
+      {
+        "key": "pgph.0000628.ref017",
+        "unstructured": "WHO Immunization Data portal [Internet]. [cited 2022 Aug 24]. Available from: https://immunizationdata.who.int/listing.html?topic=vaccine-schedule&location="
+      },
+      {
+        "key": "pgph.0000628.ref018",
+        "unstructured": "Coronavirus Disease (COVID-19) [Internet]. [cited 2022 Mar 30]. Available from: https://www.who.int/india/emergencies/coronavirus-disease-(covid-19)"
+      },
+      {
+        "key": "pgph.0000628.ref019",
+        "article-title": "WHO Declares COVID-19 a Pandemic.",
+        "author": "D Cucinotta",
+        "year": "2020",
+        "journal-title": "Acta Biomed [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref020",
+        "unstructured": "Medical Subject Headings—Home Page [Internet]. [cited 2022 Mar 30]. Available from: https://www.nlm.nih.gov/mesh/meshhome.html"
+      },
+      {
+        "key": "pgph.0000628.ref021",
+        "unstructured": "PRISMA [Internet]. [cited 2022 Mar 30]. Available from: http://www.prisma-statement.org/"
+      },
+      {
+        "key": "pgph.0000628.ref022",
+        "unstructured": "World Bank Country and Lending Groups–World Bank Data Help Desk [Internet]. [cited 2022 Mar 30]. Available from: https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+      },
+      {
+        "key": "pgph.0000628.ref023",
+        "unstructured": "Ottawa Hospital Research Institute [Internet]. [cited 2022 Mar 30]. Available from: http://www.ohri.ca/programs/clinical_epidemiology/oxford.asp"
+      },
+      {
+        "issue": "1",
+        "key": "pgph.0000628.ref024",
+        "doi-asserted-by": "crossref",
+        "first-page": "e0147601",
+        "DOI": "10.1371/journal.pone.0147601",
+        "article-title": "Panethnic Differences in Blood Pressure in Europe: A Systematic Review and Meta-Analysis",
+        "volume": "11",
+        "author": "PA Modesti",
+        "year": "2016",
+        "journal-title": "PLoS One"
+      },
+      {
+        "key": "pgph.0000628.ref025",
+        "doi-asserted-by": "crossref",
+        "first-page": "l6890",
+        "DOI": "10.1136/bmj.l6890",
+        "article-title": "Synthesis without meta-analysis (SWiM) in systematic reviews: reporting guideline",
+        "author": "M Campbell",
+        "year": "2020",
+        "journal-title": "BMJ"
+      },
+      {
+        "key": "pgph.0000628.ref026",
+        "unstructured": "National Institute for Health Research. Narrative Synthesis [Internet]. National Institute for Health Research. [cited 2022 Mar 30]. Available from: http://www.nihrcrsu.org/guidance/narrative_synthesis/"
+      },
+      {
+        "key": "pgph.0000628.ref027",
+        "first-page": "21",
+        "article-title": "Changes in childhood vaccination during the coronavirus disease 2019 pandemic in Japan",
+        "volume": "21",
+        "author": "Y Aizawa",
+        "year": "2021",
+        "journal-title": "Vaccine [Internet]"
+      },
+      {
+        "issue": "1",
+        "key": "pgph.0000628.ref028",
+        "first-page": "1",
+        "article-title": "COVID-19 and Primary Measles Vaccination Rates in a Large Primary Care Network",
+        "volume": "147",
+        "author": "SM Bode",
+        "year": "2021",
+        "journal-title": "Pediatrics [Internet]"
+      },
+      {
+        "issue": "30",
+        "key": "pgph.0000628.ref029",
+        "doi-asserted-by": "crossref",
+        "first-page": "999",
+        "DOI": "10.15585/mmwr.mm6930a3",
+        "article-title": "Notes from the Field: Rebound in Routine Childhood Vaccine Administration Following Decline During the COVID-19 Pandemic—New York City, March 1-June 27, 2020",
+        "volume": "69",
+        "author": "M Langdon-Embry",
+        "year": "2020",
+        "journal-title": "MMWR Morb Mortal Wkly Rep [Internet]"
+      },
+      {
+        "issue": "7",
+        "key": "pgph.0000628.ref030",
+        "doi-asserted-by": "crossref",
+        "first-page": "1039",
+        "DOI": "10.1016/j.vaccine.2020.12.080",
+        "article-title": "Short term impact of the COVID-19 pandemic on incidence of vaccine preventable diseases and participation in routine infant vaccinations in the Netherlands in the period March-September 2020",
+        "volume": "39",
+        "author": "M Middeldorp",
+        "year": "2021",
+        "journal-title": "Vaccine [Internet]"
+      },
+      {
+        "issue": "5",
+        "key": "pgph.0000628.ref031",
+        "doi-asserted-by": "crossref",
+        "first-page": "780",
+        "DOI": "10.1016/j.vaccine.2020.12.054",
+        "article-title": "Childhood vaccinations: Hidden impact of COVID-19 on children in Singapore",
+        "volume": "39",
+        "author": "Y Zhong",
+        "year": "2021",
+        "journal-title": "Vaccine [Internet]"
+      },
+      {
+        "issue": "25",
+        "key": "pgph.0000628.ref032",
+        "doi-asserted-by": "crossref",
+        "first-page": "3333",
+        "DOI": "10.1016/j.vaccine.2021.04.050",
+        "article-title": "Childhood immunization during the COVID-19 pandemic in Texas",
+        "volume": "39",
+        "author": "T Nuzhath",
+        "year": "2021",
+        "journal-title": "Vaccine [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref033",
+        "first-page": "1",
+        "article-title": "Impact of the COVID-19 pandemic on the provision of routine childhood immunizations in Ontario, Canada",
+        "volume": "01",
+        "author": "PP Piché-Renaud",
+        "year": "2021",
+        "journal-title": "Vaccine [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref034",
+        "author": "England PH",
+        "year": "2021",
+        "journal-title": "Pertussis vaccination programme for pregnant women update: vaccine coverage in England, January to March 2021 and 2020 to 2021 annual coverage"
+      },
+      {
+        "key": "pgph.0000628.ref035",
+        "first-page": "15",
+        "author": "PH England",
+        "year": "2021",
+        "journal-title": "Impact of COVID-19 on childhood vaccination counts to week 17 in 2021, and vaccine coverage to March 2021 in England: interim analyses"
+      },
+      {
+        "key": "pgph.0000628.ref036",
+        "author": "H Skirrow",
+        "year": "2021",
+        "journal-title": "Delivering routine immunisations in London during the Covid-19 pandemic: lessons for future vaccine delivery"
+      },
+      {
+        "issue": "1",
+        "key": "pgph.0000628.ref037",
+        "first-page": "22",
+        "volume": "9",
+        "author": "JH Yu",
+        "year": "2020",
+        "journal-title": "Sustained Vaccination Coverage during the Coronavirus Disease 2019 Epidemic in the Republic of Korea"
+      },
+      {
+        "issue": "20",
+        "key": "pgph.0000628.ref038",
+        "doi-asserted-by": "crossref",
+        "first-page": "630",
+        "DOI": "10.15585/mmwr.mm6920e1",
+        "article-title": "Decline in Child Vaccination Coverage During the COVID-19 Pandemic—Michigan Care Improvement Registry, May 2016-May 2020",
+        "volume": "69",
+        "author": "CA Bramer",
+        "year": "2020",
+        "journal-title": "MMWR Morb Mortal Wkly Rep [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref039",
+        "article-title": "National Swedish survey showed that child health services and routine immunisation programmes were resilient during the early COVID-19 pandemic",
+        "author": "K Falkenstein Hagander",
+        "year": "2021",
+        "journal-title": "Acta paediatr scand [Internet]"
+      },
+      {
+        "issue": "23",
+        "key": "pgph.0000628.ref040",
+        "doi-asserted-by": "crossref",
+        "first-page": "840",
+        "DOI": "10.15585/mmwr.mm7023a2",
+        "article-title": "Impact of the COVID-19 Pandemic on Administration of Selected Routine Childhood and Adolescent Vaccinations—10 U.S. Jurisdictions, March-September 2020",
+        "volume": "70",
+        "author": "B Patel Murthy",
+        "year": "2021",
+        "journal-title": "MMWR Morb Mortal Wkly Rep [Internet]"
+      },
+      {
+        "issue": "19",
+        "key": "pgph.0000628.ref041",
+        "doi-asserted-by": "crossref",
+        "first-page": "591",
+        "DOI": "10.15585/mmwr.mm6919e2",
+        "article-title": "Effects of the COVID-19 Pandemic on Routine Pediatric Vaccine Ordering and Administration—United States, 2020",
+        "volume": "69",
+        "author": "JM Santoli",
+        "year": "2020",
+        "journal-title": "MMWR Morb Mortal Wkly Rep [Internet]"
+      },
+      {
+        "issue": "6",
+        "key": "pgph.0000628.ref042",
+        "first-page": "12",
+        "article-title": "COVID-19 and Parent Intention to Vaccinate Their Children Against Influenza",
+        "volume": "146",
+        "author": "RL Sokol",
+        "year": "2020",
+        "journal-title": "Pediatrics [Internet]"
+      },
+      {
+        "issue": "12 December",
+        "key": "pgph.0000628.ref043",
+        "article-title": "Parents’ and guardians’ views and experiences of accessing routine childhood vaccinations during the coronavirus (COVID-19) pandemic: A mixed methods study in England",
+        "volume": "15",
+        "author": "S Bell",
+        "year": "2021",
+        "journal-title": "PLoS One [Internet]"
+      },
+      {
+        "issue": "27",
+        "key": "pgph.0000628.ref044",
+        "doi-asserted-by": "crossref",
+        "first-page": "859",
+        "DOI": "10.15585/mmwr.mm6927a2",
+        "article-title": "Provision of Pediatric Immunization Services During the COVID-19 Pandemic: an Assessment of Capacity Among Pediatric Immunization Providers Participating in the Vaccines for Children Program—United States, May 2020",
+        "volume": "69",
+        "author": "TM Vogt",
+        "year": "2020",
+        "journal-title": "MMWR Morb Mortal Wkly Rep [Internet]"
+      },
+      {
+        "issue": "2",
+        "key": "pgph.0000628.ref045",
+        "first-page": "E125",
+        "article-title": "Paediatric activities and adherence to vaccinations during the COVID-19 epidemic period in Tuscany, Italy: a survey of paediatricians",
+        "volume": "61",
+        "author": "A Bechini",
+        "year": "2020",
+        "journal-title": "J Prev Med Hyg [Internet]"
+      },
+      {
+        "issue": "1",
+        "key": "pgph.0000628.ref046",
+        "doi-asserted-by": "crossref",
+        "first-page": "72",
+        "DOI": "10.1186/s13052-021-01023-6",
+        "article-title": "Pediatric routine vaccinations in the COVID 19 lockdown period: the survey of the",
+        "volume": "47",
+        "author": "R Russo",
+        "year": "2021",
+        "journal-title": "Italian Pediatric SocietyItal J Pediatr [Internet]"
+      },
+      {
+        "issue": "9",
+        "key": "pgph.0000628.ref047",
+        "doi-asserted-by": "crossref",
+        "first-page": "e1118",
+        "DOI": "10.1016/S2214-109X(20)30290-4",
+        "article-title": "Impact of COVID-19 lockdown on routine immunisation in Karachi, Pakistan",
+        "volume": "8",
+        "author": "S Chandir",
+        "year": "2020",
+        "journal-title": "Lancet Glob Health [Internet]"
+      },
+      {
+        "issue": "2",
+        "key": "pgph.0000628.ref048",
+        "doi-asserted-by": "crossref",
+        "first-page": "114",
+        "DOI": "10.7196/SAMJ.2021.v111i2.15243",
+        "article-title": "Child health services during a COVID-19 outbreak in KwaZulu-Natal Province, South Africa",
+        "volume": "111",
+        "author": "C Jensen",
+        "year": "2020",
+        "journal-title": "S Afr Med J [Internet]"
+      },
+      {
+        "issue": "25",
+        "key": "pgph.0000628.ref049",
+        "doi-asserted-by": "crossref",
+        "first-page": "3404",
+        "DOI": "10.1016/j.vaccine.2021.04.046",
+        "article-title": "Missed childhood immunizations during the COVID-19 pandemic in Brazil: Analyses of routine statistics and of a national household survey",
+        "volume": "39",
+        "author": "MF Silveria",
+        "year": "2021",
+        "journal-title": "Vaccine [Internet]"
+      },
+      {
+        "issue": "45",
+        "key": "pgph.0000628.ref050",
+        "doi-asserted-by": "crossref",
+        "first-page": "7146",
+        "DOI": "10.1016/j.vaccine.2020.08.019",
+        "article-title": "Impact of COVID-19 pandemic response on uptake of routine immunizations in Sindh, Pakistan: An analysis of provincial electronic immunization registry data",
+        "volume": "38",
+        "author": "S Chandir",
+        "year": "2020",
+        "journal-title": "Vaccine [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref051",
+        "article-title": "Impact of COVID-19 on routine immunization in Oyo State, Nigeria: Trend analysis of immunization data in the pre-and post-index case period; 2019–2020",
+        "author": "B Olaniyan Akintunde",
+        "year": "2021",
+        "journal-title": "Res Sq [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref052",
+        "first-page": "1",
+        "article-title": "Alteration in vaccination rates and an evaluation of physicians’ perceptions of the possible impact of the SARS-CoV-2 pandemic on childhood vaccinations in Ankara, Turkey.",
+        "author": "A Kara",
+        "year": "2021",
+        "journal-title": "Hum Vaccin Immunother [Internet]"
+      },
+      {
+        "issue": "2",
+        "key": "pgph.0000628.ref053",
+        "doi-asserted-by": "crossref",
+        "first-page": "e0246951",
+        "DOI": "10.1371/journal.pone.0246951",
+        "article-title": "Impact of COVID-19 pandemic on the utilization of routine immunization services in Lebanon.",
+        "volume": "16",
+        "author": "Z Mansour",
+        "year": "2021",
+        "journal-title": "PLoS One [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref054",
+        "doi-asserted-by": "crossref",
+        "first-page": "100140",
+        "DOI": "10.1016/j.lanwpc.2021.100140",
+        "article-title": "Impact of COVID-19 on routine immunisation in South-East Asia and Western Pacific: Disruptions and solutions",
+        "author": "RC Harris",
+        "year": "2021",
+        "journal-title": "Lancet Reg Health West Pac [Internet]"
+      },
+      {
+        "issue": "Suppl 1",
+        "key": "pgph.0000628.ref055",
+        "first-page": "12",
+        "article-title": "The performance of routine immunization in selected African countries during the first six months of the COVID-19 pandemic.",
+        "volume": "37",
+        "author": "BG Masresha",
+        "year": "2020",
+        "journal-title": "Pan Afr Med J [Internet]"
+      },
+      {
+        "issue": "3",
+        "key": "pgph.0000628.ref056",
+        "article-title": "Impact of COVID-19 on Immunization Services for Maternal and Infant Vaccines: Results of a Survey Conducted by Imprint-The Immunising Pregnant Women and Infants Network",
+        "volume": "8",
+        "author": "A Saso",
+        "year": "2020",
+        "journal-title": "Vaccines (Basel) [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref057",
+        "doi-asserted-by": "crossref",
+        "first-page": "o566",
+        "DOI": "10.1136/bmj.o566",
+        "article-title": "Pandemic has accelerated demand for private healthcare, report finds",
+        "volume": "376",
+        "author": "G. Iacobucci",
+        "year": "2022",
+        "journal-title": "BMJ [Internet]"
+      },
+      {
+        "issue": "9",
+        "key": "pgph.0000628.ref058",
+        "doi-asserted-by": "crossref",
+        "first-page": "686",
+        "DOI": "10.1097/JOM.0000000000001962",
+        "article-title": "Job Insecurity and Financial Concern During the COVID-19 Pandemic Are Associated With Worse Mental Health",
+        "volume": "62",
+        "author": "JM Wilson",
+        "year": "2020",
+        "journal-title": "J Occup Environ Med."
+      },
+      {
+        "issue": "11",
+        "key": "pgph.0000628.ref059",
+        "doi-asserted-by": "crossref",
+        "first-page": "794",
+        "DOI": "10.2471/BLT.15.162172",
+        "article-title": "Inequalities in full immunization coverage: Trends in low-and middle-income countries",
+        "volume": "94",
+        "author": "MC Restrepo-Méndez",
+        "year": "2016",
+        "journal-title": "Bull World Health Organ"
+      },
+      {
+        "key": "pgph.0000628.ref060",
+        "unstructured": "Your baby’s health and development reviews—NHS [Internet]. [cited 2022 Apr 3]. Available from: https://www.nhs.uk/conditions/baby/babys-development/height-weight-and-reviews/baby-reviews/"
+      },
+      {
+        "key": "pgph.0000628.ref061",
+        "article-title": "Worldwide routine immunisation coverage regressed during the first year of the COVID-19 pandemic",
+        "author": "B Evans",
+        "year": "2022",
+        "journal-title": "Vaccine [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref062",
+        "unstructured": "Immunization Agenda 2030 [Internet]. [cited 2022 Apr 3]. Available from: https://www.who.int/teams/immunization-vaccines-and-biologicals/strategies/ia2030"
+      },
+      {
+        "key": "pgph.0000628.ref063",
+        "unstructured": "Immunization coverage [Internet]. [cited 2022 Apr 3]. Available from: https://www.who.int/news-room/fact-sheets/detail/immunization-coverage"
+      },
+      {
+        "issue": "6",
+        "key": "pgph.0000628.ref064",
+        "doi-asserted-by": "crossref",
+        "first-page": "653",
+        "DOI": "10.1093/inthealth/ihz120",
+        "article-title": "Taking stock of global immunisation coverage progress: the gains, the losses and the journey ahead",
+        "volume": "13",
+        "author": "CA Nnaji",
+        "year": "2021",
+        "journal-title": "Int Health [Internet]"
+      },
+      {
+        "key": "pgph.0000628.ref065",
+        "unstructured": "Measles outbreaks strategic response plan: 2021–2023: measles outbreak prevention, preparedness, response and recovery [Internet]. [cited 2022 Aug 27]. Available from: https://apps.who.int/iris/handle/10665/340657"
+      }
+    ],
+    "container-title": [
+      "PLOS Global Public Health"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://dx.plos.org/10.1371/journal.pgph.0000628",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          21
+        ]
+      ],
+      "date-time": "2022-10-21T17:24:51Z",
+      "timestamp": 1666373091000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://dx.plos.org/10.1371/journal.pgph.0000628"
+      }
+    },
+    "subtitle": [],
+    "editor": [
+      {
+        "given": "Nusrat",
+        "family": "Homaira",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "editor"
+          }
+        ]
+      }
+    ],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          21
+        ]
+      ]
+    },
+    "references-count": 65,
+    "journal-issue": {
+      "issue": "10",
+      "published-online": {
+        "date-parts": [
+          [
+            2022,
+            10,
+            21
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1371/journal.pgph.0000628",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pgph.0000628.g001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pgph.0000628.t001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pgph.0000628.s001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pgph.0000628.s002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pgph.0000628.s003",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "ISSN": [
+      "2767-3375"
+    ],
+    "issn-type": [
+      {
+        "value": "2767-3375",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          21
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[    0.0 s] Assessment reserve: kept (start-up estimate 4 calls, 55701 tokens)
+[    2.0 s] Plan: 2 subquestions, 2 search queries
+[    2.0 s]   subq1: What is the effect of eligibility for or receipt of Free School Meals on attendance in UK secondary schools?
+[    2.0 s]   subq2: Through what mechanisms, and under what conditions, do Free School Meals affect attendance in UK secondary schools?
+[    2.0 s]   query for subq1: Free School Meals eligibility receipt school attendance secondary schools United Kingdom
+[    2.0 s]   query for subq2: Free School Meals school attendance secondary schools UK mechanisms barriers facilitators
+[    3.1 s] Iteration 1 search for subq1: "Free School Meals eligibility receipt school attendance secondary schools United Kingdom": 3 results
+[    3.8 s] Iteration 1 search for subq2: "Free School Meals school attendance secondary schools UK mechanisms barriers facilitators": 3 results
+[    7.0 s] Screening batch 1: 4 publications, 2 relevant (subq1 2, subq2 0)
+[    9.5 s] Screening batch 2: 2 publications, 1 relevant (subq1 0, subq2 1)
+[    9.5 s] Iteration 1 coverage (relevant/target): subq1 2/2, subq2 1/2
+[    9.5 s] Iteration 1 decision: requery subq2
+[   11.3 s] Requery: 1 new queries
+[   12.0 s] Iteration 2 search for subq2: "Free School Meals attendance UK secondary school qualitative interviews stigma uptake school meal provision attendance": 3 results
+[   15.7 s] Screening batch 3: 1 publications, 1 relevant (subq1 0, subq2 1)
+[   15.7 s] Iteration 2 coverage (relevant/target): subq1 2/2, subq2 3/2
+[   15.7 s] Iteration 2 decision: stop, every subquestion meets the coverage target
+[   15.7 s] Assessment input: 4 of 4 screened-relevant publications (cap of 9 not reached)
+[   20.3 s] Assessment: completed; sufficiency partial (model)
+[   21.4 s] Verification: completed; integrity passed; references verified 3 of 4
+[   21.4 s] Report: ~/ia_individual_submission/reports/experiment-v1/Q2/run1/adaptive/run_20261220_142713_116525/report.html

@@ -1,0 +1,598 @@
+{
+  "doi": "10.1080/21645515.2020.1846397",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:27:51.539458+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T08:38:40Z",
+      "timestamp": 1796891920317,
+      "version": "4.11.3"
+    },
+    "reference-count": 36,
+    "publisher": "Informa UK Limited",
+    "issue": "6",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              4,
+              15
+            ]
+          ],
+          "date-time": "2021-04-15T00:00:00Z",
+          "timestamp": 1618444800000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 140,
+        "URL": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100005044",
+        "name": "Keele University",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "Faculty of Natural Sciences Research Development award"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "Faculty of Natural Sciences Research Development award"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100005044",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100009360",
+        "name": "King’s College London",
+        "doi-asserted-by": "publisher",
+        "id": [
+          {
+            "id": "10.13039/100009360",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "www.tandfonline.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Human Vaccines &amp; Immunotherapeutics"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2021,
+          6,
+          3
+        ]
+      ]
+    },
+    "DOI": "10.1080/21645515.2020.1846397",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2020,
+          11,
+          26
+        ]
+      ],
+      "date-time": "2020-11-26T19:01:48Z",
+      "timestamp": 1606417308000
+    },
+    "page": "1612-1621",
+    "update-policy": "https://doi.org/10.1080/tandf_crossmark_01",
+    "source": "Crossref",
+    "is-referenced-by-count": 525,
+    "title": [
+      "COVID-19 vaccination intention in the UK: results from the COVID-19 vaccination acceptability study (CoVAccS), a nationally representative cross-sectional survey"
+    ],
+    "prefix": "10.1080",
+    "volume": "17",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-6708-3398",
+        "authenticated-orcid": false,
+        "given": "Susan M.",
+        "family": "Sherman",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Psychology, Keele University, Newcastle-under-Lyme, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1277-2564",
+        "authenticated-orcid": false,
+        "given": "Louise E.",
+        "family": "Smith",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Institute of Psychiatry, Psychology and Neuroscience, King’s College London, London, UK"
+          },
+          {
+            "name": "NIHR Health Protection Research Unit in Emergency Preparedness and Response, King's College London, London, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1816-1676",
+        "authenticated-orcid": false,
+        "given": "Julius",
+        "family": "Sim",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Medicine, Keele University, Newcastle-under-Lyme, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Richard",
+        "family": "Amlôt",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "NIHR Health Protection Research Unit in Emergency Preparedness and Response, King's College London, London, UK"
+          },
+          {
+            "name": "Emergency Response Department Science and Technology, Public Health England, Behavioural Science Team, Wiltshire, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Megan",
+        "family": "Cutts",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Psychology, Keele University, Newcastle-under-Lyme, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hannah",
+        "family": "Dasch",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Institute of Psychiatry, Psychology and Neuroscience, King’s College London, London, UK"
+          },
+          {
+            "name": "Centre for Implementation Science, King’s College London, London, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4440-0570",
+        "authenticated-orcid": false,
+        "given": "G James",
+        "family": "Rubin",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Institute of Psychiatry, Psychology and Neuroscience, King’s College London, London, UK"
+          },
+          {
+            "name": "NIHR Health Protection Research Unit in Emergency Preparedness and Response, King's College London, London, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7560-8924",
+        "authenticated-orcid": false,
+        "given": "Nick",
+        "family": "Sevdalis",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Institute of Psychiatry, Psychology and Neuroscience, King’s College London, London, UK"
+          },
+          {
+            "name": "Centre for Implementation Science, King’s College London, London, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "301",
+    "published-online": {
+      "date-parts": [
+        [
+          2020,
+          11,
+          26
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_5_2_1",
+        "unstructured": "HM Government. Coronavirus (COVID-19) in the UK. 2020 [cited 2020 Oct 2]. Available from: https://coronavirus.data.gov.uk/on"
+      },
+      {
+        "key": "e_1_3_5_3_1",
+        "unstructured": "HM Government. Our plan to rebuild: the UK Government’s COVID-19 recovery strategy. 2020. [accessed 2020 Aug 10]. Available from: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/884760/Our_plan_to_rebuild_The_UK_Government_s_COVID-19_recovery_strategy.pdf."
+      },
+      {
+        "key": "e_1_3_5_4_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0140-6736(20)31605-6"
+      },
+      {
+        "key": "e_1_3_5_5_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0140-6736(20)31604-4"
+      },
+      {
+        "key": "e_1_3_5_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/109019818401100101"
+      },
+      {
+        "key": "e_1_3_5_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0749-5978(91)90020-T"
+      },
+      {
+        "key": "e_1_3_5_8_1",
+        "first-page": "113",
+        "volume-title": "Handbook of health behavior research 1: personal and social determinants",
+        "author": "Rogers RW",
+        "year": "1997",
+        "unstructured": "Rogers RW, Prentice-Dunn S. Protection motivation theory. In: Gochman DS, editor. Handbook of health behavior research 1: personal and social determinants. New York, NY: Plenum Press; 1997. p. 113–32."
+      },
+      {
+        "key": "e_1_3_5_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.vaccine.2014.01.081"
+      },
+      {
+        "key": "e_1_3_5_10_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.vaccine.2017.09.046"
+      },
+      {
+        "key": "e_1_3_5_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.vaccine.2011.06.107"
+      },
+      {
+        "key": "e_1_3_5_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.vaccine.2014.10.034"
+      },
+      {
+        "key": "e_1_3_5_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.vaccine.2012.09.064"
+      },
+      {
+        "key": "e_1_3_5_14_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/bjhp.12468"
+      },
+      {
+        "key": "e_1_3_5_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.31234/osf.io/fs9wk"
+      },
+      {
+        "key": "e_1_3_5_16_1",
+        "unstructured": "Joint Committee on Vaccination and Immunisation. Joint committee on vaccination and immunisation: interim advice on priority groups for COVID-19 vaccination. 2020 Jun 18 [cited 2020 Jul 30]. Available from: https://www.gov.uk/government/publications/priority-groups-for-coronavirus-covid-19-vaccination-advice-from-the-jcvi/interim-advice-on-priority-groups-for-covid-19-vaccination."
+      },
+      {
+        "key": "#cr-split#-e_1_3_5_17_1.1",
+        "unstructured": "Coronavirus vaccination acceptability study (CoVAccS) 2020 [updated 2020 Aug 10"
+      },
+      {
+        "key": "#cr-split#-e_1_3_5_17_1.2",
+        "unstructured": "cited 2020 Aug 11]. Available from: https://osf.io/94856/."
+      },
+      {
+        "key": "e_1_3_5_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3310/hsdr02410"
+      },
+      {
+        "key": "e_1_3_5_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/s12889-015-1863-6"
+      },
+      {
+        "key": "e_1_3_5_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/1471-2458-11-15"
+      },
+      {
+        "key": "e_1_3_5_21_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1136/bmjopen-2016-014668"
+      },
+      {
+        "key": "e_1_3_5_22_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0240399"
+      },
+      {
+        "key": "e_1_3_5_23_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/sim.7993"
+      },
+      {
+        "key": "e_1_3_5_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0140-6736(20)31689-5"
+      },
+      {
+        "key": "e_1_3_5_25_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.abc6810"
+      },
+      {
+        "key": "e_1_3_5_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1101/2020.04.27.20081893"
+      },
+      {
+        "key": "e_1_3_5_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08870440512331317670"
+      },
+      {
+        "key": "e_1_3_5_28_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/d41586-020-02633-6"
+      },
+      {
+        "key": "e_1_3_5_29_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.3563507"
+      },
+      {
+        "key": "e_1_3_5_30_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1001/jama.2020.10802"
+      },
+      {
+        "key": "e_1_3_5_31_1",
+        "unstructured": "Public Health England. Surveillance of influenza and other respiratory viruses in the United Kingdom: winter 2019 to 2020. London; 2020. [accessed 2020 Aug 10]. Available from: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/895233/Surveillance_Influenza_and_other_respiratory_viruses_in_the_UK_2019_to_2020_FINAL.pdf."
+      },
+      {
+        "key": "e_1_3_5_32_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4161/21645515.2014.969618"
+      },
+      {
+        "key": "e_1_3_5_33_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3947/ic.2020.52.2.154"
+      },
+      {
+        "key": "e_1_3_5_34_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1083-6101.2005.tb00259.x"
+      },
+      {
+        "key": "e_1_3_5_35_1",
+        "unstructured": "Office for National Statistics. Internet users UK: 2019. 2019 [cited 2020 July 30]. Available from: https://www.ons.gov.uk/businessindustryandtrade/itandinternetindustry/bulletins/internetusers/2019"
+      },
+      {
+        "key": "e_1_3_5_36_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.13094/SMIF-00014"
+      }
+    ],
+    "container-title": [
+      "Human Vaccines &amp; Immunotherapeutics"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.tandfonline.com/doi/pdf/10.1080/21645515.2020.1846397",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          3,
+          1
+        ]
+      ],
+      "date-time": "2024-03-01T09:48:12Z",
+      "timestamp": 1709286492000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.tandfonline.com/doi/full/10.1080/21645515.2020.1846397"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          11,
+          26
+        ]
+      ]
+    },
+    "references-count": 36,
+    "journal-issue": {
+      "issue": "6",
+      "published-print": {
+        "date-parts": [
+          [
+            2021,
+            6,
+            3
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1080/21645515.2020.1846397"
+    ],
+    "URL": "https://doi.org/10.1080/21645515.2020.1846397",
+    "relation": {
+      "has-preprint": [
+        {
+          "id-type": "doi",
+          "id": "10.1101/2020.08.13.20174045",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "ISSN": [
+      "2164-5515",
+      "2164-554X"
+    ],
+    "issn-type": [
+      {
+        "value": "2164-5515",
+        "type": "print"
+      },
+      {
+        "value": "2164-554X",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          11,
+          26
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "The publishing and review policy for this title is described in its Aims & Scope.",
+        "order": 1,
+        "name": "peerreview_statement",
+        "label": "Peer Review Statement"
+      },
+      {
+        "value": "http://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=khvi20",
+        "URL": "http://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=khvi20",
+        "order": 2,
+        "name": "aims_and_scope_url",
+        "label": "Aim & Scope"
+      },
+      {
+        "value": "2020-08-24",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2020-10-29",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2020-11-26",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  }
+}

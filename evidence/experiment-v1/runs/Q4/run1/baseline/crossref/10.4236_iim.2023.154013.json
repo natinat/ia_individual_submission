@@ -1,0 +1,338 @@
+{
+  "doi": "10.4236/iim.2023.154013",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:28:17.198256+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          20
+        ]
+      ],
+      "date-time": "2026-05-20T17:20:29Z",
+      "timestamp": 1779297629827,
+      "version": "3.51.4"
+    },
+    "reference-count": 29,
+    "publisher": "Scientific Research Publishing, Inc.",
+    "issue": "04",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2023-01-01T00:00:00Z",
+          "timestamp": 1672531200000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2023-01-01T00:00:00Z",
+          "timestamp": 1672531200000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "www.scirp.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "IIM"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.4236/iim.2023.154013",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          7,
+          18
+        ]
+      ],
+      "date-time": "2023-07-18T23:10:43Z",
+      "timestamp": 1689721843000
+    },
+    "page": "259-283",
+    "update-policy": "https://doi.org/10.4236/scirp.2020.crossmarkpolicy",
+    "source": "Crossref",
+    "is-referenced-by-count": 2,
+    "title": [
+      "Factors Influencing Employees on Compliance with Cybersecurity Policies and Their Implications for Protection of Information and Technology Assets in Saudi Arabia"
+    ],
+    "prefix": "10.4236",
+    "volume": "15",
+    "author": [
+      {
+        "given": "Sami Saad",
+        "family": "Alsemairi",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "member": "2751",
+    "reference": [
+      {
+        "key": "ref1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/joitmc8020070"
+      },
+      {
+        "key": "ref2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/jcp1020012"
+      },
+      {
+        "key": "ref3",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1057/s41265-016-0033-3"
+      },
+      {
+        "key": "ref4",
+        "unstructured": "International Data Corporation (2020) Cybersecurity and Its Impact on Digital Saudi. https://resources.trendmicro.com/rs/945-CXD-062/images/Cybersecurity-and-its-Impact-on-Digital-Saudi.pdf"
+      },
+      {
+        "key": "ref5",
+        "unstructured": "National Cybersecurity Authority (2018) Essential Cybersecurity Controls. https://www.nca.gov.sa/ecc-en.pdf"
+      },
+      {
+        "key": "ref6",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.37575/b/cmp/210075"
+      },
+      {
+        "key": "ref7",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Scholl, M.C., Fuhrmann, F. and Scholl, L.R. (2018) Scientific Knowledge of the Human Side of Information Security as a Basis for Sustainable Trainings in Organizational Practices. Proceedings of the 51st Hawaii International Conference on System Sciences, Hawaii, 3-6 January 2018, 2235-2244.",
+        "DOI": "10.24251/HICSS.2018.280"
+      },
+      {
+        "key": "ref8",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.im.2013.10.001"
+      },
+      {
+        "key": "ref9",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/jcp2030029"
+      },
+      {
+        "key": "ref10",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1108/IMDS-07-2019-0412"
+      },
+      {
+        "key": "ref11",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/socsci11090386"
+      },
+      {
+        "key": "ref12",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/isj.12257"
+      },
+      {
+        "key": "ref13",
+        "doi-asserted-by": "crossref",
+        "unstructured": "VMware (2021) Saudi Arabia Security Insights Report 2021. https://www.vmware.com/content/dam/digitalmarketing/vmware/en/pdf/docs/vmwcb-report-global-security-insights-report-saudi-arabia.pdf",
+        "DOI": "10.1016/S1353-4858(21)00060-X"
+      },
+      {
+        "key": "ref14",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2011.10.007"
+      },
+      {
+        "key": "ref15",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.giq.2022.101721"
+      },
+      {
+        "key": "ref16",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/sym12091544"
+      },
+      {
+        "key": "ref17",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08874417.2019.1668738"
+      },
+      {
+        "key": "ref18",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Addae, J.A., Simpson, G. and Ampong, G.O.A. (2019) Factors Influencing Information Security Policy Compliance Behavior. 2019 International Conference on Cyber Security and Internet of Things, Accra, 29-31 May 2019, 43-47.",
+        "DOI": "10.1109/ICSIoT47925.2019.00015"
+      },
+      {
+        "key": "ref19",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10580530.2019.1651113"
+      },
+      {
+        "key": "ref20",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.21203/rs.3.rs-196216/v1"
+      },
+      {
+        "key": "ref21",
+        "unstructured": "International Telecommunication Union (2008) X.1205: Overview of Cybersecurity. https://www.itu.int/rec/T-REC-X.1205-200804-I"
+      },
+      {
+        "key": "ref22",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/CIC48465.2019.00047"
+      },
+      {
+        "key": "ref23",
+        "unstructured": "Communications and Information Technology Commission (CITC) (2007) Anti-Cyber Crime Law. https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/25df73d6-0f49-4dc5-b010-a9a700f2ec1d/2"
+      },
+      {
+        "key": "ref24",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4018/978-1-7998-5728-0.ch018"
+      },
+      {
+        "key": "ref25",
+        "unstructured": "Sullins, J. (2023) Information Technology and Moral Values. https://plato.stanford.edu/archives/spr2021/entries/it-moral-values"
+      },
+      {
+        "key": "ref26",
+        "unstructured": "Sekaran, U. and Bougie, R. (2016) Research Methods for Business: A Skill Building Approach. 7th Edition, John Wiley & Sons, West Sussex."
+      },
+      {
+        "key": "ref27",
+        "unstructured": "Sekaran, U. (2003) Research Methods for Business: A Skill Building Approach. 4th Edition, John Wiley & Sons, West Sussex."
+      },
+      {
+        "key": "ref28",
+        "unstructured": "Sekaran, U. and Bougie, R. (2010) Research Methods for Business: A Skill Building Approach. 5th Edition, John Wiley & Sons, Haddington."
+      },
+      {
+        "key": "ref29",
+        "unstructured": "Borena, B. and Bélanger, F. (2013) Religiosity and Information Security Policy Compliance. Americas Conference on Information Systems (AMCIS), Chicago, 15-17 August 2013, 2848-2855."
+      }
+    ],
+    "container-title": [
+      "Intelligent Information Management"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://www.scirp.org/journal/paperinformation?paperid=126409",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.scirp.org/xml/126409.xml",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.scirp.org/journal/paperinformation?paperid=126409",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          25
+        ]
+      ],
+      "date-time": "2026-03-25T02:08:26Z",
+      "timestamp": 1774404506000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.scirp.org/journal/paperinformation?paperid=126409"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "references-count": 29,
+    "journal-issue": {
+      "issue": "04",
+      "published-print": {
+        "date-parts": [
+          [
+            2023
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.4236/iim.2023.154013",
+    "relation": {},
+    "ISSN": [
+      "2160-5912",
+      "2160-5920"
+    ],
+    "issn-type": [
+      {
+        "value": "2160-5912",
+        "type": "print"
+      },
+      {
+        "value": "2160-5920",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,654 @@
+{
+  "format": 1,
+  "created_at": "2026-12-20T13:34:21.206045+00:00",
+  "dry_run": false,
+  "seed": 20261220,
+  "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+  "source": "experiment-v1",
+  "sheet_sha256": "5c60bc89b3f43cfea61ee2bb2308fa2b94d39aef34f605a19bd741188be0c610",
+  "statements": {
+    "S01": {
+      "unit": "Q2/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "claims",
+      "index": 0,
+      "citation_ids": [
+        "W4403599547"
+      ]
+    },
+    "S02": {
+      "unit": "Q3/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "limitations",
+      "index": 0,
+      "citation_ids": [
+        "W3133266220",
+        "W4307009126",
+        "W4390197244",
+        "W4378953029"
+      ]
+    },
+    "S03": {
+      "unit": "Q3/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "evidence_gaps",
+      "index": 0,
+      "citation_ids": [
+        "W3215262323",
+        "W4200012610",
+        "W4220901600"
+      ]
+    },
+    "S04": {
+      "unit": "Q3/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "claims",
+      "index": 0,
+      "citation_ids": [
+        "W4220901600"
+      ]
+    },
+    "S05": {
+      "unit": "Q3/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "limitations",
+      "index": 2,
+      "citation_ids": [
+        "W3215262323"
+      ]
+    },
+    "S06": {
+      "unit": "Q2/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "limitations",
+      "index": 1,
+      "citation_ids": [
+        "W4319722934"
+      ]
+    },
+    "S07": {
+      "unit": "Q2/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "assessment",
+      "index": 0,
+      "citation_ids": [
+        "W3135044031",
+        "W4403599547",
+        "W3036114656",
+        "W4319722934"
+      ]
+    },
+    "S08": {
+      "unit": "Q4/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "recommendations",
+      "index": 0,
+      "citation_ids": [
+        "W4361293176",
+        "W2345064326",
+        "W4413074897"
+      ]
+    },
+    "S09": {
+      "unit": "Q2/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "limitations",
+      "index": 0,
+      "citation_ids": [
+        "W4403599547"
+      ]
+    },
+    "S10": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "evidence_gaps",
+      "index": 0,
+      "citation_ids": [
+        "W1970203148",
+        "W2887431845"
+      ]
+    },
+    "S11": {
+      "unit": "Q4/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "limitations",
+      "index": 0,
+      "citation_ids": [
+        "W4361293176"
+      ]
+    },
+    "S12": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "limitations",
+      "index": 1,
+      "citation_ids": [
+        "W1974303463",
+        "W1996123498",
+        "W2800973135",
+        "W2887431845"
+      ]
+    },
+    "S13": {
+      "unit": "Q3/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "recommendations",
+      "index": 0,
+      "citation_ids": [
+        "W4200012610",
+        "W4220901600"
+      ]
+    },
+    "S14": {
+      "unit": "Q4/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "evidence_gaps",
+      "index": 0,
+      "citation_ids": [
+        "W4361293176",
+        "W2345064326"
+      ]
+    },
+    "S15": {
+      "unit": "Q2/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "recommendations",
+      "index": 1,
+      "citation_ids": [
+        "W3036114656"
+      ]
+    },
+    "S16": {
+      "unit": "Q2/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "evidence_gaps",
+      "index": 1,
+      "citation_ids": [
+        "W4319722934",
+        "W2408706218",
+        "W4353070719"
+      ]
+    },
+    "S17": {
+      "unit": "Q2/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "evidence_gaps",
+      "index": 0,
+      "citation_ids": [
+        "W4319722934"
+      ]
+    },
+    "S18": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "assessment",
+      "index": 0,
+      "citation_ids": [
+        "W1970203148",
+        "W1996123498",
+        "W2800973135",
+        "W2887431845",
+        "W1974303463"
+      ]
+    },
+    "S19": {
+      "unit": "Q2/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "recommendations",
+      "index": 0,
+      "citation_ids": [
+        "W4403599547",
+        "W4319722934",
+        "W2408706218",
+        "W4353070719"
+      ]
+    },
+    "S20": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "limitations",
+      "index": 2,
+      "citation_ids": [
+        "W3129157447",
+        "W4281256443",
+        "W1968239017",
+        "W2625925169"
+      ]
+    },
+    "S21": {
+      "unit": "Q4/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "limitations",
+      "index": 1,
+      "citation_ids": [
+        "W2729876077",
+        "W4413074897"
+      ]
+    },
+    "S22": {
+      "unit": "Q3/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "assessment",
+      "index": 0,
+      "citation_ids": [
+        "W4200012610",
+        "W4220901600"
+      ]
+    },
+    "S23": {
+      "unit": "Q4/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "recommendations",
+      "index": 0,
+      "citation_ids": [
+        "W4384929775",
+        "W4413074897",
+        "W4404936746",
+        "W4409474207"
+      ]
+    },
+    "S24": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "recommendations",
+      "index": 0,
+      "citation_ids": [
+        "W1512523506",
+        "W2989611879",
+        "W4403258127",
+        "W1968239017"
+      ]
+    },
+    "S25": {
+      "unit": "Q2/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "assessment",
+      "index": 0,
+      "citation_ids": [
+        "W4403599547",
+        "W4319722934",
+        "W2408706218",
+        "W4353070719"
+      ]
+    },
+    "S26": {
+      "unit": "Q3/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "claims",
+      "index": 0,
+      "citation_ids": [
+        "W4307009126",
+        "W4390197244"
+      ]
+    },
+    "S27": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "claims",
+      "index": 1,
+      "citation_ids": [
+        "W1512523506",
+        "W2012516971",
+        "W4403258127",
+        "W4281256443"
+      ]
+    },
+    "S28": {
+      "unit": "Q4/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "claims",
+      "index": 0,
+      "citation_ids": [
+        "W4361293176"
+      ]
+    },
+    "S29": {
+      "unit": "Q3/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "evidence_gaps",
+      "index": 0,
+      "citation_ids": [
+        "W3133266220",
+        "W4378953029",
+        "W4307009126",
+        "W4390197244"
+      ]
+    },
+    "S30": {
+      "unit": "Q4/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "assessment",
+      "index": 0,
+      "citation_ids": [
+        "W4384929775",
+        "W4413074897",
+        "W4384913526",
+        "W4404936746",
+        "W4402173110"
+      ]
+    },
+    "S31": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "recommendations",
+      "index": 1,
+      "citation_ids": [
+        "W2800973135"
+      ]
+    },
+    "S32": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "evidence_gaps",
+      "index": 1,
+      "citation_ids": [
+        "W3129157447",
+        "W4281256443",
+        "W1968239017"
+      ]
+    },
+    "S33": {
+      "unit": "Q4/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "assessment",
+      "index": 0,
+      "citation_ids": [
+        "W4361293176",
+        "W2345064326",
+        "W4408186131",
+        "W4205417788",
+        "W4413074897"
+      ]
+    },
+    "S34": {
+      "unit": "Q2/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "claims",
+      "index": 2,
+      "citation_ids": [
+        "W3135044031"
+      ]
+    },
+    "S35": {
+      "unit": "Q3/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "recommendations",
+      "index": 1,
+      "citation_ids": [
+        "W4307009126",
+        "W4390197244"
+      ]
+    },
+    "S36": {
+      "unit": "Q4/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "evidence_gaps",
+      "index": 1,
+      "citation_ids": [
+        "W4384913526",
+        "W4404936746",
+        "W4409474207",
+        "W2729876077",
+        "W4402173110"
+      ]
+    },
+    "S37": {
+      "unit": "Q4/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "claims",
+      "index": 0,
+      "citation_ids": [
+        "W4384929775"
+      ]
+    },
+    "S38": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "claims",
+      "index": 0,
+      "citation_ids": [
+        "W1970203148",
+        "W1996123498",
+        "W2800973135",
+        "W2887431845"
+      ]
+    },
+    "S39": {
+      "unit": "Q3/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "assessment",
+      "index": 0,
+      "citation_ids": [
+        "W4307009126",
+        "W4390197244",
+        "W3133266220",
+        "W4378953029"
+      ]
+    },
+    "S40": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "assessment",
+      "index": 0,
+      "citation_ids": [
+        "W1512523506",
+        "W2989611879",
+        "W4403258127",
+        "W2012516971"
+      ]
+    }
+  },
+  "sufficiency": {
+    "D01": {
+      "unit": "Q4/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q4",
+      "run": 1,
+      "level": "sufficient",
+      "source": "model"
+    },
+    "D02": {
+      "unit": "Q4/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q4",
+      "run": 1,
+      "level": "sufficient",
+      "source": "model"
+    },
+    "D03": {
+      "unit": "Q3/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q3",
+      "run": 1,
+      "level": "partial",
+      "source": "model"
+    },
+    "D04": {
+      "unit": "Q2/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q2",
+      "run": 1,
+      "level": "partial",
+      "source": "model"
+    },
+    "D05": {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "level": "partial",
+      "source": "model"
+    },
+    "D06": {
+      "unit": "Q3/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q3",
+      "run": 1,
+      "level": "partial",
+      "source": "model"
+    },
+    "D07": {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "level": "sufficient",
+      "source": "model"
+    },
+    "D08": {
+      "unit": "Q2/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q2",
+      "run": 1,
+      "level": "partial",
+      "source": "model"
+    }
+  },
+  "missing": [
+    {
+      "unit": "Q1/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "contradictions",
+      "reason": "no_statement_of_this_type"
+    },
+    {
+      "unit": "Q1/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "kind": "contradictions",
+      "reason": "no_statement_of_this_type"
+    },
+    {
+      "unit": "Q2/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "contradictions",
+      "reason": "no_statement_of_this_type"
+    },
+    {
+      "unit": "Q2/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q2",
+      "run": 1,
+      "kind": "contradictions",
+      "reason": "no_statement_of_this_type"
+    },
+    {
+      "unit": "Q3/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "contradictions",
+      "reason": "no_statement_of_this_type"
+    },
+    {
+      "unit": "Q3/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q3",
+      "run": 1,
+      "kind": "contradictions",
+      "reason": "no_statement_of_this_type"
+    },
+    {
+      "unit": "Q4/run1/adaptive",
+      "system": "adaptive",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "contradictions",
+      "reason": "no_statement_of_this_type"
+    },
+    {
+      "unit": "Q4/run1/baseline",
+      "system": "baseline",
+      "question_id": "Q4",
+      "run": 1,
+      "kind": "contradictions",
+      "reason": "no_statement_of_this_type"
+    }
+  ],
+  "sufficiency_excluded": []
+}

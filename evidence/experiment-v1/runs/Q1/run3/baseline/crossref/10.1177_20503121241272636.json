@@ -1,0 +1,546 @@
+{
+  "doi": "10.1177/20503121241272636",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:26:51.472256+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          25
+        ]
+      ],
+      "date-time": "2026-08-25T10:35:55Z",
+      "timestamp": 1787654155690,
+      "version": "build-2736575974"
+    },
+    "reference-count": 51,
+    "publisher": "SAGE Publications",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2024-01-01T00:00:00Z",
+          "timestamp": 1704067200000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "journals.sagepub.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "SAGE Open Medicine"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2024,
+          1
+        ]
+      ]
+    },
+    "abstract": "<jats:sec>\n                    <jats:title>Introduction:</jats:title>\n                    <jats:p>Research has consistently documented that nurses are at a higher risk for developing burnout syndrome due to the nature of their jobs. The high prevalence of burnout among nursing staff negatively affects healthcare delivery. Nurses experiencing burnout cannot provide quality care or actively participate in health promotion, and those experiencing emotional exhaustion are unlikely to be able to tend to the emotional needs of patients.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Objective:</jats:title>\n                    <jats:p>The study aimed to determine the prevalence and factors associated with burnout syndrome among nursing staff in Botswana referral general and psychiatric hospitals.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Methods:</jats:title>\n                    <jats:p>A cross-sectional survey was conducted among 249 nursing staff working in a referral psychiatric and general hospital. The job satisfaction survey, Maslach burnout inventory, and the OCEAN-20 were used to assess job satisfaction, burnout occurrence, and personality traits, respectively. A researcher-designed sociodemographic questionnaire was used to capture demographic data. Variables identified to be associated with burnout on bivariate analyses were entered into a regression analysis to determine to what extent these factors predicted burnout.</jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Results:</jats:title>\n                    <jats:p>\n                      The prevalence of emotional exhaustion, depersonalization, and reduced personal accomplishment was 65.7%, 56.9%, and 54%, respectively. Being in a general hospital, neuroticism, poor operating condition, and poor communication predicted emotional exhaustion, R\n                      <jats:sup>2</jats:sup>\n                       = 28%, F (9, 229) = 9.937, p &lt; 0.001. Depersonalization was predicted by neuroticism and poor operating conditions, R\n                      <jats:sup>2</jats:sup>\n                       = 17%, F (9, 229) = 4.709, p &lt; 0.001. Reduced personal achievement was significantly predicted by the number of people in the household, time at the current hospital, agreeableness, and nature of work, R\n                      <jats:sup>2</jats:sup>\n                       = 21%, F (7, 203) = 7.875, p &lt; 0.001.\n                    </jats:p>\n                  </jats:sec>\n                  <jats:sec>\n                    <jats:title>Conclusions:</jats:title>\n                    <jats:p>Our findings highlight the need for interventions to be developed to address burnout among nursing staff to optimize healthcare delivery.</jats:p>\n                  </jats:sec>",
+    "DOI": "10.1177/20503121241272636",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          10,
+          9
+        ]
+      ],
+      "date-time": "2024-10-09T21:16:14Z",
+      "timestamp": 1728508574000
+    },
+    "update-policy": "https://doi.org/10.1177/sage-journals-update-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 7,
+    "title": [
+      "Burnout and associated factors among nurses in psychiatric and general tertiary hospitals in Botswana: A cross-sectional study"
+    ],
+    "prefix": "10.1177",
+    "volume": "12",
+    "author": [
+      {
+        "given": "Keneilwe",
+        "family": "Molebatsi",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Faculty of Medicine, Department of Psychiatry, University of Botswana, Gaborone, Botswana"
+          },
+          {
+            "name": "Department of Psychiatry, Nelson Mandela School of Clinical Medicine, University of Kwa-Zulu Natal, Durban, South Africa"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Otsetswe",
+        "family": "Musindo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculty of Medicine, Department of Psychiatry, University of Botswana, Gaborone, Botswana"
+          },
+          {
+            "name": "Selibe Phikwe Government Hospital, Ministry of Health and Wellness, Selibe Phikwe, Botswana"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kagiso",
+        "family": "Bojosi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculty of Medicine, Department of Psychiatry, University of Botswana, Gaborone, Botswana"
+          },
+          {
+            "name": "Sbrana Psychiatric Hospital, Lobatse, Botswana"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nduku",
+        "family": "Wambua",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Psychiatry, Nelson Mandela School of Clinical Medicine, University of Kwa-Zulu Natal, Durban, South Africa"
+          },
+          {
+            "name": "Department of Clinical, Neuro, and Developmental Psychology, Amsterdam Public Health Research Institute, Vrije Universiteit Amsterdam, Amsterdam, The Netherlands"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7608-0671",
+        "authenticated-orcid": false,
+        "given": "Anthony A",
+        "family": "Olashore",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculty of Medicine, Department of Psychiatry, University of Botswana, Gaborone, Botswana"
+          },
+          {
+            "name": "Department of Psychiatry, Nelson Mandela School of Clinical Medicine, University of Kwa-Zulu Natal, Durban, South Africa"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "179",
+    "published-online": {
+      "date-parts": [
+        [
+          2024,
+          10,
+          9
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "bibr1-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/job.4030020205"
+      },
+      {
+        "key": "bibr2-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.psych.52.1.397"
+      },
+      {
+        "key": "bibr3-20503121241272636",
+        "first-page": "133",
+        "volume": "5",
+        "author": "Maslach C",
+        "year": "1984",
+        "journal-title": "Appl Soc Psychol Ann"
+      },
+      {
+        "key": "bibr4-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijnurstu.2012.07.003"
+      },
+      {
+        "key": "bibr5-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1097/ACM.0b013e318258338d"
+      },
+      {
+        "key": "bibr6-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/s12889-019-7566-7"
+      },
+      {
+        "key": "bibr7-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/201010581402300202"
+      },
+      {
+        "key": "bibr8-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5402/2012/402157"
+      },
+      {
+        "key": "bibr9-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1365-2702.2011.03995.x"
+      },
+      {
+        "key": "bibr10-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/1472-6955-10-9"
+      },
+      {
+        "key": "bibr11-20503121241272636",
+        "unstructured": "Chitura D, Chitura M. Burnout syndrome in intensive care unit nurses in Zimbabwe. European Scientific Institute, https://eujournal.org/index.php/esj/article/view/4049 (2014, accessed 28 May 2018)."
+      },
+      {
+        "key": "bibr12-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijnurstu.2012.11.002"
+      },
+      {
+        "key": "bibr13-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1136/bmjopen-2017-018492"
+      },
+      {
+        "key": "bibr14-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/0097840X.1986.9936762"
+      },
+      {
+        "key": "bibr15-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-023-41594-4"
+      },
+      {
+        "key": "bibr16-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/j.2051-5545.2009.tb00225.x"
+      },
+      {
+        "key": "bibr17-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijnurstu.2014.07.001"
+      },
+      {
+        "key": "bibr18-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.heliyon.2023.e13162"
+      },
+      {
+        "key": "bibr19-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/pon.1432"
+      },
+      {
+        "key": "bibr20-20503121241272636",
+        "first-page": "199",
+        "volume": "11",
+        "author": "Ndetei DM",
+        "year": "2008",
+        "journal-title": "Afr J Psychiatry (Johannesbg)"
+      },
+      {
+        "key": "bibr21-20503121241272636",
+        "volume-title": "The burnout companion to study and practice: a critical analysis",
+        "author": "Schaufeli WB",
+        "year": "1998"
+      },
+      {
+        "key": "bibr22-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4102/curationis.v43i1.2117"
+      },
+      {
+        "key": "bibr23-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fpsyg.2023.1099687"
+      },
+      {
+        "key": "bibr24-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2486/indhealth.2020-0249"
+      },
+      {
+        "key": "bibr25-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/ppc.12292"
+      },
+      {
+        "key": "bibr26-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01612840.2017.1377327"
+      },
+      {
+        "key": "bibr27-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/17542863.2017.1343859"
+      },
+      {
+        "key": "bibr28-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1365-2834.2012.01467.x"
+      },
+      {
+        "key": "bibr29-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00929796"
+      },
+      {
+        "key": "bibr30-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/occmed/kqg038"
+      },
+      {
+        "key": "bibr31-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08995605.2012.716265"
+      },
+      {
+        "key": "bibr32-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5812/ijem.3505"
+      },
+      {
+        "key": "bibr33-20503121241272636",
+        "volume-title": "Using multivariate statistics",
+        "author": "Tabachnick BG",
+        "year": "2013",
+        "edition": "7"
+      },
+      {
+        "key": "bibr34-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/14330237.2011.10820428"
+      },
+      {
+        "key": "bibr35-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/ijerph16122249"
+      },
+      {
+        "key": "bibr36-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1813-6982.2008.00164.x"
+      },
+      {
+        "key": "bibr37-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1466-7657.2007.00582.x"
+      },
+      {
+        "key": "bibr38-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4314/ahs.v14i1.37"
+      },
+      {
+        "key": "bibr39-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jonm.12015"
+      },
+      {
+        "key": "bibr40-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1440-172X.2011.01989.x"
+      },
+      {
+        "key": "bibr41-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4103/1596-3519.70960"
+      },
+      {
+        "key": "bibr42-20503121241272636",
+        "first-page": "1",
+        "volume": "26",
+        "author": "Payne A",
+        "year": "2020",
+        "journal-title": "South Afr J Psychiatry"
+      },
+      {
+        "key": "bibr43-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijnurstu.2011.11.009"
+      },
+      {
+        "key": "bibr44-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.6007/ijarbss/v13-i11/19498"
+      },
+      {
+        "key": "bibr45-20503121241272636",
+        "volume": "10",
+        "author": "Darban F",
+        "year": "2016",
+        "journal-title": "J Clin Diagn Res"
+      },
+      {
+        "key": "bibr46-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.bushor.2021.02.037"
+      },
+      {
+        "key": "bibr47-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1155/2016/6960184"
+      },
+      {
+        "key": "bibr48-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4103/jfmpc.jfmpc_423_19"
+      },
+      {
+        "issue": "1",
+        "key": "bibr49-20503121241272636",
+        "first-page": "31",
+        "volume": "146",
+        "author": "Ecie MT",
+        "year": "2013",
+        "journal-title": "J Soc Psychol"
+      },
+      {
+        "key": "bibr50-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jjie.2018.01.003"
+      },
+      {
+        "key": "bibr51-20503121241272636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/bs13020150"
+      }
+    ],
+    "container-title": [
+      "SAGE Open Medicine"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://journals.sagepub.com/doi/pdf/10.1177/20503121241272636",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://journals.sagepub.com/doi/full-xml/10.1177/20503121241272636",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://journals.sagepub.com/doi/pdf/10.1177/20503121241272636",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          1
+        ]
+      ],
+      "date-time": "2026-05-01T00:28:56Z",
+      "timestamp": 1777595336000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://journals.sagepub.com/doi/10.1177/20503121241272636"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          1
+        ]
+      ]
+    },
+    "references-count": 51,
+    "alternative-id": [
+      "10.1177/20503121241272636"
+    ],
+    "URL": "https://doi.org/10.1177/20503121241272636",
+    "relation": {},
+    "ISSN": [
+      "2050-3121",
+      "2050-3121"
+    ],
+    "issn-type": [
+      {
+        "value": "2050-3121",
+        "type": "print"
+      },
+      {
+        "value": "2050-3121",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          1
+        ]
+      ]
+    },
+    "article-number": "20503121241272636"
+  }
+}

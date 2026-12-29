@@ -1,0 +1,1590 @@
+{
+  "research_question": "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?",
+  "plan": {
+    "research_question": "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?",
+    "subquestions": [
+      {
+        "id": "subq1",
+        "question": "How did uptake of routine vaccinations in the UK change during the COVID-19 pandemic compared with pre-pandemic levels, and how did those changes vary across age groups?"
+      },
+      {
+        "id": "subq2",
+        "question": "What pandemic-related factors contributed to changes in uptake of routine vaccinations across age groups in the UK?"
+      }
+    ],
+    "search_queries": [
+      {
+        "query": "COVID-19 pandemic routine vaccination uptake coverage UK age groups pre-pandemic comparison",
+        "subquestion_ids": [
+          "subq1"
+        ]
+      },
+      {
+        "query": "COVID-19 pandemic determinants barriers routine immunisation uptake UK age groups",
+        "subquestion_ids": [
+          "subq2"
+        ]
+      }
+    ],
+    "reasoning": "The defining scope is the effect of the COVID-19 pandemic on uptake of routine vaccinations, specifically across age groups and in the UK. Subq1 examines the change in uptake against pre-pandemic levels and its variation by age, directly addressing the outcome and comparison. Subq2 investigates pandemic-related contributors to those changes, adding an explanatory angle while retaining the same vaccinations, population scope, and age-group focus."
+  },
+  "plan_history": [
+    {
+      "research_question": "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "How did uptake of routine vaccinations in the UK change during the COVID-19 pandemic compared with pre-pandemic levels, and how did those changes vary across age groups?"
+        },
+        {
+          "id": "subq2",
+          "question": "What pandemic-related factors contributed to changes in uptake of routine vaccinations across age groups in the UK?"
+        }
+      ],
+      "search_queries": [
+        {
+          "query": "COVID-19 pandemic routine vaccination uptake coverage UK age groups pre-pandemic comparison",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "COVID-19 pandemic determinants barriers routine immunisation uptake UK age groups",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reasoning": "The defining scope is the effect of the COVID-19 pandemic on uptake of routine vaccinations, specifically across age groups and in the UK. Subq1 examines the change in uptake against pre-pandemic levels and its variation by age, directly addressing the outcome and comparison. Subq2 investigates pandemic-related contributors to those changes, adding an explanatory angle while retaining the same vaccinations, population scope, and age-group focus."
+    }
+  ],
+  "pending_search_queries": [],
+  "search_history": [
+    {
+      "query": "COVID-19 pandemic routine vaccination uptake coverage UK age groups pre-pandemic comparison",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "COVID-19 pandemic determinants barriers routine immunisation uptake UK age groups",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W3080350053",
+      "title": "Acceptance of COVID-19 Vaccination during the COVID-19 Pandemic in China",
+      "abstract": "BACKGROUND: Faced with the coronavirus disease 2019 (COVID-19) pandemic, the development of COVID-19 vaccines has been progressing at an unprecedented rate. This study aimed to evaluate the acceptance of COVID-19 vaccination in China and give suggestions for vaccination strategies and immunization programs accordingly. METHODS: In March 2020, an anonymous cross-sectional survey was conducted online among Chinese adults. The questionnaire collected socio-demographic characteristics, risk perception, the impact of COVID-19, attitudes, acceptance and attribute preferences of vaccines against COVID-19 during the pandemic. Multivariate logistic regression was performed to identify the influencing factors of vaccination acceptance. RESULTS: Of the 2058 participants surveyed, 1879 (91.3%) stated that they would accept COVID-19 vaccination after the vaccine becomes available, among whom 980 (52.2%) wanted to get vaccinated as soon as possible, while others (47.8%) would delay the vaccination until the vaccine's safety was confirmed. Participants preferred a routine immunization schedule (49.4%) to emergency vaccination (9.0%) or either of them (41.6%). Logistic regression showed that being male, being married, perceiving a high risk of infection, being vaccinated against influenza in the past season, believing in the efficacy of COVID-19 vaccination or valuing doctor's recommendations could increase the probability of accepting COVID-19 vaccination as soon as possible, while having confirmed or suspected cases in local areas, valuing vaccination convenience or vaccine price in decision-making could hinder participants from immediate vaccination. CONCLUSION: During the pandemic period, a strong demand for and high acceptance of COVID-19 vaccination has been shown among the Chinese population, while concerns about vaccine safety may hinder the promotion of vaccine uptake. To expand vaccination coverage, immunization programs should be designed to remove barriers in terms of vaccine price and vaccination convenience, and health education and communication from authoritative sources are important ways to alleviate public concerns about vaccine safety.",
+      "authors": [
+        "Jiahao Wang",
+        "Rize Jing",
+        "Xiaozhen Lai",
+        "Haijun Zhang",
+        "Yun Lyu",
+        "Maria Deloria Knoll",
+        "Hai Fang"
+      ],
+      "publication_year": 2020,
+      "doi": "https://doi.org/10.3390/vaccines8030482",
+      "venue": "Vaccines",
+      "work_type": "article",
+      "cited_by_count": 1066,
+      "relevance_score": 2,
+      "relevance_justification": "Examines acceptance of COVID-19 vaccination among adults in China, rather than uptake of routine vaccinations across age groups in the UK. Its findings on vaccine attitudes and barriers offer limited contextual insight but do not directly answer the research question.",
+      "key_findings": [
+        "In an online survey of 2,058 Chinese adults, 91.3% said they would accept a COVID-19 vaccine; safety concerns led many to prefer delaying vaccination until safety was confirmed.",
+        "Perceived infection risk, prior influenza vaccination, and valuing doctors’ recommendations were associated with willingness to vaccinate promptly; convenience and price could hinder it."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The study concerns COVID-19 vaccine acceptance in Chinese adults, not uptake of routine vaccinations in the UK.",
+          "It does not compare pandemic-period uptake with pre-pandemic levels or report variation across age groups."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4283589330",
+      "title": "The Impact of COVID-19 Pandemic on Inequity in Routine Childhood Vaccination Coverage: A Systematic Review",
+      "abstract": "BACKGROUND: Routine childhood vaccination coverage rates fell in many countries during the COVID-19 pandemic, but the impact of inequity on coverage is unknown. METHODS: We synthesised evidence on inequities in routine childhood vaccination coverage (PROSPERO, CRD 42021257431). Studies reporting empirical data on routine vaccination coverage in children 0-18 years old during the COVID-19 pandemic by equity stratifiers were systematically reviewed. Nine electronic databases were searched between 1 January 2020 and 18 January 2022. The risk of bias was assessed using the Newcastle-Ottawa Quality Assessment Tool for Cohort Studies. Overall, 91 of 1453 studies were selected for full paper review, and thirteen met the inclusion criteria. RESULTS: The narrative synthesis found moderate evidence for inequity in reducing the vaccination coverage of children during COVID-19 lockdowns and moderately strong evidence for an increase in inequity compared with pre-pandemic months (before March 2020). Two studies reported higher rates of inequity among children aged less than one year, and one showed higher inequity rates in middle- compared with high-income countries. CONCLUSIONS: Evidence from a limited number of studies shows the effect of the pandemic on vaccine coverage inequity. Research from more countries is required to assess the global effect on inequity in coverage.",
+      "authors": [
+        "Nick J Spencer",
+        "Wolfgang A. Markham",
+        "Samantha Ann Johnson",
+        "Emmanuelle Arpin",
+        "Rita Nathawad",
+        "Geir Gunnlaugsson",
+        "Nusrat Homaira",
+        "María Lucía Mesa Rubio",
+        "Catalina Jaime Trujillo"
+      ],
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.3390/vaccines10071013",
+      "venue": "Vaccines",
+      "work_type": "review",
+      "cited_by_count": 46,
+      "relevance_score": 3,
+      "relevance_justification": "Reviews pandemic-related changes and inequities in routine childhood vaccination coverage, including comparisons with pre-pandemic months and some age-related findings. It offers meaningful evidence relevant to age variation, but its scope is international and limited to children rather than UK routine vaccination across all age groups.",
+      "key_findings": [
+        "Across 13 included studies, the review found moderate evidence of inequity in reduced childhood vaccination coverage during lockdowns and moderately strong evidence that inequity increased compared with pre-pandemic months.",
+        "Two studies reported greater inequity among children under one year; the review notes that evidence came from a limited number of studies and countries. "
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The review synthesises international evidence and does not provide UK-specific changes in routine vaccination uptake.",
+          "It focuses on children aged 0–18 and reports limited age-specific inequity findings, rather than comparing uptake changes across age groups more broadly."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W3215262323",
+      "title": "Impact of COVID-19 pandemic on routine immunization",
+      "abstract": "The current COVID-19 global pandemic continues to impact healthcare services beyond those directly related to the management of SARS-CoV-2 transmission and disease. We reviewed the published literature to assess the pandemic impact on existing global immunization activities and how the impact may be addressed. Widespread global disruption in routine childhood immunization has impacted a majority of regions and countries, especially in the initial pandemic phases. While data indicate subsequent recovery in immunization rates, a substantial number of vulnerable people remain unvaccinated. The downstream impact may be even greater in resource-limited settings and economically poorer populations, and consequently there are growing concerns around the resurgence of vaccine-preventable diseases, particularly measles. Guidance on how to address immunization deficits are available and continue to evolve, emphasizing the importance of maintaining and restoring routine immunization and necessary mass vaccination campaigns during and after pandemics. In this, collaboration between a broad range of stakeholders (governments, industry, healthcare decision-makers and frontline healthcare professionals) and clear communication and engagement with the public can help achieve these goals. Key messagesThe COVID-19 pandemic has a substantial impact on essential immunization activities. Disruption to mass vaccination campaigns increase risk of VPD resurgence. Catch-up campaigns are necessary to limit existing shortfalls in vaccine uptake. Guidance to mitigate these effects continues to evolve.",
+      "authors": [
+        "Martin O. C. Ota",
+        "Selim Badur",
+        "Luis Romano-Mazzotti",
+        "Leonard R. Friedland"
+      ],
+      "publication_year": 2021,
+      "doi": "https://doi.org/10.1080/07853890.2021.2009128",
+      "venue": "Annals of Medicine",
+      "work_type": "article",
+      "cited_by_count": 150,
+      "relevance_score": 3,
+      "relevance_justification": "Reviews the pandemic’s impact on routine immunization and reports widespread disruption followed by some recovery, directly addressing a central aspect of the question. However, the abstract describes global evidence and childhood immunization, without UK-specific or across-age-group comparisons.",
+      "key_findings": [
+        "The review reports widespread disruption to routine childhood immunization, especially in the initial pandemic phases, followed by recovery in rates while many vulnerable people remained unvaccinated.",
+        "It highlights catch-up campaigns and collaboration and public communication as approaches to address immunization shortfalls."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract reports global rather than UK-specific evidence.",
+          "It focuses on routine childhood immunization and does not describe changes by age group or compare UK uptake with pre-pandemic levels."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4317893067",
+      "title": "Reasons for reductions in routine childhood immunisation uptake during the COVID-19 pandemic in low- and middle-income countries: A systematic review",
+      "abstract": "The coronavirus disease 2019 (COVID-19) pandemic has resulted in a substantial decline in routine immunisation coverage in children globally, especially in low- and middle-income countries (LMICs). This study summarises the reasons for disruptions to routine child immunisations in LMICs. A systematic review (PROSPERO CRD42021286386) was conducted following PRISMA 2020 guidelines. Six databases were searched: MEDLINE, Embase, Global Health, CINAHL, Scopus and MedRxiv, on 11/02/2022. Observational and qualitative studies published from January 2020 onwards were included if exploring reasons for missed immunisations during the COVID-19 pandemic in LMICs. Study appraisal used National Heart, Lung, and Blood Institute and Critical Appraisal Skills Programme tools. Reasons for disruption were defined with descriptive codes; cross-sectional (quantitative) data were summarised as mean percentages of responses weighted by study population, and qualitative data were summarised narratively. A total of thirteen studies were included describing reasons behind disruptions; 7 cross-sectional (quantitative), 5 qualitative and 1 mixed methods. Seventeen reasons for disruptions were identified. In quantitative studies (total respondents = 2,853), the most common reasons identified were fear of COVID-19 and consequential avoidance of health centres (41.2%, SD ±13.3%), followed by transport challenges preventing both families and healthcare professionals from reaching vaccination services (11.1% SD ±16.6%). Most reasons stemmed from reduced healthcare-seeking (83.4%), as opposed to healthcare-delivery issues (15.2%). Qualitative studies showed a more even balance of healthcare-seeking (49.5%) and healthcare-delivery issues (50.5%), with fear of COVID-19 remaining a major identified issue (total respondents = 92). The most common reasons for disruption were parental fear of COVID-19 and avoidance of health services. Health systems must therefore prioritise public health messaging to encourage vaccine uptake and recovery of missed immunisations.",
+      "authors": [
+        "Alexandra Cardoso Pinto",
+        "Sameed Shariq",
+        "Lasith Ranasinghe",
+        "Shyam Sundar Budhathoki",
+        "Helen Skirrow",
+        "Elizabeth A. Whittaker",
+        "James A. Seddon"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.1371/journal.pgph.0001415",
+      "venue": "PLOS Global Public Health",
+      "work_type": "review",
+      "cited_by_count": 38,
+      "relevance_score": 3,
+      "relevance_justification": "Identifies factors behind pandemic-related disruption to routine childhood immunisation, providing potentially transferable insight into causes of uptake changes. Its evidence is from low- and middle-income countries and does not directly address UK uptake or variation across age groups.",
+      "key_findings": [
+        "Across 13 studies in low- and middle-income countries, parental fear of COVID-19 and avoidance of health services were the most common reported reasons for missed childhood immunisations; transport challenges were also reported.",
+        "The review found that reported disruptions arose mainly from reduced healthcare-seeking in quantitative studies, while qualitative studies showed a more even balance between healthcare-seeking and healthcare-delivery issues."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The review covers low- and middle-income countries, not the UK, so the identified factors may not reflect UK circumstances.",
+          "It concerns routine childhood immunisation and does not compare contributing factors across age groups."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4298414277",
+      "title": "Hesitancy for COVID-19 Vaccines and Its Implications for Routine Immunisation",
+      "abstract": "Vaccine hesitancy is a continuum, conditional on confidence (on vaccine or healthcare authorities), complacency, structural or psychological constraints, calculation or evaluation, vaccination convenience, and aspects pertaining to collective responsibility. The present chapter documents hesitancy to COVID-19 vaccination; and elaborates on factors that contribute to both hesitancy (barriers and concerns) and acceptance (enablers) rates, disaggregated by populations. We also discuss the multimodal nature of the COVID-19 pandemic and its vaccine hesitancy-related implications on routine immunisation. The pandemic and related movement restrictions or other mitigation measures, partial or complete suspension of vaccination clinics or fear of COVID-19, stress, anxiety, and depression may have limited parents’ access to avail routine immunisation vaccines for their children. Also, the impact of COVID-19 vaccine hesitancy is not limited to pandemic vaccines but may continue to extend to routinely recommended vaccines.",
+      "authors": [
+        "Mohan Kumar M",
+        "V. L. Surya"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.5772/intechopen.106362",
+      "venue": "IntechOpen eBooks",
+      "work_type": "book-chapter",
+      "cited_by_count": 3,
+      "relevance_score": 3,
+      "relevance_justification": "Discusses how pandemic conditions and COVID-19 vaccine hesitancy may affect routine immunisation, offering potentially transferable explanations. It does not report UK-specific uptake changes or assess routine vaccination uptake across age groups directly.",
+      "key_findings": [
+        "The chapter identifies movement restrictions, suspended or inaccessible vaccination clinics, and fear of COVID-19 as possible barriers to parents obtaining routine vaccinations for children.",
+        "It notes that COVID-19 vaccine hesitancy may extend to routinely recommended vaccines, but does not quantify this effect."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "Does not provide UK-specific evidence or assess changes in routine vaccination uptake across age groups.",
+          "Identifies possible barriers but does not establish their effects on uptake or compare their contributions."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W7221172343",
+      "title": "Assessing the impact of the COVID-19 pandemic on routine childhood vaccination uptake, the Netherlands, 2016 to 2025",
+      "abstract": "BACKGROUNDThe Netherlands has experienced a decline in routine childhood vaccination uptake during and after the COVID-19 pandemic, with emerging evidence of reduced parental vaccine confidence.AIMTo evaluate the immediate and long-term impact of the COVID-19 pandemic on first-dose diphtheria-tetanus-pertussis-poliomyelitis (DTaP-IPV) vaccination uptake.METHODSWe conducted a retrospective nationwide cohort study including all children born in the Netherlands in 2016-2024. First-dose DTaP-IPV vaccination status by age 6 months was obtained from the national immunisation register. National trends in vaccination uptake across pre-pandemic, pandemic and post-pandemic periods were assessed using interrupted time series analyses (ITS). To further assess the independent effects of the pandemic, matched-sibling analysis compared vaccination uptake within families before, during and after the pandemic.RESULTSITS showed significant immediate decreases in vaccination uptake both at the start and end of the pandemic, accompanied by a continuing downward trend during the pandemic (OR: 0.984; 95% CI: 0.981-0.986) that further declined after its end (OR: 0.995; 95% CI: 0.993-0.998). In the matched-sibling analysis, children eligible during and after the pandemic had lower odds of being vaccinated (pandemic: OR: 0.66; 95% CI: 0.55-0.80; post-pandemic: OR: 0.20; 95% CI: 0.17-0.25) compared with their pre-pandemic siblings. Also, later birth order was associated with lower odds compared with first-born siblings (second-born: OR: 0.42; 95% CI: 0.37-0.48).CONCLUSIONSBoth analyses indicate a negative impact of the COVID-19 pandemic on childhood vaccination uptake, which may reflect lingering pandemic effects and/or new post-pandemic factors, highlighting the need for further research into the drivers of vaccination uptake changes in the post-pandemic era.",
+      "authors": [
+        "Joyce Pijpers",
+        "Manon R. Haverkate",
+        "Ruben I. van Gaalen",
+        "Susan Hahné",
+        "Hester de Melker",
+        "Susan van den Hof"
+      ],
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.2807/1560-7917.es.2026.31.40.2600159",
+      "venue": "Eurosurveillance",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "relevance_score": 3,
+      "relevance_justification": "Directly examines pandemic-period changes in routine childhood vaccination uptake, but the study concerns the Netherlands and one childhood vaccine dose, rather than UK uptake across age groups.",
+      "key_findings": [
+        "A nationwide cohort study using interrupted time-series and matched-sibling analyses found lower first-dose DTaP-IPV uptake during and after the pandemic than before it.",
+        "The authors state that the decline may reflect lingering pandemic effects and/or new post-pandemic factors; the study calls for further research into these drivers."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The study is based in the Netherlands, so it does not establish the pattern or contributing factors in the UK.",
+          "It examines first-dose childhood DTaP-IPV uptake only, not routine vaccinations across multiple age groups; it also does not identify specific pandemic-related drivers of the changes."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    }
+  ],
+  "publication_mappings": {},
+  "assessment_results": {
+    "coverage_counts": {
+      "subq1": 2,
+      "subq2": 3
+    },
+    "subquestions_needing_search": [],
+    "justification": "Operational coverage only; semantic evidence assessment pending.",
+    "assessment_format_version": 3,
+    "assessment_status": "completed",
+    "claims": [
+      {
+        "text": "The retrieved abstracts do not establish how routine vaccination uptake changed in the UK across age groups. International and non-UK evidence indicates pandemic-period disruption in routine childhood immunisation, but it cannot be treated as a UK estimate or as evidence covering all ages.",
+        "citation_ids": [
+          "https://openalex.org/W4283589330",
+          "https://openalex.org/W3215262323",
+          "https://openalex.org/W7221172343"
+        ]
+      },
+      {
+        "text": "For childhood vaccination, the international systematic review reports moderate evidence of inequity in coverage reductions during lockdowns and moderately strong evidence that inequity increased relative to pre-pandemic months; two studies found greater inequity among children under one year. These findings concern inequity, not a UK-wide comparison of uptake across age groups.",
+        "citation_ids": [
+          "https://openalex.org/W4283589330"
+        ]
+      },
+      {
+        "text": "A review of low- and middle-income countries identifies parental fear of COVID-19 and avoidance of health services as common reported reasons for missed childhood immunisations, with transport barriers also reported. A separate chapter describes movement restrictions, clinic suspension or inaccessibility, and fear as possible barriers. These sources suggest potential mechanisms but do not establish their contribution to uptake in the UK or across age groups.",
+        "citation_ids": [
+          "https://openalex.org/W4317893067",
+          "https://openalex.org/W4298414277"
+        ]
+      },
+      {
+        "text": "A nationwide Netherlands study found lower first-dose childhood DTaP-IPV uptake during and after the pandemic than before it. The authors caution that the post-pandemic decline may reflect lingering pandemic effects and/or new factors; this is not evidence of the UK pattern or of specific causes.",
+        "citation_ids": [
+          "https://openalex.org/W7221172343"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "The retrieved abstracts provide no UK-specific estimates comparing routine vaccination uptake during the pandemic with pre-pandemic levels, and no UK comparison of changes across age groups.",
+        "citation_ids": [
+          "https://openalex.org/W4283589330",
+          "https://openalex.org/W3215262323",
+          "https://openalex.org/W4317893067",
+          "https://openalex.org/W4298414277",
+          "https://openalex.org/W7221172343"
+        ]
+      },
+      {
+        "text": "The retrieved sample does not establish which pandemic-related factors contributed to changes in routine vaccination uptake in the UK, or how such factors varied across age groups. The factors reported come from LMIC childhood studies or are presented as possible barriers in a chapter, rather than as UK-specific measured contributions.",
+        "citation_ids": [
+          "https://openalex.org/W4317893067",
+          "https://openalex.org/W4298414277"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The evidence on uptake and disruption is geographically indirect for the UK: the reviews describe global or LMIC evidence, and the cohort study is from the Netherlands. Their findings should not be assumed to represent UK services or populations.",
+        "citation_ids": [
+          "https://openalex.org/W3215262323",
+          "https://openalex.org/W4317893067",
+          "https://openalex.org/W7221172343"
+        ]
+      },
+      {
+        "text": "Most directly relevant evidence concerns childhood vaccination; the Netherlands study is limited to first-dose DTaP-IPV by six months, and the inequity review reports only limited age-specific findings. The sample therefore does not support broad conclusions across age groups or routine vaccine types.",
+        "citation_ids": [
+          "https://openalex.org/W4283589330",
+          "https://openalex.org/W7221172343"
+        ]
+      },
+      {
+        "text": "Reported barriers in the LMIC review and chapter do not demonstrate causal effects on uptake in the UK. The Netherlands study reports associations and explicitly leaves open whether post-pandemic changes reflect lingering pandemic effects or other factors.",
+        "citation_ids": [
+          "https://openalex.org/W4317893067",
+          "https://openalex.org/W4298414277",
+          "https://openalex.org/W7221172343"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficiency": "partial",
+    "assessment": {
+      "text": "The supplied abstracts support an answer to some aspects: they describe childhood immunisation disruption and inequity in international evidence, possible barriers reported outside the UK, and lower childhood uptake in a Netherlands study. They provide no evidence for the essential UK-specific change in uptake across age groups, nor for UK-specific contributing factors or their variation by age. Evidence sufficiency is therefore partial for this research question.",
+      "citation_ids": [
+        "https://openalex.org/W4283589330",
+        "https://openalex.org/W3215262323",
+        "https://openalex.org/W4317893067",
+        "https://openalex.org/W4298414277",
+        "https://openalex.org/W7221172343"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future work addressing this question should report UK routine-vaccination uptake against pre-pandemic levels by age group, since the retrieved evidence is international or non-UK and largely limited to childhood vaccination.",
+        "citation_ids": [
+          "https://openalex.org/W4283589330",
+          "https://openalex.org/W3215262323",
+          "https://openalex.org/W7221172343"
+        ]
+      },
+      {
+        "text": "Future UK-focused studies should assess and distinguish the contribution of proposed barriers—such as fear, access restrictions, clinic availability, and transport—to uptake, and examine whether contributions differ by age; the retrieved sources identify these factors outside the UK or as possible mechanisms without establishing UK effects.",
+        "citation_ids": [
+          "https://openalex.org/W4317893067",
+          "https://openalex.org/W4298414277",
+          "https://openalex.org/W7221172343"
+        ]
+      }
+    ],
+    "evidence_sufficiency_source": "model"
+  },
+  "retrieval_diagnostics": {
+    "subq1": {
+      "subquestion_id": "subq1",
+      "retrieved_count": 3,
+      "relevant_count": 2,
+      "screened_count": 3,
+      "relevance_rate": 0.6666666666666666
+    },
+    "subq2": {
+      "subquestion_id": "subq2",
+      "retrieved_count": 3,
+      "relevant_count": 3,
+      "screened_count": 3,
+      "relevance_rate": 1.0
+    }
+  },
+  "budget_reserve": {
+    "reserve_enabled": true,
+    "startup_estimate_tokens": 55788,
+    "startup_estimate_calls": 4,
+    "warnings": [],
+    "checks": [
+      {
+        "step": "retrieval",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 3,
+        "needed_tokens": 17096,
+        "remaining_calls": 39,
+        "remaining_tokens": 98601,
+        "ratio": 0.16340552651232262
+      },
+      {
+        "step": "retrieval",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 4,
+        "needed_tokens": 24964,
+        "remaining_calls": 38,
+        "remaining_tokens": 98601,
+        "ratio": 0.16340552651232262
+      }
+    ],
+    "stopped_retrieval": false,
+    "final_max_output_tokens": 6000,
+    "assessment_estimate_tokens": 11723,
+    "assessment_actual_tokens": 5272,
+    "assessment_usage_estimated": false
+  },
+  "assessment_evidence_ids": [
+    "https://openalex.org/W4283589330",
+    "https://openalex.org/W3215262323",
+    "https://openalex.org/W4317893067",
+    "https://openalex.org/W4298414277",
+    "https://openalex.org/W7221172343"
+  ],
+  "assessment_selection": {
+    "cap": 9,
+    "rule": "highest relevance score; ties in retrieval order",
+    "screened_relevant": 5,
+    "passed": 5,
+    "cap_applied": false,
+    "not_passed_ids": []
+  },
+  "synthesis_evidence": [
+    {
+      "publication_id": "https://openalex.org/W4283589330",
+      "title": "The Impact of COVID-19 Pandemic on Inequity in Routine Childhood Vaccination Coverage: A Systematic Review",
+      "authors": [
+        "Nick J Spencer",
+        "Wolfgang A. Markham",
+        "Samantha Ann Johnson",
+        "Emmanuelle Arpin",
+        "Rita Nathawad",
+        "Geir Gunnlaugsson",
+        "Nusrat Homaira",
+        "María Lucía Mesa Rubio",
+        "Catalina Jaime Trujillo"
+      ],
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.3390/vaccines10071013"
+    },
+    {
+      "publication_id": "https://openalex.org/W3215262323",
+      "title": "Impact of COVID-19 pandemic on routine immunization",
+      "authors": [
+        "Martin O. C. Ota",
+        "Selim Badur",
+        "Luis Romano-Mazzotti",
+        "Leonard R. Friedland"
+      ],
+      "publication_year": 2021,
+      "doi": "https://doi.org/10.1080/07853890.2021.2009128"
+    },
+    {
+      "publication_id": "https://openalex.org/W4317893067",
+      "title": "Reasons for reductions in routine childhood immunisation uptake during the COVID-19 pandemic in low- and middle-income countries: A systematic review",
+      "authors": [
+        "Alexandra Cardoso Pinto",
+        "Sameed Shariq",
+        "Lasith Ranasinghe",
+        "Shyam Sundar Budhathoki",
+        "Helen Skirrow",
+        "Elizabeth A. Whittaker",
+        "James A. Seddon"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.1371/journal.pgph.0001415"
+    },
+    {
+      "publication_id": "https://openalex.org/W4298414277",
+      "title": "Hesitancy for COVID-19 Vaccines and Its Implications for Routine Immunisation",
+      "authors": [
+        "Mohan Kumar M",
+        "V. L. Surya"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.5772/intechopen.106362"
+    },
+    {
+      "publication_id": "https://openalex.org/W7221172343",
+      "title": "Assessing the impact of the COVID-19 pandemic on routine childhood vaccination uptake, the Netherlands, 2016 to 2025",
+      "authors": [
+        "Joyce Pijpers",
+        "Manon R. Haverkate",
+        "Ruben I. van Gaalen",
+        "Susan Hahné",
+        "Hester de Melker",
+        "Susan van den Hof"
+      ],
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.2807/1560-7917.es.2026.31.40.2600159"
+    }
+  ],
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nHow did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?\n\n## 2. Research Plan\n\n- **subq1:** How did uptake of routine vaccinations in the UK change during the COVID-19 pandemic compared with pre-pandemic levels, and how did those changes vary across age groups?\n- **subq2:** What pandemic-related factors contributed to changes in uptake of routine vaccinations across age groups in the UK?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 2 publication(s) — Meets minimum\n- **subq2:** 3 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Assessment reserve:** before each search, the agent checked that screening its results and the final assessment would still fit in the remaining budget.\n- **Final assessment budget:** estimated 11723 tokens; 5272 tokens used.\n- Limits are application safeguards, not provider or account spending caps.\n\n### API usage by component\n\n| Component | Budgeted | Calls | Input tokens | Cached input | Output tokens | Reasoning | Latency (s) | Est. cost (USD) |\n|---|---|---|---|---|---|---|---|---|\n| planner_initial | yes | 1 | 1094 | 1091 | 305 | 0 | 2.62 | 0.0002 |\n| screening | yes | 2 | 4403 | 0 | 1265 | 0 | 7.04 | 0.0011 |\n| assessment | yes | 1 | 3928 | 0 | 1344 | 0 | 5.94 | 0.0011 |\n| openalex | yes | 2 | n/a | n/a | n/a | n/a | 1.62 | n/a |\n\n- Budgeted calls: 6, tokens: 12339.\n- Estimated LLM cost: $0.0023. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here.\n- Missing usage figures are shown as n/a, not zero.\n\n| Component | Calls with estimate | Estimated tokens | Actual tokens | Exceeded | Max actual/estimate |\n|---|---|---|---|---|---|\n| planner_initial | 1 | 8195 | 1399 | 0 | 0.1707 |\n| screening | 2 | 10168 | 5668 | 0 | 0.6363 |\n| assessment | 1 | 11723 | 5272 | 0 | 0.4497 |\n- Estimate check: actual tokens exceeded the estimate in 0 of 4 calls (largest actual/estimate 0.6363).\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- The retrieved abstracts do not establish how routine vaccination uptake changed in the UK across age groups. International and non-UK evidence indicates pandemic-period disruption in routine childhood immunisation, but it cannot be treated as a UK estimate or as evidence covering all ages. [https://openalex.org/W4283589330, https://openalex.org/W3215262323, https://openalex.org/W7221172343]\n- For childhood vaccination, the international systematic review reports moderate evidence of inequity in coverage reductions during lockdowns and moderately strong evidence that inequity increased relative to pre-pandemic months; two studies found greater inequity among children under one year. These findings concern inequity, not a UK-wide comparison of uptake across age groups. [https://openalex.org/W4283589330]\n- A review of low- and middle-income countries identifies parental fear of COVID-19 and avoidance of health services as common reported reasons for missed childhood immunisations, with transport barriers also reported. A separate chapter describes movement restrictions, clinic suspension or inaccessibility, and fear as possible barriers. These sources suggest potential mechanisms but do not establish their contribution to uptake in the UK or across age groups. [https://openalex.org/W4317893067, https://openalex.org/W4298414277]\n- A nationwide Netherlands study found lower first-dose childhood DTaP-IPV uptake during and after the pandemic than before it. The authors caution that the post-pandemic decline may reflect lingering pandemic effects and/or new factors; this is not evidence of the UK pattern or of specific causes. [https://openalex.org/W7221172343]\n\n### Evidence gaps\n\n- The retrieved abstracts provide no UK-specific estimates comparing routine vaccination uptake during the pandemic with pre-pandemic levels, and no UK comparison of changes across age groups. [https://openalex.org/W4283589330, https://openalex.org/W3215262323, https://openalex.org/W4317893067, https://openalex.org/W4298414277, https://openalex.org/W7221172343]\n- The retrieved sample does not establish which pandemic-related factors contributed to changes in routine vaccination uptake in the UK, or how such factors varied across age groups. The factors reported come from LMIC childhood studies or are presented as possible barriers in a chapter, rather than as UK-specific measured contributions. [https://openalex.org/W4317893067, https://openalex.org/W4298414277]\n\n### Evidence limitations\n\n- The evidence on uptake and disruption is geographically indirect for the UK: the reviews describe global or LMIC evidence, and the cohort study is from the Netherlands. Their findings should not be assumed to represent UK services or populations. [https://openalex.org/W3215262323, https://openalex.org/W4317893067, https://openalex.org/W7221172343]\n- Most directly relevant evidence concerns childhood vaccination; the Netherlands study is limited to first-dose DTaP-IPV by six months, and the inequity review reports only limited age-specific findings. The sample therefore does not support broad conclusions across age groups or routine vaccine types. [https://openalex.org/W4283589330, https://openalex.org/W7221172343]\n- Reported barriers in the LMIC review and chapter do not demonstrate causal effects on uptake in the UK. The Netherlands study reports associations and explicitly leaves open whether post-pandemic changes reflect lingering pandemic effects or other factors. [https://openalex.org/W4317893067, https://openalex.org/W4298414277, https://openalex.org/W7221172343]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future work addressing this question should report UK routine-vaccination uptake against pre-pandemic levels by age group, since the retrieved evidence is international or non-UK and largely limited to childhood vaccination. [https://openalex.org/W4283589330, https://openalex.org/W3215262323, https://openalex.org/W7221172343]\n- Future UK-focused studies should assess and distinguish the contribution of proposed barriers—such as fear, access restrictions, clinic availability, and transport—to uptake, and examine whether contributions differ by age; the retrieved sources identify these factors outside the UK or as possible mechanisms without establishing UK effects. [https://openalex.org/W4317893067, https://openalex.org/W4298414277, https://openalex.org/W7221172343]\n\n### Evidence sufficiency\n\nEvidence sufficiency (model assessment): Partial (the retrieved studies answer some parts of the question, but important parts have no evidence).\n- The supplied abstracts support an answer to some aspects: they describe childhood immunisation disruption and inequity in international evidence, possible barriers reported outside the UK, and lower childhood uptake in a Netherlands study. They provide no evidence for the essential UK-specific change in uptake across age groups, nor for UK-specific contributing factors or their variation by age. Evidence sufficiency is therefore partial for this research question. [https://openalex.org/W4283589330, https://openalex.org/W3215262323, https://openalex.org/W4317893067, https://openalex.org/W4298414277, https://openalex.org/W7221172343]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n### References\n\n- **The Impact of COVID-19 Pandemic on Inequity in Routine Childhood Vaccination Coverage: A Systematic Review** — Nick J Spencer, Wolfgang A. Markham, Samantha Ann Johnson, Emmanuelle Arpin, Rita Nathawad, Geir Gunnlaugsson, Nusrat Homaira, María Lucía Mesa Rubio, Catalina Jaime Trujillo; 2022  \nOpenAlex ID: https://openalex.org/W4283589330 | DOI: https://doi.org/10.3390/vaccines10071013\n- **Impact of COVID-19 pandemic on routine immunization** — Martin O. C. Ota, Selim Badur, Luis Romano-Mazzotti, Leonard R. Friedland; 2021  \nOpenAlex ID: https://openalex.org/W3215262323 | DOI: https://doi.org/10.1080/07853890.2021.2009128\n- **Reasons for reductions in routine childhood immunisation uptake during the COVID-19 pandemic in low- and middle-income countries: A systematic review** — Alexandra Cardoso Pinto, Sameed Shariq, Lasith Ranasinghe, Shyam Sundar Budhathoki, Helen Skirrow, Elizabeth A. Whittaker, James A. Seddon; 2023  \nOpenAlex ID: https://openalex.org/W4317893067 | DOI: https://doi.org/10.1371/journal.pgph.0001415\n- **Hesitancy for COVID-19 Vaccines and Its Implications for Routine Immunisation** — Mohan Kumar M, V. L. Surya; 2023  \nOpenAlex ID: https://openalex.org/W4298414277 | DOI: https://doi.org/10.5772/intechopen.106362\n- **Assessing the impact of the COVID-19 pandemic on routine childhood vaccination uptake, the Netherlands, 2016 to 2025** — Joyce Pijpers, Manon R. Haverkate, Ruben I. van Gaalen, Susan Hahné, Hester de Melker, Susan van den Hof; 2026  \nOpenAlex ID: https://openalex.org/W7221172343 | DOI: https://doi.org/10.2807/1560-7917.es.2026.31.40.2600159\n\n### Bibliography\n\nScreened-relevant publications that no statement cites.\n\nNone: every one is cited above.\n\n> References and claim-to-source alignment have not been independently verified.\n",
+  "verification_results": {
+    "verifier_version": 3,
+    "system": "adaptive",
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "mechanical_checks_passed": true,
+    "rendering_failures": [],
+    "report_structure": "pass",
+    "consistency": {
+      "rendered_values": [
+        {
+          "field": "execution_status",
+          "state": "coverage_met",
+          "rendered": "coverage_met",
+          "result": "pass"
+        },
+        {
+          "field": "coverage_counts",
+          "state": {
+            "subq1": 2,
+            "subq2": 3
+          },
+          "rendered": {
+            "subq1": 2,
+            "subq2": 3
+          },
+          "result": "pass"
+        },
+        {
+          "field": "assessment_status",
+          "state": "completed",
+          "rendered": "completed",
+          "result": "pass"
+        },
+        {
+          "field": "evidence_sufficiency",
+          "state": "partial",
+          "rendered": "partial",
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_entries",
+          "state": 5,
+          "rendered": 5,
+          "result": "pass"
+        },
+        {
+          "field": "not_passed_to_assessment",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.claims",
+          "state": [
+            [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W7221172343"
+            ],
+            [
+              "https://openalex.org/W4283589330"
+            ],
+            [
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277"
+            ],
+            [
+              "https://openalex.org/W7221172343"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W7221172343"
+            ],
+            [
+              "https://openalex.org/W4283589330"
+            ],
+            [
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277"
+            ],
+            [
+              "https://openalex.org/W7221172343"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.evidence_gaps",
+          "state": [
+            [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277",
+              "https://openalex.org/W7221172343"
+            ],
+            [
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277",
+              "https://openalex.org/W7221172343"
+            ],
+            [
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.limitations",
+          "state": [
+            [
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W7221172343"
+            ],
+            [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W7221172343"
+            ],
+            [
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277",
+              "https://openalex.org/W7221172343"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W7221172343"
+            ],
+            [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W7221172343"
+            ],
+            [
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277",
+              "https://openalex.org/W7221172343"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.contradictions",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.recommendations",
+          "state": [
+            [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W7221172343"
+            ],
+            [
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277",
+              "https://openalex.org/W7221172343"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W7221172343"
+            ],
+            [
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277",
+              "https://openalex.org/W7221172343"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.assessment",
+          "state": [
+            [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277",
+              "https://openalex.org/W7221172343"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277",
+              "https://openalex.org/W7221172343"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "reference_lists",
+          "state": {
+            "references": [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277",
+              "https://openalex.org/W7221172343"
+            ],
+            "bibliography": []
+          },
+          "rendered": {
+            "references": [
+              "https://openalex.org/W4283589330",
+              "https://openalex.org/W3215262323",
+              "https://openalex.org/W4317893067",
+              "https://openalex.org/W4298414277",
+              "https://openalex.org/W7221172343"
+            ],
+            "bibliography": []
+          },
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W4283589330",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W3215262323",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W4317893067",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W4298414277",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W7221172343",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "deterministic_rerender",
+          "result": "pass"
+        }
+      ]
+    },
+    "evidence_sufficiency": {
+      "format": 3,
+      "level": "partial",
+      "source": "model"
+    },
+    "bibliography": [
+      {
+        "publication_id": "https://openalex.org/W4283589330",
+        "doi": "10.3390/vaccines10071013",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": "polite",
+        "cache": false,
+        "retrieved_at": "2026-12-20T13:30:37.784283+00:00",
+        "source_url": "https://api.crossref.org/works/10.3390/vaccines10071013",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2022,
+          "openalex": 2022
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W3215262323",
+        "doi": "10.1080/07853890.2021.2009128",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:43.493579+00:00",
+        "source_url": "https://api.crossref.org/works/10.1080/07853890.2021.2009128",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2021,
+          "openalex": 2021
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W4317893067",
+        "doi": "10.1371/journal.pgph.0001415",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": "polite",
+        "cache": false,
+        "retrieved_at": "2026-12-20T13:30:38.102853+00:00",
+        "source_url": "https://api.crossref.org/works/10.1371/journal.pgph.0001415",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2023,
+          "openalex": 2023
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W4298414277",
+        "doi": "10.5772/intechopen.106362",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [
+          {
+            "field": "authors",
+            "openalex": "Mohan Kumar M",
+            "crossref": "Kumar"
+          }
+        ],
+        "ambiguous": [
+          {
+            "field": "venue",
+            "reason": "venue_differs",
+            "openalex": "IntechOpen eBooks",
+            "crossref": "COVID-19 Vaccines - Current State and Perspectives"
+          }
+        ],
+        "notes": [],
+        "pool": "polite",
+        "cache": false,
+        "retrieved_at": "2026-12-20T13:30:38.432585+00:00",
+        "source_url": "https://api.crossref.org/works/10.5772/intechopen.106362",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2023,
+          "openalex": 2023
+        },
+        "outcome": "conflict_found"
+      },
+      {
+        "publication_id": "https://openalex.org/W7221172343",
+        "doi": "10.2807/1560-7917.es.2026.31.40.2600159",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": "polite",
+        "cache": false,
+        "retrieved_at": "2026-12-20T13:30:38.747055+00:00",
+        "source_url": "https://api.crossref.org/works/10.2807/1560-7917.es.2026.31.40.2600159",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2026,
+          "openalex": 2026
+        },
+        "outcome": "verified"
+      }
+    ],
+    "evidence_set": [
+      "https://openalex.org/W4283589330",
+      "https://openalex.org/W3215262323",
+      "https://openalex.org/W4317893067",
+      "https://openalex.org/W4298414277",
+      "https://openalex.org/W7221172343"
+    ],
+    "claim_support": "not_checked",
+    "citation_integrity": {
+      "status": "pass",
+      "schema_enforces_membership": true,
+      "citations": [
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4283589330",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "https://openalex.org/W3215262323",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "https://openalex.org/W7221172343",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 1,
+          "publication_id": "https://openalex.org/W4283589330",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 2,
+          "publication_id": "https://openalex.org/W4317893067",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 2,
+          "publication_id": "https://openalex.org/W4298414277",
+          "bibliographic_accuracy": "conflict_found",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 3,
+          "publication_id": "https://openalex.org/W7221172343",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4283589330",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W3215262323",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4317893067",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4298414277",
+          "bibliographic_accuracy": "conflict_found",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W7221172343",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "https://openalex.org/W4317893067",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "https://openalex.org/W4298414277",
+          "bibliographic_accuracy": "conflict_found",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W3215262323",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4317893067",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W7221172343",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W4283589330",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W7221172343",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "https://openalex.org/W4317893067",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "https://openalex.org/W4298414277",
+          "bibliographic_accuracy": "conflict_found",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "https://openalex.org/W7221172343",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4283589330",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W3215262323",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W7221172343",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W4317893067",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W4298414277",
+          "bibliographic_accuracy": "conflict_found",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W7221172343",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4283589330",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W3215262323",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4317893067",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W4298414277",
+          "bibliographic_accuracy": "conflict_found",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W7221172343",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        }
+      ]
+    },
+    "online_reference_lookup": "crossref",
+    "crossref": {
+      "pool": "polite",
+      "requests": 4,
+      "cache_hits": 1,
+      "time_budget_seconds": 60
+    },
+    "metrics": {
+      "citation_integrity": {
+        "citations": 33,
+        "failures": 0,
+        "failures_by_kind": {}
+      },
+      "bibliography": {
+        "references": 5,
+        "verified": 4,
+        "conflict_found": 1,
+        "unresolved": 0,
+        "not_checked": 0,
+        "unresolved_by_reason": {}
+      },
+      "conflicts_by_field": {
+        "authors": 1
+      },
+      "ambiguous_by_field": {
+        "venue": 1
+      },
+      "notes_by_reason": {},
+      "rendering_failures": 0
+    },
+    "elapsed_seconds": 1.343
+  },
+  "final_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nHow did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?\n\n## 2. Research Plan\n\n- **subq1:** How did uptake of routine vaccinations in the UK change during the COVID-19 pandemic compared with pre-pandemic levels, and how did those changes vary across age groups?\n- **subq2:** What pandemic-related factors contributed to changes in uptake of routine vaccinations across age groups in the UK?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 2 publication(s) — Meets minimum\n- **subq2:** 3 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Assessment reserve:** before each search, the agent checked that screening its results and the final assessment would still fit in the remaining budget.\n- **Final assessment budget:** estimated 11723 tokens; 5272 tokens used.\n- Limits are application safeguards, not provider or account spending caps.\n\n### API usage by component\n\n| Component | Budgeted | Calls | Input tokens | Cached input | Output tokens | Reasoning | Latency (s) | Est. cost (USD) |\n|---|---|---|---|---|---|---|---|---|\n| planner_initial | yes | 1 | 1094 | 1091 | 305 | 0 | 2.62 | 0.0002 |\n| screening | yes | 2 | 4403 | 0 | 1265 | 0 | 7.04 | 0.0011 |\n| assessment | yes | 1 | 3928 | 0 | 1344 | 0 | 5.94 | 0.0011 |\n| openalex | yes | 2 | n/a | n/a | n/a | n/a | 1.62 | n/a |\n\n- Budgeted calls: 6, tokens: 12339.\n- Estimated LLM cost: $0.0023. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here.\n- Missing usage figures are shown as n/a, not zero.\n\n| Component | Calls with estimate | Estimated tokens | Actual tokens | Exceeded | Max actual/estimate |\n|---|---|---|---|---|---|\n| planner_initial | 1 | 8195 | 1399 | 0 | 0.1707 |\n| screening | 2 | 10168 | 5668 | 0 | 0.6363 |\n| assessment | 1 | 11723 | 5272 | 0 | 0.4497 |\n- Estimate check: actual tokens exceeded the estimate in 0 of 4 calls (largest actual/estimate 0.6363).\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- The retrieved abstracts do not establish how routine vaccination uptake changed in the UK across age groups. International and non-UK evidence indicates pandemic-period disruption in routine childhood immunisation, but it cannot be treated as a UK estimate or as evidence covering all ages. [https://openalex.org/W4283589330, https://openalex.org/W3215262323, https://openalex.org/W7221172343]\n- For childhood vaccination, the international systematic review reports moderate evidence of inequity in coverage reductions during lockdowns and moderately strong evidence that inequity increased relative to pre-pandemic months; two studies found greater inequity among children under one year. These findings concern inequity, not a UK-wide comparison of uptake across age groups. [https://openalex.org/W4283589330]\n- A review of low- and middle-income countries identifies parental fear of COVID-19 and avoidance of health services as common reported reasons for missed childhood immunisations, with transport barriers also reported. A separate chapter describes movement restrictions, clinic suspension or inaccessibility, and fear as possible barriers. These sources suggest potential mechanisms but do not establish their contribution to uptake in the UK or across age groups. [https://openalex.org/W4317893067, https://openalex.org/W4298414277]\n- A nationwide Netherlands study found lower first-dose childhood DTaP-IPV uptake during and after the pandemic than before it. The authors caution that the post-pandemic decline may reflect lingering pandemic effects and/or new factors; this is not evidence of the UK pattern or of specific causes. [https://openalex.org/W7221172343]\n\n### Evidence gaps\n\n- The retrieved abstracts provide no UK-specific estimates comparing routine vaccination uptake during the pandemic with pre-pandemic levels, and no UK comparison of changes across age groups. [https://openalex.org/W4283589330, https://openalex.org/W3215262323, https://openalex.org/W4317893067, https://openalex.org/W4298414277, https://openalex.org/W7221172343]\n- The retrieved sample does not establish which pandemic-related factors contributed to changes in routine vaccination uptake in the UK, or how such factors varied across age groups. The factors reported come from LMIC childhood studies or are presented as possible barriers in a chapter, rather than as UK-specific measured contributions. [https://openalex.org/W4317893067, https://openalex.org/W4298414277]\n\n### Evidence limitations\n\n- The evidence on uptake and disruption is geographically indirect for the UK: the reviews describe global or LMIC evidence, and the cohort study is from the Netherlands. Their findings should not be assumed to represent UK services or populations. [https://openalex.org/W3215262323, https://openalex.org/W4317893067, https://openalex.org/W7221172343]\n- Most directly relevant evidence concerns childhood vaccination; the Netherlands study is limited to first-dose DTaP-IPV by six months, and the inequity review reports only limited age-specific findings. The sample therefore does not support broad conclusions across age groups or routine vaccine types. [https://openalex.org/W4283589330, https://openalex.org/W7221172343]\n- Reported barriers in the LMIC review and chapter do not demonstrate causal effects on uptake in the UK. The Netherlands study reports associations and explicitly leaves open whether post-pandemic changes reflect lingering pandemic effects or other factors. [https://openalex.org/W4317893067, https://openalex.org/W4298414277, https://openalex.org/W7221172343]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future work addressing this question should report UK routine-vaccination uptake against pre-pandemic levels by age group, since the retrieved evidence is international or non-UK and largely limited to childhood vaccination. [https://openalex.org/W4283589330, https://openalex.org/W3215262323, https://openalex.org/W7221172343]\n- Future UK-focused studies should assess and distinguish the contribution of proposed barriers—such as fear, access restrictions, clinic availability, and transport—to uptake, and examine whether contributions differ by age; the retrieved sources identify these factors outside the UK or as possible mechanisms without establishing UK effects. [https://openalex.org/W4317893067, https://openalex.org/W4298414277, https://openalex.org/W7221172343]\n\n### Evidence sufficiency\n\nEvidence sufficiency (model assessment): Partial (the retrieved studies answer some parts of the question, but important parts have no evidence).\n- The supplied abstracts support an answer to some aspects: they describe childhood immunisation disruption and inequity in international evidence, possible barriers reported outside the UK, and lower childhood uptake in a Netherlands study. They provide no evidence for the essential UK-specific change in uptake across age groups, nor for UK-specific contributing factors or their variation by age. Evidence sufficiency is therefore partial for this research question. [https://openalex.org/W4283589330, https://openalex.org/W3215262323, https://openalex.org/W4317893067, https://openalex.org/W4298414277, https://openalex.org/W7221172343]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n### References\n\n- **The Impact of COVID-19 Pandemic on Inequity in Routine Childhood Vaccination Coverage: A Systematic Review** — Nick J Spencer, Wolfgang A. Markham, Samantha Ann Johnson, Emmanuelle Arpin, Rita Nathawad, Geir Gunnlaugsson, Nusrat Homaira, María Lucía Mesa Rubio, Catalina Jaime Trujillo; 2022  \nOpenAlex ID: https://openalex.org/W4283589330 | DOI: https://doi.org/10.3390/vaccines10071013\n- **Impact of COVID-19 pandemic on routine immunization** — Martin O. C. Ota, Selim Badur, Luis Romano-Mazzotti, Leonard R. Friedland; 2021  \nOpenAlex ID: https://openalex.org/W3215262323 | DOI: https://doi.org/10.1080/07853890.2021.2009128\n- **Reasons for reductions in routine childhood immunisation uptake during the COVID-19 pandemic in low- and middle-income countries: A systematic review** — Alexandra Cardoso Pinto, Sameed Shariq, Lasith Ranasinghe, Shyam Sundar Budhathoki, Helen Skirrow, Elizabeth A. Whittaker, James A. Seddon; 2023  \nOpenAlex ID: https://openalex.org/W4317893067 | DOI: https://doi.org/10.1371/journal.pgph.0001415\n- **Hesitancy for COVID-19 Vaccines and Its Implications for Routine Immunisation** — Mohan Kumar M, V. L. Surya; 2023  \nOpenAlex ID: https://openalex.org/W4298414277 | DOI: https://doi.org/10.5772/intechopen.106362\n- **Assessing the impact of the COVID-19 pandemic on routine childhood vaccination uptake, the Netherlands, 2016 to 2025** — Joyce Pijpers, Manon R. Haverkate, Ruben I. van Gaalen, Susan Hahné, Hester de Melker, Susan van den Hof; 2026  \nOpenAlex ID: https://openalex.org/W7221172343 | DOI: https://doi.org/10.2807/1560-7917.es.2026.31.40.2600159\n\n### Bibliography\n\nScreened-relevant publications that no statement cites.\n\nNone: every one is cited above.\n\n> References and claim-to-source alignment have not been independently verified.\n\n## Verification\n\n- **Verification status:** `completed`\n- **Integrity passed:** True\n- **Rendering failures:** 0\n- **Citation integrity:** pass\n- **References:** 5 (verified 4, conflict found 1, unresolved 0)\n- Claim support is not checked automatically.\n- https://openalex.org/W4283589330: verified\n- https://openalex.org/W3215262323: verified\n- https://openalex.org/W4317893067: verified\n- https://openalex.org/W4298414277: conflict_found\n- https://openalex.org/W7221172343: verified\n",
+  "report_files": {
+    "run_dir": "~/ia_individual_submission/reports/experiment-v1/Q3/run3/adaptive/run_20261220_143037_404679",
+    "report_draft_md": "~/ia_individual_submission/reports/experiment-v1/Q3/run3/adaptive/run_20261220_143037_404679/report_draft.md",
+    "verification_json": "~/ia_individual_submission/reports/experiment-v1/Q3/run3/adaptive/run_20261220_143037_404679/verification.json",
+    "report_md": "~/ia_individual_submission/reports/experiment-v1/Q3/run3/adaptive/run_20261220_143037_404679/report.md",
+    "report_html": "~/ia_individual_submission/reports/experiment-v1/Q3/run3/adaptive/run_20261220_143037_404679/report.html",
+    "report_html_uri": "file://~/ia_individual_submission/reports/experiment-v1/Q3/run3/adaptive/run_20261220_143037_404679/report.html"
+  },
+  "human_review_path": "~/ia_individual_submission/reports/experiment-v1/Q3/run3/adaptive/run_20261220_143037_404679/human_review.csv",
+  "execution": {
+    "iteration": 1,
+    "max_iterations": 3,
+    "api_calls": 6,
+    "tokens_used": 12339,
+    "runtime_seconds": 17.27,
+    "api_latency_seconds": 17.218334,
+    "usage_ledger": [
+      {
+        "component": "planner_initial",
+        "iteration": null,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 2.624781,
+        "input_tokens": 1094,
+        "output_tokens": 305,
+        "total_tokens": 1399,
+        "cached_input_tokens": 1091,
+        "reasoning_tokens": 0,
+        "request_bytes": 5671,
+        "estimated_tokens": 8195,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "openalex",
+        "iteration": 1,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.973423,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "openalex",
+        "iteration": 1,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.642626,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "screening",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 4.201933,
+        "input_tokens": 2824,
+        "output_tokens": 860,
+        "total_tokens": 3684,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_bytes": 14438,
+        "estimated_tokens": 5790,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "screening",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 2.836551,
+        "input_tokens": 1579,
+        "output_tokens": 405,
+        "total_tokens": 1984,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_bytes": 7655,
+        "estimated_tokens": 4378,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "assessment",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 5.93902,
+        "input_tokens": 3928,
+        "output_tokens": 1344,
+        "total_tokens": 5272,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_bytes": 19865,
+        "estimated_tokens": 11723,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "crossref",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.343118,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": false,
+        "usage_estimated": false
+      },
+      {
+        "component": "crossref",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.315027,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": false,
+        "usage_estimated": false
+      },
+      {
+        "component": "crossref",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.328048,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": false,
+        "usage_estimated": false
+      },
+      {
+        "component": "crossref",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.313344,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": false,
+        "usage_estimated": false
+      }
+    ],
+    "usage_summary": {
+      "components": {
+        "planner_initial": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 1399,
+          "input_tokens": 1094,
+          "output_tokens": 305,
+          "cached_input_tokens": 1091,
+          "reasoning_tokens": 0,
+          "latency_seconds": 2.624781,
+          "estimated_cost_usd": 0.00016371000000000002,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 8195,
+            "actual_tokens": 1399,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.1707
+          }
+        },
+        "openalex": {
+          "budgeted": true,
+          "calls": 2,
+          "total_tokens": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "latency_seconds": 1.616049,
+          "estimated_cost_usd": null,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 0,
+            "estimated_tokens": 0,
+            "actual_tokens": 0,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": null
+          }
+        },
+        "screening": {
+          "budgeted": true,
+          "calls": 2,
+          "total_tokens": 5668,
+          "input_tokens": 4403,
+          "output_tokens": 1265,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0,
+          "latency_seconds": 7.038484,
+          "estimated_cost_usd": 0.0010728,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 2,
+            "estimated_tokens": 10168,
+            "actual_tokens": 5668,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.6363
+          }
+        },
+        "assessment": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 5272,
+          "input_tokens": 3928,
+          "output_tokens": 1344,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0,
+          "latency_seconds": 5.93902,
+          "estimated_cost_usd": 0.0010647999999999999,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 11723,
+            "actual_tokens": 5272,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.4497
+          }
+        },
+        "crossref": {
+          "budgeted": false,
+          "calls": 4,
+          "total_tokens": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "latency_seconds": 1.299537,
+          "estimated_cost_usd": null,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 0,
+            "estimated_tokens": 0,
+            "actual_tokens": 0,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": null
+          }
+        }
+      },
+      "budgeted_total": {
+        "calls": 6,
+        "total_tokens": 12339,
+        "latency_seconds": 17.218334,
+        "estimated_cost_usd": 0.00230131,
+        "cost_complete": true
+      },
+      "unbudgeted_total": {
+        "calls": 4,
+        "total_tokens": 0,
+        "latency_seconds": 1.299537,
+        "estimated_cost_usd": null,
+        "cost_complete": true
+      },
+      "run_total": {
+        "calls": 10,
+        "total_tokens": 12339,
+        "latency_seconds": 18.517871,
+        "estimated_cost_usd": 0.00230131,
+        "cost_complete": true
+      },
+      "prices": {
+        "gpt-6-luna": {
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked": "2026-12-19"
+        }
+      },
+      "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+    },
+    "unresolved_subquestion_ids": [],
+    "status": "coverage_met"
+  },
+  "mapping_assessed_ids": []
+}

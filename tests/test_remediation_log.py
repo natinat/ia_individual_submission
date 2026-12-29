@@ -11,7 +11,8 @@ from pathlib import Path
 LOG = Path(__file__).resolve().parents[1] / "docs" / "remediation_log.md"
 COLUMNS = ["ID", "Issue", "How found", "Cause", "Fix", "Verified by", "Status", "Commit/PR"]
 # "Fixed in branch" was dropped: a PR's final docs commit sets Fixed (CLAUDE.md).
-STATUSES = ("Open", "Fixed", "Resolved")
+# "Withdrawn" marks an accepted limitation kept only for its ID (R-024).
+STATUSES = ("Open", "Fixed", "Resolved", "Withdrawn")
 
 
 def _cells(line: str) -> list[str]:

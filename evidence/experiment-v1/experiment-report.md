@@ -1,0 +1,193 @@
+# Experiment v1: the adaptive agent against the fixed-search baseline (ADR-003)
+
+- Date: 2026-12-20
+- Code: the tag `experiment-v1`, commit `d174ca9` (the merge commit of PR #14), with a clean working tree (`runs/experiment.json`: `freeze_check.frozen` true, `dry_run` false)
+- Plan: `docs/decisions/ADR-003-experiment-plan.md`, with the questions, rubric, judge prompt and sampling seed recorded in its Validation section before any run
+- Model: `gpt-6-luna` for both systems, temperature 0, reasoning effort `none`; the LLM judge is `gpt-6-sol`
+- The runs and the judge were run by the repository owner, from the repository root, at the tag. The review sheet, the judge estimates and the analysis were produced by Claude Code with the commands below
+
+
+## What was run
+
+| Step | Command | When (UTC) |
+|---|---|---|
+| 24 runs | `caffeinate -is .venv/bin/python -m evaluation.experiment.run_experiment --output-dir reports/experiment-v1` | 13:26:21 to 13:31:06 |
+| Review sheet | `python -m evaluation.experiment.make_review_sheet --experiment reports/experiment-v1 --seed 20261220 --output-dir reports/experiment-v1-review` | 13:34 |
+| LLM judge, all statements | `report_judge all --experiment reports/experiment-v1 --output reports/experiment-v1-judge/judge_all.json` | 15:37:43 to 15:47:19 |
+| LLM judge, the review sample | `report_judge sample --items reports/experiment-v1-review/review_items.json --output reports/experiment-v1-judge/judge_sample.json` | 15:47:19 to 15:48:54 |
+| Human review | The repository owner scored `review_sheet.xlsx`, blind (3.5 hours) | sheet last saved 17:00 |
+| Analysis | `python -m evaluation.experiment.analyse --experiment reports/experiment-v1 --sheet … --key … --judge-sample … --judge-all … --output-dir reports/experiment-v1-analysis` | after the review |
+
+🤖 The above 2 sections were generated with Claude Code with my input and review
+
+## Method and terms
+
+**Systems.** The adaptive agent (plans subquestions, searches OpenAlex, screens, may search again, then writes its report from at most 9 screened-relevant publications) and the fixed-search baseline (one search with the question text, the first 9 results, one synthesis call). Both write the same kinds of statement and are checked by the same verifier.
+
+**Questions.** Four research questions, new to this experiment:
+
+| ID | Field | Research question |
+|----|-------|-------------------|
+| Q1 | Health | What factors are associated with burnout among hospital nurses? |
+| Q2 | Education | How do Free School Meals affect attendance in UK secondary schools? |
+| Q3 | Health | How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK? |
+| Q4 | Technology | What factors influence employees' compliance with cybersecurity policies in organisations? |
+
+**Runs.** Each system ran each question three times (run-1, run-2 and run-3): 4 questions × 2 systems × 3 runs = 24 runs, in a fixed order. **Run 1** of each question and system was fixed in advance as the **review run**; its 8 reports (4 questions × 2 systems) are the **run-1 reports**. Runs 2 and 3 feed only the automatic measures (the LLM judge over all statements, cost and time, and the variation across runs); they were not reviewed by the human.
+
+**Human review sample.** Drawn only from the 8 run-1 reports, with the seed 20261220: from each report, one statement of each of six types (finding, evidence gap, limitation, contradiction, recommendation and assessment), chosen at random where a report had several. That gives at most 48 statements; no report had a contradiction, so 40 were reviewed (20 per system). The sample also includes each run-1 report's sufficiency decision: 8 decisions. The sheet removes system names and shuffles statements across systems and questions; the key that maps them back was joined only after the review.
+
+**Two reviews.**
+- The **human review** (one reviewer, R1, blind) scored each statement's **claim support** against the abstracts it cites: **Full** (every part of the claim supported), **Partial** (some parts) or **None** (no part), and each sufficiency decision as **Agree** or **Disagree**. It did not score individual citations.
+- The **LLM judge** (`gpt-6-sol`, same rubric) scored the same fields, and also each cited publication's **citation relevance** (Relevant or Irrelevant). It ran twice: over the human review sample (48 items: 40 statements and 8 decisions), to validate it against the human labels, and over every statement and sufficiency decision of all 24 runs (312 items: 288 statements and 24 decisions).
+
+**Terms used in this report.**
+- **Citation recall:** the share of human-reviewed statements scored Full, pooled per system. The primary measure.
+- **Citation precision:** the share of cited publications the LLM judge scored Relevant, pooled per system over all statements of all runs.
+- **Evidence:** the publications a run passed to its final call (the adaptive assessment, the baseline synthesis), from which its report is written; not everything it retrieved.
+- **Sufficiency level:** the report's own rating of its evidence for the question (sufficient, partial or insufficient; ADR-006).
+- **Overlap:** for two runs of the same question and system, the publications their evidence shares divided by the publications it contains in all; 1.0 is identical evidence.
+- **Decision rule:** the conditions fixed in ADR-003 before any data that give the outcome (indicative benefit, confirmed benefit or no demonstrated benefit).
+
+## Departures from the plan
+
+- **Order.** ADR-003 sets the order runs, LLM judge, human review. I decided to start with some human reviews before the judge ran, to make sure there were no issues. I then ran the judge when about half of the human review was done. The review was blind, meaning I did not open judge's output until the review was complete.
+- **Scoring time.** The review of 40 statements and 8 decisions took 3.5 hours. The dry run (12 items in 16 minutes) suggested about 75 minutes. My assumption is that the dry run included less variety of questions, and therefore it was quicker to run through the samples.
+- **Two columns added to the sheet.** I have added `Reviewer` and `Date` columns to the Statements tab just for my records. These columns were not part of the analysis. The `Reviewer` column held my name; in the copy in this folder, a script replaced each of those cells with `R1` and changed no other cell.
+
+🤖 The following 3 sections were generated with Claude Code with my input and review
+## Run health
+
+| | Adaptive | Baseline |
+|---|---|---|
+| Runs completed (counted attempt 0, no re-run, no resume) | 12 of 12 | 12 of 12 |
+| Status | `coverage_met` 12 | `completed` 12 |
+| Verifier integrity passed | 12 of 12 | 12 of 12 |
+| Citations checked against the run's evidence (citation integrity) / failures | 302 / 0 | 391 / 0 |
+| References verified / conflict / unresolved | 45 / 4 / 6 of 55 | 99 / 0 / 9 of 108 |
+| Conflicts by field | authors 4 | none |
+| Judge items without a result | 0 | 0 |
+
+## Primary measure: citation recall (human, pooled)
+
+| System | Full | Partial | None | Reviewed | Citation recall | 95% Wilson interval |
+|---|---:|---:|---:|---:|---:|---|
+| Adaptive | 12 | 7 | 1 | 20 | 60.0% | 38.7% to 78.1% |
+| Baseline | 18 | 2 | 0 | 20 | 90.0% | 69.9% to 97.2% |
+
+Difference (adaptive minus baseline): −30.0 percentage points; 95% Newcombe interval −52.5 to −2.9. The interval excludes zero, in the baseline's favour.
+
+Per question (Full of 5 reviewed):
+
+| Question | Adaptive | Baseline |
+|---|---:|---:|
+| Q1 | 2 | 4 |
+| Q2 | 3 | 4 |
+| Q3 | 3 | 5 |
+| Q4 | 4 | 5 |
+
+## Decision rule
+
+| Condition | Value | Met |
+|---|---|---|
+| Recall at least 5 points higher | −30.0 points | No |
+| Citation precision not lower (LLM judge) | adaptive 99.7% (301 of 302), baseline 99.5% (389 of 391) | Yes |
+| No integrity failures | 0 | Yes |
+| Higher on at least 3 of 4 questions | 0 of 4 | No |
+
+**Outcome: no demonstrated benefit.** The rule has no outcome for a result in the other direction; the baseline's recall is higher, and the 95% interval for the difference excludes zero.
+
+## LLM judge against the human labels
+
+- **Claim support:** agreement between judge and human review stands at 80.0% on 40 statements; Cohen's kappa is 0.37 (Cohen, 1960). Of the 10 statements the human review scored Partial or None, the judge scored 6 Full. The judge scored 1 statement Partial that the human reviewer scored Full.
+- **Sufficiency:** agreement on all 8 decisions (7 Agree, 1 Disagree); this is based on one decision per run-1 report.
+- **Citation relevance:** validated on the 11 single-citation statements (all Relevant, all agreed); the 28 multi-citation statements are not validated (these will be added in the next commit).
+- Over all statements of all runs, the judge scored adaptive 117 of 133 Full (88.0%) and baseline 142 of 155 Full (91.6%), with no None.
+
+## Secondary measures
+
+- **Evidence used.** The adaptive agent retrieved 3 to 8 publications per run (mean 5.75) and passed 2 to 6 to its assessment (mean 4.58); the cap of 9 was never reached. The baseline retrieved and used 9 in every run.
+- **Share of selected publications cited.** Adaptive 95.1%, baseline 73.1% (mean per run).
+- **Coverage.** Every adaptive run met the coverage target on both of its subquestions.
+- **Sufficiency levels (model).** Adaptive: partial 10, sufficient 2. Baseline: partial 8, sufficient 4. Human review agreement with the level: adaptive 3 of 4, baseline 4 of 4.
+- **Variation across runs.** When comparing the publications passed to the final call (the adaptive assessment, the baseline synthesis), the baseline agent’s evidence was identical across all three runs of each question (overlap = 1.0), as was its evidence sufficiency assessment. The adaptive agent’s evidence overlap ranged from 0.17 to 0.58 between runs, and its sufficiency assessment varied for Q1 and Q4. This highlights another distinction between the agents, with the baseline demonstrating greater consistency in both evidence selection and sufficiency assessment across repeated runs.
+- **Cost and time.** See Usage below.
+
+## Usage: time, API calls, tokens and cost
+
+The following covers all 12 runs of each system. Costs are estimates from list prices, not billing figures; OpenAlex and Crossref requests are not priced here. API calls are those counted against each run's budget (LLM and OpenAlex); the verifier's Crossref requests come after the run and are listed apart.
+
+🤖 The figures in the table below were generated by Claude Code with my input and review:
+
+| | Adaptive | Baseline |
+|---|---:|---:|
+| Run time, all runs (mean per run) | 183.8 s (15.3 s) | 78.9 s (6.6 s) |
+| API calls, all runs (mean per run) | 76 (6.3) | 24 (2.0) |
+| of which LLM calls | 50 | 12 |
+| of which OpenAlex requests | 26 | 12 |
+| Crossref requests (verifier) | 30 | 31 |
+| Tokens, all runs (mean per run) | 134,583 (11,215) | 68,536 (5,711) |
+| LLM cost, all runs (mean per run) | 0.0231 USD (0.0019) | 0.0089 USD (0.0007) |
+| Cost per Full statement (LLM judge, all statements) | 0.00020 USD | 0.00006 USD |
+
+The adaptive agent cost 2.6 times as much as the baseline. By component:
+
+| Component | Calls | Tokens | Latency (s) | Cost (USD) |
+|---|---:|---:|---:|---:|
+| Adaptive: initial plan | 12 | 15,666 | 24.7 | 0.0015 |
+| Adaptive: requery plan | 2 | 3,034 | 3.8 | 0.0004 |
+| Adaptive: screening | 24 | 60,563 | 71.3 | 0.0107 |
+| Adaptive: assessment | 12 | 55,320 | 62.3 | 0.0105 |
+| Adaptive: OpenAlex | 26 | – | 21.1 | – |
+| Baseline: synthesis | 12 | 68,536 | 65.5 | 0.0089 |
+| Baseline: OpenAlex | 12 | – | 12.8 | – |
+
+The LLM judge (`gpt-6-sol`):
+
+| Judge run | Calls | Tokens | Wall time | Cost (USD) |
+|---|---:|---:|---:|---:|
+| All statements | 312 | 675,712 | 9 min 37 s | 1.6013 |
+| Review sample | 48 | 115,710 | 1 min 34 s | 0.0760 |
+
+In all, the experiment's LLM cost was about 1.71 USD: 0.032 for the 24 runs and 1.68 for the judge.
+
+## Observations, not tested
+
+- The adaptive agent worked with fewer publications than the baseline (a mean of 4.58 compared with 9). It retrieved three results per query and retained between two and six publications following screening. This design decision may have disadvantaged the adaptive agent by limiting the evidence available for synthesis. However, the adaptive agent cited almost all of its retained publications, whereas the baseline cited a smaller proportion. The extent to which evidence volume influenced citation recall was not tested.
+- The adaptive agent’s lower citation recall was largely attributable to a higher number of partially supported statements (7 compared with 2). As the scoring methodology assigns no credit to partially supported statements, even minor unsupported elements result in the entire statement being excluded from the recall numerator.
+
+## Limitations
+
+- The evaluation relied on a single human reviewer and a sample of 20 statements per agent, making the results sensitive to individual annotation decisions. A single statement can change an agent’s citation recall by five percentage points.
+- The relatively wide Wilson confidence intervals (Wilson, 1927) reflect substantial uncertainty due to the small sample size. Given the educational and exploratory nature of this exercise, this limitation was considered acceptable, although a larger sample would be required to draw more robust conclusions.
+- The 95% Newcombe confidence interval (−52.5 to −2.9 percentage points) (Newcombe, 1998) indicates a statistically significant deterioration in citation recall for the adaptive agent compared with the baseline, assuming independent observations. However, given the small sample size and potential dependence between statements generated for the same research question, this finding should be treated as preliminary. Consequently, the more conservative outcome of ‘no demonstrated benefit’ was adopted to avoid drawing definitive conclusions about the superiority of either agent. The confidence interval is reported to ensure transparency regarding both the direction and magnitude of the observed difference.
+- No report contained a contradiction, so that statement type is missing for all 8 run-1 reports (recorded, not substituted).
+- Despite the high observed agreement rate (80%), Cohen’s Kappa (κ = 0.37) indicated only fair agreement after accounting for chance, on the benchmarks of Landis and Koch (1977), which its authors present as arbitrary but useful for interpretation. This may partly reflect the uneven distribution of annotation labels, with 75% of statements classified as fully supported by the human reviewer. The small sample size (n = 40) further limits the precision of this estimate.
+- The human review tested the validity of the statements, marking as Full even if one citation could explain a given statement. This was sufficient for the 11 single-citation statements. However, since there were also multi-citations, where more than one citation was associated to a single statement, it highlighted a gap in the design - Another human review is needed, one which will evaluate each citation against its associated statement. This will be done using the same sample, as the human reviewer did not yet observe the judge output, but only the total numbers listed in this report. Details on this can be found below in the 'Follow-up citation annotation' section (R-025).
+- The sufficiency definitions are ambiguous for open questions (ADR-006 Consequences; ADR-003 Limitations).
+- The comparison is of the two complete workflows as configured (ADR-003 Settings), not of search quality alone.
+
+## Follow-up citation annotation
+
+To resolve the identified design gap on citation evaluation (R-025), another annotation run will be done for each citation in the same sample of statements as Relevant (it supports at least part of the claim) or Irrelevant. The labels are made on a new sheet with no judge labels, system names or earlier support scores, in an order newly shuffled from the recorded seed. These will be committed before any comparison with the judge. Agreement between the reviewer and the judge is reported as percentage agreement and Cohen's kappa. The decision rule is unchanged: citation precision remains the judge's measure, and this review only tests how far that measure can be trusted. Precision computed from the human labels is reported as exploratory. Limitations: the review was added after the aggregate results were known (it was blind at the item level only), and it uses a single annotator.
+
+## Evidence in this folder
+
+- `runs/`: the experiment record (`experiment.json`), and for every run its `comparison.json`, states, reports (`report.md`, `report.html`), `verification.json`, `run_log.txt`, evidence files and Crossref records; `runs/crossref-cache/` is the experiment's Crossref cache
+- `review/`: `review_sheet.xlsx` (the scored sheet), `review_items.json` and `review_key.json`
+- `judge/`: `judge_all.json`, `judge_sample.json` and their console output
+- `analysis/`: `results.json` and `summary.md`
+
+Every text file was redacted by the rule of `evidence/README.md` (the home path becomes `~`, the hostname `<host>`); the workbook's metadata names no person, and its `Reviewer` cells read `R1` (see Departures from the plan).
+
+Eight raw Crossref records are left out, because the repository's pre-commit secret check matches ordinary hyphenated words in them (a word ending in "risk" followed by a hyphen and more letters, in a paper title and in a URL); they contain no credential. They are the records for DOIs `10.3390/s22020538` (Q4 baseline, runs 1 to 3) and `10.1080/07853890.2021.2009128` (Q3 adaptive, runs 1 to 3), and two files of `runs/crossref-cache/` for the same DOIs. The verifier's results for those references remain in each run's `verification.json`, and the analysis does not read the records, so it still reproduces; those two references cannot be re-checked offline from this folder alone. Running the analysis on this folder, with the command above and these paths, gives `results.json` and `summary.md` identical to the ones here.
+
+## References
+
+Cohen, J. (1960) 'A coefficient of agreement for nominal scales', *Educational and Psychological Measurement*, 20(1), pp. 37–46. Available at: https://doi.org/10.1177/001316446002000104.
+
+Landis, J.R. and Koch, G.G. (1977) 'The measurement of observer agreement for categorical data', *Biometrics*, 33(1), pp. 159–174. Available at: https://doi.org/10.2307/2529310.
+
+Newcombe, R.G. (1998) 'Interval estimation for the difference between independent proportions: comparison of eleven methods', *Statistics in Medicine*, 17(8), pp. 873–890. Available at: https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8%3C873::AID-SIM779%3E3.0.CO;2-I.
+
+Wilson, E.B. (1927) 'Probable inference, the law of succession, and statistical inference', *Journal of the American Statistical Association*, 22(158), pp. 209–212. Available at: https://doi.org/10.1080/01621459.1927.10502953.

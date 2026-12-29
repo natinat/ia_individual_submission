@@ -1,0 +1,16 @@
+[    0.0 s] Assessment reserve: kept (start-up estimate 4 calls, 55788 tokens)
+[    2.6 s] Plan: 2 subquestions, 2 search queries
+[    2.6 s]   subq1: How did uptake of routine vaccinations in the UK change during the COVID-19 pandemic compared with pre-pandemic levels, and how did those changes vary across age groups?
+[    2.6 s]   subq2: What pandemic-related factors contributed to changes in uptake of routine vaccinations across age groups in the UK?
+[    2.6 s]   query for subq1: COVID-19 pandemic routine vaccination uptake coverage UK age groups pre-pandemic comparison
+[    2.6 s]   query for subq2: COVID-19 pandemic determinants barriers routine immunisation uptake UK age groups
+[    3.6 s] Iteration 1 search for subq1: "COVID-19 pandemic routine vaccination uptake coverage UK age groups pre-pandemic comparison": 3 results
+[    4.3 s] Iteration 1 search for subq2: "COVID-19 pandemic determinants barriers routine immunisation uptake UK age groups": 3 results
+[    8.5 s] Screening batch 1: 4 publications, 3 relevant (subq1 2, subq2 1)
+[   11.3 s] Screening batch 2: 2 publications, 2 relevant (subq1 0, subq2 2)
+[   11.3 s] Iteration 1 coverage (relevant/target): subq1 2/2, subq2 3/2
+[   11.3 s] Iteration 1 decision: stop, every subquestion meets the coverage target
+[   11.3 s] Assessment input: 5 of 5 screened-relevant publications (cap of 9 not reached)
+[   17.3 s] Assessment: completed; sufficiency partial (model)
+[   18.6 s] Verification: completed; integrity passed; references verified 4 of 5
+[   18.6 s] Report: ~/ia_individual_submission/reports/experiment-v1/Q3/run3/adaptive/run_20261220_143037_404679/report.html

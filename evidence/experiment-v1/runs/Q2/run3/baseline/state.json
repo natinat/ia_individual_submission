@@ -1,0 +1,1772 @@
+{
+  "schema_version": 2,
+  "system": "fixed_search_baseline",
+  "synthesis_format_version": 3,
+  "implementation_version": {
+    "git_head": "d174ca9a20b779e3e617e8a133d30f07d23d88ab",
+    "source_sha256": "bff10f5215ad690a097868d293ad93e3444c2e0428899ce0f4d4afb1ce716c62",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "research_question": "How do Free School Meals affect attendance in UK secondary schools?",
+  "queries": [
+    "How do Free School Meals affect attendance in UK secondary schools?"
+  ],
+  "configuration": {
+    "model": "gpt-6-luna",
+    "max_queries": 1,
+    "max_results_per_query": 9,
+    "max_selected": 9,
+    "max_api_calls": 40,
+    "max_tokens": 100000,
+    "max_output_tokens": 6000,
+    "min_citations": 0,
+    "year_from": null,
+    "year_to": null
+  },
+  "adaptive_base_commit": "32fb556e30d59e2a6e995e23b5c464494af7658d",
+  "retrieval_policy": {
+    "work_types": [
+      "article",
+      "book-chapter",
+      "conference-paper",
+      "dissertation",
+      "peer-review",
+      "preprint",
+      "report",
+      "review",
+      "software-paper"
+    ],
+    "has_abstract": true,
+    "language": "en",
+    "max_abstract_words": 300,
+    "selection": "first eligible in query order, then provider rank"
+  },
+  "prompt_sha256": "bf08c21badfefddf067f1e920196993b2447dbf47852ad0a1e722daf90f3ef12",
+  "search_history": [
+    {
+      "query": "How do Free School Meals affect attendance in UK secondary schools?",
+      "status": "completed",
+      "results_count": 9,
+      "attempts": 1
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "W4403599547",
+      "title": "Does the provision of universal free school meals improve school attendance?",
+      "abstract": "We examine the effects of universal free school meal (UFSM) policies on school attendance and health-related absences. We leverage UFSM implementation in Scotland where all pupils in the first three grades of primary schools became automatically entitled to claim free meals, regardless of their households’ financial circumstances. We estimate a difference-in-differences model with variation in school-level exposure to the policy and find that, in spite of a large increase in take-up rates, attendance did not improve. Using an alternative exposure measure that includes those pupils switching from paid to free school meals, we find small positive and negative effects on attendance and health-related absences respectively. These findings would suggest the presence of a channel whereby financial savings by families encourage attendance, but these effects are too small to be considered economically meaningful.",
+      "authors": [
+        "Dániel Borbély",
+        "Markus Gehrsitz",
+        "Stuart G. McIntyre",
+        "Gennaro Rossi"
+      ],
+      "publication_year": 2024,
+      "doi": "10.1016/j.econedurev.2024.102597",
+      "venue": "Economics of Education Review",
+      "work_type": "article",
+      "cited_by_count": 21,
+      "url": "https://openalex.org/W4403599547",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3014136040",
+      "title": "A study of school attendance and exclusions in secondary schools in England",
+      "abstract": "This study explores the links between school attendance, exclusions, and subsequent academic attainment at age 16 in mainstream schools in England. For this research, school attendance is defined as school-aged children attending school regularly. School exclusion is the removal of school-aged children from school either for fixed terms or permanently. Academic attainment for this research refers to the final exam results at the end of Key Stages 2, 3, and 4. Three different approaches were used. A detailed longitudinal approach, modelling the course of one age cohort of 554,145 pupils from the National Pupil Database (NPD), through their entire schooling to the age of 16 in different analytical steps using cross-tabulations, ‘effect’ sizes, correlations, and regression models. The analysis draws on secondary data in which indicators from the NPD were included to explain the outcomes. The main outcomes were the school attendance rate, exclusion pattern, and academic attainment for Key Stage 4. A systematic review was conducted of the evidence published over the last 20 years on school attendance interventions that have targeted disadvantaged pupils. This began by rating the obtained evidence from the included studies, following a well-developed sieve to judge the quality of evidence. The subsequent descriptive analysis includes a description of the included studies. The included interventions were also described in terms of their implementation protocols and categorised into financial interventions, counselling and mentoring, out of school educational programmes, health, school reforms, parental involvement, and school engagement for the disadvantaged children. Following this, the evidence obtained from these studies was complemented through semi-structured interviews with 10 primary and secondary school teachers that have lengthy experience of dealing with school attendance challenges. The robust analysis of the NPD showed that eligibility for Free School Meals (FSM), a measure of poverty, is the main predictor of school attendance, exclusions, [Truncated]",
+      "authors": [
+        "Haifaa Alabbad"
+      ],
+      "publication_year": 2020,
+      "doi": null,
+      "venue": "Durham e-Theses (Durham University)",
+      "work_type": "dissertation",
+      "cited_by_count": 4,
+      "url": "https://openalex.org/W3014136040",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4319722934",
+      "title": "A qualitative process evaluation of universal free school meal provision in two London secondary schools",
+      "abstract": "BACKGROUND: In the UK, one in five households with children experienced food insecurity in 2022, defined as a household-level economic and social condition of limited or uncertain access to adequate food. Free school meals are a public health intervention aimed at reducing food insecurity amongst children. The provision of universal free school meals (UFSM) to secondary school-aged children is a novel and untested intervention in the UK. This study is a process evaluation of a pilot of UFSM in two secondary schools in England. The aim was to understand the feasibility, acceptability, cost implications and lessons for the implementation of UFSM. METHODS: 20 parents, 28 students and 8 school staff from two intervention schools participated in online qualitative interviews, as well as 4 staff from non-intervention schools. The Framework Method of thematic analysis was applied. These data were supplemented with student-led observations of school meal times, and school lunch uptake-data and cost information provided by the local authority delivering the pilot. RESULTS: UFSM in secondary schools is a feasible and acceptable intervention, with coherent goals of increased access to a healthy meal, reduced food insecurity and better nutrition. All participants perceived these goals were met. Acceptability was further enhanced by the perception that UFSM were supporting a greater proportion of low-income families than the national, targeted Free School Meal scheme, as well as being easier to implement. Potential barriers to implementation include limited school kitchen and dining infrastructure, meal quality and choice, and increased queuing times. Participants' concerns that UFSM may benefit middle- and high- income families not in need were not as prevalent as the perception that UFSM was an effective way to support all families with secondary-aged children experiencing food insecurity. CONCLUSION: This small-scale pilot study suggests that UFSM in secondary schools is feasible and acceptable, but more [Truncated]",
+      "authors": [
+        "Patricia E. Jessiman",
+        "Victoria R. Carlisle",
+        "Katie Breheny",
+        "Rona M. Campbell",
+        "Russell Jago",
+        "Marcus Robinson",
+        "Steve Strong",
+        "Judi Kidger"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1186/s12889-023-15082-3",
+      "venue": "BMC Public Health",
+      "work_type": "article",
+      "cited_by_count": 46,
+      "url": "https://openalex.org/W4319722934",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4220881540",
+      "title": "School culture and student mental health: a qualitative study in UK secondary schools",
+      "abstract": "BACKGROUND: There is consistency of evidence on the link between school culture and student health. A positive school culture has been associated with positive child and youth development, effective risk prevention and health promotion efforts, with extensive evidence for the impact on student mental health. Interventions which focus on socio-cultural elements of school life, and which involve students actively in the process, are increasingly understood to be important for student mental health promotion. This qualitative study was undertaken in three UK secondary schools prior to the implementation of a participative action research study bringing students and staff together to identify changes to school culture that might impact student mental health. The aim was to identify how school culture is conceptualised by students, parents and staff in three UK secondary schools. A secondary aim was to explore which components of school culture were perceived to be most important for student mental health. METHODS: Across three schools, 27 staff and seven parents participated in in-depth interviews, and 28 students participated in four focus groups. The Framework Method of thematic analysis was applied. RESULTS: Respondents identified elements of school culture that aligned into four dimensions; structure and context, organisational and academic, community, and safety and support. There was strong evidence of the interdependence of the four dimensions in shaping the culture of a school. CONCLUSIONS: School staff who seek to shape and improve school culture as a means of promoting student mental health may have better results if this interdependence is acknowledged, and improvements are addressed across all four dimensions.",
+      "authors": [
+        "Patricia E. Jessiman",
+        "Judi Kidger",
+        "L.P. Spencer",
+        "Emma Geijer‐Simpson",
+        "Greta Kaluževičiūtė",
+        "Anne‐Marie Burn",
+        "Naomi Ehrich Leonard",
+        "Mark Limmer"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1186/s12889-022-13034-x",
+      "venue": "BMC Public Health",
+      "work_type": "article",
+      "cited_by_count": 144,
+      "url": "https://openalex.org/W4220881540",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2038582758",
+      "title": "Changes in Meal Participation, Attendance, and Test Scores Associated with the Availability of Universal Free School Breakfasts",
+      "abstract": "This study investigates student outcomes associated with changes in the availability of universal free breakfasts at elementary schools in the Guilford County Schools (GCS) in North Carolina. In 2007–8, the GCS offered universal free breakfasts in schools with high proportions of economically disadvantaged students. In 2008–9, the GCS reduced its universal free programs, with the affected schools returning to eligibility-based programs. We examine how breakfast and lunch participation, attendance, and reading, math, and science test scores changed across years at affected and unaffected schools. We find that the switch from a universal free to an eligibility-based School Breakfast Program reduced breakfast participation substantially with the largest changes occurring among students who were not eligible for free or reduced-price meals. The changes to eligibility-based provision were associated with decreases in lunch participation for paid-eligible students but not for other students. The changes to eligibility-based provision did not harm test scores or attendance.",
+      "authors": [
+        "David Christopher Ribar",
+        "Lauren A. Haldeman"
+      ],
+      "publication_year": 2013,
+      "doi": "10.1086/671013",
+      "venue": "Social Service Review",
+      "work_type": "article",
+      "cited_by_count": 47,
+      "url": "https://openalex.org/W2038582758",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2408706218",
+      "title": "Free school meals in secondary schools in Wales; a socio ecological examination of policy implementation and the take up of entitlement",
+      "abstract": "Free school meal provision in the UK has a long history, representing an important mechanism to tackle child poverty, address inadequate diets and tackle childhood obesity. However, concern revolves around levels of non-take up, since a significant proportion of those entitled don’t register, or once registered, don’t consume the meal. The take up of entitlement varies by Local Authority, indicating the impact of the local context. Existing research has identified a range of influential factors but by seeking to isolate factors, such an approach overlooks why these factors exist, how they are interrelated and why they affect the people they do. This study uses a collective lifestyles approach to explore the social context of free school meal provision to understand the interaction between policy, context and the individual and the influence of these interactions on uptake of entitlement. Using a case study methodology, four schools within one Local Authority in Wales were examined; data were collected by a review of policy documents, focus groups with pupils and interviews with policy makers, stakeholders, local authority and school staff and parents and pupils. Underpinned by a socio ecological framework, factors at a range of analytical levels were examined. Free school meal policy has been shaped by historical and structural factors, including devolution and this influences implementation at the local level. For pupils, issues associated with the school food environment, food availability, the built environment and the social processes of school dining influence the likelihood of having school meals and for pupils on free school meals, the ability to conform to peer norms is shaped by marginalisation, influencing the uptake of entitlement. Recommendations focus on minimising marginalisation by ensuring confidentiality throughout school processes and ensuring that free school meal pupils can participate in the same school food practices as the wider pupil population.",
+      "authors": [
+        "Samia Addis"
+      ],
+      "publication_year": 2016,
+      "doi": null,
+      "venue": "ORCA Online Research @Cardiff (Cardiff University)",
+      "work_type": "dissertation",
+      "cited_by_count": 6,
+      "url": "https://openalex.org/W2408706218",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3036114656",
+      "title": "Mapping inequalities in school attendance: The relationship between dimensions of socioeconomic status and forms of school absence",
+      "abstract": "In this article, we investigated whether and to what extent various dimensions of socioeconomic background (parental education, parental class, free school meal registration, housing status, and neighborhood deprivation) predict overall school absences and different reasons for absenteeism (truancy, sickness, family holidays and temporary exclusion) among 4,620 secondary school pupils in Scotland. Students were drawn from a sample of the Scottish Longitudinal Study comprising linked Census data and administrative school records. Using fractional logit models and logistic regressions, we found that all dimensions of socioeconomic background were uniquely linked to overall absences. Multiple measures of socioeconomic background were also associated with truancy, sickness-related absence, and temporary exclusion. Social housing and parental education had the most pervasive associations with school absences across all forms of absenteeism. Our findings highlight the need to consider the multidimensionality of socioeconomic background in policy and research decisions on school absenteeism. A more explicit focus on narrowing the socioeconomic gap in absenteeism is required to close the inequality gap in educational and post-school outcomes.",
+      "authors": [
+        "Markus Klein",
+        "Edward M. Sosu",
+        "Shadrach Dare"
+      ],
+      "publication_year": 2020,
+      "doi": "10.1016/j.childyouth.2020.105432",
+      "venue": "Children and Youth Services Review",
+      "work_type": "article",
+      "cited_by_count": 118,
+      "url": "https://openalex.org/W3036114656",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3135044031",
+      "title": "Universal School Meals and Associations with Student Participation, Attendance, Academic Performance, Diet Quality, Food Security, and Body Mass Index: A Systematic Review",
+      "abstract": "The school environment plays an important role in children's diets and overall health, and policies for universal free school meals have the potential to contribute to positive child health outcomes. This systematic review evaluates studies examining the association between universal free school meals and students' school meal participation rates, diets, attendance, academic performance, and Body Mass Index (BMI), as well as school finances. The search was conducted in accordance with the Preferred Reporting Items for Systematic Review and Meta-Analyses (PRISMA). A search for studies published in economically developed countries published through December 2020 was performed in PubMed, Education Resources Information Center (ERIC), Thomson Reuters' Web of Science, and Academic Search Ultimate, followed by examining the references in the resultant literature. A total of 47 studies were identified and the Newcastle-Ottawa Scale (NOS) was applied to assess bias. Nearly all studies examining universal free school meals found positive associations with school meal participation. Most studies examining universal free school meals that included free lunch found positive associations with diet quality, food security, and academic performance; however, the findings of studies examining only universal free breakfast were mixed. Research findings were similarly mixed when examining attendance as an outcome. Concerns about adverse outcomes on student BMI were not supported by the literature; in fact, several studies detected a potentially protective effect of universal free school meals on BMI. Research examining the impact of universal free meals on school finances was limited, but suggest that lower-income school districts in the U.S. may have positive financial outcomes from participation in universal free school meal provisions. Additionally, providing free meals to students may be associated with improved household incomes, particularly among lower-income families with children. Further research is needed to examine the financial implications of universal free meals for both school districts and families. Overall, [Truncated]",
+      "authors": [
+        "Juliana F.W. Cohen",
+        "Amelie A. Hecht",
+        "Gabriella M. McLoughlin",
+        "Lindsey R. Turner",
+        "Marlene B. Schwartz"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/nu13030911",
+      "venue": "Nutrients",
+      "work_type": "review",
+      "cited_by_count": 688,
+      "url": "https://openalex.org/W3135044031",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2493917292",
+      "title": "Evaluation of the Free School Meals Pilot: Impact Report",
+      "abstract": "This report presents evidence on the impact of the Free School Meals pilot on a range of pupil outcomes. It has been prepared on behalf of the Department for Education (DfE) and the Department of Health (DH) by a consortium consisting of the National Centre for Social Research (NatCen), the Institute for Fiscal Studies (IFS) and Susan Purdon of Bryson Purdon Social Research (BPSR). The Free School Meals (FSM) pilot was a two-year programme operating in three local authorities between the autumn of 2009 and summer of 2011, to extend entitlement to free school meals. Under the current rules, pupils are entitled to free school meals if their parents claim means-tested out-of-work benefits (such as Income Support) or Child Tax Credit (and not Working Tax Credit) with an annual income of no more than £16,190. Children who receive a qualifying benefit in their own right are also entitled to receive FSM. 1 Around 80% 2 of children currently eligible for FSM live in out-of work households or with earned income of less than £1,000. Two different approaches to extending FSM provision were tested as part of the pilot. In the local authorities piloting a 'universal' offer (Newham and Durham), all primary school children were offered free school meals. In the third area (Wolverhampton), entitlement was extended to cover pupils in primary and secondary schools whose families were on Working Tax Credit whose annual income did not exceed £16,040 in 2009-10 (uprated to £16,190 in 2010-11). The pilot also included a range of supporting activities in each area to encourage take-up of school meals and to make parents aware of the pilot such as holding talks and taster sessions. The findings of the evaluation should therefore be considered in relation to the whole pilot approach rather than just the provision of [Truncated]",
+      "authors": [
+        "Lorraine Dearden",
+        "Claire Crawford",
+        "Ellen Greaves",
+        "Victoria Brown",
+        "Sarah Kitchen",
+        "Colin Payne",
+        "Susan Purdon",
+        "Emily K. Tanner"
+      ],
+      "publication_year": 2012,
+      "doi": "10.1920/re.ifs.2024.0669",
+      "venue": "",
+      "work_type": "report",
+      "cited_by_count": 29,
+      "url": "https://openalex.org/W2493917292",
+      "provider_rank": 9,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "selected_publications": [
+    {
+      "publication_id": "W4403599547",
+      "title": "Does the provision of universal free school meals improve school attendance?",
+      "abstract": "We examine the effects of universal free school meal (UFSM) policies on school attendance and health-related absences. We leverage UFSM implementation in Scotland where all pupils in the first three grades of primary schools became automatically entitled to claim free meals, regardless of their households’ financial circumstances. We estimate a difference-in-differences model with variation in school-level exposure to the policy and find that, in spite of a large increase in take-up rates, attendance did not improve. Using an alternative exposure measure that includes those pupils switching from paid to free school meals, we find small positive and negative effects on attendance and health-related absences respectively. These findings would suggest the presence of a channel whereby financial savings by families encourage attendance, but these effects are too small to be considered economically meaningful.",
+      "authors": [
+        "Dániel Borbély",
+        "Markus Gehrsitz",
+        "Stuart G. McIntyre",
+        "Gennaro Rossi"
+      ],
+      "publication_year": 2024,
+      "doi": "10.1016/j.econedurev.2024.102597",
+      "venue": "Economics of Education Review",
+      "work_type": "article",
+      "cited_by_count": 21,
+      "url": "https://openalex.org/W4403599547",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3014136040",
+      "title": "A study of school attendance and exclusions in secondary schools in England",
+      "abstract": "This study explores the links between school attendance, exclusions, and subsequent academic attainment at age 16 in mainstream schools in England. For this research, school attendance is defined as school-aged children attending school regularly. School exclusion is the removal of school-aged children from school either for fixed terms or permanently. Academic attainment for this research refers to the final exam results at the end of Key Stages 2, 3, and 4. Three different approaches were used. A detailed longitudinal approach, modelling the course of one age cohort of 554,145 pupils from the National Pupil Database (NPD), through their entire schooling to the age of 16 in different analytical steps using cross-tabulations, ‘effect’ sizes, correlations, and regression models. The analysis draws on secondary data in which indicators from the NPD were included to explain the outcomes. The main outcomes were the school attendance rate, exclusion pattern, and academic attainment for Key Stage 4. A systematic review was conducted of the evidence published over the last 20 years on school attendance interventions that have targeted disadvantaged pupils. This began by rating the obtained evidence from the included studies, following a well-developed sieve to judge the quality of evidence. The subsequent descriptive analysis includes a description of the included studies. The included interventions were also described in terms of their implementation protocols and categorised into financial interventions, counselling and mentoring, out of school educational programmes, health, school reforms, parental involvement, and school engagement for the disadvantaged children. Following this, the evidence obtained from these studies was complemented through semi-structured interviews with 10 primary and secondary school teachers that have lengthy experience of dealing with school attendance challenges. The robust analysis of the NPD showed that eligibility for Free School Meals (FSM), a measure of poverty, is the main predictor of school attendance, exclusions, [Truncated]",
+      "authors": [
+        "Haifaa Alabbad"
+      ],
+      "publication_year": 2020,
+      "doi": null,
+      "venue": "Durham e-Theses (Durham University)",
+      "work_type": "dissertation",
+      "cited_by_count": 4,
+      "url": "https://openalex.org/W3014136040",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4319722934",
+      "title": "A qualitative process evaluation of universal free school meal provision in two London secondary schools",
+      "abstract": "BACKGROUND: In the UK, one in five households with children experienced food insecurity in 2022, defined as a household-level economic and social condition of limited or uncertain access to adequate food. Free school meals are a public health intervention aimed at reducing food insecurity amongst children. The provision of universal free school meals (UFSM) to secondary school-aged children is a novel and untested intervention in the UK. This study is a process evaluation of a pilot of UFSM in two secondary schools in England. The aim was to understand the feasibility, acceptability, cost implications and lessons for the implementation of UFSM. METHODS: 20 parents, 28 students and 8 school staff from two intervention schools participated in online qualitative interviews, as well as 4 staff from non-intervention schools. The Framework Method of thematic analysis was applied. These data were supplemented with student-led observations of school meal times, and school lunch uptake-data and cost information provided by the local authority delivering the pilot. RESULTS: UFSM in secondary schools is a feasible and acceptable intervention, with coherent goals of increased access to a healthy meal, reduced food insecurity and better nutrition. All participants perceived these goals were met. Acceptability was further enhanced by the perception that UFSM were supporting a greater proportion of low-income families than the national, targeted Free School Meal scheme, as well as being easier to implement. Potential barriers to implementation include limited school kitchen and dining infrastructure, meal quality and choice, and increased queuing times. Participants' concerns that UFSM may benefit middle- and high- income families not in need were not as prevalent as the perception that UFSM was an effective way to support all families with secondary-aged children experiencing food insecurity. CONCLUSION: This small-scale pilot study suggests that UFSM in secondary schools is feasible and acceptable, but more [Truncated]",
+      "authors": [
+        "Patricia E. Jessiman",
+        "Victoria R. Carlisle",
+        "Katie Breheny",
+        "Rona M. Campbell",
+        "Russell Jago",
+        "Marcus Robinson",
+        "Steve Strong",
+        "Judi Kidger"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1186/s12889-023-15082-3",
+      "venue": "BMC Public Health",
+      "work_type": "article",
+      "cited_by_count": 46,
+      "url": "https://openalex.org/W4319722934",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4220881540",
+      "title": "School culture and student mental health: a qualitative study in UK secondary schools",
+      "abstract": "BACKGROUND: There is consistency of evidence on the link between school culture and student health. A positive school culture has been associated with positive child and youth development, effective risk prevention and health promotion efforts, with extensive evidence for the impact on student mental health. Interventions which focus on socio-cultural elements of school life, and which involve students actively in the process, are increasingly understood to be important for student mental health promotion. This qualitative study was undertaken in three UK secondary schools prior to the implementation of a participative action research study bringing students and staff together to identify changes to school culture that might impact student mental health. The aim was to identify how school culture is conceptualised by students, parents and staff in three UK secondary schools. A secondary aim was to explore which components of school culture were perceived to be most important for student mental health. METHODS: Across three schools, 27 staff and seven parents participated in in-depth interviews, and 28 students participated in four focus groups. The Framework Method of thematic analysis was applied. RESULTS: Respondents identified elements of school culture that aligned into four dimensions; structure and context, organisational and academic, community, and safety and support. There was strong evidence of the interdependence of the four dimensions in shaping the culture of a school. CONCLUSIONS: School staff who seek to shape and improve school culture as a means of promoting student mental health may have better results if this interdependence is acknowledged, and improvements are addressed across all four dimensions.",
+      "authors": [
+        "Patricia E. Jessiman",
+        "Judi Kidger",
+        "L.P. Spencer",
+        "Emma Geijer‐Simpson",
+        "Greta Kaluževičiūtė",
+        "Anne‐Marie Burn",
+        "Naomi Ehrich Leonard",
+        "Mark Limmer"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1186/s12889-022-13034-x",
+      "venue": "BMC Public Health",
+      "work_type": "article",
+      "cited_by_count": 144,
+      "url": "https://openalex.org/W4220881540",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2038582758",
+      "title": "Changes in Meal Participation, Attendance, and Test Scores Associated with the Availability of Universal Free School Breakfasts",
+      "abstract": "This study investigates student outcomes associated with changes in the availability of universal free breakfasts at elementary schools in the Guilford County Schools (GCS) in North Carolina. In 2007–8, the GCS offered universal free breakfasts in schools with high proportions of economically disadvantaged students. In 2008–9, the GCS reduced its universal free programs, with the affected schools returning to eligibility-based programs. We examine how breakfast and lunch participation, attendance, and reading, math, and science test scores changed across years at affected and unaffected schools. We find that the switch from a universal free to an eligibility-based School Breakfast Program reduced breakfast participation substantially with the largest changes occurring among students who were not eligible for free or reduced-price meals. The changes to eligibility-based provision were associated with decreases in lunch participation for paid-eligible students but not for other students. The changes to eligibility-based provision did not harm test scores or attendance.",
+      "authors": [
+        "David Christopher Ribar",
+        "Lauren A. Haldeman"
+      ],
+      "publication_year": 2013,
+      "doi": "10.1086/671013",
+      "venue": "Social Service Review",
+      "work_type": "article",
+      "cited_by_count": 47,
+      "url": "https://openalex.org/W2038582758",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2408706218",
+      "title": "Free school meals in secondary schools in Wales; a socio ecological examination of policy implementation and the take up of entitlement",
+      "abstract": "Free school meal provision in the UK has a long history, representing an important mechanism to tackle child poverty, address inadequate diets and tackle childhood obesity. However, concern revolves around levels of non-take up, since a significant proportion of those entitled don’t register, or once registered, don’t consume the meal. The take up of entitlement varies by Local Authority, indicating the impact of the local context. Existing research has identified a range of influential factors but by seeking to isolate factors, such an approach overlooks why these factors exist, how they are interrelated and why they affect the people they do. This study uses a collective lifestyles approach to explore the social context of free school meal provision to understand the interaction between policy, context and the individual and the influence of these interactions on uptake of entitlement. Using a case study methodology, four schools within one Local Authority in Wales were examined; data were collected by a review of policy documents, focus groups with pupils and interviews with policy makers, stakeholders, local authority and school staff and parents and pupils. Underpinned by a socio ecological framework, factors at a range of analytical levels were examined. Free school meal policy has been shaped by historical and structural factors, including devolution and this influences implementation at the local level. For pupils, issues associated with the school food environment, food availability, the built environment and the social processes of school dining influence the likelihood of having school meals and for pupils on free school meals, the ability to conform to peer norms is shaped by marginalisation, influencing the uptake of entitlement. Recommendations focus on minimising marginalisation by ensuring confidentiality throughout school processes and ensuring that free school meal pupils can participate in the same school food practices as the wider pupil population.",
+      "authors": [
+        "Samia Addis"
+      ],
+      "publication_year": 2016,
+      "doi": null,
+      "venue": "ORCA Online Research @Cardiff (Cardiff University)",
+      "work_type": "dissertation",
+      "cited_by_count": 6,
+      "url": "https://openalex.org/W2408706218",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3036114656",
+      "title": "Mapping inequalities in school attendance: The relationship between dimensions of socioeconomic status and forms of school absence",
+      "abstract": "In this article, we investigated whether and to what extent various dimensions of socioeconomic background (parental education, parental class, free school meal registration, housing status, and neighborhood deprivation) predict overall school absences and different reasons for absenteeism (truancy, sickness, family holidays and temporary exclusion) among 4,620 secondary school pupils in Scotland. Students were drawn from a sample of the Scottish Longitudinal Study comprising linked Census data and administrative school records. Using fractional logit models and logistic regressions, we found that all dimensions of socioeconomic background were uniquely linked to overall absences. Multiple measures of socioeconomic background were also associated with truancy, sickness-related absence, and temporary exclusion. Social housing and parental education had the most pervasive associations with school absences across all forms of absenteeism. Our findings highlight the need to consider the multidimensionality of socioeconomic background in policy and research decisions on school absenteeism. A more explicit focus on narrowing the socioeconomic gap in absenteeism is required to close the inequality gap in educational and post-school outcomes.",
+      "authors": [
+        "Markus Klein",
+        "Edward M. Sosu",
+        "Shadrach Dare"
+      ],
+      "publication_year": 2020,
+      "doi": "10.1016/j.childyouth.2020.105432",
+      "venue": "Children and Youth Services Review",
+      "work_type": "article",
+      "cited_by_count": 118,
+      "url": "https://openalex.org/W3036114656",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3135044031",
+      "title": "Universal School Meals and Associations with Student Participation, Attendance, Academic Performance, Diet Quality, Food Security, and Body Mass Index: A Systematic Review",
+      "abstract": "The school environment plays an important role in children's diets and overall health, and policies for universal free school meals have the potential to contribute to positive child health outcomes. This systematic review evaluates studies examining the association between universal free school meals and students' school meal participation rates, diets, attendance, academic performance, and Body Mass Index (BMI), as well as school finances. The search was conducted in accordance with the Preferred Reporting Items for Systematic Review and Meta-Analyses (PRISMA). A search for studies published in economically developed countries published through December 2020 was performed in PubMed, Education Resources Information Center (ERIC), Thomson Reuters' Web of Science, and Academic Search Ultimate, followed by examining the references in the resultant literature. A total of 47 studies were identified and the Newcastle-Ottawa Scale (NOS) was applied to assess bias. Nearly all studies examining universal free school meals found positive associations with school meal participation. Most studies examining universal free school meals that included free lunch found positive associations with diet quality, food security, and academic performance; however, the findings of studies examining only universal free breakfast were mixed. Research findings were similarly mixed when examining attendance as an outcome. Concerns about adverse outcomes on student BMI were not supported by the literature; in fact, several studies detected a potentially protective effect of universal free school meals on BMI. Research examining the impact of universal free meals on school finances was limited, but suggest that lower-income school districts in the U.S. may have positive financial outcomes from participation in universal free school meal provisions. Additionally, providing free meals to students may be associated with improved household incomes, particularly among lower-income families with children. Further research is needed to examine the financial implications of universal free meals for both school districts and families. Overall, [Truncated]",
+      "authors": [
+        "Juliana F.W. Cohen",
+        "Amelie A. Hecht",
+        "Gabriella M. McLoughlin",
+        "Lindsey R. Turner",
+        "Marlene B. Schwartz"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/nu13030911",
+      "venue": "Nutrients",
+      "work_type": "review",
+      "cited_by_count": 688,
+      "url": "https://openalex.org/W3135044031",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2493917292",
+      "title": "Evaluation of the Free School Meals Pilot: Impact Report",
+      "abstract": "This report presents evidence on the impact of the Free School Meals pilot on a range of pupil outcomes. It has been prepared on behalf of the Department for Education (DfE) and the Department of Health (DH) by a consortium consisting of the National Centre for Social Research (NatCen), the Institute for Fiscal Studies (IFS) and Susan Purdon of Bryson Purdon Social Research (BPSR). The Free School Meals (FSM) pilot was a two-year programme operating in three local authorities between the autumn of 2009 and summer of 2011, to extend entitlement to free school meals. Under the current rules, pupils are entitled to free school meals if their parents claim means-tested out-of-work benefits (such as Income Support) or Child Tax Credit (and not Working Tax Credit) with an annual income of no more than £16,190. Children who receive a qualifying benefit in their own right are also entitled to receive FSM. 1 Around 80% 2 of children currently eligible for FSM live in out-of work households or with earned income of less than £1,000. Two different approaches to extending FSM provision were tested as part of the pilot. In the local authorities piloting a 'universal' offer (Newham and Durham), all primary school children were offered free school meals. In the third area (Wolverhampton), entitlement was extended to cover pupils in primary and secondary schools whose families were on Working Tax Credit whose annual income did not exceed £16,040 in 2009-10 (uprated to £16,190 in 2010-11). The pilot also included a range of supporting activities in each area to encourage take-up of school meals and to make parents aware of the pilot such as holding talks and taster sessions. The findings of the evaluation should therefore be considered in relation to the whole pilot approach rather than just the provision of [Truncated]",
+      "authors": [
+        "Lorraine Dearden",
+        "Claire Crawford",
+        "Ellen Greaves",
+        "Victoria Brown",
+        "Sarah Kitchen",
+        "Colin Payne",
+        "Susan Purdon",
+        "Emily K. Tanner"
+      ],
+      "publication_year": 2012,
+      "doi": "10.1920/re.ifs.2024.0669",
+      "venue": "",
+      "work_type": "report",
+      "cited_by_count": 29,
+      "url": "https://openalex.org/W2493917292",
+      "provider_rank": 9,
+      "retrieved_by_queries": [
+        "How do Free School Meals affect attendance in UK secondary schools?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "excluded": [],
+  "synthesis": {
+    "claims": [
+      {
+        "text": "The supplied evidence does not establish that Free School Meals improve attendance among UK secondary-school pupils. The most directly relevant UK secondary-school study describes FSM eligibility as a predictor of attendance, but this is an association with eligibility (a poverty measure), not an estimate of the effect of receiving meals. The abstract does not provide the direction or size of that association.",
+        "citation_ids": [
+          "W3014136040"
+        ]
+      },
+      {
+        "text": "A Scottish study of universal free meals for primary-school pupils found no attendance improvement overall despite increased take-up. An alternative exposure measure produced small positive and negative effects on attendance and health-related absences, respectively, which the authors judged too small to be economically meaningful. These results concern primary grades, not secondary schools.",
+        "citation_ids": [
+          "W4403599547"
+        ]
+      },
+      {
+        "text": "A systematic review reports mixed findings for attendance across studies of universal free school meals. Its abstract does not specify which attendance findings apply to UK secondary schools, so it provides broader context rather than a direct answer for the population in the question.",
+        "citation_ids": [
+          "W3135044031"
+        ]
+      },
+      {
+        "text": "In a US elementary-school study, changing from universal to eligibility-based free breakfast was not associated with harm to attendance. This is evidence about breakfast provision in a different country and age group, not the effect of Free School Meals on attendance in UK secondary schools.",
+        "citation_ids": [
+          "W2038582758"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not report a direct estimate of the effect of Free School Meals on attendance among UK secondary-school pupils. The English secondary-school study identifies FSM eligibility as a predictor but does not, in the supplied abstract, distinguish the effect of meal provision from the association of eligibility with poverty.",
+        "citation_ids": [
+          "W3014136040"
+        ]
+      },
+      {
+        "text": "The supplied abstract for the two-school London secondary UFSM process evaluation reports feasibility, acceptability, and perceived benefits, but no measured attendance outcome or attendance effect.",
+        "citation_ids": [
+          "W4319722934"
+        ]
+      },
+      {
+        "text": "The supplied abstracts do not provide a secondary-school-specific causal estimate for attendance. The UK policy-effect study concerns Scottish primary grades, while the study of universal free breakfasts concerns US elementary schools.",
+        "citation_ids": [
+          "W4403599547",
+          "W2038582758"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The evidence directly concerning UK secondary schools is limited in the supplied abstracts: one study reports an association between FSM eligibility and attendance without an effect estimate for meal provision, and the London UFSM pilot abstract does not report attendance outcomes.",
+        "citation_ids": [
+          "W3014136040",
+          "W4319722934"
+        ]
+      },
+      {
+        "text": "The attendance evidence from the Scottish policy evaluation is for primary-school pupils, and the US study is for elementary-school breakfast provision; neither directly generalizes to UK secondary-school FSM provision.",
+        "citation_ids": [
+          "W4403599547",
+          "W2038582758"
+        ]
+      },
+      {
+        "text": "The systematic review reports mixed attendance findings, but the supplied abstract does not give study-level details needed to determine the relevance of those findings to UK secondary schools.",
+        "citation_ids": [
+          "W3135044031"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficiency": "partial",
+    "assessment": {
+      "text": "The supplied abstracts answer part of the question: they show that FSM eligibility is associated with attendance in an English secondary-school analysis, and that attendance findings for universal free meals are mixed in broader evidence, with no overall improvement in a Scottish primary-school evaluation. They do not provide evidence estimating how Free School Meals affect attendance specifically in UK secondary schools. Therefore, the evidence is partial, not sufficient to answer the research question as a whole.",
+      "citation_ids": [
+        "W3014136040",
+        "W4403599547",
+        "W3135044031"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future evaluations of Free School Meals in UK secondary schools should measure attendance directly and distinguish the effect of meal provision from associations arising from FSM eligibility and socioeconomic disadvantage.",
+        "citation_ids": [
+          "W3014136040",
+          "W4319722934"
+        ]
+      },
+      {
+        "text": "Future reporting should specify attendance results by school phase and policy type, since the supplied UK policy-effect evidence concerns primary pupils and the broader review reports mixed attendance findings without secondary-school-specific detail in its abstract.",
+        "citation_ids": [
+          "W4403599547",
+          "W3135044031"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "status": "completed",
+    "api_calls": 2,
+    "tokens_used": 5635,
+    "retrieval_calls": 1,
+    "synthesis_calls": 1,
+    "input_tokens": 4564,
+    "output_tokens": 1071,
+    "usage_complete": true,
+    "usage_ledger": [
+      {
+        "component": "openalex",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.92034,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "baseline_synthesis",
+        "iteration": null,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 5.183076,
+        "input_tokens": 4564,
+        "output_tokens": 1071,
+        "total_tokens": 5635,
+        "cached_input_tokens": 4561,
+        "reasoning_tokens": 0,
+        "request_bytes": 23437,
+        "estimated_tokens": 30461,
+        "budgeted": true,
+        "usage_estimated": false
+      }
+    ],
+    "api_latency_seconds": 6.103416,
+    "usage_summary": {
+      "components": {
+        "openalex": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "latency_seconds": 0.92034,
+          "estimated_cost_usd": null,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 0,
+            "estimated_tokens": 0,
+            "actual_tokens": 0,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": null
+          }
+        },
+        "baseline_synthesis": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 5635,
+          "input_tokens": 4564,
+          "output_tokens": 1071,
+          "cached_input_tokens": 4561,
+          "reasoning_tokens": 0,
+          "latency_seconds": 5.183076,
+          "estimated_cost_usd": 0.00058141,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 30461,
+            "actual_tokens": 5635,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.185
+          }
+        }
+      },
+      "budgeted_total": {
+        "calls": 2,
+        "total_tokens": 5635,
+        "latency_seconds": 6.103416,
+        "estimated_cost_usd": 0.00058141,
+        "cost_complete": true
+      },
+      "unbudgeted_total": {
+        "calls": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0,
+        "estimated_cost_usd": null,
+        "cost_complete": true
+      },
+      "run_total": {
+        "calls": 2,
+        "total_tokens": 5635,
+        "latency_seconds": 6.103416,
+        "estimated_cost_usd": 0.00058141,
+        "cost_complete": true
+      },
+      "prices": {
+        "gpt-6-luna": {
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked": "2026-12-19"
+        }
+      },
+      "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+    },
+    "estimated_synthesis_tokens": 30461,
+    "runtime_seconds": 6.159358,
+    "estimated_cost": {
+      "currency": "USD",
+      "kind": "estimate_from_list_prices",
+      "llm": 0.00058141,
+      "retrieval": null,
+      "total": 0.00058141,
+      "prices": {
+        "gpt-6-luna": {
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked": "2026-12-19"
+        }
+      },
+      "note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+    }
+  },
+  "verification": {
+    "status": "needs_human_review",
+    "human_review_required": true,
+    "citation_existence": "pass",
+    "reference_metadata": "copied_from_selected_snapshot",
+    "claim_support": "not_checked",
+    "online_reference_lookup": "crossref",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "kind": "claims",
+        "text": "The supplied evidence does not establish that Free School Meals improve attendance among UK secondary-school pupils. The most directly relevant UK secondary-school study describes FSM eligibility as a predictor of attendance, but this is an association with eligibility (a poverty measure), not an estimate of the effect of receiving meals. The abstract does not provide the direction or size of that association.",
+        "citation_ids": [
+          "W3014136040"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C2",
+        "kind": "claims",
+        "text": "A Scottish study of universal free meals for primary-school pupils found no attendance improvement overall despite increased take-up. An alternative exposure measure produced small positive and negative effects on attendance and health-related absences, respectively, which the authors judged too small to be economically meaningful. These results concern primary grades, not secondary schools.",
+        "citation_ids": [
+          "W4403599547"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C3",
+        "kind": "claims",
+        "text": "A systematic review reports mixed findings for attendance across studies of universal free school meals. Its abstract does not specify which attendance findings apply to UK secondary schools, so it provides broader context rather than a direct answer for the population in the question.",
+        "citation_ids": [
+          "W3135044031"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C4",
+        "kind": "claims",
+        "text": "In a US elementary-school study, changing from universal to eligibility-based free breakfast was not associated with harm to attendance. This is evidence about breakfast provision in a different country and age group, not the effect of Free School Meals on attendance in UK secondary schools.",
+        "citation_ids": [
+          "W2038582758"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C5",
+        "kind": "evidence_gaps",
+        "text": "The supplied abstracts do not report a direct estimate of the effect of Free School Meals on attendance among UK secondary-school pupils. The English secondary-school study identifies FSM eligibility as a predictor but does not, in the supplied abstract, distinguish the effect of meal provision from the association of eligibility with poverty.",
+        "citation_ids": [
+          "W3014136040"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C6",
+        "kind": "evidence_gaps",
+        "text": "The supplied abstract for the two-school London secondary UFSM process evaluation reports feasibility, acceptability, and perceived benefits, but no measured attendance outcome or attendance effect.",
+        "citation_ids": [
+          "W4319722934"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C7",
+        "kind": "evidence_gaps",
+        "text": "The supplied abstracts do not provide a secondary-school-specific causal estimate for attendance. The UK policy-effect study concerns Scottish primary grades, while the study of universal free breakfasts concerns US elementary schools.",
+        "citation_ids": [
+          "W4403599547",
+          "W2038582758"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C8",
+        "kind": "limitations",
+        "text": "The evidence directly concerning UK secondary schools is limited in the supplied abstracts: one study reports an association between FSM eligibility and attendance without an effect estimate for meal provision, and the London UFSM pilot abstract does not report attendance outcomes.",
+        "citation_ids": [
+          "W3014136040",
+          "W4319722934"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C9",
+        "kind": "limitations",
+        "text": "The attendance evidence from the Scottish policy evaluation is for primary-school pupils, and the US study is for elementary-school breakfast provision; neither directly generalizes to UK secondary-school FSM provision.",
+        "citation_ids": [
+          "W4403599547",
+          "W2038582758"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C10",
+        "kind": "limitations",
+        "text": "The systematic review reports mixed attendance findings, but the supplied abstract does not give study-level details needed to determine the relevance of those findings to UK secondary schools.",
+        "citation_ids": [
+          "W3135044031"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C11",
+        "kind": "recommendations",
+        "text": "Future evaluations of Free School Meals in UK secondary schools should measure attendance directly and distinguish the effect of meal provision from associations arising from FSM eligibility and socioeconomic disadvantage.",
+        "citation_ids": [
+          "W3014136040",
+          "W4319722934"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C12",
+        "kind": "recommendations",
+        "text": "Future reporting should specify attendance results by school phase and policy type, since the supplied UK policy-effect evidence concerns primary pupils and the broader review reports mixed attendance findings without secondary-school-specific detail in its abstract.",
+        "citation_ids": [
+          "W4403599547",
+          "W3135044031"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C13",
+        "kind": "assessment",
+        "text": "The supplied abstracts answer part of the question: they show that FSM eligibility is associated with attendance in an English secondary-school analysis, and that attendance findings for universal free meals are mixed in broader evidence, with no overall improvement in a Scottish primary-school evaluation. They do not provide evidence estimating how Free School Meals affect attendance specifically in UK secondary schools. Therefore, the evidence is partial, not sufficient to answer the research question as a whole.",
+        "citation_ids": [
+          "W3014136040",
+          "W4403599547",
+          "W3135044031"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      }
+    ],
+    "metadata_consistency": [
+      {
+        "publication_id": "W4403599547",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W3014136040",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "not_available",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4319722934",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4220881540",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W2038582758",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W2408706218",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "not_available",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W3036114656",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W3135044031",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W2493917292",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      }
+    ],
+    "selection_valid": true,
+    "report_structure": "pass",
+    "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+    "report_sha256": "c5567a2f033bdabbea7944fc2cfd1c7a10f5f39642aaff3caae3eb8c2a2e8b6f",
+    "verifier_version": 3,
+    "system": "baseline",
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "mechanical_checks_passed": true,
+    "rendering_failures": [],
+    "consistency": {
+      "rendered_values": [
+        {
+          "field": "execution_status",
+          "state": "completed",
+          "rendered": "completed",
+          "result": "pass"
+        },
+        {
+          "field": "selected_publications",
+          "state": 9,
+          "rendered": 9,
+          "result": "pass"
+        },
+        {
+          "field": "evidence_sufficiency",
+          "state": "partial",
+          "rendered": "partial",
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_entries",
+          "state": 9,
+          "rendered": 9,
+          "result": "pass"
+        },
+        {
+          "field": "citations.claims",
+          "state": [
+            [
+              "W3014136040"
+            ],
+            [
+              "W4403599547"
+            ],
+            [
+              "W3135044031"
+            ],
+            [
+              "W2038582758"
+            ]
+          ],
+          "rendered": [
+            [
+              "W3014136040"
+            ],
+            [
+              "W4403599547"
+            ],
+            [
+              "W3135044031"
+            ],
+            [
+              "W2038582758"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.evidence_gaps",
+          "state": [
+            [
+              "W3014136040"
+            ],
+            [
+              "W4319722934"
+            ],
+            [
+              "W4403599547",
+              "W2038582758"
+            ]
+          ],
+          "rendered": [
+            [
+              "W3014136040"
+            ],
+            [
+              "W4319722934"
+            ],
+            [
+              "W4403599547",
+              "W2038582758"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.limitations",
+          "state": [
+            [
+              "W3014136040",
+              "W4319722934"
+            ],
+            [
+              "W4403599547",
+              "W2038582758"
+            ],
+            [
+              "W3135044031"
+            ]
+          ],
+          "rendered": [
+            [
+              "W3014136040",
+              "W4319722934"
+            ],
+            [
+              "W4403599547",
+              "W2038582758"
+            ],
+            [
+              "W3135044031"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.contradictions",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.recommendations",
+          "state": [
+            [
+              "W3014136040",
+              "W4319722934"
+            ],
+            [
+              "W4403599547",
+              "W3135044031"
+            ]
+          ],
+          "rendered": [
+            [
+              "W3014136040",
+              "W4319722934"
+            ],
+            [
+              "W4403599547",
+              "W3135044031"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.assessment",
+          "state": [
+            [
+              "W3014136040",
+              "W4403599547",
+              "W3135044031"
+            ]
+          ],
+          "rendered": [
+            [
+              "W3014136040",
+              "W4403599547",
+              "W3135044031"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "reference_lists",
+          "state": {
+            "references": [
+              "W4403599547",
+              "W3014136040",
+              "W4319722934",
+              "W2038582758",
+              "W3135044031"
+            ],
+            "bibliography": [
+              "W4220881540",
+              "W2408706218",
+              "W3036114656",
+              "W2493917292"
+            ]
+          },
+          "rendered": {
+            "references": [
+              "W4403599547",
+              "W3014136040",
+              "W4319722934",
+              "W2038582758",
+              "W3135044031"
+            ],
+            "bibliography": [
+              "W4220881540",
+              "W2408706218",
+              "W3036114656",
+              "W2493917292"
+            ]
+          },
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4403599547",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W3014136040",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4319722934",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4220881540",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W2038582758",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W2408706218",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W3036114656",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W3135044031",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W2493917292",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "deterministic_rerender",
+          "result": "pass"
+        }
+      ]
+    },
+    "evidence_sufficiency": {
+      "format": 3,
+      "level": "partial",
+      "source": "model"
+    },
+    "bibliography": [
+      {
+        "publication_id": "W4403599547",
+        "doi": "10.1016/j.econedurev.2024.102597",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:13.516720+00:00",
+        "source_url": "https://api.crossref.org/works/10.1016/j.econedurev.2024.102597",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2024,
+          "openalex": 2024
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W3014136040",
+        "doi": null,
+        "source": "crossref",
+        "fields_compared": [],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "outcome": "unresolved",
+        "reason": "no_doi"
+      },
+      {
+        "publication_id": "W4319722934",
+        "doi": "10.1186/s12889-023-15082-3",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:13.846770+00:00",
+        "source_url": "https://api.crossref.org/works/10.1186/s12889-023-15082-3",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2023,
+          "openalex": 2023
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4220881540",
+        "doi": "10.1186/s12889-022-13034-x",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:20.659421+00:00",
+        "source_url": "https://api.crossref.org/works/10.1186/s12889-022-13034-x",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2022,
+          "openalex": 2022
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W2038582758",
+        "doi": "10.1086/671013",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:21.009656+00:00",
+        "source_url": "https://api.crossref.org/works/10.1086/671013",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2013,
+          "openalex": 2013
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W2408706218",
+        "doi": null,
+        "source": "crossref",
+        "fields_compared": [],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "outcome": "unresolved",
+        "reason": "no_doi"
+      },
+      {
+        "publication_id": "W3036114656",
+        "doi": "10.1016/j.childyouth.2020.105432",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:21.331250+00:00",
+        "source_url": "https://api.crossref.org/works/10.1016/j.childyouth.2020.105432",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2020,
+          "openalex": 2020
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W3135044031",
+        "doi": "10.3390/nu13030911",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:21.745970+00:00",
+        "source_url": "https://api.crossref.org/works/10.3390/nu13030911",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2021,
+          "openalex": 2021
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W2493917292",
+        "doi": "10.1920/re.ifs.2024.0669",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year"
+        ],
+        "fields_not_compared": {
+          "venue": "no_openalex_venue"
+        },
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:22.080454+00:00",
+        "source_url": "https://api.crossref.org/works/10.1920/re.ifs.2024.0669",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2012,
+          "openalex": 2012
+        },
+        "outcome": "verified"
+      }
+    ],
+    "evidence_set": [
+      "W4403599547",
+      "W3014136040",
+      "W4319722934",
+      "W4220881540",
+      "W2038582758",
+      "W2408706218",
+      "W3036114656",
+      "W3135044031",
+      "W2493917292"
+    ],
+    "citation_integrity": {
+      "status": "pass",
+      "schema_enforces_membership": true,
+      "citations": [
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "W3014136040",
+          "bibliographic_accuracy": "unresolved",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 1,
+          "publication_id": "W4403599547",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 2,
+          "publication_id": "W3135044031",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 3,
+          "publication_id": "W2038582758",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "W3014136040",
+          "bibliographic_accuracy": "unresolved",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "W4319722934",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 2,
+          "publication_id": "W4403599547",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 2,
+          "publication_id": "W2038582758",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "W3014136040",
+          "bibliographic_accuracy": "unresolved",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "W4319722934",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "W4403599547",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "W2038582758",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "W3135044031",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W3014136040",
+          "bibliographic_accuracy": "unresolved",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W4319722934",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "W4403599547",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "W3135044031",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W3014136040",
+          "bibliographic_accuracy": "unresolved",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W4403599547",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W3135044031",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        }
+      ]
+    },
+    "crossref": {
+      "pool": "polite",
+      "requests": 0,
+      "cache_hits": 7,
+      "time_budget_seconds": 60
+    },
+    "metrics": {
+      "citation_integrity": {
+        "citations": 20,
+        "failures": 0,
+        "failures_by_kind": {}
+      },
+      "bibliography": {
+        "references": 9,
+        "verified": 7,
+        "conflict_found": 0,
+        "unresolved": 2,
+        "not_checked": 0,
+        "unresolved_by_reason": {
+          "no_doi": 2
+        }
+      },
+      "conflicts_by_field": {},
+      "ambiguous_by_field": {},
+      "notes_by_reason": {},
+      "rendering_failures": 0
+    },
+    "elapsed_seconds": 0.027
+  },
+  "evidence_outcome": {
+    "evidence_sufficiency": "partial",
+    "evidence_sufficiency_source": "model",
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not report a direct estimate of the effect of Free School Meals on attendance among UK secondary-school pupils. The English secondary-school study identifies FSM eligibility as a predictor but does not, in the supplied abstract, distinguish the effect of meal provision from the association of eligibility with poverty.",
+        "citation_ids": [
+          "W3014136040"
+        ]
+      },
+      {
+        "text": "The supplied abstract for the two-school London secondary UFSM process evaluation reports feasibility, acceptability, and perceived benefits, but no measured attendance outcome or attendance effect.",
+        "citation_ids": [
+          "W4319722934"
+        ]
+      },
+      {
+        "text": "The supplied abstracts do not provide a secondary-school-specific causal estimate for attendance. The UK policy-effect study concerns Scottish primary grades, while the study of universal free breakfasts concerns US elementary schools.",
+        "citation_ids": [
+          "W4403599547",
+          "W2038582758"
+        ]
+      }
+    ],
+    "assessment": {
+      "text": "The supplied abstracts answer part of the question: they show that FSM eligibility is associated with attendance in an English secondary-school analysis, and that attendance findings for universal free meals are mixed in broader evidence, with no overall improvement in a Scottish primary-school evaluation. They do not provide evidence estimating how Free School Meals affect attendance specifically in UK secondary schools. Therefore, the evidence is partial, not sufficient to answer the research question as a whole.",
+      "citation_ids": [
+        "W3014136040",
+        "W4403599547",
+        "W3135044031"
+      ]
+    },
+    "interpretation": "Model assessment, not independently verified. Empty/failed synthesis is not a supported answer."
+  },
+  "report_files": {
+    "run_dir": "~/ia_individual_submission/reports/experiment-v1/Q2/run3/baseline",
+    "report_draft_md": "~/ia_individual_submission/reports/experiment-v1/Q2/run3/baseline/report_draft.md",
+    "verification_json": "~/ia_individual_submission/reports/experiment-v1/Q2/run3/baseline/verification.json",
+    "report_md": "~/ia_individual_submission/reports/experiment-v1/Q2/run3/baseline/report.md",
+    "report_html": "~/ia_individual_submission/reports/experiment-v1/Q2/run3/baseline/report.html",
+    "report_html_uri": "file://~/ia_individual_submission/reports/experiment-v1/Q2/run3/baseline/report.html"
+  },
+  "limit_compliance": {
+    "api_calls": true,
+    "tokens": true,
+    "selected_publications": true,
+    "iterations": true
+  },
+  "synthesis_evidence": [
+    {
+      "publication_id": "W4403599547",
+      "title": "Does the provision of universal free school meals improve school attendance?",
+      "authors": [
+        "Dániel Borbély",
+        "Markus Gehrsitz",
+        "Stuart G. McIntyre",
+        "Gennaro Rossi"
+      ],
+      "publication_year": 2024,
+      "doi": "10.1016/j.econedurev.2024.102597"
+    },
+    {
+      "publication_id": "W3014136040",
+      "title": "A study of school attendance and exclusions in secondary schools in England",
+      "authors": [
+        "Haifaa Alabbad"
+      ],
+      "publication_year": 2020,
+      "doi": null
+    },
+    {
+      "publication_id": "W4319722934",
+      "title": "A qualitative process evaluation of universal free school meal provision in two London secondary schools",
+      "authors": [
+        "Patricia E. Jessiman",
+        "Victoria R. Carlisle",
+        "Katie Breheny",
+        "Rona M. Campbell",
+        "Russell Jago",
+        "Marcus Robinson",
+        "Steve Strong",
+        "Judi Kidger"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1186/s12889-023-15082-3"
+    },
+    {
+      "publication_id": "W4220881540",
+      "title": "School culture and student mental health: a qualitative study in UK secondary schools",
+      "authors": [
+        "Patricia E. Jessiman",
+        "Judi Kidger",
+        "L.P. Spencer",
+        "Emma Geijer‐Simpson",
+        "Greta Kaluževičiūtė",
+        "Anne‐Marie Burn",
+        "Naomi Ehrich Leonard",
+        "Mark Limmer"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1186/s12889-022-13034-x"
+    },
+    {
+      "publication_id": "W2038582758",
+      "title": "Changes in Meal Participation, Attendance, and Test Scores Associated with the Availability of Universal Free School Breakfasts",
+      "authors": [
+        "David Christopher Ribar",
+        "Lauren A. Haldeman"
+      ],
+      "publication_year": 2013,
+      "doi": "10.1086/671013"
+    },
+    {
+      "publication_id": "W2408706218",
+      "title": "Free school meals in secondary schools in Wales; a socio ecological examination of policy implementation and the take up of entitlement",
+      "authors": [
+        "Samia Addis"
+      ],
+      "publication_year": 2016,
+      "doi": null
+    },
+    {
+      "publication_id": "W3036114656",
+      "title": "Mapping inequalities in school attendance: The relationship between dimensions of socioeconomic status and forms of school absence",
+      "authors": [
+        "Markus Klein",
+        "Edward M. Sosu",
+        "Shadrach Dare"
+      ],
+      "publication_year": 2020,
+      "doi": "10.1016/j.childyouth.2020.105432"
+    },
+    {
+      "publication_id": "W3135044031",
+      "title": "Universal School Meals and Associations with Student Participation, Attendance, Academic Performance, Diet Quality, Food Security, and Body Mass Index: A Systematic Review",
+      "authors": [
+        "Juliana F.W. Cohen",
+        "Amelie A. Hecht",
+        "Gabriella M. McLoughlin",
+        "Lindsey R. Turner",
+        "Marlene B. Schwartz"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/nu13030911"
+    },
+    {
+      "publication_id": "W2493917292",
+      "title": "Evaluation of the Free School Meals Pilot: Impact Report",
+      "authors": [
+        "Lorraine Dearden",
+        "Claire Crawford",
+        "Ellen Greaves",
+        "Victoria Brown",
+        "Sarah Kitchen",
+        "Colin Payne",
+        "Susan Purdon",
+        "Emily K. Tanner"
+      ],
+      "publication_year": 2012,
+      "doi": "10.1920/re.ifs.2024.0669"
+    }
+  ]
+}

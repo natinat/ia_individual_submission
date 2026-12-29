@@ -1,0 +1,1227 @@
+{
+  "doi": "10.1155/hbe2/1025045",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:28:08.177514+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          26
+        ]
+      ],
+      "date-time": "2026-10-26T21:49:21Z",
+      "timestamp": 1793051361297,
+      "version": "4.5.0"
+    },
+    "reference-count": 169,
+    "publisher": "Wiley",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              7,
+              17
+            ]
+          ],
+          "date-time": "2025-07-17T00:00:00Z",
+          "timestamp": 1752710400000
+        },
+        "content-version": "vor",
+        "delay-in-days": 197,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2025-01-01T00:00:00Z",
+          "timestamp": 1735689600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "http://doi.wiley.com/10.1002/tdm_license_1.1"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100003205",
+        "name": "Airbus UK",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "190125"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "190125"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100003205",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Human Behavior and Emerging Technologies"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          1
+        ]
+      ]
+    },
+    "abstract": "<jats:p>\n                    With cyberattack methods becoming increasingly sophisticated and end‐users of targeted technology continuing to be the weakest link, it is crucial to develop more optimal ways to measure and better understand human cybersecurity behaviour risk. Across three studies, a tool consisting of a battery of established questionnaires and other measures to investigate employee cybersecurity vulnerability factors was tested and developed. Study 1 determined key correlating factors including security–self‐efficacy, experience and involvement, awareness and organisational policy, with large effect sizes. A refined tool was deployed in Study 2 amongst a larger sample of employees within a multinational organisation. Exploratory factor analysis determined two latent factors—\n                    <jats:italic>cybersecurity awareness</jats:italic>\n                    and\n                    <jats:italic>psychological ownership</jats:italic>\n                    . However, 55% of variance within a regression model was explained by cybersecurity awareness alone. Study 3 included an even larger sample employed by multiple organisations—with cybersecurity awareness accounting for 60% of variance. We propose the employee cybersecurity awareness framework (ECAF) with cybersecurity awareness at its core and containing six underlying factors: threat appraisal, information security self‐efficacy, information security awareness, information security attitude, information security operation policy and cybersecurity experience and involvement. The ECAF can be deployed by organisations to optimally measure employee cybersecurity risk factors and determine optimal interventions tailored to risk profiles.\n                  </jats:p>",
+    "DOI": "10.1155/hbe2/1025045",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          17
+        ]
+      ],
+      "date-time": "2025-07-17T17:34:03Z",
+      "timestamp": 1752773643000
+    },
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 8,
+    "title": [
+      "The Employee Cybersecurity Awareness Framework"
+    ],
+    "prefix": "10.1155",
+    "volume": "2025",
+    "author": [
+      {
+        "given": "Laura M.",
+        "family": "Bishop",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Phoebe M.",
+        "family": "Asquith",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5672-0758",
+        "authenticated-orcid": false,
+        "given": "Phillip L.",
+        "family": "Morgan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          17
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_2_15_1_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Verizon 2022 Data Breach Investigations Report 2022 Retrieved from:https://www.verizon.com/business/resources/reports/dbir/.",
+        "DOI": "10.12968/S1361-3723(22)70578-7"
+      },
+      {
+        "key": "e_1_2_15_2_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Verizon 2022 Data Breach Investigations Report 2024 Retrieved from:https://www.verizon.com/business/resources/T19f/reports/2024-dbir-data-breach-investigations-report.pdf.",
+        "DOI": "10.12968/S1361-3723(22)70578-7"
+      },
+      {
+        "key": "e_1_2_15_3_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.24251/HICSS.2018.635"
+      },
+      {
+        "key": "e_1_2_15_4_2",
+        "article-title": "Reviewing National Cybersecurity Awareness for Users and Executives in Africa",
+        "volume": "12",
+        "author": "Bada M.",
+        "year": "2019",
+        "journal-title": "International Journal on Advances in Security"
+      },
+      {
+        "key": "e_1_2_15_5_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.24251/HICSS.2018.280"
+      },
+      {
+        "key": "e_1_2_15_6_2",
+        "volume-title": "The Development of Intervention e-Learning Materials and Implementation Techniques for Cyber-Security Behavior Change",
+        "author": "Skinner T.",
+        "year": "2018"
+      },
+      {
+        "key": "e_1_2_15_7_2",
+        "volume-title": "The Employee Experience in Cybersecurity and How to Mitigate Risk",
+        "author": "Bishop L. M.",
+        "year": "2024"
+      },
+      {
+        "key": "e_1_2_15_8_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/0144929X.2017.1352028"
+      },
+      {
+        "key": "e_1_2_15_9_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00223980.1975.9915803"
+      },
+      {
+        "key": "e_1_2_15_10_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/0144929X.2015.1028448"
+      },
+      {
+        "key": "e_1_2_15_11_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/25750691"
+      },
+      {
+        "key": "e_1_2_15_12_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2022.103049"
+      },
+      {
+        "key": "e_1_2_15_13_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "ShillairR.andDuttonW. H. Supporting a Cybersecurity Mindset: Getting Internet Users Into the Cat and Mouse Game 2016 https://doi.org/10.2139/ssrn.2756736.",
+        "DOI": "10.2139/ssrn.2756736"
+      },
+      {
+        "key": "e_1_2_15_14_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijhcs.2018.11.003"
+      },
+      {
+        "key": "e_1_2_15_15_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10676-020-09560-0"
+      },
+      {
+        "key": "e_1_2_15_16_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/109019810002700506"
+      },
+      {
+        "key": "e_1_2_15_17_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1539-6924.2006.00746.x"
+      },
+      {
+        "key": "e_1_2_15_18_2",
+        "article-title": "Exploiting the Salience Bias in Designing Taxes",
+        "volume": "28",
+        "author": "Schenk D. H.",
+        "year": "2011",
+        "journal-title": "Yale Journal on Regulation"
+      },
+      {
+        "key": "e_1_2_15_19_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0022-1031(78)90062-8"
+      },
+      {
+        "key": "e_1_2_15_20_2",
+        "volume-title": "Thinking, Fast and Slow",
+        "author": "Kahneman D.",
+        "year": "2011"
+      },
+      {
+        "key": "e_1_2_15_21_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/oso/9780195126013.003.0031"
+      },
+      {
+        "key": "e_1_2_15_22_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2011.12.010"
+      },
+      {
+        "key": "e_1_2_15_23_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1539-6924.2006.00773.x"
+      },
+      {
+        "key": "e_1_2_15_24_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ejor.2005.04.006"
+      },
+      {
+        "key": "e_1_2_15_25_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/07421222.2023.2267318"
+      },
+      {
+        "key": "e_1_2_15_26_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0039729"
+      },
+      {
+        "key": "e_1_2_15_27_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/B978-0-12-802690-8.00004-9"
+      },
+      {
+        "key": "e_1_2_15_28_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/07421222.2020.1790187"
+      },
+      {
+        "key": "e_1_2_15_29_2",
+        "volume-title": "Proceedings of the 2013 Dewald Roode Workshop on Information Systems Security Research",
+        "author": "Warkentin M.",
+        "year": "2013"
+      },
+      {
+        "key": "e_1_2_15_30_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cub.2011.10.030"
+      },
+      {
+        "key": "e_1_2_15_31_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0278-6133.14.2.132"
+      },
+      {
+        "key": "e_1_2_15_32_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.110.3.486"
+      },
+      {
+        "key": "e_1_2_15_33_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1108/ITP-09-2019-0458"
+      },
+      {
+        "key": "e_1_2_15_34_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.39.5.806"
+      },
+      {
+        "key": "e_1_2_15_35_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fpsyg.2020.02001"
+      },
+      {
+        "key": "e_1_2_15_36_2",
+        "volume-title": "Proceedings of the Thirty Fourth International Conference on Information Systems",
+        "author": "Loske A.",
+        "year": "2013"
+      },
+      {
+        "key": "e_1_2_15_37_2",
+        "volume-title": "Proceedings of the ECIS 2014 Proceedings",
+        "author": "Shalev E.",
+        "year": "2014"
+      },
+      {
+        "key": "e_1_2_15_38_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1136/bmjqs-2012-001712"
+      },
+      {
+        "key": "e_1_2_15_39_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/500096"
+      },
+      {
+        "key": "e_1_2_15_40_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.trf.2021.02.013"
+      },
+      {
+        "key": "e_1_2_15_41_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.aap.2011.01.013"
+      },
+      {
+        "key": "e_1_2_15_42_2",
+        "volume-title": "Self-Efficacy",
+        "author": "Maddux J. E.",
+        "year": "2012"
+      },
+      {
+        "key": "e_1_2_15_43_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.31979/mrj.2019.1504"
+      },
+      {
+        "key": "e_1_2_15_44_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.33423/jabe.v22i12.3876"
+      },
+      {
+        "key": "e_1_2_15_45_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2015.05.012"
+      },
+      {
+        "key": "e_1_2_15_46_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10810730.2019.1597952"
+      },
+      {
+        "key": "e_1_2_15_47_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1348/096317909X481382"
+      },
+      {
+        "key": "e_1_2_15_48_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1359105308097953"
+      },
+      {
+        "key": "e_1_2_15_49_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0003-066X.37.2.122"
+      },
+      {
+        "key": "e_1_2_15_50_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chb.2016.12.040"
+      },
+      {
+        "key": "e_1_2_15_51_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/109019817400200403"
+      },
+      {
+        "key": "e_1_2_15_52_2",
+        "first-page": "39",
+        "article-title": "The Health Belief Model: Explaining Health Behavior Through Experiences",
+        "author": "Rosenstock",
+        "year": "1990",
+        "journal-title": "Health Behaviour & Health Education: Theory, Research and Practice"
+      },
+      {
+        "key": "e_1_2_15_53_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/her/1.3.153"
+      },
+      {
+        "key": "e_1_2_15_54_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.17705/1CAIS.04422"
+      },
+      {
+        "key": "e_1_2_15_55_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0026786"
+      },
+      {
+        "key": "e_1_2_15_56_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/20650279"
+      },
+      {
+        "key": "e_1_2_15_57_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0054288"
+      },
+      {
+        "key": "e_1_2_15_58_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0005-7967(76)90066-8"
+      },
+      {
+        "key": "e_1_2_15_59_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0749-5978(91)90020-T"
+      },
+      {
+        "key": "e_1_2_15_60_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1057/cpcs.2012.13"
+      },
+      {
+        "key": "e_1_2_15_61_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1559-1816.1998.tb01685.x"
+      },
+      {
+        "key": "e_1_2_15_62_2",
+        "first-page": "43",
+        "article-title": "Attitudes and Perceptions",
+        "volume": "4",
+        "author": "Pickens J.",
+        "year": "2005",
+        "journal-title": "Organizational Behaviour in Healthcare"
+      },
+      {
+        "key": "e_1_2_15_63_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0076477"
+      },
+      {
+        "key": "e_1_2_15_64_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0065-2601(08)60214-2"
+      },
+      {
+        "key": "e_1_2_15_65_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1539-6924.00306"
+      },
+      {
+        "key": "e_1_2_15_66_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.heliyon.2017.e00346"
+      },
+      {
+        "key": "e_1_2_15_67_2",
+        "first-page": "269",
+        "article-title": "Employees Attitudes Towards Cyber Security and Risky Online Behaviors: An Empirical Assessment in the United Kingdom",
+        "volume": "12",
+        "author": "Hadlington L. J.",
+        "year": "2018",
+        "journal-title": "International Journal of Cyber Criminology"
+      },
+      {
+        "key": "e_1_2_15_68_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2009.08.002"
+      },
+      {
+        "key": "e_1_2_15_69_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.paid.2015.02.016"
+      },
+      {
+        "key": "e_1_2_15_70_2",
+        "volume-title": "A Technology Acceptance Model for Empirically Testing New End-User Information Systems: Theory and Results",
+        "author": "Davis F. D.",
+        "year": "1985"
+      },
+      {
+        "key": "e_1_2_15_71_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/249008"
+      },
+      {
+        "key": "e_1_2_15_72_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/30036540"
+      },
+      {
+        "key": "e_1_2_15_73_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/41410412"
+      },
+      {
+        "key": "e_1_2_15_74_2",
+        "volume-title": "How Do Potential Users Perceive the Adoption of New Technologies within the Field of AI and Internet-of-Things? A Revision of the UTAUT 2 Model Using Voice Assistants",
+        "author": "Kessler S. K.",
+        "year": "2017"
+      },
+      {
+        "key": "e_1_2_15_75_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10479-020-03918-9"
+      },
+      {
+        "key": "e_1_2_15_76_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s12525-022-00593-5"
+      },
+      {
+        "key": "e_1_2_15_77_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/0144929X.2013.872187"
+      },
+      {
+        "key": "e_1_2_15_78_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chb.2010.01.013"
+      },
+      {
+        "key": "e_1_2_15_79_2",
+        "volume-title": "A Personality Based Model for Determining Susceptibility to Phishing Attacks",
+        "author": "Parrish J. L.",
+        "year": "2009"
+      },
+      {
+        "key": "e_1_2_15_80_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1753326.1753383"
+      },
+      {
+        "key": "e_1_2_15_81_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2017.11.015"
+      },
+      {
+        "key": "e_1_2_15_82_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1155/2022/2693080"
+      },
+      {
+        "key": "e_1_2_15_83_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/MC.2021.3127992"
+      },
+      {
+        "key": "e_1_2_15_84_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/hbe2.291"
+      },
+      {
+        "key": "e_1_2_15_85_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1089/cyber.2014.0179"
+      },
+      {
+        "key": "e_1_2_15_86_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2702123.2702249"
+      },
+      {
+        "key": "e_1_2_15_87_2",
+        "volume-title": "Personalizing Behaviour Change Technologies",
+        "author": "Jeske D.",
+        "year": "2014"
+      },
+      {
+        "key": "e_1_2_15_88_2",
+        "article-title": "Understanding the Acceptance of Mobile Health Services: A Comparison and Integration of Alternative Models",
+        "volume": "14",
+        "author": "Sun Y.",
+        "year": "2013",
+        "journal-title": "Journal of Electronic Commerce Research"
+      },
+      {
+        "key": "e_1_2_15_89_2",
+        "volume-title": "Proceedings of the AMCIS 2007 Proceedings",
+        "author": "Chenoweth T.",
+        "year": "2007"
+      },
+      {
+        "key": "e_1_2_15_90_2",
+        "first-page": "1094",
+        "article-title": "Factors Influencing the Adoption of IoT Based Mobile Health Services in China: A Conceptual Framework",
+        "volume": "14",
+        "author": "Fei Z.",
+        "year": "2022",
+        "journal-title": "Global Business and Management Research"
+      },
+      {
+        "key": "e_1_2_15_91_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/ijerph14010008"
+      },
+      {
+        "key": "e_1_2_15_92_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.14569/IJACSA.2017.080353"
+      },
+      {
+        "key": "e_1_2_15_93_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/17517575.2020.1850872"
+      },
+      {
+        "key": "e_1_2_15_94_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08874417.2020.1712269"
+      },
+      {
+        "key": "e_1_2_15_95_2",
+        "article-title": "The Knowledge in Knowledge Management",
+        "volume": "12",
+        "author": "Nickols F.",
+        "year": "2000",
+        "journal-title": "The Knowledge Management Yearbook, 2000–2001"
+      },
+      {
+        "key": "e_1_2_15_96_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/srep04343"
+      },
+      {
+        "key": "e_1_2_15_97_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1461444820965187"
+      },
+      {
+        "key": "e_1_2_15_98_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chb.2020.106270"
+      },
+      {
+        "key": "e_1_2_15_99_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-642-27739-9_1582-1"
+      },
+      {
+        "key": "e_1_2_15_100_2",
+        "volume-title": "Learning From Experience",
+        "author": "Bion W. R.",
+        "year": "2021"
+      },
+      {
+        "key": "e_1_2_15_101_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1108/JMD-09-2010-0064"
+      },
+      {
+        "key": "e_1_2_15_102_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5590/IJAMT.2017.16.1.04"
+      },
+      {
+        "key": "e_1_2_15_103_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/355112.355120"
+      },
+      {
+        "key": "e_1_2_15_104_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1108/MD-07-2017-0660"
+      },
+      {
+        "key": "e_1_2_15_105_2",
+        "first-page": "1",
+        "article-title": "Employee Involvement in Organizations: Benefits, Challenges and Implications",
+        "volume": "8",
+        "author": "Obiekwe O.",
+        "year": "2019",
+        "journal-title": "Management and Human Resource Research Journal"
+      },
+      {
+        "key": "e_1_2_15_106_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1748-8583.2006.00017.x"
+      },
+      {
+        "key": "e_1_2_15_107_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0022185613489389"
+      },
+      {
+        "key": "e_1_2_15_108_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jsis.2011.06.001"
+      },
+      {
+        "key": "e_1_2_15_109_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1540-5885.2010.00768.x"
+      },
+      {
+        "key": "e_1_2_15_110_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jcps.2011.08.002"
+      },
+      {
+        "key": "e_1_2_15_111_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/09544828.2015.1030371"
+      },
+      {
+        "key": "e_1_2_15_112_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2753/MIS0742-1222280308"
+      },
+      {
+        "key": "e_1_2_15_113_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/s41044-016-0006-0"
+      },
+      {
+        "key": "e_1_2_15_114_2",
+        "volume-title": "Cyber-Security Policy Decisions in Small Businesses",
+        "author": "Patterson J.",
+        "year": "2017"
+      },
+      {
+        "key": "e_1_2_15_115_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2013.09.004"
+      },
+      {
+        "key": "e_1_2_15_116_2",
+        "article-title": "Investigating the Correlate and Predictors of Affective and Continuance Organisational Commitment Among Malaysian Academic Librarians",
+        "volume": "13",
+        "author": "Karim N. H. A.",
+        "year": "2013",
+        "journal-title": "Malaysian Journal of Library & Information Science"
+      },
+      {
+        "key": "e_1_2_15_117_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/1053-4822(91)90011-Z"
+      },
+      {
+        "key": "e_1_2_15_118_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/07421222.2015.1138374"
+      },
+      {
+        "key": "e_1_2_15_119_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2308/isys-18-067"
+      },
+      {
+        "key": "e_1_2_15_120_2",
+        "volume-title": "Proceedings of the 2nd International Multidisciplinary Information Technology and Engineering Conference (IMITEC)",
+        "author": "Verkijika S. F.",
+        "year": "2020"
+      },
+      {
+        "key": "e_1_2_15_121_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jcps.2013.10.003"
+      },
+      {
+        "key": "e_1_2_15_122_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-319-77158-8_5"
+      },
+      {
+        "key": "e_1_2_15_123_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tele.2016.02.007"
+      },
+      {
+        "key": "e_1_2_15_124_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2018.12.018"
+      },
+      {
+        "key": "e_1_2_15_125_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0022242920952084"
+      },
+      {
+        "key": "e_1_2_15_126_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/B978-0-12-819204-7.00007-5"
+      },
+      {
+        "key": "e_1_2_15_127_2",
+        "volume-title": "Taxonomy of Malicious Insiders: A Proof of Concept Study",
+        "author": "Liang N. P.",
+        "year": "2016"
+      },
+      {
+        "key": "e_1_2_15_128_2",
+        "first-page": "19",
+        "volume-title": "Proceedings of the Eleventh International Conference on Semantic Technology for Intelligence, Defense, and Security (STIDS 2016)",
+        "author": "Greitzer F. L.",
+        "year": "2016"
+      },
+      {
+        "key": "e_1_2_15_129_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10111-021-00690-z"
+      },
+      {
+        "key": "e_1_2_15_130_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jrp.2005.08.007"
+      },
+      {
+        "key": "e_1_2_15_131_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S1930297500000334"
+      },
+      {
+        "key": "e_1_2_15_132_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0013164495055005017"
+      },
+      {
+        "key": "e_1_2_15_133_2",
+        "volume-title": "Learning Fromshadow Security: Understanding Non-compliant Behaviors to Improve Information Security Management",
+        "author": "Kirlappos I.",
+        "year": "2016"
+      },
+      {
+        "key": "e_1_2_15_134_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2738210.2738216"
+      },
+      {
+        "key": "e_1_2_15_135_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.14722/usec.2014.23007"
+      },
+      {
+        "key": "e_1_2_15_136_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.11591/ijeecs.v20.i3.pp1173-1184"
+      },
+      {
+        "key": "e_1_2_15_137_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.11591/ijeecs.v19.i1.pp149-155"
+      },
+      {
+        "key": "e_1_2_15_138_2",
+        "first-page": "217",
+        "article-title": "Acceptance and Use of Mobile Banking in Central Asia: Evidence From Modified UTAUT Model",
+        "volume": "9",
+        "author": "Ivanova A.",
+        "year": "2022",
+        "journal-title": "Journal of Asian Finance, Economics and Business"
+      },
+      {
+        "key": "e_1_2_15_139_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1559-1816.2000.tb02323.x"
+      },
+      {
+        "key": "e_1_2_15_140_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.80.3.501"
+      },
+      {
+        "key": "e_1_2_15_141_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0023952"
+      },
+      {
+        "key": "e_1_2_15_142_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.91.3.328"
+      },
+      {
+        "key": "e_1_2_15_143_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10447318.2021.1908691"
+      },
+      {
+        "key": "e_1_2_15_144_2",
+        "unstructured": "ErtanA. CrosslandG. HeathC. DennyD. andJensenR. Cyber Security Behavior in Organisations 2020 https://arxiv.org/abs/2004.11768."
+      },
+      {
+        "key": "e_1_2_15_145_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.21500/20112084.854"
+      },
+      {
+        "key": "e_1_2_15_146_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781003149347"
+      },
+      {
+        "key": "e_1_2_15_147_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cosrev.2023.100592"
+      },
+      {
+        "key": "e_1_2_15_148_2",
+        "volume-title": "National Seminar on Emerging Trends in Education",
+        "author": "Gafoor K. A.",
+        "year": "2012"
+      },
+      {
+        "key": "e_1_2_15_149_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/info12100417"
+      },
+      {
+        "key": "e_1_2_15_150_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/mind/LXXXVIII.1.394"
+      },
+      {
+        "key": "e_1_2_15_151_2",
+        "first-page": "102",
+        "article-title": "The Structure of Awareness",
+        "volume": "10216",
+        "author": "Marton F.",
+        "year": "2000",
+        "journal-title": "Phenomenography"
+      },
+      {
+        "key": "e_1_2_15_152_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/CIC48465.2019.00047"
+      },
+      {
+        "key": "e_1_2_15_153_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.sbspro.2014.07.133"
+      },
+      {
+        "key": "e_1_2_15_154_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chb.2016.11.065"
+      },
+      {
+        "key": "e_1_2_15_155_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ICCT.2018.8599967"
+      },
+      {
+        "key": "e_1_2_15_156_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/s22228663"
+      },
+      {
+        "key": "e_1_2_15_157_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jbusres.2020.09.004"
+      },
+      {
+        "key": "e_1_2_15_158_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/ceps.1999.1020"
+      },
+      {
+        "key": "e_1_2_15_159_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1089/cyber.2020.0526"
+      },
+      {
+        "key": "e_1_2_15_160_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/EDUNINE57531.2023.10102900"
+      },
+      {
+        "key": "e_1_2_15_161_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315045467-141"
+      },
+      {
+        "key": "e_1_2_15_162_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10588-020-09322-9"
+      },
+      {
+        "key": "e_1_2_15_163_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5465/annals.2020.0244"
+      },
+      {
+        "key": "e_1_2_15_164_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.34669/wi.wjds/2.2.4"
+      },
+      {
+        "key": "e_1_2_15_165_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1476127016649943"
+      },
+      {
+        "key": "e_1_2_15_166_2",
+        "volume-title": "Attitude Change. Social Psychology: Handbook of Basic Principles",
+        "author": "Maio G. R.",
+        "year": "2007"
+      },
+      {
+        "key": "e_1_2_15_167_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.psych.121208.131609"
+      },
+      {
+        "key": "e_1_2_15_168_2",
+        "volume-title": "Proceedings of the IEEE Ro-Man 2022 Conference–Trust, Acceptance and Social Cues in Human-Robot Interaction (SCRITA)",
+        "author": "Marcinkiewicz V.",
+        "year": "2022"
+      },
+      {
+        "key": "e_1_2_15_169_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/smartcities6030072"
+      }
+    ],
+    "container-title": [
+      "Human Behavior and Emerging Technologies"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1155/hbe2/1025045",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/full-xml/10.1155/hbe2/1025045",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1155/hbe2/1025045",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          31
+        ]
+      ],
+      "date-time": "2026-07-31T00:00:27Z",
+      "timestamp": 1785456027000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://onlinelibrary.wiley.com/doi/10.1155/hbe2/1025045"
+      }
+    },
+    "subtitle": [],
+    "editor": [
+      {
+        "given": "Pinaki",
+        "family": "Chakraborty",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "editor"
+          }
+        ]
+      }
+    ],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2025,
+          1
+        ]
+      ]
+    },
+    "references-count": 169,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2025,
+            1
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1155/hbe2/1025045"
+    ],
+    "URL": "https://doi.org/10.1155/hbe2/1025045",
+    "archive": [
+      "Portico"
+    ],
+    "relation": {},
+    "ISSN": [
+      "2578-1863",
+      "2578-1863"
+    ],
+    "issn-type": [
+      {
+        "value": "2578-1863",
+        "type": "print"
+      },
+      {
+        "value": "2578-1863",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          1
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2024-06-04",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2025-04-09",
+        "order": 2,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2025-07-17",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ],
+    "article-number": "1025045"
+  }
+}

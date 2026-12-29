@@ -1,0 +1,6 @@
+[    1.3 s] Search: "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?": 9 results
+[    1.3 s] Selection: 9 of 9 retrieved (limit 9, in OpenAlex order); excluded: none
+[    6.0 s] Synthesis: completed
+[    9.0 s] Sufficiency: partial (model)
+[    9.0 s] Verification: completed; integrity passed; references verified 9 of 9
+[    9.0 s] Report: ~/ia_individual_submission/reports/experiment-v1/Q3/run1/baseline/report.html

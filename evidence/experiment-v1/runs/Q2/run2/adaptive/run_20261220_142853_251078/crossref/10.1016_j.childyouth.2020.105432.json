@@ -1,0 +1,1351 @@
+{
+  "doi": "10.1016/j.childyouth.2020.105432",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:27:21.331250+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          27
+        ]
+      ],
+      "date-time": "2026-11-27T17:24:09Z",
+      "timestamp": 1795800249309,
+      "version": "4.11.3"
+    },
+    "reference-count": 106,
+    "publisher": "Elsevier BV",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2020,
+              11,
+              1
+            ]
+          ],
+          "date-time": "2020-11-01T00:00:00Z",
+          "timestamp": 1604188800000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2020,
+              11,
+              1
+            ]
+          ],
+          "date-time": "2020-11-01T00:00:00Z",
+          "timestamp": 1604188800000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/legal/tdmrep-license"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2020,
+              10,
+              13
+            ]
+          ],
+          "date-time": "2020-10-13T00:00:00Z",
+          "timestamp": 1602547200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100000269",
+        "name": "Economic and Social Research Council",
+        "doi-asserted-by": "publisher",
+        "id": [
+          {
+            "id": "10.13039/501100000269",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "elsevier.com",
+        "sciencedirect.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Children and Youth Services Review"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          11
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.childyouth.2020.105432",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2020,
+          9,
+          2
+        ]
+      ],
+      "date-time": "2020-09-02T12:18:08Z",
+      "timestamp": 1599049088000
+    },
+    "page": "105432",
+    "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 78,
+    "special_numbering": "C",
+    "title": [
+      "Mapping inequalities in school attendance: The relationship between dimensions of socioeconomic status and forms of school absence"
+    ],
+    "prefix": "10.1016",
+    "volume": "118",
+    "author": [
+      {
+        "given": "Markus",
+        "family": "Klein",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Edward M.",
+        "family": "Sosu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shadrach",
+        "family": "Dare",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0005",
+        "doi-asserted-by": "crossref",
+        "first-page": "33",
+        "DOI": "10.1177/10634266070150010401",
+        "article-title": "Sociocultural correlates of disciplinary exclusion among students with emotional, behavioral, and learning disabilities in the SEELS national dataset",
+        "volume": "15",
+        "author": "Achilles",
+        "year": "2007",
+        "journal-title": "Journal of Emotional and Behavioral Disorders"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0010",
+        "first-page": "3",
+        "article-title": "Children in motion: School transfers and elementary school performance",
+        "volume": "90",
+        "author": "Alexander",
+        "year": "1996",
+        "journal-title": "The Journal of Education"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0015",
+        "doi-asserted-by": "crossref",
+        "first-page": "97",
+        "DOI": "10.2307/2673158",
+        "article-title": "From first grade forward: Early foundations of high school dropout",
+        "volume": "70",
+        "author": "Alexander",
+        "year": "1997",
+        "journal-title": "Sociology of Education"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0020",
+        "doi-asserted-by": "crossref",
+        "first-page": "760",
+        "DOI": "10.1111/0161-4681.00134",
+        "article-title": "The dropout process in life course perspective: Early risk factors at home and school",
+        "volume": "103",
+        "author": "Alexander",
+        "year": "2001",
+        "journal-title": "Teachers College Record"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0025",
+        "unstructured": "Attendance Works. (2016). Chronic absence: Our Top Pick for the ESSA School Quality or Student Success Indicator: A Policy Brief."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0030",
+        "doi-asserted-by": "crossref",
+        "first-page": "467",
+        "DOI": "10.1080/02671520600942446",
+        "article-title": "Truancy in secondary school pupils: Prevalence, trajectories and pupil perspectives",
+        "volume": "21",
+        "author": "Attwood",
+        "year": "2006",
+        "journal-title": "Research Papers in Education"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0035",
+        "first-page": "192",
+        "article-title": "Gender differences in the effects of Internet usage on high school absenteeism",
+        "volume": "40",
+        "author": "Austin",
+        "year": "2011",
+        "journal-title": "Journal of Socio-Economics"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0040",
+        "article-title": "Family Disadvantage and the Gender Gap in Behavioral and Educational Outcomes",
+        "volume": "22267",
+        "author": "Autor",
+        "year": "2016",
+        "journal-title": "NBER Working Paper Series"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0045",
+        "series-title": "The Importance of Being In School: A Report on Absenteeism in the Nation’s Public Schools",
+        "author": "Balfanz",
+        "year": "2012"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0050",
+        "series-title": "Preventing missed opportunity: Taking collective action to confront chronic absence",
+        "author": "Balfanz",
+        "year": "2016"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0055",
+        "doi-asserted-by": "crossref",
+        "first-page": "223",
+        "DOI": "10.1080/00461520701621079",
+        "article-title": "Preventing student disengagement and keeping students on the graduation path in urban middle-grades schools: Early identification and effective interventions",
+        "volume": "42",
+        "author": "Balfanz",
+        "year": "2007",
+        "journal-title": "Educational Psychologist"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0060",
+        "series-title": "Power and Ideology in Education",
+        "first-page": "487",
+        "article-title": "Cultural reproduction and social reproduction",
+        "author": "Bourdieu",
+        "year": "1977"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0065",
+        "doi-asserted-by": "crossref",
+        "first-page": "83",
+        "DOI": "10.1177/1063426611407501",
+        "article-title": "Patterns and predictors of disciplinary exclusion over time : An analysis of the SEELS national data set",
+        "volume": "21",
+        "author": "Bowman-Perrott",
+        "year": "2011",
+        "journal-title": "Journal of Emotional and Behavioral Disorders"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0070",
+        "series-title": "Readings of the development of children",
+        "first-page": "37",
+        "article-title": "Ecological models of human development",
+        "author": "Bronfenbrenner",
+        "year": "1993"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0075",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.2307/1602387",
+        "article-title": "The effects of poverty on children",
+        "author": "Brooks-Gunn",
+        "year": "1997",
+        "journal-title": "Future of Children"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.childyouth.2020.105432_b0080",
+        "doi-asserted-by": "crossref",
+        "first-page": "1024",
+        "DOI": "10.1093/esr/jcs079",
+        "article-title": "Decomposing “Social Origins”: The Effects of Parents’ class, status and education on the educational attainment of their children",
+        "volume": "29",
+        "author": "Bukodi",
+        "year": "2013",
+        "journal-title": "European Sociological Review"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0085",
+        "doi-asserted-by": "crossref",
+        "first-page": "118",
+        "DOI": "10.15195/v6.a5",
+        "article-title": "Danger on the way to school: Exposure to violent crime, public transportation, and absenteeism",
+        "volume": "6",
+        "author": "Burdick-Will",
+        "year": "2019",
+        "journal-title": "Sociological Science"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0090",
+        "doi-asserted-by": "crossref",
+        "first-page": "37",
+        "DOI": "10.1016/j.jsp.2013.12.001",
+        "article-title": "School absenteeism and mental health among sexual minority youth and heterosexual youth",
+        "volume": "52",
+        "author": "Burton",
+        "year": "2014",
+        "journal-title": "Journal of School Psychology"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0095",
+        "first-page": "997",
+        "article-title": "Elementary school absenteeism and air pollution",
+        "volume": "12",
+        "author": "Chen",
+        "year": "2002",
+        "journal-title": "Inhalation Toxicology"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0100",
+        "doi-asserted-by": "crossref",
+        "first-page": "1066",
+        "DOI": "10.1007/s10826-015-0295-3",
+        "article-title": "The heterogeneity of truancy among urban middle school students : A latent class growth analysis",
+        "volume": "25",
+        "author": "Chen",
+        "year": "2016",
+        "journal-title": "Journal of Child and Family Studies"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0105",
+        "doi-asserted-by": "crossref",
+        "first-page": "123",
+        "DOI": "10.1080/03055690802470258",
+        "article-title": "Truancy as a contextual and school-related problem: A comparative multilevel analysis of country and school characteristics on civic knowledge among 14 year olds",
+        "volume": "35",
+        "author": "Claes",
+        "year": "2009",
+        "journal-title": "Educational studies"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0110",
+        "first-page": "223",
+        "article-title": "Who’s most at risk for school removal and later juvenile delinquency? Multilevel discrete-time survival analysis of individual- and context-level influences",
+        "volume": "103",
+        "author": "Clark",
+        "year": "2003",
+        "journal-title": "Journal of Educational Psychology"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0115",
+        "doi-asserted-by": "crossref",
+        "first-page": "33",
+        "DOI": "10.1186/1753-2000-6-33",
+        "article-title": "Social and emotional difficulties in children with ADHD and the impact on school attendance and healthcare utilization",
+        "volume": "6",
+        "author": "Classi",
+        "year": "2012",
+        "journal-title": "Child & Adolescent Psychiatry & Mental Health"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0120",
+        "article-title": "The contribution of intersectionality to quantitative research into educational inequalities",
+        "volume": "55–59",
+        "author": "Codiroli Mcmaster",
+        "year": "2018",
+        "journal-title": "Review of Education"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0125",
+        "doi-asserted-by": "crossref",
+        "first-page": "685",
+        "DOI": "10.1111/j.1741-3737.2010.00725.x",
+        "article-title": "Socioeconomic status, family processes, and individual development",
+        "volume": "72",
+        "author": "Conger",
+        "year": "2010",
+        "journal-title": "Journal of Marriage and Family"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.childyouth.2020.105432_b0130",
+        "doi-asserted-by": "crossref",
+        "first-page": "629",
+        "DOI": "10.1023/A:1022887124634",
+        "article-title": "Distinguishing absentee students from regular attenders: The combined influence of personal, family, and school factors",
+        "volume": "27",
+        "author": "Corville-Smith",
+        "year": "1998",
+        "journal-title": "Journal of Youth and Adolescence"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0135",
+        "doi-asserted-by": "crossref",
+        "first-page": "87",
+        "DOI": "10.1257/jel.47.1.87",
+        "article-title": "Healthy, wealthy, and wise: socioeconomic status, poor health in childhood, and human capital development",
+        "volume": "47",
+        "author": "Currie",
+        "year": "2009",
+        "journal-title": "Journal of Economic Literature"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0140",
+        "doi-asserted-by": "crossref",
+        "first-page": "359",
+        "DOI": "10.1080/00131910802393399",
+        "article-title": "Acting up or opting out? Truancy in Irish secondary schools",
+        "volume": "60",
+        "author": "Darmody",
+        "year": "2008",
+        "journal-title": "Educational Review"
+      },
+      {
+        "issue": "1–2",
+        "key": "10.1016/j.childyouth.2020.105432_b0145",
+        "doi-asserted-by": "crossref",
+        "first-page": "9",
+        "DOI": "10.1080/10824669.2018.1438203",
+        "article-title": "How Measurement and modeling of attendance matter to sssessing dimensions of inequality",
+        "volume": "23",
+        "author": "Dougherty",
+        "year": "2018",
+        "journal-title": "Journal of Education for Students Placed at Risk (JESPAR)"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.childyouth.2020.105432_b0150",
+        "doi-asserted-by": "crossref",
+        "first-page": "278",
+        "DOI": "10.1016/j.jenvp.2008.02.008",
+        "article-title": "School building condition, school attendance, and academic achievement in New York City public schools: A mediation model",
+        "volume": "28",
+        "author": "Durán-Narucki",
+        "year": "2008",
+        "journal-title": "Journal of Environmental Psychology"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0160",
+        "doi-asserted-by": "crossref",
+        "first-page": "1741",
+        "DOI": "10.1111/j.1360-0443.2006.01544.x",
+        "article-title": "Reducing substance use improves adolescents’ school attendance",
+        "volume": "101",
+        "author": "Engberg",
+        "year": "2006",
+        "journal-title": "Addiction"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b9005",
+        "doi-asserted-by": "crossref",
+        "first-page": "114",
+        "DOI": "10.1177/003804070708000202",
+        "article-title": "Early schooling: The handicap of being poor and male",
+        "volume": "80",
+        "author": "Entwisle",
+        "year": "2007",
+        "journal-title": "Sociology of Education"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.childyouth.2020.105432_b0165",
+        "doi-asserted-by": "crossref",
+        "first-page": "308",
+        "DOI": "10.1080/00220670209596604",
+        "article-title": "Present and accounted for: Improving student attendance through family and community involvement",
+        "volume": "95",
+        "author": "Epstein",
+        "year": "2002",
+        "journal-title": "Journal of Educational Research"
+      },
+      {
+        "issue": "11",
+        "key": "10.1016/j.childyouth.2020.105432_b0170",
+        "doi-asserted-by": "crossref",
+        "first-page": "953",
+        "DOI": "10.1111/j.1467-9280.2007.02008.x",
+        "article-title": "Childhood Poverty and Health. Cumulative risk exposure and stress dysregulation",
+        "volume": "18",
+        "author": "Evans",
+        "year": "2007",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0175",
+        "doi-asserted-by": "crossref",
+        "first-page": "187",
+        "DOI": "10.1007/s00787-019-01342-4",
+        "article-title": "Emotional disorder and absence from school: Findings from the 2004 British Child and Adolescent Mental Health Survey",
+        "volume": "29",
+        "author": "Finning",
+        "year": "2020",
+        "journal-title": "European Child & Adolescent Psychiatry"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0180",
+        "series-title": "Neighbourhood effects research: New perspectives",
+        "first-page": "23",
+        "article-title": "The mechanism (s) of neighbourhood effects: Theory, evidence, and policy implications",
+        "author": "Galster",
+        "year": "2012"
+      },
+      {
+        "issue": "1–2",
+        "key": "10.1016/j.childyouth.2020.105432_b0185",
+        "doi-asserted-by": "crossref",
+        "first-page": "204",
+        "DOI": "10.1080/10824669.2018.1428610",
+        "article-title": "Minding the gaps in absenteeism: Disparities in absenteeism by race/ethnicity, poverty and disability",
+        "volume": "23",
+        "author": "Gee",
+        "year": "2018",
+        "journal-title": "Journal of Education for Students Placed at Risk (JESPAR)"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0190",
+        "doi-asserted-by": "crossref",
+        "first-page": "20",
+        "DOI": "10.1016/j.econedurev.2018.01.003",
+        "article-title": "Stability of income and school attendance among NYC students of low- income families",
+        "volume": "63",
+        "author": "Gennetian",
+        "year": "2018",
+        "journal-title": "Economics of Education Review"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0200",
+        "doi-asserted-by": "crossref",
+        "first-page": "137",
+        "DOI": "10.1162/EDFP_a_00207",
+        "article-title": "Are student absences worth the worry in U.S. primary schools?",
+        "volume": "12",
+        "author": "Gershenson",
+        "year": "2017",
+        "journal-title": "Education Finance and Policy"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0205",
+        "doi-asserted-by": "crossref",
+        "first-page": "43",
+        "DOI": "10.1097/00001648-200101000-00009",
+        "article-title": "The effects of ambient air pollution on school absenteeism due to respiratory illnesses",
+        "volume": "12",
+        "author": "Gilliland",
+        "year": "2001",
+        "journal-title": "Epidemiology"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0210",
+        "series-title": "Mobility and Inequality: Frontiers of Research in Sociology and Economics",
+        "first-page": "109",
+        "article-title": "The economic basis of social class",
+        "author": "Goldthorpe",
+        "year": "2006"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.childyouth.2020.105432_b0215",
+        "doi-asserted-by": "crossref",
+        "first-page": "448",
+        "DOI": "10.1001/archpedi.156.5.448",
+        "article-title": "Socioeconomic status, depressive symptoms, and adolescent substance use",
+        "volume": "156",
+        "author": "Goodman",
+        "year": "2015",
+        "journal-title": "Archives of Pediatrics and Adolescent Medicine"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0220",
+        "doi-asserted-by": "crossref",
+        "first-page": "392",
+        "DOI": "10.3102/0162373709342467",
+        "article-title": "Excused versus unexcused: How student absences in elementary school affect academic achievement",
+        "volume": "31",
+        "author": "Gottfried",
+        "year": "2009",
+        "journal-title": "Educational Evaluation and Policy Analysis"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0225",
+        "doi-asserted-by": "crossref",
+        "first-page": "434",
+        "DOI": "10.3102/0002831209350494",
+        "article-title": "Evaluating the relationship between student attendance and achievement in Urban elementary and middle schools: An instrumental variables approach",
+        "volume": "47",
+        "author": "Gottfried",
+        "year": "2010",
+        "journal-title": "American Educational Research Jounal"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0230",
+        "doi-asserted-by": "crossref",
+        "first-page": "216",
+        "DOI": "10.1177/0042085913475634",
+        "article-title": "Can neighbor attributes predict school absences?",
+        "volume": "49",
+        "author": "Gottfried",
+        "year": "2014",
+        "journal-title": "Urban Education"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0235",
+        "doi-asserted-by": "crossref",
+        "first-page": "160",
+        "DOI": "10.1016/j.ecresq.2015.04.002",
+        "article-title": "Can center-based childcare reduce the odds of early chronic absenteeism?",
+        "volume": "32",
+        "author": "Gottfried",
+        "year": "2015",
+        "journal-title": "Early Childhood Research Quarterly"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0240",
+        "doi-asserted-by": "crossref",
+        "first-page": "571",
+        "DOI": "10.3102/0162373717699472",
+        "article-title": "Linking getting to school with going to school",
+        "volume": "39",
+        "author": "Gottfried",
+        "year": "2017",
+        "journal-title": "Educational Evaluation and Policy Analysis"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0245",
+        "first-page": "1",
+        "article-title": "Identifying the determinants of chronic absenteeism: A bioecological systems approach",
+        "volume": "119",
+        "author": "Gottfried",
+        "year": "2017",
+        "journal-title": "Teachers College Record"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.childyouth.2020.105432_b0250",
+        "doi-asserted-by": "crossref",
+        "first-page": "119",
+        "DOI": "10.3102/0013189X17703945",
+        "article-title": "“When” students miss school: The role of timing of absenteeism on students’ test performance",
+        "volume": "46",
+        "author": "Gottfried",
+        "year": "2017",
+        "journal-title": "Educational Researcher"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0255",
+        "series-title": "Absent from School: Understanding and Addressing Student Absenteeism",
+        "author": "Gottfried",
+        "year": "2019"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0260",
+        "doi-asserted-by": "crossref",
+        "first-page": "1637",
+        "DOI": "10.1007/s10964-019-01072-5",
+        "article-title": "Risk factors for school absenteeism and dropout : A meta-analytic review",
+        "volume": "48",
+        "author": "Gubbels",
+        "year": "2019",
+        "journal-title": "Journal of Youth and Adolescence"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.childyouth.2020.105432_b0265",
+        "doi-asserted-by": "crossref",
+        "first-page": "205",
+        "DOI": "10.1111/j.1746-1561.2002.tb06548.x",
+        "article-title": "Truancy, grade point average, and sexual activity: A meta-analysis of risk indicators for youth substance use",
+        "volume": "72",
+        "author": "Hallfors",
+        "year": "2002",
+        "journal-title": "Journal of School Health"
+      },
+      {
+        "issue": "1–2",
+        "key": "10.1016/j.childyouth.2020.105432_b0270",
+        "doi-asserted-by": "crossref",
+        "first-page": "53",
+        "DOI": "10.1080/10824669.2018.1433536",
+        "article-title": "The diverse risk profiles of persistently absent primary students: Implications for attendance policies in Australia",
+        "volume": "23",
+        "author": "Hancock",
+        "year": "2018",
+        "journal-title": "Journal of Education for Students Placed at Risk (JESPAR)"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0275",
+        "doi-asserted-by": "crossref",
+        "first-page": "187",
+        "DOI": "10.1016/j.childyouth.2013.11.022",
+        "article-title": "Student and school factors associated with school suspension: A multilevel analysis of students in Victoria, Australia and Washington State, United States",
+        "volume": "36",
+        "author": "Hemphill",
+        "year": "2014",
+        "journal-title": "Children and Youth Services Review"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0280",
+        "doi-asserted-by": "crossref",
+        "first-page": "673",
+        "DOI": "10.1080/01411920903083111",
+        "article-title": "Is children’s free school meal “eligibility” a good proxy for family income?",
+        "volume": "36",
+        "author": "Hobbs",
+        "year": "2010",
+        "journal-title": "British Educational Research Journal"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b9000",
+        "doi-asserted-by": "crossref",
+        "first-page": "378",
+        "DOI": "10.1016/j.childyouth.2018.08.013",
+        "article-title": "The relationship of school climate with out-of-school suspensions",
+        "volume": "94",
+        "author": "Huang",
+        "year": "2018",
+        "journal-title": "Children and Youth Services Review"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0285",
+        "doi-asserted-by": "crossref",
+        "first-page": "56",
+        "DOI": "10.1080/03054985.2018.1409970",
+        "article-title": "Inequalities in school leavers’ labour market outcomes: Do school subject choices matter?",
+        "volume": "44",
+        "author": "Iannelli",
+        "year": "2018",
+        "journal-title": "Oxford Review of Education"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0290",
+        "doi-asserted-by": "crossref",
+        "first-page": "93",
+        "DOI": "10.1111/j.1475-3588.2011.00615.x",
+        "article-title": "Adolescent school absenteeism: Modelling social and individual risk factors",
+        "volume": "17",
+        "author": "Ingul",
+        "year": "2012",
+        "journal-title": "Child and Adolescent Mental Health"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0295",
+        "series-title": "Changing fortunes: Income mobility and poverty dynamics in Britain",
+        "author": "Jenkins",
+        "year": "2011"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.childyouth.2020.105432_b0300",
+        "doi-asserted-by": "crossref",
+        "first-page": "237",
+        "DOI": "10.1177/0042085905274540",
+        "article-title": "A meta-analysis of the relation of parental involvement to urban elementary school student academic achievement",
+        "volume": "40",
+        "author": "Jeynes",
+        "year": "2005",
+        "journal-title": "Urban Education"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0305",
+        "unstructured": "Jordan, W. P., & Miller, R. (2017). Who’s in: Chronic absenteeism under the Every Student Succeeds Act. Washington, DC: FutureEd at Georgetown University."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.childyouth.2020.105432_b0310",
+        "doi-asserted-by": "crossref",
+        "first-page": "451",
+        "DOI": "10.1016/j.cpr.2007.07.012",
+        "article-title": "School absenteeism and school refusal behavior in youth: A contemporary review",
+        "volume": "28",
+        "author": "Kearney",
+        "year": "2009",
+        "journal-title": "Clinical Psychology Review"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0315",
+        "doi-asserted-by": "crossref",
+        "first-page": "2623",
+        "DOI": "10.3389/fpsyg.2019.02623",
+        "article-title": "Measuring school absenteeism: Administrative attendance data collected by schools differ from self-reports in systematic ways",
+        "volume": "10",
+        "author": "Keppens",
+        "year": "2019",
+        "journal-title": "Frontiers in Psychology"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0320",
+        "doi-asserted-by": "crossref",
+        "first-page": "5",
+        "DOI": "10.1177/0004944118823576",
+        "article-title": "Impact of mental disorders on attendance at school",
+        "volume": "63",
+        "author": "Lawrence",
+        "year": "2019",
+        "journal-title": "Australian Journal of Education"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0325",
+        "series-title": "What money can’t buy: Family income and children’s life chances",
+        "author": "Mayer",
+        "year": "1997"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0330",
+        "doi-asserted-by": "crossref",
+        "first-page": "35",
+        "DOI": "10.1016/j.socscimed.2017.01.039",
+        "article-title": "Early adolescence behavior problems and timing of poverty during childhood: A comparison of lifecourse models",
+        "volume": "177",
+        "author": "Mazza",
+        "year": "2017",
+        "journal-title": "Social Science and Medicine"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0335",
+        "doi-asserted-by": "crossref",
+        "first-page": "228",
+        "DOI": "10.3109/02770903.2011.555038",
+        "article-title": "Absence, extended absence, and repeat tardiness related to asthma status among elementary school children",
+        "volume": "48",
+        "author": "Mizan",
+        "year": "2011",
+        "journal-title": "Journal of Asthma"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0340",
+        "series-title": "Are pupils being served? A secondary review of the sector’s evidence base on school meal provision at lunchtime in Scotland",
+        "author": "McKendrick",
+        "year": "2019"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0345",
+        "unstructured": "McVie, S. (2006). Truancy, exclusion and offending: Evidence from the Edinburgh Study. Presentation to Social Justice Scrutiny Panel, December 2006."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0350",
+        "doi-asserted-by": "crossref",
+        "first-page": "67",
+        "DOI": "10.1093/esr/jcp006",
+        "article-title": "Logistic Regression: Why We Cannot Do What We Think We Can Do, and What We Can Do About It",
+        "volume": "26",
+        "author": "Mood",
+        "year": "2010",
+        "journal-title": "European Sociological Review"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0355",
+        "doi-asserted-by": "crossref",
+        "first-page": "18",
+        "DOI": "10.1111/j.1746-1561.2006.00062.x",
+        "article-title": "Asthma status and severity affects missed school days",
+        "volume": "76",
+        "author": "Moonie",
+        "year": "2006",
+        "journal-title": "Journal of School Health"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.childyouth.2020.105432_b0360",
+        "doi-asserted-by": "crossref",
+        "first-page": "741",
+        "DOI": "10.1037/a0033848",
+        "article-title": "Family income, school attendance, and academic achievement in elementary school",
+        "volume": "50",
+        "author": "Morrissey",
+        "year": "2014",
+        "journal-title": "Developmental Psychology"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0365",
+        "doi-asserted-by": "crossref",
+        "first-page": "199",
+        "DOI": "10.1207/s15327671espr1102_5",
+        "article-title": "Dealing with chronic absenteeism and its related consequences: The process and short-term effects of a diversionary juvenile court intervention",
+        "volume": "11",
+        "author": "Mueller",
+        "year": "2006",
+        "journal-title": "Journal of Education for Students Placed at Risk (JESPAR)"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0370",
+        "doi-asserted-by": "crossref",
+        "first-page": "895",
+        "DOI": "10.1002/pam.20381",
+        "article-title": "Does housing matter for poor families? A critical summary of research and issues still to be resolved",
+        "volume": "27",
+        "author": "Newman",
+        "year": "2008",
+        "journal-title": "Journal of Policy Analysis and Management"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0375",
+        "first-page": "23",
+        "article-title": "Assessment of risk factors for truancy of children in grades K-12 using survival analysis",
+        "volume": "17",
+        "author": "Nolan",
+        "year": "2013",
+        "journal-title": "Journal of At-Risk Issues"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0380",
+        "doi-asserted-by": "crossref",
+        "first-page": "199",
+        "DOI": "10.1037/1045-3830.23.2.199",
+        "article-title": "Predictors of educational attainment in the chicago longitudinal study",
+        "volume": "23",
+        "author": "Ou",
+        "year": "2008",
+        "journal-title": "School Psychology Quarterly"
+      },
+      {
+        "issue": "February",
+        "key": "10.1016/j.childyouth.2020.105432_b0390",
+        "doi-asserted-by": "crossref",
+        "first-page": "619",
+        "DOI": "10.1002/(SICI)1099-1255(199611)11:6<619::AID-JAE418>3.0.CO;2-1",
+        "article-title": "Econometric methods for fractional response variables with an application to 401 (K) plan participation rates",
+        "volume": "11",
+        "author": "Papke",
+        "year": "1996",
+        "journal-title": "Journal of Applied Econometrics"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0395",
+        "unstructured": "Plan International UK. (2017). Plan International UK’s Research on Period Poverty and Stigma. https://plan-uk.org/media-centre/plan-international-uks-research-on-period-poverty-and-stigma. Accessed 18 September 2019."
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.childyouth.2020.105432_b0400",
+        "doi-asserted-by": "crossref",
+        "first-page": "341",
+        "DOI": "10.1111/j.1746-1561.2011.00599.x",
+        "article-title": "Obesity and other predictors of absenteeism in Philadelphia school children",
+        "volume": "81",
+        "author": "Rappaport",
+        "year": "2011",
+        "journal-title": "Journal of School Health"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0405",
+        "doi-asserted-by": "crossref",
+        "first-page": "271",
+        "DOI": "10.1177/0038040710383520",
+        "article-title": "Socioeconomic disadvantage, school attendance, and early cognitive development : The differential effects of school exposure",
+        "volume": "83",
+        "author": "Ready",
+        "year": "2010",
+        "journal-title": "Sociology of Education"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0410",
+        "doi-asserted-by": "crossref",
+        "first-page": "59",
+        "DOI": "10.7227/RIE.74.6",
+        "article-title": "The causes, views and traits of school absenteeism and truancy",
+        "volume": "74",
+        "author": "Reid",
+        "year": "2005",
+        "journal-title": "Research in Education"
+      },
+      {
+        "issue": "July",
+        "key": "10.1016/j.childyouth.2020.105432_b0415",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1016/j.appdev.2018.07.004",
+        "article-title": "Absenteeism in Appalachian preschool classrooms and children’s academic",
+        "volume": "58",
+        "author": "Rhoad-Drogalis",
+        "year": "2018",
+        "journal-title": "Journal of Applied Developmental Psychology"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0420",
+        "doi-asserted-by": "crossref",
+        "first-page": "236",
+        "DOI": "10.1007/s12310-011-9054-9",
+        "article-title": "An exploration of the relationship between trait anxiety and school attendance in young people",
+        "volume": "3",
+        "author": "Richards",
+        "year": "2011",
+        "journal-title": "School Mental Health"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0425",
+        "doi-asserted-by": "crossref",
+        "first-page": "216",
+        "DOI": "10.1177/0013124508325681",
+        "article-title": "Preventing truancy and dropout among urban middle school youth: Understanding community-based action from the student’s perspective",
+        "volume": "41",
+        "author": "Rodríguez",
+        "year": "2009",
+        "journal-title": "Education and Urban Society"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0430",
+        "doi-asserted-by": "crossref",
+        "first-page": "583",
+        "DOI": "10.3102/00028312032003583",
+        "article-title": "Dropping Out of middle school: A multilevel analysis of students and schools",
+        "volume": "32",
+        "author": "Rumberger",
+        "year": "1995",
+        "journal-title": "American Educational Research Journal"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0435",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1007/s13524-019-00833-y",
+        "article-title": "Many kinds of poverty: Three dimensions of economic hardship, their combinations, and children’s behavior problems",
+        "author": "Schenck-Fontaine",
+        "year": "2019",
+        "journal-title": "Demography"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0440",
+        "unstructured": "Scottish Council of Independent Schools. (2018). Annual Census. http://www.scis.org.uk/facts-and-figures/ Accessed 13 January 2020."
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0460",
+        "series-title": "Rural Scotland: Key Facts 2018",
+        "author": "Scottish Government",
+        "year": "2018"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0455",
+        "author": "Scottish Government",
+        "year": "2019"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0465",
+        "first-page": "39",
+        "article-title": "Getting students to school: Using family and community involvement to reduce chronic absenteeism",
+        "volume": "14",
+        "author": "Sheldon",
+        "year": "2004",
+        "journal-title": "The School Community Journal"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0470",
+        "doi-asserted-by": "crossref",
+        "first-page": "405",
+        "DOI": "10.1111/j.1744-1617.2012.01456.x",
+        "article-title": "The truancy intervention project: Our tips for success",
+        "volume": "50",
+        "author": "Skola",
+        "year": "2012",
+        "journal-title": "Family Court Review"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0475",
+        "unstructured": "SLS-DSU. (n.d.). Step-by-step guide to accessing SLS data. https://sls.lscs.ac.uk/guides-resources/step-bystep-guide-to-accessing-sls-data-1/ Accessed 13 January 2020."
+      },
+      {
+        "issue": "1–2",
+        "key": "10.1016/j.childyouth.2020.105432_b0480",
+        "doi-asserted-by": "crossref",
+        "first-page": "139",
+        "DOI": "10.1080/10824669.2018.1434658",
+        "article-title": "Connect-text: Leveraging text-message communication to mitigate chronic absenteeism and improve parental engagement in the earliest years of schooling",
+        "volume": "23",
+        "author": "Smythe-Leistico",
+        "year": "2018",
+        "journal-title": "Journal of Education for Students Placed at Risk (JESPAR)"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.childyouth.2020.105432_b0485",
+        "doi-asserted-by": "crossref",
+        "first-page": "1834",
+        "DOI": "10.3102/0002831219833917",
+        "article-title": "Missing bus, missing school: Establishing the relationship between public transit use and student absenteeism",
+        "volume": "56",
+        "author": "Stein",
+        "year": "2019",
+        "journal-title": "American Educational Research Journal"
+      },
+      {
+        "issue": "8",
+        "key": "10.1016/j.childyouth.2020.105432_b0490",
+        "doi-asserted-by": "crossref",
+        "first-page": "837",
+        "DOI": "10.1016/j.acap.2017.09.013",
+        "article-title": "Chronic school absenteeism and the role of adverse childhood experiences",
+        "volume": "17",
+        "author": "Stempel",
+        "year": "2017",
+        "journal-title": "Academic Pediatrics"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0500",
+        "doi-asserted-by": "crossref",
+        "first-page": "99",
+        "DOI": "10.1080/02796015.2013.12087493",
+        "article-title": "Beyond behavior: Multilevel analysis of the influence of sociodemographics and school characteristics on students’ risk of suspension",
+        "volume": "42",
+        "author": "Sullivan",
+        "year": "2013",
+        "journal-title": "School Psychology Review"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0505",
+        "series-title": "The links between housing and poverty: An evidence review",
+        "author": "Tunstall",
+        "year": "2013"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.childyouth.2020.105432_b0510",
+        "doi-asserted-by": "crossref",
+        "first-page": "230",
+        "DOI": "10.1177/0272431607313592",
+        "article-title": "A longitudinal study of early adolescent precursors to running away",
+        "volume": "28",
+        "author": "Tyler",
+        "year": "2008",
+        "journal-title": "Journal of Early Adolescence"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0515",
+        "unstructured": "UK Department of Education. (2011). A Profile of Pupil Absence in England. Research Report DFE-RR171."
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0520",
+        "unstructured": "UK Department of Education. (2019). Timpson Review of School Exclusion. https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/807862/Timpson_review.pdf. Accessed 13 January 2020."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0525",
+        "doi-asserted-by": "crossref",
+        "first-page": "302",
+        "DOI": "10.1177/0165025409347987",
+        "article-title": "Truancy in late elementary and early secondary education: The influence of social bonds and self-control—the TRAILS study",
+        "volume": "34",
+        "author": "Veenstra",
+        "year": "2010",
+        "journal-title": "International Journal of Behavioral Development"
+      },
+      {
+        "issue": "1–2",
+        "key": "10.1016/j.childyouth.2020.105432_b0530",
+        "first-page": "47",
+        "article-title": "Racial, ethnic, and gender differences in school discipline among US high school students: 1991–2005",
+        "volume": "59",
+        "author": "Wallace",
+        "year": "2008",
+        "journal-title": "The Negro Educational Review"
+      },
+      {
+        "key": "10.1016/j.childyouth.2020.105432_b0535",
+        "unstructured": "WHO/UNICEF. (2012). Report of the Second Consultation on Post-2015 Monitoring Report of a Consultation. The Hague. World Health Organization/United Nations International Children's Emergency Fund."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.childyouth.2020.105432_b0540",
+        "doi-asserted-by": "crossref",
+        "first-page": "407",
+        "DOI": "10.1080/07418825.2016.1168475",
+        "article-title": "School Suspensions and Adverse Experiences in Adulthood",
+        "volume": "34",
+        "author": "Wolf",
+        "year": "2017",
+        "journal-title": "Justice Quarterly"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.childyouth.2020.105432_b0545",
+        "doi-asserted-by": "crossref",
+        "first-page": "351",
+        "DOI": "10.1111/j.1467-8624.2011.01677.x",
+        "article-title": "School attendance problems and youth psychopathology: Structural cross-lagged regression models in three longitudinal data sets",
+        "volume": "83",
+        "author": "Wood",
+        "year": "2012",
+        "journal-title": "Child Development"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.childyouth.2020.105432_b0555",
+        "doi-asserted-by": "crossref",
+        "first-page": "244",
+        "DOI": "10.1177/07419325070280040401",
+        "article-title": "Truancy Offenders in the Juvenile Justice System examinations of first and second referrals",
+        "volume": "28",
+        "author": "Zhang",
+        "year": "2007",
+        "journal-title": "Remedial and Special Education"
+      }
+    ],
+    "container-title": [
+      "Children and Youth Services Review"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0190740920303698?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0190740920303698?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          9,
+          30
+        ]
+      ],
+      "date-time": "2025-09-30T21:06:31Z",
+      "timestamp": 1759266391000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0190740920303698"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          11
+        ]
+      ]
+    },
+    "references-count": 106,
+    "alternative-id": [
+      "S0190740920303698"
+    ],
+    "URL": "https://doi.org/10.1016/j.childyouth.2020.105432",
+    "relation": {},
+    "ISSN": [
+      "0190-7409"
+    ],
+    "issn-type": [
+      {
+        "value": "0190-7409",
+        "type": "print"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          11
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "Elsevier",
+        "name": "publisher",
+        "label": "This article is maintained by"
+      },
+      {
+        "value": "Mapping inequalities in school attendance: The relationship between dimensions of socioeconomic status and forms of school absence",
+        "name": "articletitle",
+        "label": "Article Title"
+      },
+      {
+        "value": "Children and Youth Services Review",
+        "name": "journaltitle",
+        "label": "Journal Title"
+      },
+      {
+        "value": "https://doi.org/10.1016/j.childyouth.2020.105432",
+        "name": "articlelink",
+        "label": "CrossRef DOI link to publisher maintained version"
+      },
+      {
+        "value": "article",
+        "name": "content_type",
+        "label": "Content Type"
+      },
+      {
+        "value": "© 2020 The Authors. Published by Elsevier Ltd.",
+        "name": "copyright",
+        "label": "Copyright"
+      }
+    ],
+    "article-number": "105432"
+  }
+}

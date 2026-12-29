@@ -1,0 +1,1952 @@
+{
+  "doi": "10.1016/j.chbr.2026.101090",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:30:59.402985+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          23
+        ]
+      ],
+      "date-time": "2026-11-23T05:12:27Z",
+      "timestamp": 1795410747444,
+      "version": "4.10.3"
+    },
+    "reference-count": 158,
+    "publisher": "Elsevier BV",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              1
+            ]
+          ],
+          "date-time": "2026-05-01T00:00:00Z",
+          "timestamp": 1777593600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              1
+            ]
+          ],
+          "date-time": "2026-05-01T00:00:00Z",
+          "timestamp": 1777593600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/legal/tdmrep-license"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2026,
+              4,
+              30
+            ]
+          ],
+          "date-time": "2026-04-30T00:00:00Z",
+          "timestamp": 1777507200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100001711",
+        "name": "SNSF",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "207550"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "207550"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100001711",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100018328",
+        "name": "Canton of Zürich",
+        "doi-asserted-by": "publisher",
+        "id": [
+          {
+            "id": "10.13039/100018328",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "elsevier.com",
+        "sciencedirect.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Computers in Human Behavior Reports"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.chbr.2026.101090",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          5
+        ]
+      ],
+      "date-time": "2026-05-05T07:15:49Z",
+      "timestamp": 1777965349000
+    },
+    "page": "101090",
+    "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 1,
+    "special_numbering": "C",
+    "title": [
+      "Towards an action-based taxonomy of employee cybersecurity behaviour in organisations (TECBO)"
+    ],
+    "prefix": "10.1016",
+    "volume": "22",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-2350-970X",
+        "authenticated-orcid": false,
+        "given": "Benjamin",
+        "family": "Ambuehl",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nico",
+        "family": "Ebert",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Tim",
+        "family": "Geppert",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Thierry",
+        "family": "Schaltegger",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Melanie",
+        "family": "Knieps",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Verena",
+        "family": "Zimmermann",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "issue": "12",
+        "key": "10.1016/j.chbr.2026.101090_bib1",
+        "doi-asserted-by": "crossref",
+        "first-page": "40",
+        "DOI": "10.1145/322796.322806",
+        "article-title": "Users are not the enemy",
+        "volume": "42",
+        "author": "Adams",
+        "year": "1999",
+        "journal-title": "Communications of the ACM"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib2",
+        "doi-asserted-by": "crossref",
+        "first-page": "179",
+        "DOI": "10.1016/0749-5978(91)90020-T",
+        "article-title": "The theory of planned behavior",
+        "volume": "50",
+        "author": "Ajzen",
+        "year": "1991",
+        "journal-title": "Organizational Behavior and Human Decision Processes"
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.chbr.2026.101090_bib146",
+        "doi-asserted-by": "crossref",
+        "first-page": "377",
+        "DOI": "10.1038/s44159-024-00305-0",
+        "article-title": "Determinants of behaviour and their efficacy as targets of behavioural change interventions",
+        "volume": "3",
+        "author": "Albarracín",
+        "year": "2024",
+        "journal-title": "Nature Reviews Psychology"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib159",
+        "series-title": "AISC’10 Proceedings of the eighth Australasian conference on information Security [Conferences in research and practice in information technology",
+        "first-page": "51",
+        "article-title": "Information security culture: a behaviour compliance conceptual framework",
+        "volume": "105",
+        "author": "Alfawaz",
+        "year": "2010"
+      },
+      {
+        "issue": "8",
+        "key": "10.1016/j.chbr.2026.101090_bib3",
+        "doi-asserted-by": "crossref",
+        "first-page": "3383",
+        "DOI": "10.3390/app11083383",
+        "article-title": "Information security behavior and information security policy compliance: A systematic literature review for identifying the transformation process from noncompliance to compliance",
+        "volume": "11",
+        "author": "Ali",
+        "year": "2021",
+        "journal-title": "Applied Sciences"
+      },
+      {
+        "issue": "9",
+        "key": "10.1016/j.chbr.2026.101090_bib4",
+        "doi-asserted-by": "crossref",
+        "first-page": "5700",
+        "DOI": "10.3390/app13095700",
+        "article-title": "Exploring the frontiers of cybersecurity behavior: A systematic review of studies and theories",
+        "volume": "13",
+        "author": "Almansoori",
+        "year": "2023",
+        "journal-title": "Applied Sciences"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib5",
+        "doi-asserted-by": "crossref",
+        "first-page": "306",
+        "DOI": "10.1108/ICS-03-2018-0037",
+        "article-title": "Identifying and predicting the factors affecting end-users’ risk-taking behavior",
+        "volume": "26",
+        "author": "Alohali",
+        "year": "2018",
+        "journal-title": "Information & Computer Security"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.chbr.2026.101090_bib6",
+        "doi-asserted-by": "crossref",
+        "first-page": "829",
+        "DOI": "10.1007/s00779-021-01551-2",
+        "article-title": "From awareness to influence: Toward a model for improving employees' security behaviour",
+        "volume": "25",
+        "author": "Alshaikh",
+        "year": "2021",
+        "journal-title": "Personal and Ubiquitous Computing"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib141",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.techsoc.2023.102258",
+        "article-title": "A systematic review of multi perspectives on human cybersecurity behavior",
+        "volume": "73",
+        "author": "Alsharida",
+        "year": "2023",
+        "journal-title": "Technology in Society"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib7",
+        "doi-asserted-by": "crossref",
+        "first-page": "7",
+        "DOI": "10.1186/1479-5868-5-7",
+        "article-title": "Moderators of the intention-behaviour and perceived behavioural control-behaviour relationships for leisure-time physical activity",
+        "volume": "5",
+        "author": "Amireault",
+        "year": "2008",
+        "journal-title": "International Journal of Behavioral Nutrition and Physical Activity"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib8",
+        "doi-asserted-by": "crossref",
+        "first-page": "613",
+        "DOI": "10.2307/25750694",
+        "article-title": "Practicing safe computing: A multimethod empirical examination of home computer user security behavioral intentions",
+        "author": "Anderson",
+        "year": "2010",
+        "journal-title": "MIS Quarterly"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib9",
+        "doi-asserted-by": "crossref",
+        "first-page": "437",
+        "DOI": "10.1016/j.chb.2016.12.040",
+        "article-title": "Gender difference and employees' cybersecurity behaviors",
+        "volume": "69",
+        "author": "Anwar",
+        "year": "2017",
+        "journal-title": "Computers in Human Behavior"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib166",
+        "series-title": "Building ontologies with basic formal ontology",
+        "author": "Arp",
+        "year": "2015"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib10",
+        "doi-asserted-by": "crossref",
+        "first-page": "218",
+        "DOI": "10.1177/0266666921997512",
+        "article-title": "Development of the cybersecurity scale (CS-S): Evidence of validity and reliability",
+        "volume": "38",
+        "author": "Arpaci",
+        "year": "2022",
+        "journal-title": "Information Development"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib11",
+        "doi-asserted-by": "crossref",
+        "first-page": "393",
+        "DOI": "10.1108/ICS-07-2018-0080",
+        "article-title": "Developing cybersecurity education and awareness programmes for small-and medium-sized enterprises (SMEs)",
+        "volume": "27",
+        "author": "Bada",
+        "year": "2019",
+        "journal-title": "Information & Computer Security"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib12",
+        "article-title": "Cyber security awareness campaigns: Why do they fail to change behaviour?",
+        "author": "Bada",
+        "year": "2019",
+        "journal-title": "arXiv preprint arXiv:1901.02672"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib13",
+        "doi-asserted-by": "crossref",
+        "first-page": "11",
+        "DOI": "10.1145/3130515.3130518",
+        "article-title": "Review of IS security policy compliance: Toward the building blocks of an IS security theory",
+        "volume": "48",
+        "author": "Balozian",
+        "year": "2017",
+        "journal-title": "ACM SIGMIS - Data Base: The DATABASE for Advances in Information Systems"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib139",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2024.103741",
+        "article-title": "A typology of cybersecurity behavior among knowledge workers",
+        "volume": "140",
+        "author": "Baltuttis",
+        "year": "2024",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.chbr.2026.101090_bib150",
+        "doi-asserted-by": "crossref",
+        "first-page": "516",
+        "DOI": "10.1016/j.psychsport.2014.05.002",
+        "article-title": "Planning and preparatory actions facilitate physical activity maintenance",
+        "volume": "15",
+        "author": "Barz",
+        "year": "2014",
+        "journal-title": "Psychology of Sport and Exercise"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib14",
+        "series-title": "Proceedings of the 2008 new security paradigms workshop (NSPW '08)",
+        "first-page": "47",
+        "article-title": "The compliance budget: Managing security behaviour in organisations",
+        "author": "Beautement",
+        "year": "2008"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib15",
+        "doi-asserted-by": "crossref",
+        "first-page": "87",
+        "DOI": "10.1016/j.chb.2018.05.023",
+        "article-title": "Costly but effective: Comparing the factors that influence employee anti-malware behaviours",
+        "volume": "87",
+        "author": "Blythe",
+        "year": "2018",
+        "journal-title": "Computers in Human Behavior"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib16",
+        "series-title": "Eleventh symposium on useable privacy and security ({soups} 2015)",
+        "first-page": "103",
+        "article-title": "Unpacking security policy compliance: The motivators and barriers of employees' security behaviors",
+        "author": "Blythe",
+        "year": "2015"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib17",
+        "series-title": "HCI for cybersecurity, privacy and trust. HCII 2020",
+        "article-title": "Human cyber risk management by security awareness professionals: Carrots or sticks to drive behaviour change?",
+        "volume": "12210",
+        "author": "Blythe",
+        "year": "2020"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib18",
+        "series-title": "2021 systems and information engineering design symposium (SIEDS)",
+        "first-page": "1",
+        "article-title": "Managing cybersecurity risk using threat based methodology for evaluation of cybersecurity architectures",
+        "author": "Bokan",
+        "year": "2021"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.chbr.2026.101090_bib19",
+        "doi-asserted-by": "crossref",
+        "first-page": "837",
+        "DOI": "10.25300/MISQ/2015/39.4.5",
+        "article-title": "What do systems users have to fear? Using fear appeals to engender threats and fear that motivate protective security behaviors",
+        "volume": "39",
+        "author": "Boss",
+        "year": "2015",
+        "journal-title": "MIS Quarterly"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib20",
+        "series-title": "Behavior change research and theory",
+        "first-page": "115",
+        "article-title": "Behavior change interventions for cybersecurity",
+        "author": "Briggs",
+        "year": "2017"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib21",
+        "doi-asserted-by": "crossref",
+        "first-page": "523",
+        "DOI": "10.2307/25750690",
+        "article-title": "Information security policy compliance: An empirical study of rationality-based beliefs and information security awareness",
+        "author": "Bulgurcu",
+        "year": "2010",
+        "journal-title": "MIS Quarterly"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib22",
+        "article-title": "Taxonomy",
+        "author": "Cain",
+        "year": "2025",
+        "journal-title": "Encyclopedia Britannica"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib23",
+        "doi-asserted-by": "crossref",
+        "first-page": "36",
+        "DOI": "10.1016/j.jisa.2018.08.002",
+        "article-title": "An exploratory study of cyber hygiene behaviors and knowledge",
+        "volume": "42",
+        "author": "Cain",
+        "year": "2018",
+        "journal-title": "Journal of Information Security and Applications"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib170",
+        "doi-asserted-by": "crossref",
+        "first-page": "82",
+        "DOI": "10.1080/08874417.2020.1712269",
+        "article-title": "Cyber security awareness, knowledge and behavior: A comparative study",
+        "volume": "62",
+        "author": "Zwilling",
+        "year": "2022",
+        "journal-title": "Journal of Computer Information Systems"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib24",
+        "unstructured": "Cambridge University Press. (n.d.). Taxonomy. In Cambridge dictionary. Retrieved November 12, 2025 from https://dictionary.cambridge.org/dictionary/english/taxonomy."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib25",
+        "doi-asserted-by": "crossref",
+        "first-page": "130",
+        "DOI": "10.1111/bjhp.12102",
+        "article-title": "From lists of behaviour change techniques (BCT s) to structured hierarchies: Comparison of two methods of developing a hierarchy of BCT s",
+        "volume": "20",
+        "author": "Cane",
+        "year": "2015",
+        "journal-title": "British Journal of Health Psychology"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib26",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2024.103858",
+        "article-title": "Driving behaviour change with cybersecurity awareness",
+        "volume": "142",
+        "author": "Chaudhary",
+        "year": "2024",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib27",
+        "series-title": "Proceedings of the 2025 CHI conference on human factors in computing systems",
+        "first-page": "1",
+        "article-title": "Beyond deterrence: A systematic review of the role of autonomous motivation in organizational security behavior studies",
+        "author": "Chen",
+        "year": "2025"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib28",
+        "doi-asserted-by": "crossref",
+        "first-page": "334",
+        "DOI": "10.1016/j.chb.2016.08.034",
+        "article-title": "An analysis of multiple factors relating to teachers' problematic information security behavior",
+        "volume": "65",
+        "author": "Chou",
+        "year": "2016",
+        "journal-title": "Computers in Human Behavior"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib29",
+        "doi-asserted-by": "crossref",
+        "first-page": "126",
+        "DOI": "10.1016/j.appet.2009.09.018",
+        "article-title": "Predicting food hygiene. An investigation of social factors and past behaviour in an extended model of the health action process approach",
+        "volume": "54",
+        "author": "Chow",
+        "year": "2010",
+        "journal-title": "Appetite"
+      },
+      {
+        "issue": "12",
+        "key": "10.1016/j.chbr.2026.101090_bib164",
+        "doi-asserted-by": "crossref",
+        "first-page": "1290",
+        "DOI": "10.1080/0144929X.2019.1583769",
+        "article-title": "The impact of time pressure on cybersecurity behaviour: A systematic literature review",
+        "volume": "38",
+        "author": "Chowdhury",
+        "year": "2019",
+        "journal-title": "Behaviour & Information Technology"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib30",
+        "doi-asserted-by": "crossref",
+        "first-page": "93",
+        "DOI": "10.1016/j.dss.2014.06.008",
+        "article-title": "Development and validation of instruments of information security deviant behavior",
+        "volume": "66",
+        "author": "Chu",
+        "year": "2014",
+        "journal-title": "Decision Support Systems"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.chbr.2026.101090_bib31",
+        "first-page": "20",
+        "article-title": "Analyzing home PC security adoption behavior",
+        "volume": "52",
+        "author": "Claar",
+        "year": "2012",
+        "journal-title": "Journal of Computer Information Systems"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib32",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.compind.2022.103614",
+        "article-title": "Cybersecurity awareness in the context of the industrial internet of things: A systematic literature review",
+        "volume": "137",
+        "author": "Corallo",
+        "year": "2022",
+        "journal-title": "Computers in Industry"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib33",
+        "series-title": "International conference on human-computer interaction",
+        "first-page": "105",
+        "article-title": "Cyber-risk in healthcare: Exploring facilitators and barriers to secure behaviour",
+        "author": "Coventry",
+        "year": "2020"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib144",
+        "doi-asserted-by": "crossref",
+        "first-page": "525",
+        "DOI": "10.25300/MISQ/2019/15117",
+        "article-title": "Seeing the forest and the trees: A meta-analysis of the antecedents to information security policy compliance",
+        "volume": "43",
+        "author": "Cram",
+        "year": "2019",
+        "journal-title": "MIS Quarterly"
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.chbr.2026.101090_bib143",
+        "doi-asserted-by": "crossref",
+        "first-page": "643",
+        "DOI": "10.1057/ejis.2011.23",
+        "article-title": "A review and analysis of deterrence theory in the IS security literature: Making sense of the disparate findings",
+        "volume": "20",
+        "author": "D’Arcy",
+        "year": "2011",
+        "journal-title": "European Journal of Information Systems"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib34",
+        "doi-asserted-by": "crossref",
+        "first-page": "323",
+        "DOI": "10.1080/17437199.2014.941722",
+        "article-title": "Theories of behaviour and behaviour change across the social and behavioural sciences: A scoping review",
+        "volume": "9",
+        "author": "Davis",
+        "year": "2015",
+        "journal-title": "Health Psychology Review"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib35",
+        "first-page": "251",
+        "article-title": "The influence of knowledge and attitude on intention to adopt cybersecure behaviour",
+        "volume": "46",
+        "author": "de Kok",
+        "year": "2020",
+        "journal-title": "Information Security"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib36",
+        "doi-asserted-by": "crossref",
+        "first-page": "28",
+        "DOI": "10.1186/s43093-025-00452-7",
+        "article-title": "Factors influencing employee compliance with information security policies: A systematic literature review of behavioral and technological aspects in cybersecurity",
+        "volume": "11",
+        "author": "Delso-Vicente",
+        "year": "2025",
+        "journal-title": "Future Business Journal"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib37",
+        "doi-asserted-by": "crossref",
+        "first-page": "74",
+        "DOI": "10.1080/17437199.2010.537592",
+        "article-title": "Improving patient adherence: A three-factor model to guide practice",
+        "volume": "6",
+        "author": "DiMatteo",
+        "year": "2012",
+        "journal-title": "Health Psychology Review"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib38",
+        "series-title": "Oh, behave! the annual cybersecurity attitudes and behaviors report 2024-2025",
+        "author": "Dobrontei",
+        "year": "2024"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib39",
+        "doi-asserted-by": "crossref",
+        "first-page": "75",
+        "DOI": "10.1016/j.cose.2019.05.023",
+        "article-title": "An integrated model for assessing cyber-safety behaviors: How cognitive, socioeconomic and digital determinants affect diverse safety practices",
+        "volume": "86",
+        "author": "Dodel",
+        "year": "2019",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib41",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2023.103435",
+        "article-title": "Learning from safety science: A way forward for studying cybersecurity incidents in organisations",
+        "volume": "134",
+        "author": "Ebert",
+        "year": "2023",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib42",
+        "series-title": "Proceedings of the 33rd annual ACM conference on human factors in computing systems",
+        "first-page": "2873",
+        "article-title": "Scaling the security wall: Developing a security behavior intentions scale (sebis)",
+        "author": "Egelman",
+        "year": "2015"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib43",
+        "doi-asserted-by": "crossref",
+        "first-page": "189",
+        "DOI": "10.1016/j.chb.2017.12.019",
+        "article-title": "How do videogame players identify their actions? Integrating action identification theory and videogame play via the behavior identification form-gamer",
+        "volume": "81",
+        "author": "Ewell",
+        "year": "2018",
+        "journal-title": "Computers in Human Behavior"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.chbr.2026.101090_bib45",
+        "doi-asserted-by": "crossref",
+        "first-page": "378",
+        "DOI": "10.1037/h0031619",
+        "article-title": "Measuring nominal scale agreement among many raters",
+        "volume": "76",
+        "author": "Fleiss",
+        "year": "1971",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib46",
+        "series-title": "Constructing questionnaires based on the theory of planned behaviour: A manual for health services researchers",
+        "author": "Francis",
+        "year": "2004"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib47",
+        "series-title": "Goal directed behavior: The concept of action in psychology",
+        "year": "2021"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib48",
+        "doi-asserted-by": "crossref",
+        "first-page": "69",
+        "DOI": "10.1016/B978-0-12-388408-4.00004-6",
+        "article-title": "The neurobehavior ontology: An ontology for annotation and integration of behavior and behavioral phenotypes",
+        "volume": "103",
+        "author": "Gkoutos",
+        "year": "2012",
+        "journal-title": "International Review of Neurobiology"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib148",
+        "series-title": "A theory of human action",
+        "author": "Goldman",
+        "year": "1970"
+      },
+      {
+        "issue": "7",
+        "key": "10.1016/j.chbr.2026.101090_bib49",
+        "doi-asserted-by": "crossref",
+        "first-page": "493",
+        "DOI": "10.1037/0003-066X.54.7.493",
+        "article-title": "Implementation intentions: Strong effects of simple plans",
+        "volume": "54",
+        "author": "Gollwitzer",
+        "year": "1999",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib50",
+        "doi-asserted-by": "crossref",
+        "first-page": "91",
+        "DOI": "10.1111/j.1471-1842.2009.00848.x",
+        "article-title": "A typology of reviews: An analysis of 14 review types and associated methodologies",
+        "volume": "26",
+        "author": "Grant",
+        "year": "2009",
+        "journal-title": "Health Information and Libraries Journal"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib51",
+        "doi-asserted-by": "crossref",
+        "first-page": "323",
+        "DOI": "10.1207/s15327590ijhc1803_5",
+        "article-title": "User-centered awareness in computer-supported cooperative work-systems: Structured embedding of findings from social sciences",
+        "volume": "18",
+        "author": "Gross",
+        "year": "2005",
+        "journal-title": "International Journal of Human-Computer Interaction"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib52",
+        "doi-asserted-by": "crossref",
+        "first-page": "242",
+        "DOI": "10.1016/j.cose.2012.10.003",
+        "article-title": "Security-related behavior in using information systems in the workplace: A review and synthesis",
+        "volume": "32",
+        "author": "Guo",
+        "year": "2013",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "issue": "7",
+        "key": "10.1016/j.chbr.2026.101090_bib163",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.heliyon.2017.e00346",
+        "article-title": "Human factors in cybersecurity; examining the link between Internet addiction, impulsivity, attitudes towards cybersecurity, and risky cybersecurity behaviours",
+        "volume": "3",
+        "author": "Hadlington",
+        "year": "2017",
+        "journal-title": "Heliyon"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.chbr.2026.101090_bib165",
+        "first-page": "299",
+        "article-title": "Identifying strategies to address human cybersecurity behavior: A review study",
+        "volume": "22",
+        "author": "Hakami",
+        "year": "2022",
+        "journal-title": "International Journal of Computer Science & Network Security"
+      },
+      {
+        "issue": "7",
+        "key": "10.1016/j.chbr.2026.101090_bib54",
+        "doi-asserted-by": "crossref",
+        "first-page": "1357",
+        "DOI": "10.1080/0144929X.2021.1876167",
+        "article-title": "Nudging users towards better security decisions in password creation using whitebox-based multidimensional visualisations",
+        "volume": "41",
+        "author": "Hartwig",
+        "year": "2022",
+        "journal-title": "Behaviour & Information Technology"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib55",
+        "doi-asserted-by": "crossref",
+        "first-page": "77",
+        "DOI": "10.1080/19312450709336664",
+        "article-title": "Answering the call for a standard reliability measure for coding data",
+        "volume": "1",
+        "author": "Hayes",
+        "year": "2007",
+        "journal-title": "Communication Methods and Measures"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib56",
+        "series-title": "Proceedings of the 55th Hawaii international conference on system sciences",
+        "doi-asserted-by": "crossref",
+        "first-page": "4826",
+        "DOI": "10.24251/HICSS.2022.588",
+        "article-title": "Towards a taxonomy of information security policy non-compliance behavior",
+        "author": "Hengstler",
+        "year": "2022"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib57",
+        "doi-asserted-by": "crossref",
+        "first-page": "154",
+        "DOI": "10.1016/j.dss.2009.02.005",
+        "article-title": "Encouraging information security behaviors in organizations: Role of penalties, pressures and perceived effectiveness",
+        "volume": "47",
+        "author": "Herath",
+        "year": "2009",
+        "journal-title": "Decision Support Systems"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib58",
+        "series-title": "2025 IEEE symposium on security and privacy (SP)",
+        "first-page": "37",
+        "article-title": "Understanding the efficacy of phishing training in practice",
+        "author": "Ho",
+        "year": "2025"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib59",
+        "doi-asserted-by": "crossref",
+        "first-page": "105",
+        "DOI": "10.1016/j.beproc.2014.05.003",
+        "article-title": "A framework for the study of behavior",
+        "volume": "117",
+        "author": "Hogan",
+        "year": "2015",
+        "journal-title": "Behavioural Processes"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib60",
+        "series-title": "2012 IEEE symposium on security and privacy",
+        "first-page": "209",
+        "article-title": "The psychology of security for the home computer user",
+        "author": "Howe",
+        "year": "2012"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib61",
+        "series-title": "Industrial automation systems — Concepts and rules for enterprise models (ISO Standard No. 14258:1998)",
+        "year": "1998"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib62",
+        "series-title": "Information security, cybersecurity and privacy protection — Information security management systems — Requirements (ISO/IEC 27001:2022)",
+        "year": "2022"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib169",
+        "series-title": "Eleventh Symposium",
+        "article-title": "{“… No} one can hack my {Mind”}: Comparing expert and {Non-Expert} security practices",
+        "author": "Ion",
+        "year": "2015"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib63",
+        "doi-asserted-by": "crossref",
+        "first-page": "40",
+        "DOI": "10.1016/j.ijhcs.2018.10.004",
+        "article-title": "The design and evaluation of a theory-based intervention to promote security behaviour against phishing",
+        "volume": "123",
+        "author": "Jansen",
+        "year": "2019",
+        "journal-title": "International Journal of Human-Computer Studies"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib64",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.17705/1jais.00660",
+        "article-title": "Mitigating the security intention-behavior gap: The moderating role of required effort on the intention-behavior relationship",
+        "volume": "22",
+        "author": "Jenkins",
+        "year": "2021",
+        "journal-title": "Journal of the Association for Information Systems"
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.chbr.2026.101090_bib65",
+        "doi-asserted-by": "crossref",
+        "first-page": "773",
+        "DOI": "10.1089/cpb.2007.0043",
+        "article-title": "Dimensions of online behavior: Toward a user typology",
+        "volume": "10",
+        "author": "Johnson",
+        "year": "2007",
+        "journal-title": "CyberPsychology and Behavior"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.chbr.2026.101090_bib66",
+        "doi-asserted-by": "crossref",
+        "first-page": "1890",
+        "DOI": "10.3758/s13428-022-01894-5",
+        "article-title": "The cognitive structure underlying the organization of observed actions",
+        "volume": "55",
+        "author": "Kabulska",
+        "year": "2023",
+        "journal-title": "Behavior Research Methods"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.chbr.2026.101090_bib67",
+        "doi-asserted-by": "crossref",
+        "first-page": "463",
+        "DOI": "10.1108/ICS-08-2022-0139",
+        "article-title": "A systematic literature review of how cybersecurity-related behavior has been assessed",
+        "volume": "31",
+        "author": "Kannelønning",
+        "year": "2023",
+        "journal-title": "Information & Computer Security"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib68",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.chbr.2021.100132",
+        "article-title": "Who creates strong passwords when nudging fails",
+        "volume": "4",
+        "author": "Kennison",
+        "year": "2021",
+        "journal-title": "Computers in Human Behavior Reports"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib69",
+        "article-title": "Cyber-security and risky behaviors in a developing country context: A Pakistani perspective",
+        "volume": "1",
+        "author": "Khan",
+        "year": "2022",
+        "journal-title": "Security Journal"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib70",
+        "doi-asserted-by": "crossref",
+        "first-page": "125140",
+        "DOI": "10.1109/ACCESS.2020.3007867",
+        "article-title": "Factors related to cyber security behavior",
+        "volume": "8",
+        "author": "Kovačević",
+        "year": "2020",
+        "journal-title": "IEEE Access"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib71",
+        "doi-asserted-by": "crossref",
+        "first-page": "93",
+        "DOI": "10.1080/19312458.2011.568376",
+        "article-title": "Agreement and information in the reliability of coding",
+        "volume": "5",
+        "author": "Krippendorff",
+        "year": "2011",
+        "journal-title": "Communication Methods and Measures"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.chbr.2026.101090_bib72",
+        "first-page": "1536",
+        "article-title": "Information security policy compliance behavior models, theories, and influencing factors: A systematic literature review",
+        "volume": "100",
+        "author": "Kuppusamy",
+        "year": "2022",
+        "journal-title": "Journal of Theoretical and Applied Information Technology"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib73",
+        "doi-asserted-by": "crossref",
+        "first-page": "159",
+        "DOI": "10.2307/2529310",
+        "article-title": "The measurement of observer agreement for categorical data",
+        "volume": "33",
+        "author": "Landis",
+        "year": "1977",
+        "journal-title": "Biometrics"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib74",
+        "series-title": "LISA: A scale-optimized and psychometrically-validated instrument for the lightweight assessment of organizational information security awareness in heterogeneous organizations",
+        "author": "Langer",
+        "year": "2026"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib151",
+        "doi-asserted-by": "crossref",
+        "first-page": "111",
+        "DOI": "10.1162/qss_a_00097",
+        "article-title": "Investigating the division of scientific labor using the Contributor Roles Taxonomy (CRediT)",
+        "volume": "2",
+        "author": "Larivière",
+        "year": "2021",
+        "journal-title": "Quantitative Science Studies"
+      },
+      {
+        "issue": "12",
+        "key": "10.1016/j.chbr.2026.101090_bib75",
+        "doi-asserted-by": "crossref",
+        "first-page": "1049",
+        "DOI": "10.1108/MRR-04-2013-0085",
+        "article-title": "Information security awareness and behavior: A theory-based literature review",
+        "volume": "37",
+        "author": "Lebek",
+        "year": "2014",
+        "journal-title": "Management Research Review"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib76",
+        "doi-asserted-by": "crossref",
+        "first-page": "13",
+        "DOI": "10.1016/j.ijinfomgt.2018.10.017",
+        "article-title": "Investigating the impact of cybersecurity policy awareness on employees' cybersecurity behavior",
+        "volume": "45",
+        "author": "Li",
+        "year": "2019",
+        "journal-title": "International Journal of Information Management"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib152",
+        "doi-asserted-by": "crossref",
+        "first-page": "173",
+        "DOI": "10.2307/249574",
+        "article-title": "Threats to information systems: Today’s reality, yesterday’s understanding",
+        "volume": "16",
+        "author": "Loch",
+        "year": "1992",
+        "journal-title": "MIS Quarterly"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib77",
+        "doi-asserted-by": "crossref",
+        "first-page": "10",
+        "DOI": "10.1186/s42400-020-00050-w",
+        "article-title": "Review and insight on the behavioral aspects of cybersecurity",
+        "volume": "3",
+        "author": "Maalem Lahcen",
+        "year": "2020",
+        "journal-title": "Cybersecurity"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib78",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1177/02537176261422290",
+        "article-title": "A tutorial on sample size calculation for inter-rater and intra-rater agreement studies",
+        "author": "Madadizadeh",
+        "year": "2026",
+        "journal-title": "Indian Journal of Psychological Medicine"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib79",
+        "doi-asserted-by": "crossref",
+        "first-page": "154",
+        "DOI": "10.1080/23742917.2023.2217535",
+        "article-title": "Citizen-centric cybersecurity model for promoting good cybersecurity behaviour",
+        "volume": "7",
+        "author": "Mahlangu",
+        "year": "2023",
+        "journal-title": "Journal of Cyber Security Technology"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib80",
+        "first-page": "1",
+        "article-title": "Security fatigue: Manifestation of emotional exhaustion and cynicism by depletion of self-regulation capacity",
+        "author": "Malik",
+        "year": "2026",
+        "journal-title": "European Journal of Information Systems"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib81",
+        "series-title": "Vision: A computational investigation into the human representation and processing of visual information",
+        "author": "Marr",
+        "year": "2010"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib82",
+        "series-title": "IFIP international conference on information security theory and practice",
+        "first-page": "147",
+        "article-title": "Cybersecurity behaviour: A conceptual taxonomy",
+        "author": "Mashiane",
+        "year": "2018"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib83",
+        "series-title": "International conference on innovative technologies and learning",
+        "first-page": "320",
+        "article-title": "Theoretical domain framework to identify cybersecurity behaviour constructs",
+        "author": "Mashiane",
+        "year": "2019"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib84",
+        "doi-asserted-by": "crossref",
+        "first-page": "347",
+        "DOI": "10.1348/135910709X466487",
+        "article-title": "Classifying health‐related behaviours: Exploring similarities and differences amongst behaviours",
+        "volume": "15",
+        "author": "McEachan",
+        "year": "2010",
+        "journal-title": "British Journal of Health Psychology"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.chbr.2026.101090_bib85",
+        "doi-asserted-by": "crossref",
+        "first-page": "451",
+        "DOI": "10.1080/1463922X.2013.815286",
+        "article-title": "How the psychological theory of action identification can offer new advances for research in cognitive engineering",
+        "volume": "15",
+        "author": "Meineri",
+        "year": "2014",
+        "journal-title": "Theoretical Issues in Ergonomics Science"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib86",
+        "series-title": "Building a cybersecurity and privacy learning program",
+        "author": "Merritt",
+        "year": "2024"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib87",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2024.104025",
+        "article-title": "Cybersecurity behavior change: A conceptualization of ethical principles for behavioral interventions",
+        "volume": "148",
+        "author": "Mersinas",
+        "year": "2025",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib88",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1080/17437199.2012.654964",
+        "article-title": "Theories and techniques of behaviour change: Developing a cumulative science of behaviour change",
+        "volume": "6",
+        "author": "Michie",
+        "year": "2012",
+        "journal-title": "Health Psychology Review"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib89",
+        "doi-asserted-by": "crossref",
+        "first-page": "42",
+        "DOI": "10.1186/1748-5908-6-42",
+        "article-title": "The behaviour change wheel: A new method for characterising and designing behaviour change interventions",
+        "volume": "6",
+        "author": "Michie",
+        "year": "2011",
+        "journal-title": "Implementation Science"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib90",
+        "doi-asserted-by": "crossref",
+        "first-page": "123",
+        "DOI": "10.12688/wellcomeopenres.15902.2",
+        "article-title": "Representation of behaviour change interventions and their evaluation: Development of the upper level of the behaviour change intervention ontology",
+        "volume": "5",
+        "author": "Michie",
+        "year": "2021",
+        "journal-title": "Wellcome Open Research"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib91",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.25300/MISQ/2018/13853",
+        "article-title": "Toward a unified model of information security policy compliance",
+        "volume": "42",
+        "author": "Moody",
+        "year": "2018",
+        "journal-title": "MIS Quarterly"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.chbr.2026.101090_bib92",
+        "doi-asserted-by": "crossref",
+        "first-page": "1033",
+        "DOI": "10.1002/hbe2.291",
+        "article-title": "How do older adults feel about engaging with cyber‐security?",
+        "volume": "3",
+        "author": "Morrison",
+        "year": "2021",
+        "journal-title": "Human Behavior and Emerging Technologies"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.chbr.2026.101090_bib93",
+        "doi-asserted-by": "crossref",
+        "first-page": "431",
+        "DOI": "10.1080/09603123.2011.650156",
+        "article-title": "A systematic approach to behavior change interventions for the water and sanitation sector in developing countries: A conceptual model, a review, and a guideline",
+        "volume": "22",
+        "author": "Mosler",
+        "year": "2012",
+        "journal-title": "International Journal of Environmental Health Research"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib94",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.3389/fpsyg.2021.561011",
+        "article-title": "The role of user behaviour in improving cyber security management",
+        "volume": "12",
+        "author": "Moustafa",
+        "year": "2021",
+        "journal-title": "Frontiers in Psychology"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib95",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2023.103387",
+        "article-title": "Mitigation strategies against the phishing attacks: A systematic literature review",
+        "volume": "132",
+        "author": "Naqvi",
+        "year": "2023",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib96",
+        "series-title": "Guidelines for the construction, format, and management of monolingual controlled vocabularies",
+        "year": "2005"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib138",
+        "series-title": "The NIST Cybersecurity Framework (CSF) 2.0",
+        "first-page": "29",
+        "year": "2024"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.chbr.2026.101090_bib97",
+        "doi-asserted-by": "crossref",
+        "first-page": "815",
+        "DOI": "10.1016/j.dss.2008.11.010",
+        "article-title": "Studying users' computer security behavior: A health belief perspective",
+        "volume": "46",
+        "author": "Ng",
+        "year": "2009",
+        "journal-title": "Decision Support Systems"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib98",
+        "doi-asserted-by": "crossref",
+        "first-page": "336",
+        "DOI": "10.1057/ejis.2012.26",
+        "article-title": "A method for taxonomy development and its application in information systems",
+        "volume": "22",
+        "author": "Nickerson",
+        "year": "2013",
+        "journal-title": "European Journal of Information Systems"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib99",
+        "doi-asserted-by": "crossref",
+        "first-page": "164",
+        "DOI": "10.1038/s41562-018-0511-4",
+        "article-title": "A scoping review of ontologies related to human behaviour change",
+        "volume": "3",
+        "author": "Norris",
+        "year": "2019",
+        "journal-title": "Nature Human Behaviour"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib100",
+        "unstructured": "Oxford University Press. (n.d.). Awareness. In Oxford English dictionary. Retrieved September 2, 2025."
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib161",
+        "doi-asserted-by": "crossref",
+        "first-page": "83",
+        "DOI": "10.1016/j.cose.2015.10.002",
+        "article-title": "Analysis of personal information security behavior and awareness",
+        "volume": "56",
+        "author": "Öğütçü",
+        "year": "2016",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.chbr.2026.101090_bib153",
+        "doi-asserted-by": "crossref",
+        "first-page": "673",
+        "DOI": "10.1016/j.cose.2012.04.004",
+        "article-title": "Taxonomy of compliant information security behavior",
+        "volume": "31",
+        "author": "Padayachee",
+        "year": "2012",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib101",
+        "doi-asserted-by": "crossref",
+        "first-page": "40",
+        "DOI": "10.1016/j.cose.2017.01.004",
+        "article-title": "The human aspects of information security questionnaire (HAIS-Q): Two further validation studies",
+        "volume": "66",
+        "author": "Parsons",
+        "year": "2017",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib171",
+        "doi-asserted-by": "crossref",
+        "first-page": "165",
+        "DOI": "10.1016/j.cose.2013.12.003",
+        "article-title": "Determining employee awareness using the human aspects of information security questionnaire (HAIS-Q)",
+        "volume": "42",
+        "author": "Parsons",
+        "year": "2014",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib103",
+        "doi-asserted-by": "crossref",
+        "first-page": "102",
+        "DOI": "10.1186/s13012-019-0951-x",
+        "article-title": "Action, actor, context, target, time (AACTT): A framework for specifying behaviour",
+        "volume": "14",
+        "author": "Presseau",
+        "year": "2019",
+        "journal-title": "Implementation Science"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib104",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2024.104206",
+        "article-title": "Assessing the effect of cybersecurity training on end-users: A meta-analysis",
+        "volume": "150",
+        "author": "Prümmer",
+        "year": "2025",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib105",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.im.2023.103877",
+        "article-title": "VISTA: An inclusive insider threat taxonomy, with mitigation strategies",
+        "volume": "61",
+        "author": "Renaud",
+        "year": "2024",
+        "journal-title": "Information & Management"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.chbr.2026.101090_bib147",
+        "doi-asserted-by": "crossref",
+        "first-page": "215",
+        "DOI": "10.1136/bjsports-2011-090411",
+        "article-title": "Moderators of the intention-behaviour relationship in the physical activity domain: A systematic review",
+        "volume": "47",
+        "author": "Rhodes",
+        "year": "2013",
+        "journal-title": "British Journal of Sports Medicine"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib106",
+        "doi-asserted-by": "crossref",
+        "first-page": "555",
+        "DOI": "10.2307/256693",
+        "article-title": "A typology of deviant workplace behaviors: A multidimensional scaling study",
+        "volume": "38",
+        "author": "Robinson",
+        "year": "1995",
+        "journal-title": "Academy of Management Journal"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib107",
+        "first-page": "1",
+        "article-title": "Developing a scale for measuring the information security awareness of stakeholders in higher education institutions",
+        "author": "Rohan",
+        "year": "2025",
+        "journal-title": "Education and Information Technologies"
+      },
+      {
+        "issue": "7",
+        "key": "10.1016/j.chbr.2026.101090_bib110",
+        "doi-asserted-by": "crossref",
+        "first-page": "778",
+        "DOI": "10.1016/j.jclinepi.2011.10.019",
+        "article-title": "A confidence interval approach to sample size estimation for interobserver agreement studies with multiple raters and outcomes",
+        "volume": "65",
+        "author": "Rotondi",
+        "year": "2012",
+        "journal-title": "Journal of Clinical Epidemiology"
+      },
+      {
+        "issue": "3-4",
+        "key": "10.1016/j.chbr.2026.101090_bib162",
+        "doi-asserted-by": "crossref",
+        "first-page": "163",
+        "DOI": "10.1080/23742917.2017.1345271",
+        "article-title": "Self-reported secure and insecure cyber behaviour: factor structure and associations with personality factors",
+        "volume": "1",
+        "author": "Russell",
+        "year": "2017",
+        "journal-title": "Journal of Cyber Security Technology"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib111",
+        "series-title": "European symposium on research in computer security",
+        "first-page": "248",
+        "article-title": "Rebooting IT security awareness–how organisations can encourage and sustain secure behaviours",
+        "author": "Sasse",
+        "year": "2022"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib112",
+        "series-title": "33rd USENIX security symposium (USENIX Security 24)",
+        "first-page": "5503",
+        "article-title": "A high coverage cybersecurity scale predictive of user behavior",
+        "author": "Sawaya",
+        "year": "2024"
+      },
+      {
+        "issue": "237",
+        "key": "10.1016/j.chbr.2026.101090_bib113",
+        "doi-asserted-by": "crossref",
+        "first-page": "237",
+        "DOI": "10.12688/wellcomeopenres.21252.2",
+        "article-title": "An ontological framework for organising and describing behaviours: The human behaviour ontology",
+        "volume": "9",
+        "author": "Schenk",
+        "year": "2025",
+        "journal-title": "Wellcome Open Research"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib114",
+        "series-title": "Mie 2021: 31st medical informatics Europe conference online",
+        "first-page": "635",
+        "article-title": "A simple assessment of information security awareness in hospital staff across five Danish regions",
+        "author": "Schmidt",
+        "year": "2021"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib115",
+        "unstructured": "SebDB. (n.d.). SebDB. SebDB. The world's cybersecurity behavior database. https://www.sebdb.com/(accessed at 2023/September/19)."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib116",
+        "doi-asserted-by": "crossref",
+        "first-page": "307",
+        "DOI": "10.2307/2296384",
+        "article-title": "Choice functions and revealed preference",
+        "volume": "38",
+        "author": "Sen",
+        "year": "1971",
+        "journal-title": "The Review of Economic Studies"
+      },
+      {
+        "issue": "9",
+        "key": "10.1016/j.chbr.2026.101090_bib118",
+        "doi-asserted-by": "crossref",
+        "first-page": "503",
+        "DOI": "10.1111/spc3.12265",
+        "article-title": "The intention–behavior gap",
+        "volume": "10",
+        "author": "Sheeran",
+        "year": "2016",
+        "journal-title": "Social and Personality Psychology Compass"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib119",
+        "doi-asserted-by": "crossref",
+        "first-page": "487",
+        "DOI": "10.2307/25750688",
+        "article-title": "Neutralization: New insights into the problem of employee information systems security policy violations",
+        "author": "Siponen",
+        "year": "2010",
+        "journal-title": "MIS Quarterly"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib160",
+        "doi-asserted-by": "crossref",
+        "first-page": "289",
+        "DOI": "10.1057/ejis.2012.59",
+        "article-title": "Guidelines for improving the contextual relevance of field surveys: The case of information security policy violations",
+        "volume": "23",
+        "author": "Siponen",
+        "year": "2014",
+        "journal-title": "European Journal of Information Systems"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib120",
+        "doi-asserted-by": "crossref",
+        "first-page": "261",
+        "DOI": "10.1348/135910708X389042",
+        "article-title": "Towards a theory of intentional behaviour change: Plans, planning, and self‐regulation",
+        "volume": "14",
+        "author": "Sniehotta",
+        "year": "2009",
+        "journal-title": "British Journal of Health Psychology"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib121",
+        "doi-asserted-by": "crossref",
+        "first-page": "124",
+        "DOI": "10.1016/j.cose.2004.07.001",
+        "article-title": "Analysis of end user security behaviors",
+        "volume": "24",
+        "author": "Stanton",
+        "year": "2005",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "issue": "9",
+        "key": "10.1016/j.chbr.2026.101090_bib122",
+        "doi-asserted-by": "crossref",
+        "first-page": "386",
+        "DOI": "10.3390/socsci11090386",
+        "article-title": "Cyber–information security compliance and violation behaviour in organisations: A systematic review",
+        "volume": "11",
+        "author": "Sulaiman",
+        "year": "2022",
+        "journal-title": "Social Sciences"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib142",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2024.104110",
+        "article-title": "Towards a cybersecurity culture-behaviour framework: A rapid evidence review",
+        "volume": "148",
+        "author": "Sutton",
+        "year": "2025",
+        "journal-title": "Computers & Security"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib123",
+        "first-page": "1",
+        "article-title": "Generalizability of choice architecture interventions",
+        "author": "Szaszi",
+        "year": "2025",
+        "journal-title": "Nature Reviews Psychology"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.chbr.2026.101090_bib167",
+        "doi-asserted-by": "crossref",
+        "first-page": "105",
+        "DOI": "10.1080/08874417.2007.11645971",
+        "article-title": "Empiracal study of students’ computer security practices/perceptions",
+        "volume": "47",
+        "author": "Teer",
+        "year": "2007",
+        "journal-title": "Journal of Computer Information Systems"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib124",
+        "doi-asserted-by": "crossref",
+        "first-page": "211",
+        "DOI": "10.1002/job.1837",
+        "article-title": "Changing behaviour: Increasing the effectiveness of workplace interventions in creating pro‐environmental behaviour change",
+        "volume": "34",
+        "author": "Unsworth",
+        "year": "2013",
+        "journal-title": "Journal of Organisational Behavior"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.chbr.2026.101090_bib125",
+        "doi-asserted-by": "crossref",
+        "first-page": "660",
+        "DOI": "10.1037/0022-3514.57.4.660",
+        "article-title": "Levels of personal agency: Individual variation in action identification",
+        "volume": "57",
+        "author": "Vallacher",
+        "year": "1989",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib126",
+        "series-title": "Handbook of theories of social psychology",
+        "first-page": "327",
+        "article-title": "Action identification theory",
+        "author": "Vallacher",
+        "year": "2012"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib127",
+        "doi-asserted-by": "crossref",
+        "first-page": "199",
+        "DOI": "10.1037/0022-3514.56.2.199",
+        "article-title": "That's easy for you to say: Action identification and speech fluency",
+        "volume": "56",
+        "author": "Vallacher",
+        "year": "1989",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib128",
+        "doi-asserted-by": "crossref",
+        "first-page": "29",
+        "DOI": "10.1016/j.ijhcs.2018.11.003",
+        "article-title": "Using protection motivation theory in the design of nudges to improve online security behavior",
+        "volume": "123",
+        "author": "Van Bavel",
+        "year": "2019",
+        "journal-title": "International Journal of Human-Computer Studies"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib129",
+        "series-title": "Augmented cognition. HCII 2023",
+        "article-title": "Measuring behavioural cybersecurity: An overview of options",
+        "volume": "14019",
+        "author": "Van Steen",
+        "year": "2023"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib130",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.csi.2024.103939",
+        "article-title": "Developing a behavioural cybersecurity strategy: A five-step approach for organisations",
+        "volume": "92",
+        "author": "Van Steen",
+        "year": "2025",
+        "journal-title": "Computer Standards & Interfaces"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib131",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/cybsec/tyaa019",
+        "article-title": "What (if any) behaviour change techniques do government-led cybersecurity awareness campaigns use?",
+        "volume": "6",
+        "author": "Van Steen",
+        "year": "2020",
+        "journal-title": "Journal of Cybersecurity"
+      },
+      {
+        "issue": "11",
+        "key": "10.1016/j.chbr.2026.101090_bib132",
+        "doi-asserted-by": "crossref",
+        "first-page": "1482",
+        "DOI": "10.1038/s41562-022-01473-w",
+        "article-title": "To select effective interventions for pro-environmental behaviour change, we need to consider determinants of behaviour",
+        "volume": "6",
+        "author": "van Valkengoed",
+        "year": "2022",
+        "journal-title": "Nature Human Behaviour"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib145",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.dss.2019.113160",
+        "article-title": "Cyber hygiene: The concept, its measure, and its initial tests",
+        "volume": "128",
+        "author": "Vishwanath",
+        "year": "2020",
+        "journal-title": "Decision Support Systems"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib133",
+        "series-title": "Twentieth symposium on useable privacy and security (SOUPS 2024)",
+        "first-page": "623",
+        "article-title": "Beyond fear and frustration-towards a holistic understanding of emotions in cybersecurity",
+        "author": "Von Preuschen",
+        "year": "2024"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib134",
+        "doi-asserted-by": "crossref",
+        "first-page": "249",
+        "DOI": "10.1037/0033-2909.132.2.249",
+        "article-title": "Does changing behavioral intentions engender behavior change? A meta-analysis of the experimental evidence",
+        "volume": "132",
+        "author": "Webb",
+        "year": "2006",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.chbr.2026.101090_bib149",
+        "doi-asserted-by": "crossref",
+        "first-page": "269",
+        "DOI": "10.1037/0022-3514.46.2.269",
+        "article-title": "The emergence of action",
+        "volume": "46",
+        "author": "Wegner",
+        "year": "1984",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib135",
+        "doi-asserted-by": "crossref",
+        "first-page": "3",
+        "DOI": "10.1089/cyber.2014.0179",
+        "article-title": "Individual differences in cyber security behaviors: An examination of who is sharing passwords",
+        "volume": "18",
+        "author": "Whitty",
+        "year": "2015",
+        "journal-title": "Cyberpsychology, Behavior, and Social Networking"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.chbr.2026.101090_bib154",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.25300/MISQ/2013/37.1.01",
+        "article-title": "Beyond deterrence: An expanded view of employee computer abuse1",
+        "volume": "37",
+        "author": "Willison",
+        "year": "2013",
+        "journal-title": "MIS Quarterly"
+      },
+      {
+        "key": "10.1016/j.chbr.2026.101090_bib136",
+        "doi-asserted-by": "crossref",
+        "first-page": "126",
+        "DOI": "10.12688/wellcomeopenres.15908.3",
+        "article-title": "Ontologies relevant to behaviour change interventions: A method for their development",
+        "volume": "5",
+        "author": "Wright",
+        "year": "2020",
+        "journal-title": "Wellcome Open Research"
+      },
+      {
+        "issue": "11",
+        "key": "10.1016/j.chbr.2026.101090_bib137",
+        "doi-asserted-by": "crossref",
+        "first-page": "72",
+        "DOI": "10.1145/3665665",
+        "article-title": "Human-centered cybersecurity revisited: From enemies to partners",
+        "volume": "67",
+        "author": "Zimmermann",
+        "year": "2024",
+        "journal-title": "Communications of the ACM"
+      }
+    ],
+    "container-title": [
+      "Computers in Human Behavior Reports"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S2451958826001648?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S2451958826001648?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          23
+        ]
+      ],
+      "date-time": "2026-11-23T04:37:13Z",
+      "timestamp": 1795408633000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/S2451958826001648"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "references-count": 158,
+    "alternative-id": [
+      "S2451958826001648"
+    ],
+    "URL": "https://doi.org/10.1016/j.chbr.2026.101090",
+    "relation": {},
+    "ISSN": [
+      "2451-9588"
+    ],
+    "issn-type": [
+      {
+        "value": "2451-9588",
+        "type": "print"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "Elsevier",
+        "name": "publisher",
+        "label": "This article is maintained by"
+      },
+      {
+        "value": "Towards an action-based taxonomy of employee cybersecurity behaviour in organisations (TECBO)",
+        "name": "articletitle",
+        "label": "Article Title"
+      },
+      {
+        "value": "Computers in Human Behavior Reports",
+        "name": "journaltitle",
+        "label": "Journal Title"
+      },
+      {
+        "value": "https://doi.org/10.1016/j.chbr.2026.101090",
+        "name": "articlelink",
+        "label": "CrossRef DOI link to publisher maintained version"
+      },
+      {
+        "value": "article",
+        "name": "content_type",
+        "label": "Content Type"
+      },
+      {
+        "value": "© 2026 The Authors. Published by Elsevier Ltd.",
+        "name": "copyright",
+        "label": "Copyright"
+      }
+    ],
+    "article-number": "101090"
+  }
+}

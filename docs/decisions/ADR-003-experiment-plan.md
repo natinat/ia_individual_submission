@@ -4,6 +4,8 @@
 
 Accepted
 
+Note (2026-12-29): after the experiment-v1 results, an exploratory human annotation of each citation was added to the LLM judge validation (R-025); the decision rule is unchanged. See the Amendment history.
+
 ## Date
 
 2026-12-19
@@ -35,7 +37,7 @@ This ADR fixes the experiment before any experiment data exists: the systems and
 | Q3 | Health | How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK? |
 | Q4 | Technology | What factors influence employees' compliance with cybersecurity policies in organisations? |
 
-- The questions were written by the repository owner, with wording edits suggested by Claude.
+- The questions were written by the repository owner.
 - They are of similar scope and answerable from abstracts.
 - They vary in question type as well as field, so the comparison does not rest on one question type: factors (Q1, Q4), the effect of a policy (Q2) and the effect of an event over time (Q3).
 - None of the four appears in any earlier evaluation or trial: not the sleep question of the trials, and none of the questions or subquestions of the screening, planner, sufficiency or relevance datasets. This avoids development bias, since the prompts were developed on those questions.
@@ -125,7 +127,7 @@ The 5-point margin is a practical judgement, not a statistical one. With about 2
   - One reviewer, so there is no inter-rater agreement between humans.
   - Small samples: the primary measure rests on at most 24 statements per system, and statements from one report are not independent, which the intervals do not account for.
   - The model complies with the sufficiency definitions only in part (trial 4, ADR-006).
-  - The sufficiency definitions (ADR-006) are ambiguous for open questions, because they do not say which parts of a question are essential (R-024). Both agents read them strictly, asking for evidence on every factor category and on the exact age range, so open questions are rated `partial`. The LLM judge read them leniently: several supported factors and sufficient age overlap count as `sufficient`. The dry run of the review showed this. It is accepted and not changed before the experiment, because both systems are given the same definitions and the comparison stays fair; the reviewer and the judge judge the level against the definitions as written. Future work: "essential aspects are the parts the question names; for open questions, the evidence is sufficient if it identifies several supported factors for the population; sufficient overlap with the target age range counts as covering it."
+  - The sufficiency definitions (ADR-006) are ambiguous for open questions, because they do not say which parts of a question are essential. Both agents read them strictly, asking for evidence on every factor category and on the exact age range, so open questions are rated `partial`. The LLM judge read them leniently: several supported factors and sufficient age overlap count as `sufficient`. The dry run of the review showed this. It is accepted and not changed before the experiment, because both systems are given the same definitions and the comparison stays fair; the reviewer and the judge judge the level against the definitions as written. Future work: "essential aspects are the parts the question names; for open questions, the evidence is sufficient if it identifies several supported factors for the population; sufficient overlap with the target age range counts as covering it."
   - In the dry run the LLM judge was stricter than the human reviewer on the precision of a claim's factual parts, and more lenient on sufficiency. These are differences of judgement on 12 items; the experiment's validation of the judge measures them.
   - `gpt-6-luna` has no dated snapshot, so the model behind the alias may change.
   - OpenAlex results may change over time, so the runs cannot be repeated exactly.
@@ -172,3 +174,7 @@ Wilson, E.B. (1927) 'Probable inference, the law of succession, and statistical 
 | Date | What changed | Why | PR |
 |------|--------------|-----|----|
 | 2026-12-20 | Validation records the freeze: the `experiment-v1` tag and its commit, the hashes of `questions.json`, the rubric and the judge prompt, the sampling seed and the freeze check. The plan is unchanged. | The record the plan required at the freeze. | [PR #15](https://github.com/natinat/ia_individual_submission/pull/15) |
+| 2026-12-29 | The reference to remediation entry R-024 is removed from the limitation on the sufficiency definitions; R-024 is withdrawn. The limitation and the plan are unchanged. | An accepted limitation is recorded in the ADR, not in the remediation log. | [PR #16](https://github.com/natinat/ia_individual_submission/pull/16) |
+| 2026-12-29 | An exploratory follow-up is added to the LLM judge validation: a human annotation of each citation in the review sample as Relevant or Irrelevant, on a new sheet without judge labels, system names or support scores, with agreement with the judge reported as percentage agreement and Cohen's kappa (R-025). The decision rule, the measures and citation precision as the judge's measure are unchanged. | The experiment-v1 results showed that citation relevance had no human validation for multi-citation statements; the follow-up was added after the aggregate results were known, so it is reported as exploratory (`evidence/experiment-v1/experiment-report.md`). | [PR #16](https://github.com/natinat/ia_individual_submission/pull/16) |
+
+🤖 The above documentation was generated with Claude Code with my input, review and edits

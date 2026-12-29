@@ -1,0 +1,1959 @@
+{
+  "format": 2,
+  "mode": "sample",
+  "source": "review_items.json",
+  "model": "gpt-6-sol",
+  "settings": {
+    "temperature": 0,
+    "reasoning": {
+      "effort": "none"
+    },
+    "max_output_tokens": 1500
+  },
+  "limits": {
+    "max_api_calls": 600,
+    "max_tokens": 3000000
+  },
+  "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+  "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+  "items_sha256": "f12b26e76591ea27cb623bc71c7165a8f665833bd96c5eef15c19fc87258871e",
+  "item_count": 48,
+  "created_at": "2026-12-20T15:47:19.917617+00:00",
+  "status": "complete",
+  "sessions": [
+    {
+      "started_at": "2026-12-20T15:47:19.917733+00:00",
+      "kind": "start",
+      "reason": null,
+      "from_item": "S01",
+      "items_judged": 48,
+      "ended_at": "2026-12-20T15:48:54.056268+00:00"
+    }
+  ],
+  "results": [
+    {
+      "item_id": "S01",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract studies universal free school meals in the first three grades of Scottish primary schools, not eligibility for or receipt of Free School Meals in UK secondary schools. It reports no overall attendance improvement and small effects under an alternative exposure measure that the authors consider not economically meaningful.",
+      "citation_relevance": {
+        "W4403599547": "Relevant"
+      }
+    },
+    {
+      "item_id": "S02",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts describe different populations, geographies, measures, and methods: UK influenza-vaccination intentions, global reviews of maternal and pediatric vaccination coverage, and a UK model of meningococcal outcomes that considers potential reductions in uptake. Together they do not establish one direction or magnitude of change in actual UK routine-vaccine uptake across age groups.",
+      "citation_relevance": {
+        "W3133266220": "Relevant",
+        "W4307009126": "Relevant",
+        "W4390197244": "Relevant",
+        "W4378953029": "Relevant"
+      }
+    },
+    {
+      "item_id": "S03",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts provide no UK-wide comparison across age groups. The UK studies address infant and preschool immunisations in Scotland and England and vaccination among adults aged 65+; the global review reports no UK-specific results.",
+      "citation_relevance": {
+        "W3215262323": "Relevant",
+        "W4200012610": "Relevant",
+        "W4220901600": "Relevant"
+      }
+    },
+    {
+      "item_id": "S04",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract explicitly reports higher uptake within four weeks of eligibility in Scotland during lockdown than in 2019 for all five vaccines studied. The supplied abstract ends mid-result and does not establish complete findings for England or later pandemic phases.",
+      "citation_relevance": {
+        "W4220901600": "Relevant"
+      }
+    },
+    {
+      "item_id": "S05",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract describes a global review focused on routine childhood immunisation, reporting disruption followed by some recovery. It does not establish UK-specific findings or effects across age groups.",
+      "citation_relevance": {
+        "W3215262323": "Relevant"
+      }
+    },
+    {
+      "item_id": "S06",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract describes a process evaluation in two intervention secondary schools, reports participants’ perceptions of implementation and intended outcomes, and does not report measured attendance effects.",
+      "citation_relevance": {
+        "W4319722934": "Relevant"
+      }
+    },
+    {
+      "item_id": "S07",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts report mixed attendance findings for universal meals, null or economically small effects in Scottish primary schools, and an association between FSM registration and absence among Scottish secondary pupils. The London secondary-school pilot addresses provision but not attendance. None estimates the effect of free school meals on attendance in UK secondary schools, so the stated partial sufficiency level follows.",
+      "citation_relevance": {
+        "W3135044031": "Relevant",
+        "W4403599547": "Relevant",
+        "W3036114656": "Relevant",
+        "W4319722934": "Relevant"
+      }
+    },
+    {
+      "item_id": "S08",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts identify individual and organisational factors, while reporting outcomes primarily as compliance intentions, attitudes, or cybersecurity risk factors rather than observed policy-compliance behavior. This supports the proposed research gap.",
+      "citation_relevance": {
+        "W4361293176": "Relevant",
+        "W2345064326": "Relevant",
+        "W4413074897": "Relevant"
+      }
+    },
+    {
+      "item_id": "S09",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract studies attendance under universal free school meals for pupils in the first three grades of Scottish primary schools, rather than targeted eligibility or receipt in secondary schools. Its findings therefore do not directly address the question's secondary-school population and intervention.",
+      "citation_relevance": {
+        "W4403599547": "Relevant"
+      }
+    },
+    {
+      "item_id": "S10",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Partial",
+      "justification": "The abstracts report different individual correlates and burnout outcomes: personality traits weakly predicted reduced professional efficacy in one study, while sleep dissatisfaction, sedentariness, having children, and religion status were among shift-specific correlates in the other. However, the claim that the abstracts do not provide a consistent, detailed account across hospital-nurse populations is overstated: both provide specific findings, and their differing measures and populations do not establish inconsistency.",
+      "citation_relevance": {
+        "W1970203148": "Relevant",
+        "W2887431845": "Relevant"
+      }
+    },
+    {
+      "item_id": "S11",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract reports 348 employees from seven nations, significant effects for some constructs but not habit, and outcomes of compliance intention and reactance rather than observed compliance. The generalisation caveat is consistent with those limits.",
+      "citation_relevance": {
+        "W4361293176": "Relevant"
+      }
+    },
+    {
+      "item_id": "S12",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "Each abstract describes the stated hospital setting or sample. The studies' differing settings and nurse populations support the qualified caution that findings may not generalize uniformly; the abstracts do not directly test generalizability.",
+      "citation_relevance": {
+        "W1974303463": "Relevant",
+        "W1996123498": "Relevant",
+        "W2800973135": "Relevant",
+        "W2887431845": "Relevant"
+      }
+    },
+    {
+      "item_id": "S13",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts cover different age groups and routine vaccines: influenza uptake among adults aged 65+ and infant and preschool immunisations in Scotland and England. They do not provide comparable uptake trends across age groups and vaccine types. The childhood study examines phases around the first lockdown, while the older-adult study compares measurements about a year apart. These limits support the recommendation, though the childhood study does address pandemic phases.",
+      "citation_relevance": {
+        "W4200012610": "Relevant",
+        "W4220901600": "Relevant"
+      }
+    },
+    {
+      "item_id": "S14",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "Both abstracts report findings about intentions or attitudes rather than measured policy-following behavior. The global study models intention and reactance; the antecedents abstract links attitude to intention. Although the latter discusses compliance behavior, neither abstract establishes how strongly the reported factors translate into observed compliance.",
+      "citation_relevance": {
+        "W4361293176": "Relevant",
+        "W2345064326": "Relevant"
+      }
+    },
+    {
+      "item_id": "S15",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The Scottish secondary-pupil study treats FSM registration as a socioeconomic measure and reports associations with absence, not a causal effect of meal provision. This establishes the distinction the recommendation proposes to address.",
+      "citation_relevance": {
+        "W3036114656": "Relevant"
+      }
+    },
+    {
+      "item_id": "S16",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts examine food insecurity, stigma, meal uptake, and implementation context, but none tests whether these factors affect attendance or identifies conditions under which an attendance effect occurs.",
+      "citation_relevance": {
+        "W4319722934": "Relevant",
+        "W2408706218": "Relevant",
+        "W4353070719": "Relevant"
+      }
+    },
+    {
+      "item_id": "S17",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The cited secondary-school pilot abstract reports implementation, feasibility and acceptability findings, but no attendance results or direct estimate of the effect of free school meals on attendance.",
+      "citation_relevance": {
+        "W4319722934": "Relevant"
+      }
+    },
+    {
+      "item_id": "S18",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Partial",
+      "justification": "The abstracts identify work-related and organizational correlates and some individual characteristics associated with burnout. However, the claim that evidence for specific hospital- or unit-level organizational factors is concentrated in one perioperative study is overstated: the Nigerian hospital study also identifies staffing, hierarchy, and wages, while other hospital studies identify staff issues and work-context factors. The abstracts do not establish that individual-level findings are inconsistent across populations; they report different factors in different samples.",
+      "citation_relevance": {
+        "W1970203148": "Relevant",
+        "W1996123498": "Relevant",
+        "W2800973135": "Relevant",
+        "W2887431845": "Relevant",
+        "W1974303463": "Relevant"
+      }
+    },
+    {
+      "item_id": "S19",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The secondary-school abstracts address implementation, uptake, food insecurity and other outcomes but do not report attendance outcomes. The attendance study examines universal provision for pupils in the first three grades of Scottish primary schools. The Welsh study also distinguishes entitlement from registering and consuming meals, supporting the recommendation to distinguish eligibility from receipt.",
+      "citation_relevance": {
+        "W4403599547": "Relevant",
+        "W4319722934": "Relevant",
+        "W2408706218": "Relevant",
+        "W4353070719": "Relevant"
+      }
+    },
+    {
+      "item_id": "S20",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "All four supplied abstracts end with a truncation marker, so their omitted conclusions or results cannot be assessed from this sample. The visible portions nevertheless report substantial findings.",
+      "citation_relevance": {
+        "W3129157447": "Relevant",
+        "W4281256443": "Relevant",
+        "W1968239017": "Relevant",
+        "W2625925169": "Relevant"
+      }
+    },
+    {
+      "item_id": "S21",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "Both abstracts examine outcomes adjacent to policy compliance: the UK study measures risky cybersecurity behaviours, while the framework investigates employee cybersecurity vulnerability and risk factors. Neither abstract explicitly establishes those findings as determinants of compliance with cybersecurity policies.",
+      "citation_relevance": {
+        "W2729876077": "Relevant",
+        "W4413074897": "Relevant"
+      }
+    },
+    {
+      "item_id": "S22",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Partial",
+      "justification": "Both reported uptake increases are supported. However, the claim that the abstracts provide no evidence about pandemic-related factors associated with uptake changes is too broad: the childhood immunisation abstract says it analysed uptake by geographical region and deprivation in Scotland. The abstracts do not establish a UK-wide comparison across age groups or complete coverage of routine vaccine types and pandemic phases.",
+      "citation_relevance": {
+        "W4200012610": "Relevant",
+        "W4220901600": "Relevant"
+      }
+    },
+    {
+      "item_id": "S23",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts link legitimacy, awareness, and self-efficacy to compliance or cybersecurity risk through surveys and correlational analyses, while the Namibian study proposes and evaluates a framework addressing policy enforcement rather than testing its effect on compliance. None reports an intervention demonstrating a causal change in directly measured policy compliance.",
+      "citation_relevance": {
+        "W4384929775": "Relevant",
+        "W4413074897": "Relevant",
+        "W4404936746": "Relevant",
+        "W4409474207": "Relevant"
+      }
+    },
+    {
+      "item_id": "S24",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The cited studies use cross-sectional or survey-based designs across different hospital settings and countries, with differing questionnaires and factors examined. These limitations support a recommendation for longitudinal studies and more comparable measures to clarify temporal relationships and compare factors. The Cyprus abstract does not explicitly label its design cross-sectional, but the other three do.",
+      "citation_relevance": {
+        "W1512523506": "Relevant",
+        "W2989611879": "Relevant",
+        "W4403258127": "Relevant",
+        "W1968239017": "Relevant"
+      }
+    },
+    {
+      "item_id": "S25",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Partial",
+      "justification": "The Scottish primary-school findings and the absence of secondary-school attendance outcomes are supported. However, the claim that the abstracts provide no evidence on attendance-related mechanisms or conditions is too broad: the Scottish study suggests family financial savings as a possible attendance channel, although its estimated effects are not economically meaningful. The other abstracts discuss secondary-school meal uptake and implementation, but do not link those factors to attendance.",
+      "citation_relevance": {
+        "W4403599547": "Relevant",
+        "W4319722934": "Relevant",
+        "W2408706218": "Relevant",
+        "W4353070719": "Relevant"
+      }
+    },
+    {
+      "item_id": "S26",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "Both abstracts report pandemic-era declines in routine vaccination coverage. The maternal and infant review reports declines of up to 79%, and the pediatric review reports declines, delays, or interruptions. Both are global reviews rather than UK-specific findings.",
+      "citation_relevance": {
+        "W4307009126": "Relevant",
+        "W4390197244": "Relevant"
+      }
+    },
+    {
+      "item_id": "S27",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Partial",
+      "justification": "The abstracts support an association between supervisor support and burnout dimensions, no buffering effect of work support, and lack of support as a reported contributor. However, the first abstract does not state the direction of supervisor support’s effects on depersonalization or personal accomplishment. Poor communication is identified as a predictor of emotional exhaustion in the Botswana study, but the statement’s wording attributes it to the same study that reports lack of support.",
+      "citation_relevance": {
+        "W1512523506": "Relevant",
+        "W2012516971": "Relevant",
+        "W4403258127": "Relevant",
+        "W4281256443": "Relevant"
+      }
+    },
+    {
+      "item_id": "S28",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract reports significant relationships between fear and role values and compliance intention, no significant relationship for habit, and relationships involving threat, fear, and reactance. It measures intended compliance rather than establishing effects on actual compliance.",
+      "citation_relevance": {
+        "W4361293176": "Relevant"
+      }
+    },
+    {
+      "item_id": "S29",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The UK influenza study measures vaccination intentions rather than completed uptake, and the UK MenACWY study models carriage and disease under possible reductions in uptake rather than measuring uptake changes. The two global reviews report declines but do not provide UK-specific uptake estimates in their abstracts. Thus, the supplied abstracts do not quantify pandemic-related changes in completed routine-vaccine uptake across UK age groups.",
+      "citation_relevance": {
+        "W3133266220": "Relevant",
+        "W4378953029": "Relevant",
+        "W4307009126": "Relevant",
+        "W4390197244": "Relevant"
+      }
+    },
+    {
+      "item_id": "S30",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts identify employee legitimacy perceptions and attitudes, awareness and self-efficacy, ethical and individual factors, and organisational pressures and enforcement limitations as factors associated with or reported to influence compliance. Their varied survey and qualitative designs support the statement's caution against causal conclusions or a universal ranking.",
+      "citation_relevance": {
+        "W4384929775": "Relevant",
+        "W4413074897": "Relevant",
+        "W4384913526": "Relevant",
+        "W4404936746": "Relevant",
+        "W4402173110": "Relevant"
+      }
+    },
+    {
+      "item_id": "S31",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract reports associations between burnout and leadership, staffing and resource adequacy, and nursing foundations of quality care in a single perioperative unit at one hospital. This supports the recommendation to examine these factors across other units and settings.",
+      "citation_relevance": {
+        "W2800973135": "Relevant"
+      }
+    },
+    {
+      "item_id": "S32",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts cover different populations and settings, use different approaches to assessing burnout, and report different outcomes or dimensions. All three abstracts are truncated. These differences support the stated limitation on comparing the relative importance of factors across settings.",
+      "citation_relevance": {
+        "W3129157447": "Relevant",
+        "W4281256443": "Relevant",
+        "W1968239017": "Relevant"
+      }
+    },
+    {
+      "item_id": "S33",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts collectively address the listed individual, organisational, and policy-related factors. The qualification is also supported: some studies examine intentions, others synthesize associations, and the framework paper focuses on measuring cybersecurity risk factors rather than policy compliance directly.",
+      "citation_relevance": {
+        "W4361293176": "Relevant",
+        "W2345064326": "Relevant",
+        "W4408186131": "Relevant",
+        "W4205417788": "Relevant",
+        "W4413074897": "Relevant"
+      }
+    },
+    {
+      "item_id": "S34",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract describes a systematic review of universal free school meals in economically developed countries and explicitly reports mixed findings for attendance. It provides no UK-secondary-specific attendance estimate, so the statement accurately characterizes it as broader context.",
+      "citation_relevance": {
+        "W3135044031": "Relevant"
+      }
+    },
+    {
+      "item_id": "S35",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "Both abstracts describe international or global vaccination patterns across maternal, infant, child, or adolescent groups; neither reports UK-specific age-group estimates. This supports the stated gap, though it does not establish that no UK-specific evidence exists elsewhere.",
+      "citation_relevance": {
+        "W4307009126": "Relevant",
+        "W4390197244": "Relevant"
+      }
+    },
+    {
+      "item_id": "S36",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts describe studies in the stated settings, with differing populations and methods, and do not report a cross-context comparison of factor effects or establish that findings generalise across those settings. The UK study measures risky cybersecurity behaviours rather than policy compliance directly, which further limits comparability.",
+      "citation_relevance": {
+        "W4384913526": "Relevant",
+        "W4404936746": "Relevant",
+        "W4409474207": "Relevant",
+        "W2729876077": "Relevant",
+        "W4402173110": "Relevant"
+      }
+    },
+    {
+      "item_id": "S37",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstract supports the mediation findings across three survey waves and the lack of sufficient support for incident likelihood moderating the legitimacy–compliance relationship. Its reference to motivation is broad; the measured factor described is employees’ legitimacy judgments.",
+      "citation_relevance": {
+        "W4384929775": "Relevant"
+      }
+    },
+    {
+      "item_id": "S38",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts support the listed associations across hospital-nurse or hospital nursing-worker samples. Frequent night duties were associated with burnout in the Nigerian study, while a separate shift-work study found higher burnout levels among day-shift workers; these findings concern different measures and should not be conflated.",
+      "citation_relevance": {
+        "W1970203148": "Relevant",
+        "W1996123498": "Relevant",
+        "W2800973135": "Relevant",
+        "W2887431845": "Relevant"
+      }
+    },
+    {
+      "item_id": "S39",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The global reviews report declines or disruptions in routine maternal, infant, and pediatric vaccination. The UK influenza survey reports increased intention or acceptance among previously eligible but unvaccinated and newly eligible respondents, not completed uptake. The UK MenACWY study models potential reductions in adolescent vaccine uptake rather than measuring them. Thus the cited abstracts do not provide direct UK measurements of completed routine-vaccination uptake across age groups. The statement's partial-evidence conclusion is consistent with that gap.",
+      "citation_relevance": {
+        "W4307009126": "Relevant",
+        "W4390197244": "Relevant",
+        "W3133266220": "Relevant",
+        "W4378953029": "Relevant"
+      }
+    },
+    {
+      "item_id": "S40",
+      "kind": "statement",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "support": "Full",
+      "justification": "The abstracts identify work stressors and operating conditions, emotional labor, supervisor support and communication, and individual and demographic correlates of burnout in hospital nurses. The studies use cross-sectional or questionnaire-based designs and report different factors across settings, supporting the stated cautions about causation and a single ranking.",
+      "citation_relevance": {
+        "W1512523506": "Relevant",
+        "W2989611879": "Relevant",
+        "W4403258127": "Relevant",
+        "W2012516971": "Relevant"
+      }
+    },
+    {
+      "item_id": "D01",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "agree": "Agree",
+      "justification": "The supplied abstracts address the question’s main aspects: individual beliefs, attitudes, awareness, and perceived costs and benefits, alongside organisational culture, leadership, training, rewards, and sanctions. The sufficient level is warranted for a qualified answer, provided it distinguishes findings about compliance intentions and reviewed associations from demonstrated effects on actual compliance."
+    },
+    {
+      "item_id": "D02",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "agree": "Agree",
+      "justification": "The supplied abstracts directly address factors associated with employees’ cybersecurity-policy compliance, including legitimacy perceptions, self-efficacy, ethical factors, normative pressure, punishment certainty, and enforcement barriers. They support a qualified answer to the question as a whole. The assessment appropriately notes that the evidence does not establish causal effects or a universal ranking."
+    },
+    {
+      "item_id": "D03",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "agree": "Agree",
+      "justification": "The UK evidence addresses routine childhood vaccination uptake in Scotland and England around the first lockdown and influenza uptake among older UK adults. It does not cover other age groups or later pandemic phases sufficiently to answer the question across age groups as a whole, so partial is appropriate. The assessment overstates some gaps: the childhood study includes England and compares several pandemic phases, and identifying factors associated with uptake changes is not required by the research question."
+    },
+    {
+      "item_id": "D04",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "agree": "Agree",
+      "justification": "The Scottish primary-school study addresses attendance, but none of the supplied abstracts reports attendance outcomes for UK secondary-school pupils. The secondary-school studies address implementation, uptake, food insecurity and perceived school performance, not attendance. The evidence therefore supports only part of the question, making the partial level appropriate. The assessment overstates the absence of attendance-related mechanisms: the Scottish abstract suggests a possible financial-savings channel, though it does not establish one for secondary schools."
+    },
+    {
+      "item_id": "D05",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "agree": "Disagree",
+      "justification": "The abstracts support a qualified answer to the question as a whole. They identify work-related and organizational factors across several hospital studies, as well as individual factors such as personality traits, sleep dissatisfaction, sedentariness, and family or religious status. Inconsistency across populations and concentration of some unit-level findings in one study are limitations, but under the stated definitions they do not make these aspects unsupported or warrant a partial level."
+    },
+    {
+      "item_id": "D06",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "agree": "Agree",
+      "justification": "The abstracts address pandemic-era changes in routine maternal and childhood vaccination internationally and UK influenza-vaccination intention. The UK MenACWY study models potential reductions in adolescent uptake but does not measure them. No supplied abstract reports completed routine-vaccination uptake across UK age groups, particularly for children and adults, so an important aspect remains without direct evidence."
+    },
+    {
+      "item_id": "D07",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "agree": "Agree",
+      "justification": "The supplied abstracts directly address factors associated with burnout among hospital nurses, including workload and role stressors, emotional labor, supervisor support, communication, working conditions, and individual characteristics. They support a qualified answer to the question as a whole. The assessment appropriately notes that the evidence is observational and heterogeneous and does not establish causation."
+    },
+    {
+      "item_id": "D08",
+      "kind": "sufficiency",
+      "model": "gpt-6-sol",
+      "settings": {
+        "temperature": 0,
+        "reasoning": {
+          "effort": "none"
+        },
+        "max_output_tokens": 1500
+      },
+      "prompt_sha256": "f37b7a1de2d95377250a1485250c3d91a8f0adf5f12adbef09864d5a72ebaac4",
+      "rubric_sha256": "513982d1eda734392eed16f2f912dc8b1bcd780f4e10b8e33085ac24936957cc",
+      "status": "ok",
+      "agree": "Agree",
+      "justification": "The abstracts address attendance effects of free meals in UK primary schools and broader settings, and link FSM registration with absence among Scottish secondary pupils. The pilot includes secondary pupils but its supplied abstract reports no attendance outcome. None estimates how providing Free School Meals affects attendance in UK secondary schools, so an essential aspect remains without evidence."
+    }
+  ],
+  "usage_summary": {
+    "components": {
+      "report_judge": {
+        "budgeted": true,
+        "calls": 48,
+        "total_tokens": 115710,
+        "input_tokens": 110344,
+        "output_tokens": 5366,
+        "cached_input_tokens": 110200,
+        "reasoning_tokens": 0,
+        "latency_seconds": 93.596233,
+        "estimated_cost_usd": 0.07598799999999999,
+        "cost_complete": true,
+        "usage_estimated_calls": 0,
+        "estimate_check": {
+          "calls": 0,
+          "estimated_tokens": 0,
+          "actual_tokens": 0,
+          "exceeded_calls": 0,
+          "max_actual_to_estimate": null
+        }
+      }
+    },
+    "budgeted_total": {
+      "calls": 48,
+      "total_tokens": 115710,
+      "latency_seconds": 93.596233,
+      "estimated_cost_usd": 0.07598799999999999,
+      "cost_complete": true
+    },
+    "unbudgeted_total": {
+      "calls": 0,
+      "total_tokens": 0,
+      "latency_seconds": 0,
+      "estimated_cost_usd": null,
+      "cost_complete": true
+    },
+    "run_total": {
+      "calls": 48,
+      "total_tokens": 115710,
+      "latency_seconds": 93.596233,
+      "estimated_cost_usd": 0.07598799999999999,
+      "cost_complete": true
+    },
+    "prices": {
+      "gpt-6-sol": {
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-sol",
+        "checked": "2026-12-20"
+      }
+    },
+    "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+  },
+  "usage_ledger": [
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.905611,
+      "input_tokens": 1287,
+      "output_tokens": 90,
+      "total_tokens": 1377,
+      "cached_input_tokens": 1284,
+      "reasoning_tokens": 0,
+      "request_bytes": 6831,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.112664,
+      "input_tokens": 2590,
+      "output_tokens": 148,
+      "total_tokens": 2738,
+      "cached_input_tokens": 2587,
+      "reasoning_tokens": 0,
+      "request_bytes": 13202,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.676593,
+      "input_tokens": 2352,
+      "output_tokens": 107,
+      "total_tokens": 2459,
+      "cached_input_tokens": 2349,
+      "reasoning_tokens": 0,
+      "request_bytes": 11927,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.721784,
+      "input_tokens": 1589,
+      "output_tokens": 82,
+      "total_tokens": 1671,
+      "cached_input_tokens": 1586,
+      "reasoning_tokens": 0,
+      "request_bytes": 7852,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.677087,
+      "input_tokens": 1375,
+      "output_tokens": 70,
+      "total_tokens": 1445,
+      "cached_input_tokens": 1372,
+      "reasoning_tokens": 0,
+      "request_bytes": 7302,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.500497,
+      "input_tokens": 1467,
+      "output_tokens": 67,
+      "total_tokens": 1534,
+      "cached_input_tokens": 1464,
+      "reasoning_tokens": 0,
+      "request_bytes": 7743,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.652124,
+      "input_tokens": 2426,
+      "output_tokens": 147,
+      "total_tokens": 2573,
+      "cached_input_tokens": 2423,
+      "reasoning_tokens": 0,
+      "request_bytes": 13170,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.75848,
+      "input_tokens": 2124,
+      "output_tokens": 102,
+      "total_tokens": 2226,
+      "cached_input_tokens": 2121,
+      "reasoning_tokens": 0,
+      "request_bytes": 11732,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.693028,
+      "input_tokens": 1267,
+      "output_tokens": 84,
+      "total_tokens": 1351,
+      "cached_input_tokens": 1264,
+      "reasoning_tokens": 0,
+      "request_bytes": 6694,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.007782,
+      "input_tokens": 1709,
+      "output_tokens": 139,
+      "total_tokens": 1848,
+      "cached_input_tokens": 1706,
+      "reasoning_tokens": 0,
+      "request_bytes": 9083,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.551387,
+      "input_tokens": 1460,
+      "output_tokens": 80,
+      "total_tokens": 1540,
+      "cached_input_tokens": 1457,
+      "reasoning_tokens": 0,
+      "request_bytes": 7786,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.065528,
+      "input_tokens": 2340,
+      "output_tokens": 119,
+      "total_tokens": 2459,
+      "cached_input_tokens": 2337,
+      "reasoning_tokens": 0,
+      "request_bytes": 11643,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 3.708209,
+      "input_tokens": 2028,
+      "output_tokens": 132,
+      "total_tokens": 2160,
+      "cached_input_tokens": 2025,
+      "reasoning_tokens": 0,
+      "request_bytes": 10105,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.701077,
+      "input_tokens": 1863,
+      "output_tokens": 105,
+      "total_tokens": 1968,
+      "cached_input_tokens": 1860,
+      "reasoning_tokens": 0,
+      "request_bytes": 10186,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.470341,
+      "input_tokens": 1322,
+      "output_tokens": 74,
+      "total_tokens": 1396,
+      "cached_input_tokens": 1319,
+      "reasoning_tokens": 0,
+      "request_bytes": 7058,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.311138,
+      "input_tokens": 2275,
+      "output_tokens": 98,
+      "total_tokens": 2373,
+      "cached_input_tokens": 2272,
+      "reasoning_tokens": 0,
+      "request_bytes": 12095,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.751849,
+      "input_tokens": 1483,
+      "output_tokens": 69,
+      "total_tokens": 1552,
+      "cached_input_tokens": 1480,
+      "reasoning_tokens": 0,
+      "request_bytes": 7819,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.199407,
+      "input_tokens": 2758,
+      "output_tokens": 183,
+      "total_tokens": 2941,
+      "cached_input_tokens": 2755,
+      "reasoning_tokens": 0,
+      "request_bytes": 13971,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.75372,
+      "input_tokens": 2488,
+      "output_tokens": 139,
+      "total_tokens": 2627,
+      "cached_input_tokens": 2485,
+      "reasoning_tokens": 0,
+      "request_bytes": 13309,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.122416,
+      "input_tokens": 2930,
+      "output_tokens": 111,
+      "total_tokens": 3041,
+      "cached_input_tokens": 2927,
+      "reasoning_tokens": 0,
+      "request_bytes": 14320,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.743426,
+      "input_tokens": 1612,
+      "output_tokens": 93,
+      "total_tokens": 1705,
+      "cached_input_tokens": 1609,
+      "reasoning_tokens": 0,
+      "request_bytes": 8869,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.883808,
+      "input_tokens": 2086,
+      "output_tokens": 120,
+      "total_tokens": 2206,
+      "cached_input_tokens": 2083,
+      "reasoning_tokens": 0,
+      "request_bytes": 10466,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.942153,
+      "input_tokens": 2452,
+      "output_tokens": 139,
+      "total_tokens": 2591,
+      "cached_input_tokens": 2449,
+      "reasoning_tokens": 0,
+      "request_bytes": 13326,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.932804,
+      "input_tokens": 2699,
+      "output_tokens": 141,
+      "total_tokens": 2840,
+      "cached_input_tokens": 2696,
+      "reasoning_tokens": 0,
+      "request_bytes": 14177,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.556194,
+      "input_tokens": 2510,
+      "output_tokens": 157,
+      "total_tokens": 2667,
+      "cached_input_tokens": 2507,
+      "reasoning_tokens": 0,
+      "request_bytes": 13423,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.049073,
+      "input_tokens": 1799,
+      "output_tokens": 97,
+      "total_tokens": 1896,
+      "cached_input_tokens": 1796,
+      "reasoning_tokens": 0,
+      "request_bytes": 9264,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.036135,
+      "input_tokens": 2618,
+      "output_tokens": 162,
+      "total_tokens": 2780,
+      "cached_input_tokens": 2615,
+      "reasoning_tokens": 0,
+      "request_bytes": 13781,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.734557,
+      "input_tokens": 1468,
+      "output_tokens": 80,
+      "total_tokens": 1548,
+      "cached_input_tokens": 1465,
+      "reasoning_tokens": 0,
+      "request_bytes": 7815,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.263491,
+      "input_tokens": 2595,
+      "output_tokens": 153,
+      "total_tokens": 2748,
+      "cached_input_tokens": 2592,
+      "reasoning_tokens": 0,
+      "request_bytes": 13228,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.12408,
+      "input_tokens": 2627,
+      "output_tokens": 149,
+      "total_tokens": 2776,
+      "cached_input_tokens": 2624,
+      "reasoning_tokens": 0,
+      "request_bytes": 14367,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.371272,
+      "input_tokens": 1419,
+      "output_tokens": 82,
+      "total_tokens": 1501,
+      "cached_input_tokens": 1416,
+      "reasoning_tokens": 0,
+      "request_bytes": 7487,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.891903,
+      "input_tokens": 2398,
+      "output_tokens": 109,
+      "total_tokens": 2507,
+      "cached_input_tokens": 2395,
+      "reasoning_tokens": 0,
+      "request_bytes": 12122,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.217643,
+      "input_tokens": 2839,
+      "output_tokens": 140,
+      "total_tokens": 2979,
+      "cached_input_tokens": 2836,
+      "reasoning_tokens": 0,
+      "request_bytes": 16251,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.863909,
+      "input_tokens": 1498,
+      "output_tokens": 80,
+      "total_tokens": 1578,
+      "cached_input_tokens": 1495,
+      "reasoning_tokens": 0,
+      "request_bytes": 8045,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.890372,
+      "input_tokens": 1768,
+      "output_tokens": 97,
+      "total_tokens": 1865,
+      "cached_input_tokens": 1765,
+      "reasoning_tokens": 0,
+      "request_bytes": 9092,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.976677,
+      "input_tokens": 2605,
+      "output_tokens": 148,
+      "total_tokens": 2753,
+      "cached_input_tokens": 2602,
+      "reasoning_tokens": 0,
+      "request_bytes": 14167,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.665943,
+      "input_tokens": 1375,
+      "output_tokens": 82,
+      "total_tokens": 1457,
+      "cached_input_tokens": 1372,
+      "reasoning_tokens": 0,
+      "request_bytes": 7525,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.78068,
+      "input_tokens": 2515,
+      "output_tokens": 135,
+      "total_tokens": 2650,
+      "cached_input_tokens": 2512,
+      "reasoning_tokens": 0,
+      "request_bytes": 12570,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.415926,
+      "input_tokens": 2604,
+      "output_tokens": 173,
+      "total_tokens": 2777,
+      "cached_input_tokens": 2601,
+      "reasoning_tokens": 0,
+      "request_bytes": 13330,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.079978,
+      "input_tokens": 2601,
+      "output_tokens": 138,
+      "total_tokens": 2739,
+      "cached_input_tokens": 2598,
+      "reasoning_tokens": 0,
+      "request_bytes": 13818,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.871233,
+      "input_tokens": 2742,
+      "output_tokens": 83,
+      "total_tokens": 2825,
+      "cached_input_tokens": 2739,
+      "reasoning_tokens": 0,
+      "request_bytes": 15738,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 2.65305,
+      "input_tokens": 3746,
+      "output_tokens": 85,
+      "total_tokens": 3831,
+      "cached_input_tokens": 3743,
+      "reasoning_tokens": 0,
+      "request_bytes": 21092,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.842677,
+      "input_tokens": 2751,
+      "output_tokens": 105,
+      "total_tokens": 2856,
+      "cached_input_tokens": 2748,
+      "reasoning_tokens": 0,
+      "request_bytes": 13966,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.620633,
+      "input_tokens": 2421,
+      "output_tokens": 110,
+      "total_tokens": 2531,
+      "cached_input_tokens": 2418,
+      "reasoning_tokens": 0,
+      "request_bytes": 12938,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.672777,
+      "input_tokens": 2663,
+      "output_tokens": 105,
+      "total_tokens": 2768,
+      "cached_input_tokens": 2660,
+      "reasoning_tokens": 0,
+      "request_bytes": 13471,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.6818,
+      "input_tokens": 4043,
+      "output_tokens": 89,
+      "total_tokens": 4132,
+      "cached_input_tokens": 4040,
+      "reasoning_tokens": 0,
+      "request_bytes": 20202,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.654138,
+      "input_tokens": 4617,
+      "output_tokens": 85,
+      "total_tokens": 4702,
+      "cached_input_tokens": 4614,
+      "reasoning_tokens": 0,
+      "request_bytes": 23403,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    },
+    {
+      "component": "report_judge",
+      "iteration": null,
+      "model": "gpt-6-sol",
+      "attempt": 1,
+      "status": "ok",
+      "reason": null,
+      "latency_seconds": 1.839179,
+      "input_tokens": 4140,
+      "output_tokens": 83,
+      "total_tokens": 4223,
+      "cached_input_tokens": 4137,
+      "reasoning_tokens": 0,
+      "request_bytes": 22399,
+      "estimated_tokens": null,
+      "budgeted": true,
+      "usage_estimated": false
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "doi": "10.3390/vaccines9101121",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:27:51.218186+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          30
+        ]
+      ],
+      "date-time": "2026-11-30T17:18:32Z",
+      "timestamp": 1796059112373,
+      "version": "4.11.3"
+    },
+    "reference-count": 41,
+    "publisher": "MDPI AG",
+    "issue": "10",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              10,
+              1
+            ]
+          ],
+          "date-time": "2021-10-01T00:00:00Z",
+          "timestamp": 1633046400000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/100014013",
+        "name": "UK Research and Innovation",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "ES/W001721/1"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "ES/W001721/1"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100014013",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Vaccines"
+    ],
+    "abstract": "<jats:p>COVID-19 has disproportionately affected minority ethnic groups in the United Kingdom. To maximise the effectiveness of the vaccination programme, it is important to understand and address disparities in vaccine uptake. The aim of this review was to identify factors influencing COVID-19 vaccination uptake between minority ethnic groups in the UK. A search was undertaken in peer-reviewed databases, polling websites and grey literature from January 2020–May 2021. Studies were included if they reported data on vaccine uptake or the reasons for or against accepting the COVID-19 vaccination for minority ethnic groups in the UK. Twenty-one papers met the inclusion criteria, all of which were rated as either good or moderate quality. Ethnic minority status was associated with higher vaccine hesitancy and lower vaccine uptake compared with White British groups. Barriers included pre-existing mistrust of formal services, lack of information about the vaccine’s safety, misinformation, inaccessible communications, and logistical issues. Facilitators included inclusive communications which address vaccine concerns via trusted communicators and increased visibility of minority ethnic groups in the media. Community engagement to address the concerns and informational needs of minority ethnic groups using trusted and collaborative community and healthcare networks is likely to increase vaccine equity and uptake.</jats:p>",
+    "DOI": "10.3390/vaccines9101121",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          10,
+          11
+        ]
+      ],
+      "date-time": "2021-10-11T01:59:47Z",
+      "timestamp": 1633917587000
+    },
+    "page": "1121",
+    "update-policy": "https://doi.org/10.3390/mdpi_crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 102,
+    "title": [
+      "A Rapid Systematic Review of Factors Influencing COVID-19 Vaccination Uptake in Minority Ethnic Groups in the UK"
+    ],
+    "prefix": "10.3390",
+    "volume": "9",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-6651-6400",
+        "authenticated-orcid": false,
+        "given": "Atiya",
+        "family": "Kamal",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, Birmingham City University, Birmingham B4 7BD, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ava",
+        "family": "Hodson",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of War Studies, Strand Campus, King’s College London, London WC2R 2LS, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Julia M.",
+        "family": "Pearce",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of War Studies, Strand Campus, King’s College London, London WC2R 2LS, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "1968",
+    "published-online": {
+      "date-parts": [
+        [
+          2021,
+          10,
+          1
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "ref_1",
+        "doi-asserted-by": "crossref",
+        "first-page": "m4845",
+        "DOI": "10.1136/bmj.m4845",
+        "article-title": "Cultural competence in covid-19 vaccine rollout",
+        "volume": "371",
+        "author": "Hanif",
+        "year": "2020",
+        "journal-title": "BMJ"
+      },
+      {
+        "key": "ref_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "100630",
+        "DOI": "10.1016/j.eclinm.2020.100630",
+        "article-title": "Ethnicity and clinical outcomes in COVID-19: A systematic review and meta-analysis",
+        "volume": "12",
+        "author": "Sze",
+        "year": "2020",
+        "journal-title": "EClinicalMedicine"
+      },
+      {
+        "key": "ref_3",
+        "unstructured": "Office for National Statistics (2021). Coronavirus and Vaccine Hesitancy, Great Britain: 31 March to 25 April 2021, Office for National Statistics."
+      },
+      {
+        "key": "ref_4",
+        "doi-asserted-by": "crossref",
+        "first-page": "4161",
+        "DOI": "10.1016/j.vaccine.2015.04.036",
+        "article-title": "SAGE Working Group on Vaccine Hesitancy. Vaccine hesitancy: Definition, scope and determinants",
+        "volume": "33",
+        "author": "MacDonald",
+        "year": "2015",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "ref_5",
+        "unstructured": "SAGE Ethnicity Group (2021, January 04). Factors Influencing COVID-19 Vaccine Uptake among Minority Ethnic Groups, Available online: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/952716/s0979-factors-influencing-vaccine-uptake-minority-ethnic-groups.pdf."
+      },
+      {
+        "key": "ref_6",
+        "unstructured": "Gov.UK (2021, September 01). UK Population by Ethnicity, Available online: https://www.ethnicity-facts-figures.service.gov.uk/uk-population-by-ethnicity/national-and-regional-populations/population-of-england-and-wales/latest."
+      },
+      {
+        "key": "ref_7",
+        "doi-asserted-by": "crossref",
+        "first-page": "240",
+        "DOI": "10.1177/01410768211001581",
+        "article-title": "COVID-19 vaccine allocation: Addressing the United Kingdom’s colour-blind strategy",
+        "volume": "114",
+        "author": "Osama",
+        "year": "2021",
+        "journal-title": "J. R. Soc. Med."
+      },
+      {
+        "key": "ref_8",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kamal, A., Rubin, J., and Rogers, B. (2021). Using behavioural science to develop public health messages for racial and ethnic minority communities during COVID-19. PsyArXiv.",
+        "DOI": "10.31234/osf.io/6qtc2"
+      },
+      {
+        "key": "ref_9",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Moher, D., Liberati, A., Tetzlaff, J., Altman, D.G., and PRISMA Group (2009). Preferred reporting items for systematic reviews and meta-analyses: The PRISMA statement. PLoS Med., 6.",
+        "DOI": "10.1371/journal.pmed.1000097"
+      },
+      {
+        "key": "ref_10",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kamal, A., Pearce, J., Hodson, A., and A Rapid Systematic Review of Factors Influencing COVID-19 Vaccination Uptake in Minority Ethnic Groups in the UK (2021, July 20). PROSPERO 2021 CRD42021253728. Available online: https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD42021253728.",
+        "DOI": "10.3390/vaccines9101121"
+      },
+      {
+        "key": "ref_11",
+        "first-page": "285",
+        "article-title": "The Mixed Methods Appraisal Tool (MMAT) version 2018 for information professionals and researchers",
+        "volume": "34",
+        "author": "Hong",
+        "year": "2018",
+        "journal-title": "Educ. Inf."
+      },
+      {
+        "key": "ref_12",
+        "doi-asserted-by": "crossref",
+        "first-page": "4046",
+        "DOI": "10.1016/j.vaccine.2021.06.018",
+        "article-title": "Parental attitudes towards mandatory vaccination: A systematic review",
+        "volume": "39",
+        "author": "Smith",
+        "year": "2021",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "ref_13",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Allington, D., McAndrew, S., Moxham-Hall, V., and Duffy, B. (2021). Coronavirus conspiracy suspicions, general vaccine attitudes, trust and coronavirus information source as predictors of vaccine hesitancy among UK residents during the COVID-19 pandemic. Psychol. Med., 1–12.",
+        "DOI": "10.1017/S0033291721001434"
+      },
+      {
+        "key": "ref_14",
+        "doi-asserted-by": "crossref",
+        "first-page": "2595",
+        "DOI": "10.1016/j.vaccine.2021.02.054",
+        "article-title": "Media usage predicts intention to be vaccinated against SARS-CoV-2 in the US and the UK",
+        "volume": "39",
+        "author": "Allington",
+        "year": "2021",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "ref_15",
+        "doi-asserted-by": "crossref",
+        "first-page": "7789",
+        "DOI": "10.1016/j.vaccine.2020.10.027",
+        "article-title": "Parents’ and guardians’ views on the acceptability of a future COVID-19 vaccine: A multi-methods study in England",
+        "volume": "38",
+        "author": "Bell",
+        "year": "2020",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "ref_16",
+        "unstructured": "British Red Cross (2021). New Research into COVID-19 Vaccine Hesitancy: Family Conversations Could Be Key to Increasing Take Up in B.A.M.E Communities, Suggests Poll, British Red Cross."
+      },
+      {
+        "key": "ref_17",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Freeman, D., Loe, B.S., Chadwick, A., Vaccari, C., Waite, F., Rosebrock, L., Jenner, L., Petit, A., Lewandowsky, S., and Vanderslott, S. (2020). COVID-19 vaccine hesitancy in the UK: The Oxford coronavirus explanations, attitudes, and narratives survey (Oceans) II. Psychol. Med., 1–15.",
+        "DOI": "10.1017/S0033291720005188"
+      },
+      {
+        "key": "ref_18",
+        "unstructured": "Healthwatch (2021, September 01). Getting to Vaccine Centres More of a Barrier for Black Communities. Available online: https://www.healthwatch.co.uk/news/2021-02-22/getting-vaccine-centres-more-barrier-black-communities."
+      },
+      {
+        "key": "ref_19",
+        "unstructured": "(2021, September 01). Healthwatch Camden. Black, Asian and Minority Ethnic Views on the COVID-19 Vaccine. Available online: https://healthwatchcamden.co.uk/resources/black-asian-and-minority-ethnic-views-covid-19-vaccine."
+      },
+      {
+        "key": "ref_20",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Woolf, K., McManus, I.C., Martin, C.A., Nellums, L.B., Guyatt, A.L., Melbourne, C., Bryant, L., Gogoi, M., Wobi, F., and Al-Oraibi, A. (2021). Ethnic differences in SARS-CoV-2 vaccine hesitancy in United Kingdom healthcare workers: Results from the UK-REACH prospective nationwide cohort study. Lancet Reg. Health Eur., 100180. In press.",
+        "DOI": "10.1016/j.lanepe.2021.100180"
+      },
+      {
+        "key": "ref_21",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Nguyen, L.H., Joshi, A.D., Drew, D.A., Merino, J., Ma, W., Lo, C.H., Kwon, S., Wang, K., Graham, M.S., and Polidori, L. (2021). Racial and ethnic differences in COVID-19 vaccine hesitancy and uptake. medRxiv.",
+        "DOI": "10.1101/2021.02.25.21252402"
+      },
+      {
+        "key": "ref_22",
+        "doi-asserted-by": "crossref",
+        "first-page": "41",
+        "DOI": "10.1016/j.bbi.2021.03.008",
+        "article-title": "Predictors of COVID-19 vaccine hesitancy in the UK household longitudinal study",
+        "volume": "94",
+        "author": "Robertson",
+        "year": "2021",
+        "journal-title": "Brain Behav. Immun."
+      },
+      {
+        "key": "ref_23",
+        "unstructured": "Royal Society for Public Health (2020). New Poll Finds Ethnic Minority Groups Less likely to Want COVID Vaccine, Royal Society for Public Health."
+      },
+      {
+        "key": "ref_24",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Williams, L., Flowers, P., McLeod, J., Young, D., and Rollins, L. (2021). The Catalyst Project Team. Social Patterning and Stability of Intention to Accept a COVID-19 Vaccine in Scotland: Will Those Most at Risk Accept a Vaccine?. Vaccines, 9.",
+        "DOI": "10.3390/vaccines9010017"
+      },
+      {
+        "key": "ref_25",
+        "unstructured": "You Gov (2021, September 01). Who Do BAME Britons Trust When It Comes to COVID-19?, Available online: https://yougov.co.uk/topics/politics/articles-reports/2021/03/17/who-do-bame-britons-trust-when-it-comes-covid-19."
+      },
+      {
+        "key": "ref_26",
+        "unstructured": "Office for National Statistics (2021). Coronavirus and Vaccination Rates in People Aged 70 Years and over by Socio-Demographic Characteristic, England: 8 December 2020 to 11 March 2021, Office for National Statistics."
+      },
+      {
+        "key": "ref_27",
+        "unstructured": "Office for National Statistics (2021). Coronavirus and Vaccination Rates in People Aged 50 Years and over by Socio-Demographic Characteristic, England: 8 December 2020 to 12 April 2021, Office for National Statistics."
+      },
+      {
+        "key": "ref_28",
+        "unstructured": "MacKenna, B., Curtis, H.J., Morton, C.E., Inglesby, P., Walker, A.J., Morley, J., Mehrkar, A., Bacon, S., Hickman, G., and Bates, C. (2021). Trends, regional variation, and clinical characteristics of COVID-19 vaccine recipients: A retrospective cohort study in 23.4 million patients using OpenSAFELY. MedRxiv."
+      },
+      {
+        "key": "ref_29",
+        "unstructured": "Curtis, H.J., Inglesby, P., Morton, C.E., MacKenna, B., Walker, A.J., Morley, J., Mehrkar, A., Bacon, S., Hickman, G., and Bates, C. (2021). Trends and clinical characteristics of COVID-19 vaccine recipients: A federated analysis of 57.9 million patients’ primary care records in situ using OpenSAFELY. medRxiv."
+      },
+      {
+        "key": "ref_30",
+        "doi-asserted-by": "crossref",
+        "first-page": "e583",
+        "DOI": "10.3399/BJGP.2021.0028",
+        "article-title": "Impact of COVID-19 on Migrants’ Access to Primary Care and Implications for Vaccine Roll Out: A National Qualitative Study",
+        "volume": "71",
+        "author": "Knights",
+        "year": "2021",
+        "journal-title": "Br. J. Gen. Pract."
+      },
+      {
+        "key": "ref_31",
+        "unstructured": "Caribbean and African Health Network (2021). COVID-19 Vaccines and the Caribbean and African Community, Caribbean and African Health Network. Covid-19 Vaccines Event Report."
+      },
+      {
+        "key": "ref_32",
+        "doi-asserted-by": "crossref",
+        "first-page": "1158",
+        "DOI": "10.1111/hex.13240",
+        "article-title": "Understanding COVID-19 misinformation and vaccine hesitancy in context: Findings from a qualitative study involving citizens in Bradford, UK",
+        "volume": "24",
+        "author": "Lockyer",
+        "year": "2021",
+        "journal-title": "Health Expect."
+      },
+      {
+        "key": "ref_33",
+        "unstructured": "Barts Health NHS Trust (2021). Staff Share COVID-19 Vaccine Messages in 19 Languages, Barts Health NHS Trust."
+      },
+      {
+        "key": "ref_34",
+        "unstructured": "Department of Health and Social Care (2021). Community Champions to Give COVID-19 Vaccine Advice and Boost Take up, Department of Health and Social Care."
+      },
+      {
+        "key": "ref_35",
+        "unstructured": "(2021, September 01). Scientific Advisory Group for Emergencies. Role of Community Champions Networks to Increase Engagement in Context of COVID-19: Evidence and Best Practice, Available online: https://www.gov.uk/government/publications/role-of-community-champions-networks-to-increase-engagement-in-context-of-covid-19-evidence-and-best-practice-22-october-2020."
+      },
+      {
+        "key": "ref_36",
+        "unstructured": "Bulmer, S., Mordaunt, E., Penniston, R., Biddle, M., and Shand, J. (2021). Delivering the COVID-19 vaccine across London: Evaluation Report."
+      },
+      {
+        "key": "ref_37",
+        "unstructured": "National Health Service (2021, September 16). COVID-19 Vaccinations. August 2021., Available online: https://www.england.nhs.uk/statistics/statistical-work-areas/covid-19-vaccinations/."
+      },
+      {
+        "key": "ref_38",
+        "unstructured": "CDC Centers for Disease Control and Prevention (2021, September 16). COVID Data Tracker, September 2021., Available online: https://covid.cdc.gov/covid-data-tracker/#vaccination-demographics-trends."
+      },
+      {
+        "key": "ref_39",
+        "unstructured": "Scientific Advisory Group for Emergencies (2021, September 01). Evidence Summary of Impacts to Date of Public Health Communications to Minority Ethnic Groups and Related Challenges, Available online: https://www.gov.uk/government/publications/evidence-summary-of-impacts-to-date-of-public-health-communications-to-minority-ethnic-groups-and-related-challenges-23-september-2020."
+      },
+      {
+        "key": "ref_40",
+        "unstructured": "The Finance Info (2021, July 26). Vaccine Uptake Rises among England’s Ethnic Minorities, Available online: https://thefinanceinfo.com/2021/04/23/vaccine-uptake-rises-among-englands-ethnic-minorities/."
+      },
+      {
+        "key": "ref_41",
+        "unstructured": "Gov.UK (2021, September 16). JCVI Issues Updated Advice on COVID-19 Booster Vaccination, Available online: https://www.gov.uk/government/news/jcvi-issues-updated-advice-on-covid-19-booster-vaccination."
+      }
+    ],
+    "container-title": [
+      "Vaccines"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.mdpi.com/2076-393X/9/10/1121/pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          10,
+          11
+        ]
+      ],
+      "date-time": "2025-10-11T07:08:30Z",
+      "timestamp": 1760166510000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.mdpi.com/2076-393X/9/10/1121"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          10,
+          1
+        ]
+      ]
+    },
+    "references-count": 41,
+    "journal-issue": {
+      "issue": "10",
+      "published-online": {
+        "date-parts": [
+          [
+            2021,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "vaccines9101121"
+    ],
+    "URL": "https://doi.org/10.3390/vaccines9101121",
+    "relation": {},
+    "ISSN": [
+      "2076-393X"
+    ],
+    "issn-type": [
+      {
+        "value": "2076-393X",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          10,
+          1
+        ]
+      ]
+    }
+  }
+}

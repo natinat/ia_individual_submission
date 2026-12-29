@@ -1,0 +1,537 @@
+{
+  "doi": "10.60097/acig/191942",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:28:16.843174+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          2
+        ]
+      ],
+      "date-time": "2026-12-02T12:05:02Z",
+      "timestamp": 1796213102909,
+      "version": "4.11.3"
+    },
+    "reference-count": 48,
+    "publisher": "NASK National Research Institute",
+    "issue": "2",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              9,
+              1
+            ]
+          ],
+          "date-time": "2024-09-01T00:00:00Z",
+          "timestamp": 1725148800000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              9,
+              1
+            ]
+          ],
+          "date-time": "2024-09-01T00:00:00Z",
+          "timestamp": 1725148800000
+        },
+        "content-version": "am",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              9,
+              1
+            ]
+          ],
+          "date-time": "2024-09-01T00:00:00Z",
+          "timestamp": 1725148800000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Applied Cybersecurity &amp; Internet Governance"
+    ],
+    "abstract": "<jats:p>In the contemporary digital landscape, cyber-attacks and incidents have placed cyber-security at the forefront of priorities in organisations. As organisations face cyber risks, it becomes imperative to implement and comply with various cyber-security policies. However, due to factors such as policy complexity and resistance from employees, compliance can be a challenging task. The study, which took a comprehensive approach, investigated the variables that affect an organisation's adherence to cyber-security policies. The findings of this study provide insights into the challenges and factors influencing compliance with cyber-security policies in organisations. A case study design was chosen as part of a qualitative approach to answer the research question. For data gathering, semi-structured interviews were performed, and existing documents were also considered when available to supplement interviews. The gathered data was meticulously organised, coded, and analysed using the Actor-Network Theory perspective, with a focus on its four moments of translation: problematisation, interessement, enrolment, and mobilisation. The analysis revealed that insider threats and phishing attempts are the two cyber threats that affect organisations; behavioural challenges and enforcement limitations are factors that influence and contribute to the non-compliance of cyber-security policy; phishing exercises and policy development processes are used to enforce cyber-security policies.</jats:p>",
+    "DOI": "10.60097/acig/191942",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          9,
+          3
+        ]
+      ],
+      "date-time": "2024-09-03T04:35:17Z",
+      "timestamp": 1725338117000
+    },
+    "page": "303-321",
+    "source": "Crossref",
+    "is-referenced-by-count": 2,
+    "title": [
+      "An Analysis of Cybersecurity Policy Compliance in Organisations"
+    ],
+    "prefix": "10.60097",
+    "volume": "3",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0004-2221-5106",
+        "authenticated-orcid": false,
+        "given": "Hugues Hermann",
+        "family": "Okigui",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9838-4609",
+        "authenticated-orcid": false,
+        "given": "Johannes Christoffel",
+        "family": "Cronjé",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6029-9145",
+        "authenticated-orcid": false,
+        "given": "Errol Roland",
+        "family": "Francke",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "39520",
+    "published-online": {
+      "date-parts": [
+        [
+          2024,
+          9,
+          1
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "ref-1245610",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-030-56405-6_6"
+      },
+      {
+        "key": "ref-1245611",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/1097198X.2019.1603527"
+      },
+      {
+        "key": "ref-1245612",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/sec.1657"
+      },
+      {
+        "key": "ref-1245613",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.18489/sacj.v52i0.201"
+      },
+      {
+        "key": "ref-1245614",
+        "article-title": "“Acknowledging and Reducing the Knowing and Doing gap in Employee Cybersecurity Compliance,”",
+        "author": "Gundu T",
+        "year": "2019",
+        "unstructured": "Gundu T. (2019). “Acknowledging and Reducing the Knowing and Doing gap in Employee Cybersecurity Compliance,” Proceedings of the 14th International Conference on Cyber Warfare and Security, N van der Waag-Cowling, L Leenen, Eds. Stellenbosch University, South Africa, February 28–March 1, 2019."
+      },
+      {
+        "key": "ref-1245615",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/0144929X.2012.708787"
+      },
+      {
+        "key": "ref-1245616",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/ISEC_a_00266"
+      },
+      {
+        "key": "ref-1245617",
+        "first-page": "170",
+        "article-title": "“Cyberattacks and attack protection,”",
+        "volume": "18",
+        "author": "Hruza P",
+        "year": "2014",
+        "unstructured": "P Hruza, R Sousek, S Szabo. (2014). “Cyberattacks and attack protection,” in World multi-conference on systemics, vol. 18, pp. 170–174 [Online]. Available: https://www.iiis.org/CDs2014/CD2014SCI/SCI_2014/PapersPdf/SA975KW.pdf [Accessed: Jul. 21, 2018].",
+        "journal-title": "World multi-conference on systemics"
+      },
+      {
+        "key": "ref-1245618",
+        "article-title": "“NIST publishes computer security incident handling guide”",
+        "author": "Ferreira F.W",
+        "year": "2012",
+        "unstructured": "F.W Ferreira. (2012). “NIST publishes computer security incident handling guide” [Online]. Available: https://www.hlregulation.com/2012/08/16/nist-publishes-computer-security-incident-handling-guide/ [Accessed: Jun. 22, 2018]."
+      },
+      {
+        "key": "ref-1245619",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2015.05.012"
+      },
+      {
+        "key": "ref-1245620",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1057/9781137021946"
+      },
+      {
+        "key": "ref-1245621",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.giq.2015.02.001"
+      },
+      {
+        "key": "ref-1245622",
+        "volume-title": "Unpublished doctoral dissertation, University Honors College, Middle Tennessee State University, TN",
+        "author": "Marsh D",
+        "year": "2017",
+        "unstructured": "D Marsh. (2017). “Are ethical hackers the best solution for combating the growing world of cybercrime?” Unpublished doctoral dissertation, University Honors College, Middle Tennessee State University, TN [Online]. Available: https://jewlscholar.mtsu.edu/bitstreams/2a3a0af1-5bdf-41dc-859a-8c44c92ffcfb/download [Accessed: Jul. 21, 2018]."
+      },
+      {
+        "key": "ref-1245623",
+        "first-page": "1",
+        "article-title": "Cyber security awareness initiatives in South Africa: a synergy approach",
+        "author": "Dlamini Z",
+        "year": "2012",
+        "unstructured": "Dlamini Z., Modise M., 2012. Cyber security awareness initiatives in South Africa: a synergy approach. In 7th International Conference on Information Warfare and Security. pp. 1–10. [Online] Available at: http://hdl.handle.net/10204/5941 [Accessed: Jan. 21, 2020].",
+        "journal-title": "7th International Conference on Information Warfare and Security"
+      },
+      {
+        "key": "ref-1245624",
+        "article-title": "Presidency website back up after hack",
+        "author": "Citizen",
+        "year": "2018",
+        "unstructured": "Citizen. (2018). Presidency website back up after hack. [Online]. Available: https://citizen.co.za/news/south-africa/1972813/presidency-website-back-up-after-hack/ [Accessed: Apr. 4, 2019]."
+      },
+      {
+        "key": "ref-1245625",
+        "first-page": "1",
+        "volume-title": "HAISA",
+        "author": "Gcaza N",
+        "year": "2015",
+        "unstructured": "N Gcaza, R von Solms, J.J van Vuuren. (2015). “An ontology for a national cybersecurity culture environment,” in: HAISA, pp. 1–10. [Online]. Available: https://www.researchgate.net/publication/306292545 [Accessed: Apr. 16, 2019]."
+      },
+      {
+        "key": "ref-1245626",
+        "first-page": "237",
+        "article-title": "“Comparative analysis of cyberattacks on Estonia, Georgia and Kyrgyzstan,”",
+        "volume": "3",
+        "author": "Kozlowski A",
+        "year": "2014",
+        "unstructured": "A Kozlowski, “Comparative analysis of cyberattacks on Estonia, Georgia and Kyrgyzstan,” European Scientific Journal (ESJ), vol. 3, pp. 237-245, 2014, https://www.researchgate.net/publication/260107032.",
+        "journal-title": "European Scientific Journal (ESJ)"
+      },
+      {
+        "key": "ref-1245627",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/j.1681-4835.2017.tb00590.x"
+      },
+      {
+        "key": "ref-1245628",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2139/ssrn.2135618"
+      },
+      {
+        "key": "ref-1245629",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/1097198X.2015.1108093"
+      },
+      {
+        "key": "ref-1245630",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1504/IJCIS.2013.051608"
+      },
+      {
+        "key": "ref-1245631",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2013.04.004"
+      },
+      {
+        "key": "ref-1245632",
+        "first-page": "1901.02672",
+        "author": "Bada M",
+        "year": "2014",
+        "unstructured": "M Bada, A Sasse, “Cybersecurity awareness campaigns: Why do they fail to change behaviour?” Oxford: Global Cyber Security Capacity Centre, University of Oxford, 2014, arXiv: 1901.02672."
+      },
+      {
+        "key": "ref-1245633",
+        "article-title": "“Cybersecurity in an era with quantum computers: will we be ready?”",
+        "author": "Mosca M",
+        "year": "2015",
+        "unstructured": "M Mosca. (2015). “Cybersecurity in an era with quantum computers: will we be ready?” IACR Cryptology ePrint Archive, p. 1075, [Online]. Available: https://eprint.iacr.org/2015/1075.pdf [Accessed: Apr 19, 2019]."
+      },
+      {
+        "key": "ref-1245634",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/s12913-018-3161-3"
+      },
+      {
+        "key": "ref-1245635",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/HICSS.2014.427"
+      },
+      {
+        "key": "ref-1245636",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9781118241530"
+      },
+      {
+        "key": "ref-1245637",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/25750690"
+      },
+      {
+        "key": "ref-1245638",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11948-014-9551-y"
+      },
+      {
+        "issue": "3",
+        "key": "ref-1245639",
+        "first-page": "2",
+        "article-title": "“The effect of human error on modern security breaches,”",
+        "volume": "1",
+        "author": "Streeter D.C",
+        "year": "2013",
+        "unstructured": "D.C Streeter, “The effect of human error on modern security breaches,” Strategic Informer: Student Publication of the Strategic Intelligence Society, vol. 1, no. 3, p. 2, 2013, https://www.researchgate.net/publication/260107032.",
+        "journal-title": "Strategic Informer: Student Publication of the Strategic Intelligence Society"
+      },
+      {
+        "key": "ref-1245640",
+        "first-page": "92",
+        "volume-title": "Proceedings of CHItaly 2013 doctoral consortium",
+        "author": "Blythe J",
+        "year": "2013",
+        "unstructured": "J Blythe. (2013). “Cybersecurity in the workplace: Understanding and promoting behaviour change,” in: Proceedings of CHItaly 2013 doctoral consortium, pp. 92–101 [Online]. Available: https://nrl.northumbria.ac.uk/id/eprint/14720 [Accessed: Apr. 16, 2019]."
+      },
+      {
+        "key": "ref-1245641",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cose.2009.12.005"
+      },
+      {
+        "key": "ref-1245642",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4135/9781473957954.n10"
+      },
+      {
+        "key": "ref-1245643",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9781118786352.wbieg0532"
+      },
+      {
+        "key": "ref-1245644",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1108/09593840410542466"
+      },
+      {
+        "key": "ref-1245645",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4135/9781529716597"
+      },
+      {
+        "key": "ref-1245646",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.telpol.2015.11.005"
+      },
+      {
+        "key": "ref-1245647",
+        "author": "Latour B",
+        "year": "2007",
+        "unstructured": "B Latour, Reassembling the social: An introduction to actor-network-theory. Oxford: Oxford University Press, 2007."
+      },
+      {
+        "key": "ref-1245648",
+        "article-title": "Using actor–network theory (ANT) doing research",
+        "author": "Dankert R",
+        "year": "2010",
+        "unstructured": "R Dankert. (2010). Using actor–network theory (ANT) doing research. [Online]. Available: www.ritskedankert.nl/publications [Accessed: Apr. 14, 2019]."
+      },
+      {
+        "key": "ref-1245649",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4018/jantti.2013070101"
+      },
+      {
+        "key": "ref-1245650",
+        "volume-title": "The case of Djurslandsnet in Denmark and lessons for rural sub-Saharan Africa",
+        "author": "Williams I",
+        "year": "2014",
+        "unstructured": "I Williams, The role of community based networks in the development of rural broadband. The case of Djurslandsnet in Denmark and lessons for rural sub-Saharan Africa. Munich: Grin Publishing, 2014."
+      },
+      {
+        "key": "ref-1245651",
+        "article-title": "“The social dimension of business models: An actor-network theory perspective,”",
+        "author": "Costa C",
+        "unstructured": "C Costa, P Cunha, “The social dimension of business models: An actor-network theory perspective,” in 21st Americas Conference on Information Systems, AMCIS 2015, Puerto Rico, August 13-15, 2015. Association for Information Systems, 2015. [Online]. Available: https://aisel.aisnet.org/amcis2015/e-Biz/GeneralPresentations/25 [Accessed: Nov. 14, 2023]."
+      },
+      {
+        "issue": "3",
+        "key": "ref-1245652",
+        "first-page": "412",
+        "article-title": "“Games as Actors-Interaction, Play, Design, and Actor Network Theory,”",
+        "volume": "7",
+        "author": "Jessen J. D",
+        "year": "2014",
+        "unstructured": "Jessen J. D., Jessen C. “Games as Actors-Interaction, Play, Design, and Actor Network Theory,” International Journal on Advances in Intelligent Systems, vol. 7, no. 3–4, pp. 412–422, 2014.",
+        "journal-title": "International Journal on Advances in Intelligent Systems"
+      },
+      {
+        "key": "ref-1245653",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/21665095.2015.1026610"
+      },
+      {
+        "key": "ref-1245654",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.28945/2339"
+      },
+      {
+        "key": "ref-1245655",
+        "author": "Edwards S",
+        "year": "2014",
+        "unstructured": "S Edwards, Doing actor-network theory: Integrating network analysis with empirical philosophy in the study of research into genetically modified organisms in New Zealand. Doctoral dissertation, Lincoln University, Lincoln, UK, 2014. [Online]. Available: https://hdl.handle.net/10182/6744 [Accessed: Apr. 14, 2019]."
+      },
+      {
+        "key": "ref-1245656",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/ijmr.12092"
+      },
+      {
+        "key": "ref-1245657",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/20479700.2017.1397340"
+      }
+    ],
+    "container-title": [
+      "Applied Cybersecurity &amp; Internet Governance"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://www.acigjournal.com/pdf-191942-124472",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.acigjournal.com/pdf-191942-124472",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          2
+        ]
+      ],
+      "date-time": "2026-12-02T11:12:51Z",
+      "timestamp": 1796209971000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.acigjournal.com/An-Analysis-of-Cybersecurity-Policy-Compliance-in-Organisations,191942,0,2.html"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          9,
+          1
+        ]
+      ]
+    },
+    "references-count": 48,
+    "journal-issue": {
+      "issue": "2",
+      "published-print": {
+        "date-parts": [
+          [
+            2024
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "191942"
+    ],
+    "URL": "https://doi.org/10.60097/acig/191942",
+    "relation": {},
+    "ISSN": [
+      "2956-3119",
+      "2956-4395"
+    ],
+    "issn-type": [
+      {
+        "value": "2956-3119",
+        "type": "print"
+      },
+      {
+        "value": "2956-4395",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          9,
+          1
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "doi": "10.1001/jamanetworkopen.2020.36469",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:26:50.467849+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ],
+      "date-time": "2026-12-16T15:42:57Z",
+      "timestamp": 1797435777926,
+      "version": "4.11.3"
+    },
+    "reference-count": 32,
+    "publisher": "American Medical Association (AMA)",
+    "issue": "2",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "JAMA Netw Open"
+    ],
+    "abstract": "<jats:sec id=\"ab-zoi201091-4\">\n                    <jats:title>Importance</jats:title>\n                    <jats:p>Clinician burnout is a major risk to the health of the US. Nurses make up most of the health care workforce, and estimating nursing burnout and associated factors is vital for addressing the causes of burnout.</jats:p>\n                  </jats:sec>\n                  <jats:sec id=\"ab-zoi201091-5\">\n                    <jats:title>Objective</jats:title>\n                    <jats:p>To measure rates of nurse burnout and examine factors associated with leaving or considering leaving employment owing to burnout.</jats:p>\n                  </jats:sec>\n                  <jats:sec id=\"ab-zoi201091-6\">\n                    <jats:title>Design, Setting, and Participants</jats:title>\n                    <jats:p>This secondary analysis used cross-sectional survey data collected from April 30 to October 12, 2018, in the National Sample Survey of Registered Nurses in the US. All nurses who responded were included (N = 50 273). Data were analyzed from June 5 to October 1, 2020.</jats:p>\n                  </jats:sec>\n                  <jats:sec id=\"ab-zoi201091-7\">\n                    <jats:title>Exposures</jats:title>\n                    <jats:p>Age, sex, race and ethnicity categorized by self-reported survey question, household income, and geographic region. Data were stratified by workplace setting, hours worked, and dominant function (direct patient care, other function, no dominant function) at work.</jats:p>\n                  </jats:sec>\n                  <jats:sec id=\"ab-zoi201091-8\">\n                    <jats:title>Main Outcomes and Measures</jats:title>\n                    <jats:p>The primary outcomes were the likelihood of leaving employment in the last year owing to burnout or considering leaving employment owing to burnout.</jats:p>\n                  </jats:sec>\n                  <jats:sec id=\"ab-zoi201091-9\">\n                    <jats:title>Results</jats:title>\n                    <jats:p>The weighted sample of 50 273 respondents (representing 3 957 661 nurses nationally) was predominantly female (90.4%) and White (80.7%); the mean (SD) age was 48.7 (0.04) years. Among nurses who reported leaving their job in 2017 (n = 418 769), 31.5% reported burnout as a reason, with lower proportions of nurses reporting burnout in the West (16.6%) and higher proportions in the Southeast (30.0%). Compared with working less than 20 h/wk, nurses who worked more than 40 h/wk had a higher likelihood identifying burnout as a reason they left their job (odds ratio, 3.28; 95% CI, 1.61-6.67). Respondents who reported leaving or considering leaving their job owing to burnout reported a stressful work environment (68.6% and 59.5%, respectively) and inadequate staffing (63.0% and 60.9%, respectively).</jats:p>\n                  </jats:sec>\n                  <jats:sec id=\"ab-zoi201091-10\">\n                    <jats:title>Conclusions and Relevance</jats:title>\n                    <jats:p>These findings suggest that burnout is a significant problem among US nurses who leave their job or consider leaving their job. Health systems should focus on implementing known strategies to alleviate burnout, including adequate nurse staffing and limiting the number of hours worked per shift.</jats:p>\n                  </jats:sec>",
+    "DOI": "10.1001/jamanetworkopen.2020.36469",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          2,
+          8
+        ]
+      ],
+      "date-time": "2021-02-08T07:34:53Z",
+      "timestamp": 1612769693000
+    },
+    "page": "e2036469",
+    "source": "Crossref",
+    "is-referenced-by-count": 599,
+    "title": [
+      "Prevalence of and Factors Associated With Nurse Burnout in the US"
+    ],
+    "prefix": "10.1001",
+    "volume": "4",
+    "author": [
+      {
+        "given": "Megha K.",
+        "family": "Shah",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Family and Preventive Medicine, Emory University School of Medicine, Atlanta, Georgia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nikhila",
+        "family": "Gandrakota",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Family and Preventive Medicine, Emory University School of Medicine, Atlanta, Georgia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jeannie P.",
+        "family": "Cimiotti",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Nell Hodgson Woodruff School of Nursing, Emory University, Atlanta, Georgia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Neena",
+        "family": "Ghose",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Family and Preventive Medicine, Emory University School of Medicine, Atlanta, Georgia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Miranda",
+        "family": "Moore",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Family and Preventive Medicine, Emory University School of Medicine, Atlanta, Georgia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mohammed K.",
+        "family": "Ali",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Global Health, Rollins School of Public Health, Emory University, Atlanta, Georgia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "10",
+    "published-online": {
+      "date-parts": [
+        [
+          2021,
+          2,
+          4
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "issue": "4",
+        "key": "zoi201091r4",
+        "doi-asserted-by": "publisher",
+        "first-page": "357",
+        "DOI": "10.1093/intqhc/mzr022",
+        "article-title": "Importance of work environments on hospital outcomes in nine countries.",
+        "volume": "23",
+        "author": "Aiken",
+        "year": "2011",
+        "journal-title": "Int J Qual Health Care"
+      },
+      {
+        "issue": "6",
+        "key": "zoi201091r8",
+        "doi-asserted-by": "publisher",
+        "first-page": "2214",
+        "DOI": "10.3390/ijerph10062214",
+        "article-title": "Burnout in relation to specific contributing factors and health outcomes among nurses: a systematic review.",
+        "volume": "10",
+        "author": "Khamisa",
+        "year": "2013",
+        "journal-title": "Int J Environ Res Public Health"
+      },
+      {
+        "issue": "2",
+        "key": "zoi201091r9",
+        "doi-asserted-by": "publisher",
+        "first-page": "99",
+        "DOI": "10.1002/(ISSN)1099-1379",
+        "article-title": "The measurement of experienced burnout.",
+        "volume": "2",
+        "author": "Maslach",
+        "year": "1981",
+        "journal-title": "J Organ Behav."
+      },
+      {
+        "issue": "2",
+        "key": "zoi201091r10",
+        "doi-asserted-by": "publisher",
+        "first-page": "202",
+        "DOI": "10.1377/hlthaff.2010.0100",
+        "article-title": "Nurses’ widespread job dissatisfaction, burnout, and frustration with health benefits signal problems for patient care.",
+        "volume": "30",
+        "author": "McHugh",
+        "year": "2011",
+        "journal-title": "Health Aff (Millwood)"
+      },
+      {
+        "issue": "7",
+        "key": "zoi201091r11",
+        "doi-asserted-by": "publisher",
+        "first-page": "1414",
+        "DOI": "10.1097/CCM.0000000000001885",
+        "article-title": "An Official Critical Care Societies collaborative statement: burnout syndrome in critical care healthcare professionals: a call for action.",
+        "volume": "44",
+        "author": "Moss",
+        "year": "2016",
+        "journal-title": "Crit Care Med"
+      },
+      {
+        "issue": "16",
+        "key": "zoi201091r13",
+        "doi-asserted-by": "publisher",
+        "first-page": "1987",
+        "DOI": "10.1001/jama.288.16.1987",
+        "article-title": "Hospital nurse staffing and patient mortality, nurse burnout, and job dissatisfaction.",
+        "volume": "288",
+        "author": "Aiken",
+        "year": "2002",
+        "journal-title": "JAMA"
+      },
+      {
+        "key": "zoi201091r15",
+        "article-title": "Chronic hospital nurse understaffing meets COVID-19: an observational study.",
+        "author": "Lasater",
+        "journal-title": "BMJ Qual Saf"
+      },
+      {
+        "key": "zoi201091r16",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1097/NCQ.0000000000000475",
+        "article-title": "System-level improvements in work environments lead to lower nurse burnout and higher patient satisfaction.",
+        "author": "Brooks Carthon",
+        "journal-title": "J Nurs Care Qual"
+      },
+      {
+        "issue": "2",
+        "key": "zoi201091r17",
+        "doi-asserted-by": "publisher",
+        "first-page": "195",
+        "DOI": "10.1016/j.ijnurstu.2012.07.014",
+        "article-title": "Changes in hospital nurse work environments and nurse job outcomes: an analysis of panel data.",
+        "volume": "50",
+        "author": "Kutney-Lee",
+        "year": "2013",
+        "journal-title": "Int J Nurs Stud"
+      },
+      {
+        "issue": "6",
+        "key": "zoi201091r18",
+        "doi-asserted-by": "publisher",
+        "first-page": "550",
+        "DOI": "10.1097/MLR.0000000000000355",
+        "article-title": "Changes in patient and nurse outcomes associated with Magnet hospital recognition.",
+        "volume": "53",
+        "author": "Kutney-Lee",
+        "year": "2015",
+        "journal-title": "Med Care"
+      },
+      {
+        "issue": "10",
+        "key": "zoi201091r19",
+        "doi-asserted-by": "publisher",
+        "first-page": "428",
+        "DOI": "10.1097/NNA.0b013e31822eddbc",
+        "article-title": "Nurse outcomes in Magnet® and non-Magnet hospitals.",
+        "volume": "41",
+        "author": "Kelly",
+        "year": "2011",
+        "journal-title": "J Nurs Adm"
+      },
+      {
+        "issue": "4",
+        "key": "zoi201091r21",
+        "doi-asserted-by": "publisher",
+        "first-page": "34",
+        "DOI": "10.1097/01.NAJ.0000463025.42388.10",
+        "article-title": "CE: The potential effects of sleep loss on a nurse’s health.",
+        "volume": "115",
+        "author": "Eanes",
+        "year": "2015",
+        "journal-title": "Am J Nurs"
+      },
+      {
+        "issue": "5",
+        "key": "zoi201091r22",
+        "doi-asserted-by": "publisher",
+        "first-page": "1022",
+        "DOI": "10.1016/j.chest.2019.07.008",
+        "article-title": "The impact of sleep and circadian disorders on physician burnout.",
+        "volume": "156",
+        "author": "Stewart",
+        "year": "2019",
+        "journal-title": "Chest"
+      },
+      {
+        "issue": "1",
+        "key": "zoi201091r23",
+        "doi-asserted-by": "publisher",
+        "first-page": "17",
+        "DOI": "10.1097/NNA.0000000000000016",
+        "article-title": "Sleep deprivation and error in nurses who work the night shift.",
+        "volume": "44",
+        "author": "Johnson",
+        "year": "2014",
+        "journal-title": "J Nurs Adm"
+      },
+      {
+        "issue": "1",
+        "key": "zoi201091r24",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0190607",
+        "article-title": "Sleep and biological parameters in professional burnout: a psychophysiological characterization.",
+        "volume": "13",
+        "author": "Metlaine",
+        "year": "2018",
+        "journal-title": "PLoS One"
+      },
+      {
+        "issue": "1",
+        "key": "zoi201091r25",
+        "doi-asserted-by": "publisher",
+        "first-page": "101",
+        "DOI": "10.1111/inr.2012.59.issue-1",
+        "article-title": "Emotional exhaustion of nursing staff: influence of emotional annoyance and resilience.",
+        "volume": "59",
+        "author": "García",
+        "year": "2012",
+        "journal-title": "Int Nurs Rev"
+      },
+      {
+        "issue": "11-12",
+        "key": "zoi201091r26",
+        "doi-asserted-by": "publisher",
+        "first-page": "1654",
+        "DOI": "10.1111/jcn.2010.19.issue-11-12",
+        "article-title": "Burnout in nurses: the relationship between social capital in hospitals and emotional exhaustion.",
+        "volume": "19",
+        "author": "Kowalski",
+        "year": "2010",
+        "journal-title": "J Clin Nurs"
+      },
+      {
+        "key": "zoi201091r27",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijnurstu.2020.103637",
+        "article-title": "Implications for COVID-19: a systematic review of nurses’ experiences of working in acute care hospital settings during a respiratory pandemic.",
+        "volume": "111",
+        "author": "Fernandez",
+        "year": "2020",
+        "journal-title": "Int J Nurs Stud"
+      },
+      {
+        "issue": "5",
+        "key": "zoi201091r28",
+        "doi-asserted-by": "publisher",
+        "first-page": "473",
+        "DOI": "10.1177/1062860619873217",
+        "article-title": "United States registered nurse workforce report card and shortage forecast.",
+        "volume": "34",
+        "author": "Juraschek",
+        "year": "2019",
+        "journal-title": "Am J Med Qual"
+      },
+      {
+        "issue": "18",
+        "key": "zoi201091r29",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1056/NEJMp2020962",
+        "article-title": "The Human Touch - Addressing Health Care’s Workforce Problem amid the Pandemic.",
+        "volume": "383",
+        "author": "Cahan",
+        "year": "2020",
+        "journal-title": "N Engl J Med"
+      },
+      {
+        "issue": "6",
+        "key": "zoi201091r32",
+        "doi-asserted-by": "publisher",
+        "first-page": "573",
+        "DOI": "10.1370/afm.1713",
+        "article-title": "From triple to quadruple aim: care of the patient requires care of the provider.",
+        "volume": "12",
+        "author": "Bodenheimer",
+        "year": "2014",
+        "journal-title": "Ann Fam Med"
+      },
+      {
+        "key": "zoi201091r5",
+        "volume-title": "Keeping Patients Safe: Transforming the Work Environment of Nurses",
+        "author": "Institute of Medicine (US) Committee on the Work Environment for Nurses and Patient Safety",
+        "year": "2004"
+      },
+      {
+        "key": "zoi201091r7"
+      },
+      {
+        "key": "zoi201091r14"
+      },
+      {
+        "key": "zoi201091r1",
+        "unstructured": "National Academies Press. Taking action against clinician burnout: a systems approach to professional well-being. National Academies Press; 2019. Accessed August 14, 2020. https://www.nap.edu/download/25521"
+      },
+      {
+        "key": "zoi201091r2",
+        "unstructured": "United States Department of Labor Bureau of Labor Statistics. Employment by detailed occupation. Published September 1, 2020. Accessed September 2, 2020. https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+      },
+      {
+        "key": "zoi201091r3",
+        "unstructured": "United States Department of Labor Bureau of Labor Statistics. Occupational outlook handbook: registered nurses. Published September 1, 2020. Accessed September 2, 2020. https://www.bls.gov/ooh/healthcare/registered-nurses.htm"
+      },
+      {
+        "key": "zoi201091r6",
+        "unstructured": "US Census Bureau. National Sample Survey of Registered Nurses (NSSRN). Published November 25, 2020. Accessed September 4, 2020. https://www.census.gov/nssrn"
+      },
+      {
+        "key": "zoi201091r12",
+        "unstructured": "National Academies of Sciences, Engineering, and Medicine; National Academy of Medicine; Committee on Systems Approaches to Improve Patient Care by Supporting Clinician Well-Being. Factors Contributing to Clinician Burnout and Professional Well-Being. National Academies Press; October 23, 2019. Accessed September 14, 2020. https://www.ncbi.nlm.nih.gov/books/NBK552615/"
+      },
+      {
+        "key": "zoi201091r20",
+        "unstructured": "Update on nursing staff ratios. Published March 8, 2018. Accessed September 4, 2020. https://www.wolterskluwer.com/en/expert-insights/update-on-nursing-staff-ratios"
+      },
+      {
+        "key": "zoi201091r30",
+        "unstructured": "Spetz J. There are not nearly enough nurses to handle the surge of coronavirus patients: here’s how to close the gap quickly. Health Affairs. Published March 31, 2020. Accessed September 4, 2020. https://www.healthaffairs.org/do/10.1377/hblog20200327.714037/full/"
+      },
+      {
+        "key": "zoi201091r31",
+        "unstructured": "Chmielewski N. Flatten the nursing-profession exodus curve: discussing the long-term COVID-19 impact on nursing shortage. Published May 13, 2020. Accessed September 4, 2020. https://www.beckershospitalreview.com/workforce/flatten-the-nursing-profession-exodus-curve-discussing-the-long-term-covid-19-impact-on-nursing-shortage.html"
+      }
+    ],
+    "container-title": [
+      "JAMA Network Open"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2775923/shah_2021_oi_201091_1681742311.24388.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          4,
+          25
+        ]
+      ],
+      "date-time": "2023-04-25T11:50:03Z",
+      "timestamp": 1682423403000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2775923"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          2,
+          4
+        ]
+      ]
+    },
+    "references-count": 32,
+    "journal-issue": {
+      "issue": "2",
+      "published-print": {
+        "date-parts": [
+          [
+            2021,
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1001/jamanetworkopen.2020.36469",
+    "relation": {},
+    "ISSN": [
+      "2574-3805"
+    ],
+    "issn-type": [
+      {
+        "value": "2574-3805",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          2,
+          4
+        ]
+      ]
+    }
+  }
+}

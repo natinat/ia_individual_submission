@@ -1,0 +1,1892 @@
+{
+  "schema_version": 2,
+  "system": "fixed_search_baseline",
+  "synthesis_format_version": 3,
+  "implementation_version": {
+    "git_head": "d174ca9a20b779e3e617e8a133d30f07d23d88ab",
+    "source_sha256": "bff10f5215ad690a097868d293ad93e3444c2e0428899ce0f4d4afb1ce716c62",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "research_question": "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?",
+  "queries": [
+    "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+  ],
+  "configuration": {
+    "model": "gpt-6-luna",
+    "max_queries": 1,
+    "max_results_per_query": 9,
+    "max_selected": 9,
+    "max_api_calls": 40,
+    "max_tokens": 100000,
+    "max_output_tokens": 6000,
+    "min_citations": 0,
+    "year_from": null,
+    "year_to": null
+  },
+  "adaptive_base_commit": "32fb556e30d59e2a6e995e23b5c464494af7658d",
+  "retrieval_policy": {
+    "work_types": [
+      "article",
+      "book-chapter",
+      "conference-paper",
+      "dissertation",
+      "peer-review",
+      "preprint",
+      "report",
+      "review",
+      "software-paper"
+    ],
+    "has_abstract": true,
+    "language": "en",
+    "max_abstract_words": 300,
+    "selection": "first eligible in query order, then provider rank"
+  },
+  "prompt_sha256": "bf08c21badfefddf067f1e920196993b2447dbf47852ad0a1e722daf90f3ef12",
+  "search_history": [
+    {
+      "query": "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?",
+      "status": "completed",
+      "results_count": 9,
+      "attempts": 1
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "W3133266220",
+      "title": "The Impact of the COVID-19 Pandemic on the Uptake of Influenza Vaccine: UK-Wide Observational Study",
+      "abstract": "BACKGROUND: In the face of the COVID-19 pandemic, the UK National Health Service (NHS) extended eligibility for influenza vaccination this season to approximately 32.4 million people (48.8% of the population). Knowing the intended uptake of the vaccine will inform supply and public health messaging to maximize vaccination. OBJECTIVE: The objective of this study was to measure the impact of the COVID-19 pandemic on the acceptance of influenza vaccination in the 2020-2021 season, specifically focusing on people who were previously eligible but routinely declined vaccination and newly eligible people. METHODS: Intention to receive the influenza vaccine in 2020-2021 was asked of all registrants of the largest electronic personal health record in the NHS by a web-based questionnaire on July 31, 2020. Of those who were either newly or previously eligible but had not previously received an influenza vaccination, multivariable logistic regression and network diagrams were used to examine their reasons to undergo or decline vaccination. RESULTS: Among 6641 respondents, 945 (14.2%) were previously eligible but were not vaccinated; of these, 536 (56.7%) intended to receive an influenza vaccination in 2020-2021, as did 466 (68.6%) of the newly eligible respondents. Intention to receive the influenza vaccine was associated with increased age, index of multiple deprivation quintile, and considering oneself to be at high risk from COVID-19. Among those who were eligible but not intending to be vaccinated in 2020-2021, 164/543 (30.2%) gave reasons based on misinformation. Of the previously unvaccinated health care workers, 47/96 (49%) stated they would decline vaccination in 2020-2021. CONCLUSIONS: In this sample, COVID-19 has increased acceptance of influenza vaccination in previously eligible but unvaccinated people and has motivated substantial uptake in newly eligible people. This study is essential for informing resource planning and the need for effective messaging campaigns to address negative misconceptions, which is also necessary for [Truncated]",
+      "authors": [
+        "Patrik Bächtiger",
+        "Alexander Adamson",
+        "Ji‐Jian Chow",
+        "Rupa Sisodia",
+        "Jennifer Kathleen Quint",
+        "Nicholas Simon Peters"
+      ],
+      "publication_year": 2021,
+      "doi": "10.2196/26734",
+      "venue": "JMIR Public Health and Surveillance",
+      "work_type": "article",
+      "cited_by_count": 95,
+      "url": "https://openalex.org/W3133266220",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3202351242",
+      "title": "A Rapid Systematic Review of Factors Influencing COVID-19 Vaccination Uptake in Minority Ethnic Groups in the UK",
+      "abstract": "COVID-19 has disproportionately affected minority ethnic groups in the United Kingdom. To maximise the effectiveness of the vaccination programme, it is important to understand and address disparities in vaccine uptake. The aim of this review was to identify factors influencing COVID-19 vaccination uptake between minority ethnic groups in the UK. A search was undertaken in peer-reviewed databases, polling websites and grey literature from January 2020-May 2021. Studies were included if they reported data on vaccine uptake or the reasons for or against accepting the COVID-19 vaccination for minority ethnic groups in the UK. Twenty-one papers met the inclusion criteria, all of which were rated as either good or moderate quality. Ethnic minority status was associated with higher vaccine hesitancy and lower vaccine uptake compared with White British groups. Barriers included pre-existing mistrust of formal services, lack of information about the vaccine's safety, misinformation, inaccessible communications, and logistical issues. Facilitators included inclusive communications which address vaccine concerns via trusted communicators and increased visibility of minority ethnic groups in the media. Community engagement to address the concerns and informational needs of minority ethnic groups using trusted and collaborative community and healthcare networks is likely to increase vaccine equity and uptake.",
+      "authors": [
+        "Atiya Kamal",
+        "Ava Hodson",
+        "Julia M. Pearce"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/vaccines9101121",
+      "venue": "Vaccines",
+      "work_type": "review",
+      "cited_by_count": 120,
+      "url": "https://openalex.org/W3202351242",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3107807236",
+      "title": "COVID-19 vaccination intention in the UK: results from the COVID-19 vaccination acceptability study (CoVAccS), a nationally representative cross-sectional survey",
+      "abstract": "To investigate factors associated with intention to be vaccinated against COVID-19 we conducted a cross-sectional survey of 1,500 UK adults, recruited from an existing online research panel. Data were collected between 14th and 17th July 2020. We used linear regression analyses to investigate associations between intention to be vaccinated for COVID-19 \"when a vaccine becomes available to you\" and sociodemographic factors, previous influenza vaccination, general vaccine attitudes and beliefs, attitudes and beliefs about COVID-19, and attitudes and beliefs about a COVID-19 vaccination. 64% of participants reported being very likely to be vaccinated against COVID-19, 27% were unsure, and 9% reported being very unlikely to be vaccinated. Personal and clinical characteristics, previous influenza vaccination, general vaccination beliefs, and beliefs and attitudes about COVID-19 and a COVID-19 vaccination explained 76% of the variance in vaccination intention. Intention to be vaccinated was associated with more positive general COVID-19 vaccination beliefs and attitudes, weaker beliefs that the vaccination would cause side effects or be unsafe, greater perceived information sufficiency to make an informed decision about COVID-19 vaccination, greater perceived risk of COVID-19 to others (but not risk to oneself), older age, and having been vaccinated for influenza last winter (2019/20). Despite uncertainty around the details of a COVID-19 vaccination, most participants reported intending to be vaccinated for COVID-19. Actual uptake may be lower. Vaccination intention reflects general vaccine beliefs and attitudes. Campaigns and messaging about a COVID-19 vaccination could consider emphasizing the risk of COVID-19 to others and necessity for everyone to be vaccinated.",
+      "authors": [
+        "Susan Mary Sherman",
+        "Louise E. Smith",
+        "Julius Sim",
+        "Richard Amlôt",
+        "Megan Cutts",
+        "Hannah K. Dasch",
+        "Gideon James Rubin",
+        "Nick Sevdalis"
+      ],
+      "publication_year": 2020,
+      "doi": "10.1080/21645515.2020.1846397",
+      "venue": "Human Vaccines & Immunotherapeutics",
+      "work_type": "article",
+      "cited_by_count": 804,
+      "url": "https://openalex.org/W3107807236",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4210792408",
+      "title": "Impact of vaccination on the COVID-19 pandemic in U.S. states",
+      "abstract": "Governments worldwide are implementing mass vaccination programs in an effort to end the novel coronavirus (COVID-19) pandemic. Here, we evaluated the effectiveness of the COVID-19 vaccination program in its early stage and predicted the path to herd immunity in the U.S. By early March 2021, we estimated that vaccination reduced the total number of new cases by 4.4 million (from 33.0 to 28.6 million), prevented approximately 0.12 million hospitalizations (from 0.89 to 0.78 million), and decreased the population infection rate by 1.34 percentage points (from 10.10 to 8.76%). We built a Susceptible-Infected-Recovered (SIR) model with vaccination to predict herd immunity, following the trends from the early-stage vaccination program. Herd immunity could be achieved earlier with a faster vaccination pace, lower vaccine hesitancy, and higher vaccine effectiveness. The Delta variant has substantially postponed the predicted herd immunity date, through a combination of reduced vaccine effectiveness, lowered recovery rate, and increased infection and death rates. These findings improve our understanding of the COVID-19 vaccination and can inform future public health policies.",
+      "authors": [
+        "Xiao Chen",
+        "Hanwei Huang",
+        "Jiandong Ju",
+        "Ruoyan Sun",
+        "Jialiang Zhang"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1038/s41598-022-05498-z",
+      "venue": "Scientific Reports",
+      "work_type": "article",
+      "cited_by_count": 119,
+      "url": "https://openalex.org/W4210792408",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4310602720",
+      "title": "Impact of the COVID-19 pandemic on routine immunization services in Yerevan and vaccinations against COVID-19 in Armenia",
+      "abstract": "INTRODUCTION: The coronavirus disease (COVID-19) has led to millions of deaths around the world. The indirect effects of the pandemic, include disruption of routine immunization services. METHODOLOGY: We conducted a retrospective review to assess the impact of the pandemic on routine immunization in Yerevan and the vaccinations against COVID-19 in Armenia. We compared the number of administered doses of DPT/VHB/HIB/IPV1,2,3, Pneumococcal1,2,3, Rotarix1,2, and MMR1 vaccines in target groups in 2020 and 2021 and the total vaccination coverage in 2019, 2020, and 2021. We also analyzed the number of COVID-19 vaccines administered in Armenia from 17 May 2021 to 6 February 2022. RESULTS: There was a decline in the number of administered doses of vaccines at the beginning of the pandemic due to restrictive quarantine measures: 16 ± 4.5 (95% CI, 11.8-20.2), p < 0.05, during the second wave 18 ± 2.6 (95% CI, 15.6-20.4), p < 0.05 and during the interruption due to COVID-19 vaccine delivery 16 ± 7.4 (95% CI, 9.1-22.9), p < 0.05. There was no significant decrease in the number of vaccinations during the first, third, and fourth pandemic waves (p > 0.05) Overall, the COVID-19 vaccination process was slow and only 30% of the population were vaccinated. CONCLUSIONS: The COVID-19 pandemic led to disruptions in the routine immunization process, but there was no significant decrease in the total vaccine coverage due to rapid scaling up of the vaccination services and catch-up vaccinations. Thus, the restrictions imposed during the pandemic did not affect the overall progress of vaccination.",
+      "authors": [
+        "Naira Melkonyan",
+        "Arman Badalyan",
+        "Hasmik Hovhannisyan",
+        "Karine Poghosyan"
+      ],
+      "publication_year": 2022,
+      "doi": "10.3855/jidc.17028",
+      "venue": "The Journal of Infection in Developing Countries",
+      "work_type": "article",
+      "cited_by_count": 8,
+      "url": "https://openalex.org/W4310602720",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4307009126",
+      "title": "The impact of the Covid-19 pandemic on the uptake of routine maternal and infant vaccines globally: A systematic review",
+      "abstract": "Maintaining routine vaccination coverage is essential to avoid outbreaks of vaccine-preventable diseases. We aimed to understand the international impact of the COVID-19 pandemic on routine vaccination in pregnant women and children aged 0-5-years-old. A systematic review of quantitative and mixed methods studies exploring changes in vaccination coverage, vaccination services, and vaccine confidence since the start of the Covid-19 pandemic was conducted. MEDLINE, EMBASE, CINHAL, PsychINFO, Web of Science, Google Scholar, World Health Organisation, UK Government Joint Committee on Vaccination and Immunisation (including EU and US equivalents), and SAGE Journals were searched between 15-17th June 2021. Selected studies included pregnant women, health professionals, and/or infants aged 0-5-years-old including their parents (population); reported on the Covid-19 pandemic (exposure); presented comparisons with pre-COVID-19 pandemic period (comparator) and reported changes in routine maternal and infant vaccination coverage, services, and confidence (outcomes). Sources published only in non-English language were excluded. The Newcastle Ottawa Scale was used to assess study quality and risk of bias (ROB), and a narrative synthesis was undertaken. This review has been registered with PROSPERO (CRD42021262449). 30 studies were included in the review; data from 20 high-income countries (HICs), seven low- and middle-income countries (LMICs), and three regional studies (groups of countries). 18 studies had a low ROB, 12 had a higher risk, however both low and high ROB studies showed similar results. Two studies meeting the inclusion criteria discussed changes in routine vaccinations for pregnant women while 29 studies discussed infants. Both groups experienced declines in vaccination coverage (up to -79%) with larger disruptions in the accessibility and delivery of vaccination services reported within LMICs compared to HICs. Changes in vaccine confidence remained unclear. The COVID-19 pandemic resulted in decreased vaccine coverage and reduced routine vaccination services for pregnant women and infants, impacts on vaccine confidence requires more research.",
+      "authors": [
+        "Amira Yunusa",
+        "Christie Cabral",
+        "Emma Anderson"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1371/journal.pgph.0000628",
+      "venue": "PLOS Global Public Health",
+      "work_type": "review",
+      "cited_by_count": 54,
+      "url": "https://openalex.org/W4307009126",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4311575271",
+      "title": "A call for immediate action to increase COVID-19 vaccination uptake to prepare for the third pandemic winter",
+      "abstract": "This Comment piece summarises current challenges regarding routine vaccine uptake in the context of the COVID-19 pandemic and provides recommendations on how to increase uptake. To implement these recommendations, the article points to evidence-based resources that can support health-care workers, policy makers and communicators.",
+      "authors": [
+        "Cornelia Betsch",
+        "Philipp Schmid",
+        "Pierre Verger",
+        "Stephan Lewandowsky",
+        "Anna Soveri",
+        "Ralph Hertwig",
+        "Angelo Fasce",
+        "Dawn Liu Holford",
+        "Paul De Raeve",
+        "Arnaud Gagneur",
+        "Pia H. Vuolanto",
+        "Tiago Correia",
+        "Lara Tavoschi",
+        "Silvia Declich",
+        "Maurizio Marceca",
+        "Athena Linos",
+        "Pania Karnaki",
+        "Linda C. Karlsson",
+        "Amanda Garrison"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1038/s41467-022-34995-y",
+      "venue": "Nature Communications",
+      "work_type": "article",
+      "cited_by_count": 25,
+      "url": "https://openalex.org/W4311575271",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4390197244",
+      "title": "Routine pediatric vaccinations during the COVID-19 pandemic: A review of the global impact",
+      "abstract": "The coronavirus disease 2019 (COVID-19) pandemic has put standard, routine childhood vaccinations at risk worldwide. The disruption in vaccine coverage has resulted in a negative impact on the health of children, with some races, ethnicities, age groups, areas of settlement, and parts of the world affected more than others. This literature review studied and examined the impact of COVID-19 on infant, child, and adolescent vaccinations. Retrospectively, the analysis showed a decline, delays, or interruptions in the coverage of vaccines during the pan-demic and a decline in some countries' pre-pandemic and post-pandemic eras. Necessary attempts and efforts should be made for these delayed and missed vaccinations, as failure to do so could put children's health at risk. Thus, priority should be directed at instituting catch-up programs to support vaccine uptake and decrease the probability of acquiring vaccine-preventable diseases.",
+      "authors": [
+        "Jennifer Locke",
+        "Aleksandra Marinkovic",
+        "Kareem A. Hamdy",
+        "Vyshnavy Balendra",
+        "Adekunle O. Sanyaolu"
+      ],
+      "publication_year": 2023,
+      "doi": "10.5501/wjv.v12.i5.256",
+      "venue": "World Journal of Virology",
+      "work_type": "article",
+      "cited_by_count": 12,
+      "url": "https://openalex.org/W4390197244",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4378953029",
+      "title": "Modelling the impact of COVID-19 and routine MenACWY vaccination on meningococcal carriage and disease in the UK",
+      "abstract": "Country-wide social distancing and suspension of non-emergency medical care due to the COVID-19 pandemic will undoubtedly have affected public health in multiple ways. While non-pharmaceutical interventions are expected to reduce the transmission of several infectious diseases, severe disruptions to healthcare systems have hampered diagnosis, treatment, and routine vaccination. We examined the effect of this disruption on meningococcal disease and vaccination in the UK. By adapting an existing mathematical model for meningococcal carriage, we addressed the following questions: What is the predicted impact of the existing MenACWY adolescent vaccination programme? What effect might social distancing and reduced vaccine uptake both have on future epidemiology? Will catch-up vaccination campaigns be necessary? Our model indicated that the MenACWY vaccine programme was generating substantial indirect protection and suppressing transmission by 2020. COVID-19 social distancing is expected to have accelerated this decline, causing significant long-lasting reductions in both carriage prevalence of meningococcal A/C/W/Y strains and incidence of invasive meningococcal disease. In all scenarios modelled, pandemic social mixing effects outweighed potential reductions in vaccine uptake, causing an overall decline in carriage prevalence from 2020 for at least 5 years. Model outputs show strong consistency with recently published case data for England.",
+      "authors": [
+        "Liza Hadley",
+        "Andromachi Karachaliou",
+        "Hannah Christensen",
+        "Mary Elizabeth Ramsay",
+        "Caroline L. Trotter"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1017/s0950268823000870",
+      "venue": "Epidemiology and Infection",
+      "work_type": "article",
+      "cited_by_count": 17,
+      "url": "https://openalex.org/W4378953029",
+      "provider_rank": 9,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "selected_publications": [
+    {
+      "publication_id": "W3133266220",
+      "title": "The Impact of the COVID-19 Pandemic on the Uptake of Influenza Vaccine: UK-Wide Observational Study",
+      "abstract": "BACKGROUND: In the face of the COVID-19 pandemic, the UK National Health Service (NHS) extended eligibility for influenza vaccination this season to approximately 32.4 million people (48.8% of the population). Knowing the intended uptake of the vaccine will inform supply and public health messaging to maximize vaccination. OBJECTIVE: The objective of this study was to measure the impact of the COVID-19 pandemic on the acceptance of influenza vaccination in the 2020-2021 season, specifically focusing on people who were previously eligible but routinely declined vaccination and newly eligible people. METHODS: Intention to receive the influenza vaccine in 2020-2021 was asked of all registrants of the largest electronic personal health record in the NHS by a web-based questionnaire on July 31, 2020. Of those who were either newly or previously eligible but had not previously received an influenza vaccination, multivariable logistic regression and network diagrams were used to examine their reasons to undergo or decline vaccination. RESULTS: Among 6641 respondents, 945 (14.2%) were previously eligible but were not vaccinated; of these, 536 (56.7%) intended to receive an influenza vaccination in 2020-2021, as did 466 (68.6%) of the newly eligible respondents. Intention to receive the influenza vaccine was associated with increased age, index of multiple deprivation quintile, and considering oneself to be at high risk from COVID-19. Among those who were eligible but not intending to be vaccinated in 2020-2021, 164/543 (30.2%) gave reasons based on misinformation. Of the previously unvaccinated health care workers, 47/96 (49%) stated they would decline vaccination in 2020-2021. CONCLUSIONS: In this sample, COVID-19 has increased acceptance of influenza vaccination in previously eligible but unvaccinated people and has motivated substantial uptake in newly eligible people. This study is essential for informing resource planning and the need for effective messaging campaigns to address negative misconceptions, which is also necessary for [Truncated]",
+      "authors": [
+        "Patrik Bächtiger",
+        "Alexander Adamson",
+        "Ji‐Jian Chow",
+        "Rupa Sisodia",
+        "Jennifer Kathleen Quint",
+        "Nicholas Simon Peters"
+      ],
+      "publication_year": 2021,
+      "doi": "10.2196/26734",
+      "venue": "JMIR Public Health and Surveillance",
+      "work_type": "article",
+      "cited_by_count": 95,
+      "url": "https://openalex.org/W3133266220",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3202351242",
+      "title": "A Rapid Systematic Review of Factors Influencing COVID-19 Vaccination Uptake in Minority Ethnic Groups in the UK",
+      "abstract": "COVID-19 has disproportionately affected minority ethnic groups in the United Kingdom. To maximise the effectiveness of the vaccination programme, it is important to understand and address disparities in vaccine uptake. The aim of this review was to identify factors influencing COVID-19 vaccination uptake between minority ethnic groups in the UK. A search was undertaken in peer-reviewed databases, polling websites and grey literature from January 2020-May 2021. Studies were included if they reported data on vaccine uptake or the reasons for or against accepting the COVID-19 vaccination for minority ethnic groups in the UK. Twenty-one papers met the inclusion criteria, all of which were rated as either good or moderate quality. Ethnic minority status was associated with higher vaccine hesitancy and lower vaccine uptake compared with White British groups. Barriers included pre-existing mistrust of formal services, lack of information about the vaccine's safety, misinformation, inaccessible communications, and logistical issues. Facilitators included inclusive communications which address vaccine concerns via trusted communicators and increased visibility of minority ethnic groups in the media. Community engagement to address the concerns and informational needs of minority ethnic groups using trusted and collaborative community and healthcare networks is likely to increase vaccine equity and uptake.",
+      "authors": [
+        "Atiya Kamal",
+        "Ava Hodson",
+        "Julia M. Pearce"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/vaccines9101121",
+      "venue": "Vaccines",
+      "work_type": "review",
+      "cited_by_count": 120,
+      "url": "https://openalex.org/W3202351242",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3107807236",
+      "title": "COVID-19 vaccination intention in the UK: results from the COVID-19 vaccination acceptability study (CoVAccS), a nationally representative cross-sectional survey",
+      "abstract": "To investigate factors associated with intention to be vaccinated against COVID-19 we conducted a cross-sectional survey of 1,500 UK adults, recruited from an existing online research panel. Data were collected between 14th and 17th July 2020. We used linear regression analyses to investigate associations between intention to be vaccinated for COVID-19 \"when a vaccine becomes available to you\" and sociodemographic factors, previous influenza vaccination, general vaccine attitudes and beliefs, attitudes and beliefs about COVID-19, and attitudes and beliefs about a COVID-19 vaccination. 64% of participants reported being very likely to be vaccinated against COVID-19, 27% were unsure, and 9% reported being very unlikely to be vaccinated. Personal and clinical characteristics, previous influenza vaccination, general vaccination beliefs, and beliefs and attitudes about COVID-19 and a COVID-19 vaccination explained 76% of the variance in vaccination intention. Intention to be vaccinated was associated with more positive general COVID-19 vaccination beliefs and attitudes, weaker beliefs that the vaccination would cause side effects or be unsafe, greater perceived information sufficiency to make an informed decision about COVID-19 vaccination, greater perceived risk of COVID-19 to others (but not risk to oneself), older age, and having been vaccinated for influenza last winter (2019/20). Despite uncertainty around the details of a COVID-19 vaccination, most participants reported intending to be vaccinated for COVID-19. Actual uptake may be lower. Vaccination intention reflects general vaccine beliefs and attitudes. Campaigns and messaging about a COVID-19 vaccination could consider emphasizing the risk of COVID-19 to others and necessity for everyone to be vaccinated.",
+      "authors": [
+        "Susan Mary Sherman",
+        "Louise E. Smith",
+        "Julius Sim",
+        "Richard Amlôt",
+        "Megan Cutts",
+        "Hannah K. Dasch",
+        "Gideon James Rubin",
+        "Nick Sevdalis"
+      ],
+      "publication_year": 2020,
+      "doi": "10.1080/21645515.2020.1846397",
+      "venue": "Human Vaccines & Immunotherapeutics",
+      "work_type": "article",
+      "cited_by_count": 804,
+      "url": "https://openalex.org/W3107807236",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4210792408",
+      "title": "Impact of vaccination on the COVID-19 pandemic in U.S. states",
+      "abstract": "Governments worldwide are implementing mass vaccination programs in an effort to end the novel coronavirus (COVID-19) pandemic. Here, we evaluated the effectiveness of the COVID-19 vaccination program in its early stage and predicted the path to herd immunity in the U.S. By early March 2021, we estimated that vaccination reduced the total number of new cases by 4.4 million (from 33.0 to 28.6 million), prevented approximately 0.12 million hospitalizations (from 0.89 to 0.78 million), and decreased the population infection rate by 1.34 percentage points (from 10.10 to 8.76%). We built a Susceptible-Infected-Recovered (SIR) model with vaccination to predict herd immunity, following the trends from the early-stage vaccination program. Herd immunity could be achieved earlier with a faster vaccination pace, lower vaccine hesitancy, and higher vaccine effectiveness. The Delta variant has substantially postponed the predicted herd immunity date, through a combination of reduced vaccine effectiveness, lowered recovery rate, and increased infection and death rates. These findings improve our understanding of the COVID-19 vaccination and can inform future public health policies.",
+      "authors": [
+        "Xiao Chen",
+        "Hanwei Huang",
+        "Jiandong Ju",
+        "Ruoyan Sun",
+        "Jialiang Zhang"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1038/s41598-022-05498-z",
+      "venue": "Scientific Reports",
+      "work_type": "article",
+      "cited_by_count": 119,
+      "url": "https://openalex.org/W4210792408",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4310602720",
+      "title": "Impact of the COVID-19 pandemic on routine immunization services in Yerevan and vaccinations against COVID-19 in Armenia",
+      "abstract": "INTRODUCTION: The coronavirus disease (COVID-19) has led to millions of deaths around the world. The indirect effects of the pandemic, include disruption of routine immunization services. METHODOLOGY: We conducted a retrospective review to assess the impact of the pandemic on routine immunization in Yerevan and the vaccinations against COVID-19 in Armenia. We compared the number of administered doses of DPT/VHB/HIB/IPV1,2,3, Pneumococcal1,2,3, Rotarix1,2, and MMR1 vaccines in target groups in 2020 and 2021 and the total vaccination coverage in 2019, 2020, and 2021. We also analyzed the number of COVID-19 vaccines administered in Armenia from 17 May 2021 to 6 February 2022. RESULTS: There was a decline in the number of administered doses of vaccines at the beginning of the pandemic due to restrictive quarantine measures: 16 ± 4.5 (95% CI, 11.8-20.2), p < 0.05, during the second wave 18 ± 2.6 (95% CI, 15.6-20.4), p < 0.05 and during the interruption due to COVID-19 vaccine delivery 16 ± 7.4 (95% CI, 9.1-22.9), p < 0.05. There was no significant decrease in the number of vaccinations during the first, third, and fourth pandemic waves (p > 0.05) Overall, the COVID-19 vaccination process was slow and only 30% of the population were vaccinated. CONCLUSIONS: The COVID-19 pandemic led to disruptions in the routine immunization process, but there was no significant decrease in the total vaccine coverage due to rapid scaling up of the vaccination services and catch-up vaccinations. Thus, the restrictions imposed during the pandemic did not affect the overall progress of vaccination.",
+      "authors": [
+        "Naira Melkonyan",
+        "Arman Badalyan",
+        "Hasmik Hovhannisyan",
+        "Karine Poghosyan"
+      ],
+      "publication_year": 2022,
+      "doi": "10.3855/jidc.17028",
+      "venue": "The Journal of Infection in Developing Countries",
+      "work_type": "article",
+      "cited_by_count": 8,
+      "url": "https://openalex.org/W4310602720",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4307009126",
+      "title": "The impact of the Covid-19 pandemic on the uptake of routine maternal and infant vaccines globally: A systematic review",
+      "abstract": "Maintaining routine vaccination coverage is essential to avoid outbreaks of vaccine-preventable diseases. We aimed to understand the international impact of the COVID-19 pandemic on routine vaccination in pregnant women and children aged 0-5-years-old. A systematic review of quantitative and mixed methods studies exploring changes in vaccination coverage, vaccination services, and vaccine confidence since the start of the Covid-19 pandemic was conducted. MEDLINE, EMBASE, CINHAL, PsychINFO, Web of Science, Google Scholar, World Health Organisation, UK Government Joint Committee on Vaccination and Immunisation (including EU and US equivalents), and SAGE Journals were searched between 15-17th June 2021. Selected studies included pregnant women, health professionals, and/or infants aged 0-5-years-old including their parents (population); reported on the Covid-19 pandemic (exposure); presented comparisons with pre-COVID-19 pandemic period (comparator) and reported changes in routine maternal and infant vaccination coverage, services, and confidence (outcomes). Sources published only in non-English language were excluded. The Newcastle Ottawa Scale was used to assess study quality and risk of bias (ROB), and a narrative synthesis was undertaken. This review has been registered with PROSPERO (CRD42021262449). 30 studies were included in the review; data from 20 high-income countries (HICs), seven low- and middle-income countries (LMICs), and three regional studies (groups of countries). 18 studies had a low ROB, 12 had a higher risk, however both low and high ROB studies showed similar results. Two studies meeting the inclusion criteria discussed changes in routine vaccinations for pregnant women while 29 studies discussed infants. Both groups experienced declines in vaccination coverage (up to -79%) with larger disruptions in the accessibility and delivery of vaccination services reported within LMICs compared to HICs. Changes in vaccine confidence remained unclear. The COVID-19 pandemic resulted in decreased vaccine coverage and reduced routine vaccination services for pregnant women and infants, impacts on vaccine confidence requires more research.",
+      "authors": [
+        "Amira Yunusa",
+        "Christie Cabral",
+        "Emma Anderson"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1371/journal.pgph.0000628",
+      "venue": "PLOS Global Public Health",
+      "work_type": "review",
+      "cited_by_count": 54,
+      "url": "https://openalex.org/W4307009126",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4311575271",
+      "title": "A call for immediate action to increase COVID-19 vaccination uptake to prepare for the third pandemic winter",
+      "abstract": "This Comment piece summarises current challenges regarding routine vaccine uptake in the context of the COVID-19 pandemic and provides recommendations on how to increase uptake. To implement these recommendations, the article points to evidence-based resources that can support health-care workers, policy makers and communicators.",
+      "authors": [
+        "Cornelia Betsch",
+        "Philipp Schmid",
+        "Pierre Verger",
+        "Stephan Lewandowsky",
+        "Anna Soveri",
+        "Ralph Hertwig",
+        "Angelo Fasce",
+        "Dawn Liu Holford",
+        "Paul De Raeve",
+        "Arnaud Gagneur",
+        "Pia H. Vuolanto",
+        "Tiago Correia",
+        "Lara Tavoschi",
+        "Silvia Declich",
+        "Maurizio Marceca",
+        "Athena Linos",
+        "Pania Karnaki",
+        "Linda C. Karlsson",
+        "Amanda Garrison"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1038/s41467-022-34995-y",
+      "venue": "Nature Communications",
+      "work_type": "article",
+      "cited_by_count": 25,
+      "url": "https://openalex.org/W4311575271",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4390197244",
+      "title": "Routine pediatric vaccinations during the COVID-19 pandemic: A review of the global impact",
+      "abstract": "The coronavirus disease 2019 (COVID-19) pandemic has put standard, routine childhood vaccinations at risk worldwide. The disruption in vaccine coverage has resulted in a negative impact on the health of children, with some races, ethnicities, age groups, areas of settlement, and parts of the world affected more than others. This literature review studied and examined the impact of COVID-19 on infant, child, and adolescent vaccinations. Retrospectively, the analysis showed a decline, delays, or interruptions in the coverage of vaccines during the pan-demic and a decline in some countries' pre-pandemic and post-pandemic eras. Necessary attempts and efforts should be made for these delayed and missed vaccinations, as failure to do so could put children's health at risk. Thus, priority should be directed at instituting catch-up programs to support vaccine uptake and decrease the probability of acquiring vaccine-preventable diseases.",
+      "authors": [
+        "Jennifer Locke",
+        "Aleksandra Marinkovic",
+        "Kareem A. Hamdy",
+        "Vyshnavy Balendra",
+        "Adekunle O. Sanyaolu"
+      ],
+      "publication_year": 2023,
+      "doi": "10.5501/wjv.v12.i5.256",
+      "venue": "World Journal of Virology",
+      "work_type": "article",
+      "cited_by_count": 12,
+      "url": "https://openalex.org/W4390197244",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4378953029",
+      "title": "Modelling the impact of COVID-19 and routine MenACWY vaccination on meningococcal carriage and disease in the UK",
+      "abstract": "Country-wide social distancing and suspension of non-emergency medical care due to the COVID-19 pandemic will undoubtedly have affected public health in multiple ways. While non-pharmaceutical interventions are expected to reduce the transmission of several infectious diseases, severe disruptions to healthcare systems have hampered diagnosis, treatment, and routine vaccination. We examined the effect of this disruption on meningococcal disease and vaccination in the UK. By adapting an existing mathematical model for meningococcal carriage, we addressed the following questions: What is the predicted impact of the existing MenACWY adolescent vaccination programme? What effect might social distancing and reduced vaccine uptake both have on future epidemiology? Will catch-up vaccination campaigns be necessary? Our model indicated that the MenACWY vaccine programme was generating substantial indirect protection and suppressing transmission by 2020. COVID-19 social distancing is expected to have accelerated this decline, causing significant long-lasting reductions in both carriage prevalence of meningococcal A/C/W/Y strains and incidence of invasive meningococcal disease. In all scenarios modelled, pandemic social mixing effects outweighed potential reductions in vaccine uptake, causing an overall decline in carriage prevalence from 2020 for at least 5 years. Model outputs show strong consistency with recently published case data for England.",
+      "authors": [
+        "Liza Hadley",
+        "Andromachi Karachaliou",
+        "Hannah Christensen",
+        "Mary Elizabeth Ramsay",
+        "Caroline L. Trotter"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1017/s0950268823000870",
+      "venue": "Epidemiology and Infection",
+      "work_type": "article",
+      "cited_by_count": 17,
+      "url": "https://openalex.org/W4378953029",
+      "provider_rank": 9,
+      "retrieved_by_queries": [
+        "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "excluded": [],
+  "synthesis": {
+    "claims": [
+      {
+        "text": "For routine childhood and infant vaccinations, the supplied reviews report pandemic-era declines, delays, or interruptions in coverage. A global review found declines among infants and pregnant women, with reported coverage reductions of up to 79%; a separate global pediatric review also describes declines and interruptions. These findings indicate disruption, but do not establish the size of the effect specifically in the UK.",
+        "citation_ids": [
+          "W4307009126",
+          "W4390197244"
+        ]
+      },
+      {
+        "text": "For UK influenza vaccination, a July 2020 survey found increased stated intention among previously eligible people who had not been vaccinated before: 56.7% intended to receive the 2020–21 vaccine. Intention was also reported by 68.6% of newly eligible respondents. The study characterizes this as increased acceptance, but measured intention rather than completed vaccination.",
+        "citation_ids": [
+          "W3133266220"
+        ]
+      },
+      {
+        "text": "The supplied UK evidence does not show a uniform direction of change across vaccine types: the influenza study reports increased intention, while the reviews describe disruption to routine infant and childhood vaccination. These results concern different vaccines and outcomes, so they do not establish a direct contradiction in measured uptake.",
+        "citation_ids": [
+          "W3133266220",
+          "W4307009126",
+          "W4390197244"
+        ]
+      },
+      {
+        "text": "A UK MenACWY model estimated that pandemic social-distancing effects outweighed potential reductions in vaccine uptake in its scenarios, producing lower meningococcal carriage and disease. This is a modeled epidemiological outcome, not a direct measurement of vaccination uptake.",
+        "citation_ids": [
+          "W4378953029"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not provide UK-specific measured changes in routine vaccination uptake across age groups as a whole. In particular, they do not quantify actual uptake changes for UK children or adolescents; the UK influenza study reports intention, and the MenACWY study models disease and carriage rather than measuring uptake.",
+        "citation_ids": [
+          "W3133266220",
+          "W4378953029",
+          "W4307009126",
+          "W4390197244"
+        ]
+      },
+      {
+        "text": "The supplied abstracts do not establish actual pandemic-related uptake changes for UK adults beyond the influenza-vaccination intentions reported in one survey.",
+        "citation_ids": [
+          "W3133266220"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The influenza findings come from a web-based questionnaire of NHS electronic-record registrants in July 2020 and concern intended vaccination for the 2020–21 season, not observed vaccination completion; the abstract also notes that actual uptake may be lower.",
+        "citation_ids": [
+          "W3133266220"
+        ]
+      },
+      {
+        "text": "The global reviews include evidence from multiple countries and cannot, from the supplied abstracts, isolate the UK-specific magnitude or age-group pattern of routine vaccination changes.",
+        "citation_ids": [
+          "W4307009126",
+          "W4390197244"
+        ]
+      },
+      {
+        "text": "The MenACWY findings are model outputs about carriage and disease under scenarios, not direct estimates of how much routine vaccination uptake changed.",
+        "citation_ids": [
+          "W4378953029"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficiency": "partial",
+    "assessment": {
+      "text": "The supplied abstracts support an answer for some aspects: they report increased intention for UK influenza vaccination among previously unvaccinated and newly eligible respondents, and broader reviews describe pandemic-era disruption to infant and childhood routine vaccination. However, they do not provide UK-specific measured uptake changes across age groups, including actual uptake changes for UK children and adolescents or adults beyond influenza intentions. The evidence therefore supports only a partial answer to the research question.",
+      "citation_ids": [
+        "W3133266220",
+        "W4307009126",
+        "W4390197244",
+        "W4378953029"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future work should report observed vaccination completion, rather than intention alone, and distinguish routine vaccine types and age groups in UK-specific comparisons, addressing the measurement and coverage gaps evident in the supplied abstracts.",
+        "citation_ids": [
+          "W3133266220",
+          "W4307009126",
+          "W4390197244",
+          "W4378953029"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "status": "completed",
+    "api_calls": 2,
+    "tokens_used": 5571,
+    "retrieval_calls": 1,
+    "synthesis_calls": 1,
+    "input_tokens": 4619,
+    "output_tokens": 952,
+    "usage_complete": true,
+    "usage_ledger": [
+      {
+        "component": "openalex",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.953442,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "baseline_synthesis",
+        "iteration": null,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 4.79329,
+        "input_tokens": 4619,
+        "output_tokens": 952,
+        "total_tokens": 5571,
+        "cached_input_tokens": 4616,
+        "reasoning_tokens": 0,
+        "request_bytes": 21722,
+        "estimated_tokens": 28746,
+        "budgeted": true,
+        "usage_estimated": false
+      }
+    ],
+    "api_latency_seconds": 5.746732,
+    "usage_summary": {
+      "components": {
+        "openalex": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "latency_seconds": 0.953442,
+          "estimated_cost_usd": null,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 0,
+            "estimated_tokens": 0,
+            "actual_tokens": 0,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": null
+          }
+        },
+        "baseline_synthesis": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 5571,
+          "input_tokens": 4619,
+          "output_tokens": 952,
+          "cached_input_tokens": 4616,
+          "reasoning_tokens": 0,
+          "latency_seconds": 4.79329,
+          "estimated_cost_usd": 0.0005224600000000001,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 28746,
+            "actual_tokens": 5571,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.1938
+          }
+        }
+      },
+      "budgeted_total": {
+        "calls": 2,
+        "total_tokens": 5571,
+        "latency_seconds": 5.746732,
+        "estimated_cost_usd": 0.0005224600000000001,
+        "cost_complete": true
+      },
+      "unbudgeted_total": {
+        "calls": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0,
+        "estimated_cost_usd": null,
+        "cost_complete": true
+      },
+      "run_total": {
+        "calls": 2,
+        "total_tokens": 5571,
+        "latency_seconds": 5.746732,
+        "estimated_cost_usd": 0.0005224600000000001,
+        "cost_complete": true
+      },
+      "prices": {
+        "gpt-6-luna": {
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked": "2026-12-19"
+        }
+      },
+      "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+    },
+    "estimated_synthesis_tokens": 28746,
+    "runtime_seconds": 5.804322,
+    "estimated_cost": {
+      "currency": "USD",
+      "kind": "estimate_from_list_prices",
+      "llm": 0.0005224600000000001,
+      "retrieval": null,
+      "total": 0.0005224600000000001,
+      "prices": {
+        "gpt-6-luna": {
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked": "2026-12-19"
+        }
+      },
+      "note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+    }
+  },
+  "verification": {
+    "status": "needs_human_review",
+    "human_review_required": true,
+    "citation_existence": "pass",
+    "reference_metadata": "copied_from_selected_snapshot",
+    "claim_support": "not_checked",
+    "online_reference_lookup": "crossref",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "kind": "claims",
+        "text": "For routine childhood and infant vaccinations, the supplied reviews report pandemic-era declines, delays, or interruptions in coverage. A global review found declines among infants and pregnant women, with reported coverage reductions of up to 79%; a separate global pediatric review also describes declines and interruptions. These findings indicate disruption, but do not establish the size of the effect specifically in the UK.",
+        "citation_ids": [
+          "W4307009126",
+          "W4390197244"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C2",
+        "kind": "claims",
+        "text": "For UK influenza vaccination, a July 2020 survey found increased stated intention among previously eligible people who had not been vaccinated before: 56.7% intended to receive the 2020–21 vaccine. Intention was also reported by 68.6% of newly eligible respondents. The study characterizes this as increased acceptance, but measured intention rather than completed vaccination.",
+        "citation_ids": [
+          "W3133266220"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C3",
+        "kind": "claims",
+        "text": "The supplied UK evidence does not show a uniform direction of change across vaccine types: the influenza study reports increased intention, while the reviews describe disruption to routine infant and childhood vaccination. These results concern different vaccines and outcomes, so they do not establish a direct contradiction in measured uptake.",
+        "citation_ids": [
+          "W3133266220",
+          "W4307009126",
+          "W4390197244"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C4",
+        "kind": "claims",
+        "text": "A UK MenACWY model estimated that pandemic social-distancing effects outweighed potential reductions in vaccine uptake in its scenarios, producing lower meningococcal carriage and disease. This is a modeled epidemiological outcome, not a direct measurement of vaccination uptake.",
+        "citation_ids": [
+          "W4378953029"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C5",
+        "kind": "evidence_gaps",
+        "text": "The supplied abstracts do not provide UK-specific measured changes in routine vaccination uptake across age groups as a whole. In particular, they do not quantify actual uptake changes for UK children or adolescents; the UK influenza study reports intention, and the MenACWY study models disease and carriage rather than measuring uptake.",
+        "citation_ids": [
+          "W3133266220",
+          "W4378953029",
+          "W4307009126",
+          "W4390197244"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C6",
+        "kind": "evidence_gaps",
+        "text": "The supplied abstracts do not establish actual pandemic-related uptake changes for UK adults beyond the influenza-vaccination intentions reported in one survey.",
+        "citation_ids": [
+          "W3133266220"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C7",
+        "kind": "limitations",
+        "text": "The influenza findings come from a web-based questionnaire of NHS electronic-record registrants in July 2020 and concern intended vaccination for the 2020–21 season, not observed vaccination completion; the abstract also notes that actual uptake may be lower.",
+        "citation_ids": [
+          "W3133266220"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C8",
+        "kind": "limitations",
+        "text": "The global reviews include evidence from multiple countries and cannot, from the supplied abstracts, isolate the UK-specific magnitude or age-group pattern of routine vaccination changes.",
+        "citation_ids": [
+          "W4307009126",
+          "W4390197244"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C9",
+        "kind": "limitations",
+        "text": "The MenACWY findings are model outputs about carriage and disease under scenarios, not direct estimates of how much routine vaccination uptake changed.",
+        "citation_ids": [
+          "W4378953029"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C10",
+        "kind": "recommendations",
+        "text": "Future work should report observed vaccination completion, rather than intention alone, and distinguish routine vaccine types and age groups in UK-specific comparisons, addressing the measurement and coverage gaps evident in the supplied abstracts.",
+        "citation_ids": [
+          "W3133266220",
+          "W4307009126",
+          "W4390197244",
+          "W4378953029"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C11",
+        "kind": "assessment",
+        "text": "The supplied abstracts support an answer for some aspects: they report increased intention for UK influenza vaccination among previously unvaccinated and newly eligible respondents, and broader reviews describe pandemic-era disruption to infant and childhood routine vaccination. However, they do not provide UK-specific measured uptake changes across age groups, including actual uptake changes for UK children and adolescents or adults beyond influenza intentions. The evidence therefore supports only a partial answer to the research question.",
+        "citation_ids": [
+          "W3133266220",
+          "W4307009126",
+          "W4390197244",
+          "W4378953029"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      }
+    ],
+    "metadata_consistency": [
+      {
+        "publication_id": "W3133266220",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W3202351242",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W3107807236",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4210792408",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4310602720",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4307009126",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4311575271",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4390197244",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4378953029",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      }
+    ],
+    "selection_valid": true,
+    "report_structure": "pass",
+    "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+    "report_sha256": "48518eefbbe609ff4f750902901636205b23b96ec78564ad69fd0bba517aff6e",
+    "verifier_version": 3,
+    "system": "baseline",
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "mechanical_checks_passed": true,
+    "rendering_failures": [],
+    "consistency": {
+      "rendered_values": [
+        {
+          "field": "execution_status",
+          "state": "completed",
+          "rendered": "completed",
+          "result": "pass"
+        },
+        {
+          "field": "selected_publications",
+          "state": 9,
+          "rendered": 9,
+          "result": "pass"
+        },
+        {
+          "field": "evidence_sufficiency",
+          "state": "partial",
+          "rendered": "partial",
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_entries",
+          "state": 9,
+          "rendered": 9,
+          "result": "pass"
+        },
+        {
+          "field": "citations.claims",
+          "state": [
+            [
+              "W4307009126",
+              "W4390197244"
+            ],
+            [
+              "W3133266220"
+            ],
+            [
+              "W3133266220",
+              "W4307009126",
+              "W4390197244"
+            ],
+            [
+              "W4378953029"
+            ]
+          ],
+          "rendered": [
+            [
+              "W4307009126",
+              "W4390197244"
+            ],
+            [
+              "W3133266220"
+            ],
+            [
+              "W3133266220",
+              "W4307009126",
+              "W4390197244"
+            ],
+            [
+              "W4378953029"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.evidence_gaps",
+          "state": [
+            [
+              "W3133266220",
+              "W4378953029",
+              "W4307009126",
+              "W4390197244"
+            ],
+            [
+              "W3133266220"
+            ]
+          ],
+          "rendered": [
+            [
+              "W3133266220",
+              "W4378953029",
+              "W4307009126",
+              "W4390197244"
+            ],
+            [
+              "W3133266220"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.limitations",
+          "state": [
+            [
+              "W3133266220"
+            ],
+            [
+              "W4307009126",
+              "W4390197244"
+            ],
+            [
+              "W4378953029"
+            ]
+          ],
+          "rendered": [
+            [
+              "W3133266220"
+            ],
+            [
+              "W4307009126",
+              "W4390197244"
+            ],
+            [
+              "W4378953029"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.contradictions",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.recommendations",
+          "state": [
+            [
+              "W3133266220",
+              "W4307009126",
+              "W4390197244",
+              "W4378953029"
+            ]
+          ],
+          "rendered": [
+            [
+              "W3133266220",
+              "W4307009126",
+              "W4390197244",
+              "W4378953029"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.assessment",
+          "state": [
+            [
+              "W3133266220",
+              "W4307009126",
+              "W4390197244",
+              "W4378953029"
+            ]
+          ],
+          "rendered": [
+            [
+              "W3133266220",
+              "W4307009126",
+              "W4390197244",
+              "W4378953029"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "reference_lists",
+          "state": {
+            "references": [
+              "W3133266220",
+              "W4307009126",
+              "W4390197244",
+              "W4378953029"
+            ],
+            "bibliography": [
+              "W3202351242",
+              "W3107807236",
+              "W4210792408",
+              "W4310602720",
+              "W4311575271"
+            ]
+          },
+          "rendered": {
+            "references": [
+              "W3133266220",
+              "W4307009126",
+              "W4390197244",
+              "W4378953029"
+            ],
+            "bibliography": [
+              "W3202351242",
+              "W3107807236",
+              "W4210792408",
+              "W4310602720",
+              "W4311575271"
+            ]
+          },
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W3133266220",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W3202351242",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W3107807236",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4210792408",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4310602720",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4307009126",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4311575271",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4390197244",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "W4378953029",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "deterministic_rerender",
+          "result": "pass"
+        }
+      ]
+    },
+    "evidence_sufficiency": {
+      "format": 3,
+      "level": "partial",
+      "source": "model"
+    },
+    "bibliography": [
+      {
+        "publication_id": "W3133266220",
+        "doi": "10.2196/26734",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:50.901084+00:00",
+        "source_url": "https://api.crossref.org/works/10.2196/26734",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2021,
+          "openalex": 2021
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W3202351242",
+        "doi": "10.3390/vaccines9101121",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:51.218186+00:00",
+        "source_url": "https://api.crossref.org/works/10.3390/vaccines9101121",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2021,
+          "openalex": 2021
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W3107807236",
+        "doi": "10.1080/21645515.2020.1846397",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:51.539458+00:00",
+        "source_url": "https://api.crossref.org/works/10.1080/21645515.2020.1846397",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2020,
+          "openalex": 2020
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4210792408",
+        "doi": "10.1038/s41598-022-05498-z",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:51.886871+00:00",
+        "source_url": "https://api.crossref.org/works/10.1038/s41598-022-05498-z",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2022,
+          "openalex": 2022
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4310602720",
+        "doi": "10.3855/jidc.17028",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:52.200454+00:00",
+        "source_url": "https://api.crossref.org/works/10.3855/jidc.17028",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2022,
+          "openalex": 2022
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4307009126",
+        "doi": "10.1371/journal.pgph.0000628",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:52.538512+00:00",
+        "source_url": "https://api.crossref.org/works/10.1371/journal.pgph.0000628",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2022,
+          "openalex": 2022
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4311575271",
+        "doi": "10.1038/s41467-022-34995-y",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:52.859572+00:00",
+        "source_url": "https://api.crossref.org/works/10.1038/s41467-022-34995-y",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2022,
+          "openalex": 2022
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4390197244",
+        "doi": "10.5501/wjv.v12.i5.256",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:53.202629+00:00",
+        "source_url": "https://api.crossref.org/works/10.5501/wjv.v12.i5.256",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2023,
+          "openalex": 2023
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "W4378953029",
+        "doi": "10.1017/s0950268823000870",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [
+          {
+            "field": "authors",
+            "reason": "author_list_differs",
+            "openalex": [
+              "Liza Hadley",
+              "Andromachi Karachaliou",
+              "Hannah Christensen",
+              "Mary Elizabeth Ramsay",
+              "Caroline L. Trotter"
+            ],
+            "crossref": [
+              "Hadley",
+              "Karachaliou Prasinou",
+              "Christensen",
+              "Ramsay",
+              "Trotter"
+            ],
+            "openalex_count": 5,
+            "crossref_count": 5,
+            "differing_positions": [
+              2
+            ]
+          }
+        ],
+        "pool": null,
+        "cache": true,
+        "retrieved_at": "2026-12-20T13:27:53.517758+00:00",
+        "source_url": "https://api.crossref.org/works/10.1017/s0950268823000870",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2023,
+          "openalex": 2023
+        },
+        "outcome": "verified"
+      }
+    ],
+    "evidence_set": [
+      "W3133266220",
+      "W3202351242",
+      "W3107807236",
+      "W4210792408",
+      "W4310602720",
+      "W4307009126",
+      "W4311575271",
+      "W4390197244",
+      "W4378953029"
+    ],
+    "citation_integrity": {
+      "status": "pass",
+      "schema_enforces_membership": true,
+      "citations": [
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "W4307009126",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "W4390197244",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 1,
+          "publication_id": "W3133266220",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 2,
+          "publication_id": "W3133266220",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 2,
+          "publication_id": "W4307009126",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 2,
+          "publication_id": "W4390197244",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 3,
+          "publication_id": "W4378953029",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "W3133266220",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "W4378953029",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "W4307009126",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "W4390197244",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "W3133266220",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "W3133266220",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "W4307009126",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "W4390197244",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "W4378953029",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W3133266220",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W4307009126",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W4390197244",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "W4378953029",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W3133266220",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W4307009126",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W4390197244",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "W4378953029",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        }
+      ]
+    },
+    "crossref": {
+      "pool": "polite",
+      "requests": 0,
+      "cache_hits": 9,
+      "time_budget_seconds": 60
+    },
+    "metrics": {
+      "citation_integrity": {
+        "citations": 24,
+        "failures": 0,
+        "failures_by_kind": {}
+      },
+      "bibliography": {
+        "references": 9,
+        "verified": 9,
+        "conflict_found": 0,
+        "unresolved": 0,
+        "not_checked": 0,
+        "unresolved_by_reason": {}
+      },
+      "conflicts_by_field": {},
+      "ambiguous_by_field": {},
+      "notes_by_reason": {
+        "author_list_differs": 1
+      },
+      "rendering_failures": 0
+    },
+    "elapsed_seconds": 0.032
+  },
+  "evidence_outcome": {
+    "evidence_sufficiency": "partial",
+    "evidence_sufficiency_source": "model",
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not provide UK-specific measured changes in routine vaccination uptake across age groups as a whole. In particular, they do not quantify actual uptake changes for UK children or adolescents; the UK influenza study reports intention, and the MenACWY study models disease and carriage rather than measuring uptake.",
+        "citation_ids": [
+          "W3133266220",
+          "W4378953029",
+          "W4307009126",
+          "W4390197244"
+        ]
+      },
+      {
+        "text": "The supplied abstracts do not establish actual pandemic-related uptake changes for UK adults beyond the influenza-vaccination intentions reported in one survey.",
+        "citation_ids": [
+          "W3133266220"
+        ]
+      }
+    ],
+    "assessment": {
+      "text": "The supplied abstracts support an answer for some aspects: they report increased intention for UK influenza vaccination among previously unvaccinated and newly eligible respondents, and broader reviews describe pandemic-era disruption to infant and childhood routine vaccination. However, they do not provide UK-specific measured uptake changes across age groups, including actual uptake changes for UK children and adolescents or adults beyond influenza intentions. The evidence therefore supports only a partial answer to the research question.",
+      "citation_ids": [
+        "W3133266220",
+        "W4307009126",
+        "W4390197244",
+        "W4378953029"
+      ]
+    },
+    "interpretation": "Model assessment, not independently verified. Empty/failed synthesis is not a supported answer."
+  },
+  "report_files": {
+    "run_dir": "~/ia_individual_submission/reports/experiment-v1/Q3/run2/baseline",
+    "report_draft_md": "~/ia_individual_submission/reports/experiment-v1/Q3/run2/baseline/report_draft.md",
+    "verification_json": "~/ia_individual_submission/reports/experiment-v1/Q3/run2/baseline/verification.json",
+    "report_md": "~/ia_individual_submission/reports/experiment-v1/Q3/run2/baseline/report.md",
+    "report_html": "~/ia_individual_submission/reports/experiment-v1/Q3/run2/baseline/report.html",
+    "report_html_uri": "file://~/ia_individual_submission/reports/experiment-v1/Q3/run2/baseline/report.html"
+  },
+  "limit_compliance": {
+    "api_calls": true,
+    "tokens": true,
+    "selected_publications": true,
+    "iterations": true
+  },
+  "synthesis_evidence": [
+    {
+      "publication_id": "W3133266220",
+      "title": "The Impact of the COVID-19 Pandemic on the Uptake of Influenza Vaccine: UK-Wide Observational Study",
+      "authors": [
+        "Patrik Bächtiger",
+        "Alexander Adamson",
+        "Ji‐Jian Chow",
+        "Rupa Sisodia",
+        "Jennifer Kathleen Quint",
+        "Nicholas Simon Peters"
+      ],
+      "publication_year": 2021,
+      "doi": "10.2196/26734"
+    },
+    {
+      "publication_id": "W3202351242",
+      "title": "A Rapid Systematic Review of Factors Influencing COVID-19 Vaccination Uptake in Minority Ethnic Groups in the UK",
+      "authors": [
+        "Atiya Kamal",
+        "Ava Hodson",
+        "Julia M. Pearce"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/vaccines9101121"
+    },
+    {
+      "publication_id": "W3107807236",
+      "title": "COVID-19 vaccination intention in the UK: results from the COVID-19 vaccination acceptability study (CoVAccS), a nationally representative cross-sectional survey",
+      "authors": [
+        "Susan Mary Sherman",
+        "Louise E. Smith",
+        "Julius Sim",
+        "Richard Amlôt",
+        "Megan Cutts",
+        "Hannah K. Dasch",
+        "Gideon James Rubin",
+        "Nick Sevdalis"
+      ],
+      "publication_year": 2020,
+      "doi": "10.1080/21645515.2020.1846397"
+    },
+    {
+      "publication_id": "W4210792408",
+      "title": "Impact of vaccination on the COVID-19 pandemic in U.S. states",
+      "authors": [
+        "Xiao Chen",
+        "Hanwei Huang",
+        "Jiandong Ju",
+        "Ruoyan Sun",
+        "Jialiang Zhang"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1038/s41598-022-05498-z"
+    },
+    {
+      "publication_id": "W4310602720",
+      "title": "Impact of the COVID-19 pandemic on routine immunization services in Yerevan and vaccinations against COVID-19 in Armenia",
+      "authors": [
+        "Naira Melkonyan",
+        "Arman Badalyan",
+        "Hasmik Hovhannisyan",
+        "Karine Poghosyan"
+      ],
+      "publication_year": 2022,
+      "doi": "10.3855/jidc.17028"
+    },
+    {
+      "publication_id": "W4307009126",
+      "title": "The impact of the Covid-19 pandemic on the uptake of routine maternal and infant vaccines globally: A systematic review",
+      "authors": [
+        "Amira Yunusa",
+        "Christie Cabral",
+        "Emma Anderson"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1371/journal.pgph.0000628"
+    },
+    {
+      "publication_id": "W4311575271",
+      "title": "A call for immediate action to increase COVID-19 vaccination uptake to prepare for the third pandemic winter",
+      "authors": [
+        "Cornelia Betsch",
+        "Philipp Schmid",
+        "Pierre Verger",
+        "Stephan Lewandowsky",
+        "Anna Soveri",
+        "Ralph Hertwig",
+        "Angelo Fasce",
+        "Dawn Liu Holford",
+        "Paul De Raeve",
+        "Arnaud Gagneur",
+        "Pia H. Vuolanto",
+        "Tiago Correia",
+        "Lara Tavoschi",
+        "Silvia Declich",
+        "Maurizio Marceca",
+        "Athena Linos",
+        "Pania Karnaki",
+        "Linda C. Karlsson",
+        "Amanda Garrison"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1038/s41467-022-34995-y"
+    },
+    {
+      "publication_id": "W4390197244",
+      "title": "Routine pediatric vaccinations during the COVID-19 pandemic: A review of the global impact",
+      "authors": [
+        "Jennifer Locke",
+        "Aleksandra Marinkovic",
+        "Kareem A. Hamdy",
+        "Vyshnavy Balendra",
+        "Adekunle O. Sanyaolu"
+      ],
+      "publication_year": 2023,
+      "doi": "10.5501/wjv.v12.i5.256"
+    },
+    {
+      "publication_id": "W4378953029",
+      "title": "Modelling the impact of COVID-19 and routine MenACWY vaccination on meningococcal carriage and disease in the UK",
+      "authors": [
+        "Liza Hadley",
+        "Andromachi Karachaliou",
+        "Hannah Christensen",
+        "Mary Elizabeth Ramsay",
+        "Caroline L. Trotter"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1017/s0950268823000870"
+    }
+  ]
+}

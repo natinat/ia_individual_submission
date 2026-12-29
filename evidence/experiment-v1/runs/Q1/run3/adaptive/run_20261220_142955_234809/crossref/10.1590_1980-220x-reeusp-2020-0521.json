@@ -1,0 +1,566 @@
+{
+  "doi": "10.1590/1980-220x-reeusp-2020-0521",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:29:55.967373+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ],
+      "date-time": "2026-12-14T13:28:05Z",
+      "timestamp": 1797254885056,
+      "version": "4.11.3"
+    },
+    "reference-count": 31,
+    "publisher": "FapUNIFESP (SciELO)",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2021-01-01T00:00:00Z",
+          "timestamp": 1609459200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2021-01-01T00:00:00Z",
+          "timestamp": 1609459200000
+        },
+        "content-version": "am",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2021-01-01T00:00:00Z",
+          "timestamp": 1609459200000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Rev. esc. enferm. USP"
+    ],
+    "abstract": "<jats:p>ABSTRACT  Objective: To analyze, from an organizational perspective, the problem of nurse burnout in highly complex public hospitals in Chile.  Method: Multicenter, observational, cross-sectional study. According to established inclusion criteria, the universe of hospitals and nurses was the object of work. Data collection was carried out through a nurse survey. Work environment was measured with the instrument Practice Environment Scale of the Nursing Work Index, staffing through the nurses’ report on patient load, and burnout with the Maslach Burnout Inventory emotional exhaustion subscale.  Results: Thirty-four hospitals (92%) and 1,395 nurses (75.3%) participated in the study. The prevalence of burnout was 34.7%, being higher in Santiago than in other regions of the country (p = 0.001). The logistic regression analyses showed a significant association between work environment and burnout (OR 0.57, 95% CI 0.41–0.79, p = 0.001). No association was established between staffing, skill mix and burnout.  Conclusion: A high percentage of nurses in Chile has burnout, which is significantly associated with the quality of the environment. The implementation of organizational strategies to improve work environments could reduce burnout and improve the quality of care.</jats:p>",
+    "DOI": "10.1590/1980-220x-reeusp-2020-0521",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          8,
+          25
+        ]
+      ],
+      "date-time": "2021-08-25T12:08:55Z",
+      "timestamp": 1629893335000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 16,
+    "title": [
+      "Environment, workload, and nurse burnout in public hospitals in Chile"
+    ],
+    "prefix": "10.1590",
+    "volume": "55",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-8194-8968",
+        "authenticated-orcid": false,
+        "given": "Marta",
+        "family": "Simonetti",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Universidad de los Andes,  Chile"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9680-6508",
+        "authenticated-orcid": false,
+        "given": "Ana María Vásquez",
+        "family": "Aqueveque",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Universidad de La Serena,  Chile"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8430-3089",
+        "authenticated-orcid": false,
+        "given": "María",
+        "family": "Alejandra Galiano",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Clínica Universidad de los Andes,  Chile"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "530",
+    "published-online": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "issue": "2",
+        "key": "ref1",
+        "doi-asserted-by": "crossref",
+        "first-page": "143",
+        "DOI": "10.1037/cpb0000090",
+        "article-title": "Finding solutions to the problem of burnout",
+        "volume": "69",
+        "author": "Maslach C",
+        "year": "2017",
+        "journal-title": "Consult Psychol J."
+      },
+      {
+        "issue": "1",
+        "key": "ref2",
+        "doi-asserted-by": "crossref",
+        "first-page": "41",
+        "DOI": "10.1186/s12960-020-00469-9",
+        "article-title": "Burnout in nursing: a theoretical review",
+        "volume": "18",
+        "author": "Dall’Ora C",
+        "year": "2020",
+        "journal-title": "Hum Resour Health."
+      },
+      {
+        "issue": "1",
+        "key": "ref3",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1056/NEJMp1514202",
+        "article-title": "Innovation and change in the Chilean health system",
+        "volume": "374",
+        "author": "Bossert TJ",
+        "year": "2016",
+        "journal-title": "N Engl J Med."
+      },
+      {
+        "issue": "1",
+        "key": "ref4",
+        "doi-asserted-by": "crossref",
+        "first-page": "33",
+        "DOI": "10.5093/ejpalc2018a13",
+        "article-title": "Analysis of burnout predictors in nursing: risk and protective psychological factors",
+        "volume": "11",
+        "author": "Pérez-Fuentes MC",
+        "year": "2019",
+        "journal-title": "Eur J Psychol Appl Legal Context."
+      },
+      {
+        "key": "ref5",
+        "series-title": "Informe sobre brechas de personal de salud por Servicio de Salud",
+        "year": "2017"
+      },
+      {
+        "issue": "2",
+        "key": "ref6",
+        "doi-asserted-by": "crossref",
+        "first-page": "103",
+        "DOI": "10.1002/wps.20311",
+        "article-title": "Understanding the burnout experience: recent research and its implications for psychiatry",
+        "volume": "15",
+        "author": "Maslach C",
+        "year": "2016",
+        "journal-title": "World Psychiatry."
+      },
+      {
+        "key": "ref7",
+        "first-page": "e03235",
+        "article-title": "Occupational Burnout Syndrome in the nursing context: an integrative literature review",
+        "volume": "51",
+        "author": "Medeiros-Costa ME",
+        "year": "2017",
+        "journal-title": "Rev Esc Enferm USP."
+      },
+      {
+        "issue": "2",
+        "key": "ref8",
+        "doi-asserted-by": "crossref",
+        "first-page": "160",
+        "DOI": "10.1080/0142159X.2016.1248918",
+        "article-title": "New insights into burnout and health care: strategies for improving civility and alleviating burnout",
+        "volume": "39",
+        "author": "Maslach C",
+        "year": "2017",
+        "journal-title": "Med Teach."
+      },
+      {
+        "issue": "9",
+        "key": "ref9",
+        "doi-asserted-by": "crossref",
+        "first-page": "553",
+        "DOI": "10.3390/medicina55090553",
+        "article-title": "Influence of burnout on patient safety: systematic review and meta-analysis",
+        "volume": "55",
+        "author": "Garcia CL",
+        "year": "2019",
+        "journal-title": "Medicina (Kaunas)."
+      },
+      {
+        "issue": "3",
+        "key": "ref10",
+        "doi-asserted-by": "crossref",
+        "first-page": "172",
+        "DOI": "10.12968/bjon.2017.26.3.172",
+        "article-title": "Effects of work environment on patient and nurse outcomes",
+        "volume": "26",
+        "author": "Copanitsanou P",
+        "year": "2017",
+        "journal-title": "Br J Nurs."
+      },
+      {
+        "issue": "3",
+        "key": "ref11",
+        "doi-asserted-by": "crossref",
+        "first-page": "178",
+        "DOI": "10.1016/j.reu.2016.05.004",
+        "article-title": "Condiciones de trabajo de los profesionales de enfermería en Chile",
+        "volume": "13",
+        "author": "Canales M",
+        "year": "2016",
+        "journal-title": "Enferm Univ."
+      },
+      {
+        "issue": "n spe",
+        "key": "ref12",
+        "first-page": "57",
+        "article-title": "Stress, coping and burnout among intensive care unit nursing staff: associated factors",
+        "volume": "49",
+        "author": "Andolhe R",
+        "year": "2015",
+        "journal-title": "Rev Esc Enferm USP."
+      },
+      {
+        "issue": "3",
+        "key": "ref13",
+        "doi-asserted-by": "crossref",
+        "first-page": "498",
+        "DOI": "10.1037/0021-9010.93.3.498",
+        "article-title": "Early predictors of job burnout and engagement",
+        "volume": "93",
+        "author": "Maslach C",
+        "year": "2008",
+        "journal-title": "J Appl Psychol."
+      },
+      {
+        "key": "ref14",
+        "doi-asserted-by": "crossref",
+        "first-page": "4774",
+        "DOI": "10.1136/bmj.l4774",
+        "article-title": "Burnout in healthcare: the case for organisational change",
+        "volume": "366",
+        "author": "Montgomery A",
+        "year": "2019",
+        "journal-title": "BMJ."
+      },
+      {
+        "key": "ref15",
+        "doi-asserted-by": "crossref",
+        "first-page": "e3022",
+        "DOI": "10.1590/1518-8345.2550.3022",
+        "article-title": "Burnout syndrome and shift work among the nursing staff",
+        "volume": "26",
+        "author": "Vidotti V",
+        "year": "2018",
+        "journal-title": "Rev Latino Am Enfermagem."
+      },
+      {
+        "key": "ref16",
+        "first-page": "e2895",
+        "article-title": "Uma nova contribuição para a classificação dos fatores estressores que afetam os profissionais de enfermagem",
+        "volume": "25",
+        "author": "Cremades-Puerto J",
+        "year": "2017",
+        "journal-title": "Rev Latino Am Enfermagem."
+      },
+      {
+        "key": "ref17",
+        "series-title": "Health at a Glance 2019",
+        "year": "2019"
+      },
+      {
+        "issue": "2",
+        "key": "ref18",
+        "doi-asserted-by": "crossref",
+        "first-page": "237",
+        "DOI": "10.4067/S0034-98872015000200011",
+        "article-title": "Propuesta de reformas a los prestadores públicos de servicios médicos en Chile: fortaleciendo la opción pública",
+        "volume": "143",
+        "author": "Vergara M",
+        "year": "2015",
+        "journal-title": "Rev Med Chil."
+      },
+      {
+        "issue": "7",
+        "key": "ref19",
+        "doi-asserted-by": "crossref",
+        "first-page": "525",
+        "DOI": "10.1136/bmjqs-2016-006197",
+        "article-title": "Nursing skill mix and patient outcomes",
+        "volume": "26",
+        "author": "Needleman J",
+        "year": "2017",
+        "journal-title": "BMJ Qual Saf."
+      },
+      {
+        "issue": "3",
+        "key": "ref20",
+        "first-page": "322",
+        "article-title": "Hospital nurse staffing and patient outcomes",
+        "volume": "29",
+        "author": "Aiken LH",
+        "year": "2018",
+        "journal-title": "Rev Med Clin Condes."
+      },
+      {
+        "issue": "2",
+        "key": "ref21",
+        "doi-asserted-by": "crossref",
+        "first-page": "99",
+        "DOI": "10.1002/job.4030020205",
+        "article-title": "The measurement of experienced burnout",
+        "volume": "2",
+        "author": "Maslach C",
+        "year": "1981",
+        "journal-title": "J Occup Behav."
+      },
+      {
+        "issue": "1",
+        "key": "ref22",
+        "doi-asserted-by": "crossref",
+        "first-page": "145",
+        "DOI": "10.11144/Javeriana.UPSY13-1.vfmb",
+        "article-title": "Validez factorial del Maslach Burnout Inventory human services (MBI-HSS) en profesionales Chilenos",
+        "volume": "13",
+        "author": "Olivares-Faúndez VE",
+        "year": "2014",
+        "journal-title": "Univ Psychol."
+      },
+      {
+        "issue": "5",
+        "key": "ref23",
+        "doi-asserted-by": "crossref",
+        "first-page": "353",
+        "DOI": "10.1097/MLR.0000000000001109",
+        "article-title": "A meta-analysis of the associations between the nurse work environment in hospitals and 4 sets of outcomes",
+        "volume": "57",
+        "author": "Lake ET",
+        "year": "2019",
+        "journal-title": "Med Care."
+      },
+      {
+        "issue": "4",
+        "key": "ref24",
+        "doi-asserted-by": "crossref",
+        "first-page": "e5",
+        "DOI": "10.1016/j.apnr.2013.08.006",
+        "article-title": "Content validity of the Spanish version of the Practice Environment Scale of the Nursing Work Index",
+        "volume": "26",
+        "author": "Orts-Cortés MI",
+        "year": "2013",
+        "journal-title": "Appl Nurs Res."
+      },
+      {
+        "issue": "2",
+        "key": "ref25",
+        "doi-asserted-by": "crossref",
+        "first-page": "195",
+        "DOI": "10.1016/j.ijnurstu.2012.07.014",
+        "article-title": "Changes in hospital nurse work environments and nurse job outcomes: An analysis of panel data",
+        "volume": "50",
+        "author": "Kutney-Lee A",
+        "year": "2013",
+        "journal-title": "Int J Nurs Stud."
+      },
+      {
+        "key": "ref26",
+        "doi-asserted-by": "crossref",
+        "first-page": "9",
+        "DOI": "10.1016/j.jpsychires.2019.12.015",
+        "article-title": "Global prevalence of burnout symptoms among nurses: a systematic review and meta-analysis",
+        "volume": "123",
+        "author": "Woo T",
+        "year": "2020",
+        "journal-title": "J Psychiatr Res."
+      },
+      {
+        "key": "ref27",
+        "series-title": "Anuario Estadístico del Empleo Público en el Gobierno Central 2011-2018",
+        "year": "2019"
+      },
+      {
+        "issue": "9931",
+        "key": "ref28",
+        "doi-asserted-by": "crossref",
+        "first-page": "1824",
+        "DOI": "10.1016/S0140-6736(13)62631-8",
+        "article-title": "Nurse staffing and education and hospital mortality in nine European countries: a retrospective observational study",
+        "volume": "383",
+        "author": "Aiken LH",
+        "year": "2014",
+        "journal-title": "Lancet."
+      },
+      {
+        "issue": "7",
+        "key": "ref29",
+        "doi-asserted-by": "crossref",
+        "first-page": "559",
+        "DOI": "10.1136/bmjqs-2016-005567",
+        "article-title": "Nursing skill mix in European hospitals: Cross-sectional study of the association with mortality, patient ratings, and quality of care",
+        "volume": "26",
+        "author": "Aiken LH",
+        "year": "2017",
+        "journal-title": "BMJ Qual Saf."
+      },
+      {
+        "key": "ref30",
+        "series-title": "Temas Públicos [Internet]",
+        "year": "2018"
+      },
+      {
+        "issue": "3",
+        "key": "ref31",
+        "doi-asserted-by": "crossref",
+        "first-page": "273",
+        "DOI": "10.1016/j.outlook.2017.12.002",
+        "article-title": "Nurse staffing and nurse outcomes: a systematic review and meta-analysis",
+        "volume": "66",
+        "author": "Shin S",
+        "year": "2018",
+        "journal-title": "Nurs Outlook."
+      }
+    ],
+    "container-title": [
+      "Revista da Escola de Enfermagem da USP"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "http://www.scielo.br/pdf/reeusp/v55/1980-220X-REEUSP-55-e20200521.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          8,
+          25
+        ]
+      ],
+      "date-time": "2021-08-25T12:09:21Z",
+      "timestamp": 1629893361000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0080-62342021000100516&tlng=en"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "references-count": 31,
+    "alternative-id": [
+      "S0080-62342021000100516"
+    ],
+    "URL": "https://doi.org/10.1590/1980-220x-reeusp-2020-0521",
+    "relation": {},
+    "ISSN": [
+      "1980-220X",
+      "0080-6234"
+    ],
+    "issn-type": [
+      {
+        "value": "1980-220X",
+        "type": "electronic"
+      },
+      {
+        "value": "0080-6234",
+        "type": "print"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "article-number": "e20200521"
+  }
+}

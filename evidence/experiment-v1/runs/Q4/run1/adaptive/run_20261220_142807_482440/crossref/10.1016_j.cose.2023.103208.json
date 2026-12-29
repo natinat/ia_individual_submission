@@ -1,0 +1,1715 @@
+{
+  "doi": "10.1016/j.cose.2023.103208",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:28:08.509417+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          18
+        ]
+      ],
+      "date-time": "2026-12-18T22:20:39Z",
+      "timestamp": 1797632439910,
+      "version": "4.11.3"
+    },
+    "reference-count": 136,
+    "publisher": "Elsevier BV",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              6,
+              1
+            ]
+          ],
+          "date-time": "2023-06-01T00:00:00Z",
+          "timestamp": 1685577600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              6,
+              1
+            ]
+          ],
+          "date-time": "2023-06-01T00:00:00Z",
+          "timestamp": 1685577600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/legal/tdmrep-license"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              3,
+              28
+            ]
+          ],
+          "date-time": "2023-03-28T00:00:00Z",
+          "timestamp": 1679961600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100004787",
+        "name": "The Research Council",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "BFP/RGP/ICT/21/132"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "BFP/RGP/ICT/21/132"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100004787",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "elsevier.com",
+        "sciencedirect.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Computers &amp; Security"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          6
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.cose.2023.103208",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          3,
+          29
+        ]
+      ],
+      "date-time": "2023-03-29T03:56:02Z",
+      "timestamp": 1680062162000
+    },
+    "page": "103208",
+    "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 36,
+    "special_numbering": "C",
+    "title": [
+      "Information security policies compliance in a global setting: An employee's perspective"
+    ],
+    "prefix": "10.1016",
+    "volume": "129",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-3492-8838",
+        "authenticated-orcid": false,
+        "given": "Mansour Naser",
+        "family": "Alraja",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1703-8756",
+        "authenticated-orcid": false,
+        "given": "Usman Javed",
+        "family": "Butt",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8515-7933",
+        "authenticated-orcid": false,
+        "given": "Maysam",
+        "family": "Abbod",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0001",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2022.102991",
+        "article-title": "Association between stress and information security policy non-compliance behavior: a meta-analysis",
+        "volume": "124",
+        "author": "Aggarwal",
+        "year": "2023",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0002",
+        "doi-asserted-by": "crossref",
+        "first-page": "2127",
+        "DOI": "10.1007/s10639-019-09865-8",
+        "article-title": "Mobile learning technology acceptance in Saudi Arabian higher education: an extended framework and A mixed-method study",
+        "volume": "24",
+        "author": "Alasmari",
+        "year": "2019",
+        "journal-title": "Educ. Inf. Technol."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0003",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.techfore.2021.121256",
+        "article-title": "Frontline healthcare providers’ behavioural intention to Internet of Things (IoT)-enabled healthcare applications: a gender-based, cross-generational study",
+        "volume": "174",
+        "author": "Alraja",
+        "year": "2022",
+        "journal-title": "Technol. Forecast. Soc. Change"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0004",
+        "doi-asserted-by": "crossref",
+        "first-page": "1216",
+        "DOI": "10.1016/j.procs.2019.11.235",
+        "article-title": "Information security policy compliance: systematic literature review",
+        "volume": "161",
+        "author": "Angraini, Alias",
+        "year": "2019",
+        "journal-title": "Procedia Comput. Sci."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0005",
+        "series-title": "The Future of Cybersecurity and AI: Augmenting security Teams With Data and Machine Intelligence",
+        "author": "Aubley",
+        "year": "2021"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0006",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.4018/JGIM.2020040101",
+        "article-title": "Coping strategies and paradoxes related to byod information security threats in France",
+        "volume": "28",
+        "author": "Baillette",
+        "year": "2020",
+        "journal-title": "J. Glob. Inf. Manag."
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0007",
+        "doi-asserted-by": "crossref",
+        "first-page": "264",
+        "DOI": "10.1177/0013916502250134",
+        "article-title": "Incentives, Morality, Or Habit? Predicting Students’ Car Use for University Routes With the Models of Ajzen, Schwartz, and Triandis",
+        "volume": "35",
+        "author": "Bamberg",
+        "year": "2003",
+        "journal-title": "Environ. Behav."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0008",
+        "article-title": "Information system security policy noncompliance: the role of situation-specific ethical orientation",
+        "author": "Bansal",
+        "year": "2020",
+        "journal-title": "Inf. Technol. People"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0009",
+        "series-title": "International Conference on Research and Innovation in Information Systems, ICRIIS, December-2019",
+        "article-title": "Issues and trends in information security policy compliance",
+        "author": "Bhaharin",
+        "year": "2019"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0010",
+        "doi-asserted-by": "crossref",
+        "first-page": "89",
+        "DOI": "10.1016/j.jbusres.2018.09.012",
+        "article-title": "Do habits influence the types of information that smartphone shoppers seek?",
+        "volume": "94",
+        "author": "Bhatnagar",
+        "year": "2019",
+        "journal-title": "J. Bus. Res."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0011",
+        "doi-asserted-by": "crossref",
+        "first-page": "837",
+        "DOI": "10.25300/MISQ/2015/39.4.5",
+        "article-title": "What Do Systems Users Have to Fear? Using Fear Appeals to Engender Threats and Fear that Motivate Protective Security Behaviors",
+        "volume": "39",
+        "author": "Boss",
+        "year": "2015",
+        "journal-title": "MIS Q."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0012",
+        "first-page": "34",
+        "article-title": "Information security policy compliance: an empirical study of rationality-based beliefs and information security awareness",
+        "author": "Bulgurcu",
+        "year": "2010",
+        "journal-title": "MIS Q."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0013",
+        "doi-asserted-by": "crossref",
+        "first-page": "190",
+        "DOI": "10.1016/j.chb.2016.11.018",
+        "article-title": "Examining the relationship of organizational insiders’ psychological capital with information security threat and coping appraisals",
+        "volume": "68",
+        "author": "Burns",
+        "year": "2017",
+        "journal-title": "Comput. Hum. Behav."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0014",
+        "doi-asserted-by": "crossref",
+        "first-page": "552",
+        "DOI": "10.1109/TEM.2018.2835461",
+        "article-title": "Wishful Thinking and IT Threat Avoidance: an Extension to the Technology Threat Avoidance Theory",
+        "volume": "66",
+        "author": "Chen",
+        "year": "2019",
+        "journal-title": "IEEE Trans. Eng. Manage."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0015",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2021.102568",
+        "article-title": "Voluntary and instrumental information security policy compliance: an integrated view of prosocial motivation, self-regulation and deterrence",
+        "volume": "113",
+        "author": "Chen",
+        "year": "2022",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0016",
+        "doi-asserted-by": "crossref",
+        "first-page": "205",
+        "DOI": "10.25300/MISQ/2016/40.1.09",
+        "article-title": "Individuals’ internet security perceptions and behaviors: polycontextual contrasts between the United States and China",
+        "volume": "40",
+        "author": "Chen",
+        "year": "2016",
+        "journal-title": "MIS Q."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0017",
+        "doi-asserted-by": "crossref",
+        "first-page": "220",
+        "DOI": "10.1016/j.chb.2014.05.043",
+        "article-title": "Understanding personal use of the Internet at work: an integrated model of neutralization techniques and general deterrence theory",
+        "volume": "38",
+        "author": "Cheng",
+        "year": "2014",
+        "journal-title": "Comput. Hum. Behav."
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0018",
+        "doi-asserted-by": "crossref",
+        "first-page": "525",
+        "DOI": "10.25300/MISQ/2019/15117",
+        "article-title": "Seeing the forest and the trees: a meta-analysis of the antecedents to information security policy compliance",
+        "volume": "43",
+        "author": "Cram",
+        "year": "2019",
+        "journal-title": "MIS Q."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0019",
+        "series-title": "Proceedings of the Annual Hawaii International Conference on System Sciences",
+        "article-title": "Protection motivation theory: understanding determinants to backing up personal data",
+        "author": "Crossler",
+        "year": "2010"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0020",
+        "doi-asserted-by": "crossref",
+        "first-page": "90",
+        "DOI": "10.1016/j.cose.2012.09.010",
+        "article-title": "Future directions for behavioral information security research",
+        "volume": "32",
+        "author": "Crossler",
+        "year": "2013",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.cose.2023.103208_bib0021",
+        "doi-asserted-by": "crossref",
+        "first-page": "643",
+        "DOI": "10.1057/ejis.2011.23",
+        "article-title": "A review and analysis of deterrence theory in the IS security literature: making sense of the disparate findings",
+        "volume": "20",
+        "author": "D'Arcy",
+        "year": "2011",
+        "journal-title": "Eur. J. Inf. Syst."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0022",
+        "doi-asserted-by": "crossref",
+        "first-page": "79",
+        "DOI": "10.1287/isre.1070.0160",
+        "article-title": "User awareness of security countermeasures and its impact on information systems misuse: a deterrence approach",
+        "volume": "20",
+        "author": "D'Arcy",
+        "year": "2009",
+        "journal-title": "Inf. Syst. Res."
+      },
+      {
+        "issue": "7",
+        "key": "10.1016/j.cose.2023.103208_bib0023",
+        "article-title": "Predicting employee information security policy compliance on a daily basis: the interplay of security-related stress, emotions, and neutralization",
+        "volume": "56",
+        "author": "D'Arcy",
+        "year": "2019",
+        "journal-title": "Inf. Manag."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0024",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2020.101713",
+        "article-title": "Defining organisational information security culture—perspectives from academia and industry",
+        "volume": "92",
+        "author": "da Veiga",
+        "year": "2020",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0025",
+        "doi-asserted-by": "crossref",
+        "first-page": "508",
+        "DOI": "10.1016/j.chb.2016.02.010",
+        "article-title": "Risky electronic communication behaviors and cyberbullying victimization: an application of Protection Motivation Theory",
+        "volume": "60",
+        "author": "Doane",
+        "year": "2016",
+        "journal-title": "Comput. Hum. Behav."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0026",
+        "unstructured": "Europol. (2021, December). Covid-19: ransomware. https://www.europol.europa.eu/covid-19/covid-19-ransomware."
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0027",
+        "doi-asserted-by": "crossref",
+        "first-page": "407",
+        "DOI": "10.1111/j.1559-1816.2000.tb02323.x",
+        "article-title": "A meta-analysis of research on protection motivation theory",
+        "volume": "30",
+        "author": "Floyd",
+        "year": "2000",
+        "journal-title": "J. Appl. Soc. Psychol."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0028",
+        "doi-asserted-by": "crossref",
+        "first-page": "39",
+        "DOI": "10.1177/002224378101800104",
+        "article-title": "Evaluating Structural Equation Models with Unobservable Variables and Measurement Error",
+        "volume": "18",
+        "author": "Fornell",
+        "year": "1981",
+        "journal-title": "J. Market. Res."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0029",
+        "doi-asserted-by": "crossref",
+        "first-page": "277",
+        "DOI": "10.1080/17437199.2013.876238",
+        "article-title": "A review and analysis of the use of ‘habit’ in understanding, predicting and influencing health-related behaviour",
+        "volume": "9",
+        "author": "Gardner",
+        "year": "2015",
+        "journal-title": "Health Psychol. Rev."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0030",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1108/INTR-06-2019-0260",
+        "article-title": "The role of abusive supervision and organizational commitment on employees’ information security policy noncompliance intention",
+        "author": "Guan",
+        "year": "2020",
+        "journal-title": "Internet Res."
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0031",
+        "doi-asserted-by": "crossref",
+        "first-page": "220",
+        "DOI": "10.1111/isj.12257",
+        "article-title": "Information security policy noncompliance: an integrative social influence model",
+        "volume": "30",
+        "author": "Gwebu",
+        "year": "2020",
+        "journal-title": "Inf. Syst. J."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0032",
+        "doi-asserted-by": "crossref",
+        "first-page": "442",
+        "DOI": "10.1108/IMDS-04-2016-0130",
+        "article-title": "An updated and expanded assessment of PLS-SEM in information systems research",
+        "volume": "117",
+        "author": "Hair",
+        "year": "2017",
+        "journal-title": "Ind. Manag. Data Syst."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0033",
+        "series-title": "Multivariate Data Analysis",
+        "author": "Hair",
+        "year": "2010"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0035",
+        "series-title": "A Primer on Partial Least Squares Structural Equation Modeling (PLS-SEM)",
+        "author": "Hair",
+        "year": "2016"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0036",
+        "doi-asserted-by": "crossref",
+        "first-page": "2",
+        "DOI": "10.1108/EBR-11-2018-0203",
+        "article-title": "When to use and how to report the results of PLS-SEM",
+        "volume": "31",
+        "author": "Hair",
+        "year": "2019",
+        "journal-title": "Eur. Bus. Rev."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0037",
+        "doi-asserted-by": "crossref",
+        "first-page": "2",
+        "DOI": "10.1080/10580530.2015.1117842",
+        "article-title": "Impact of Users’ Security Awareness on Desktop Security Behavior: a Protection Motivation Theory Perspective",
+        "volume": "33",
+        "author": "Hanus",
+        "year": "2016",
+        "journal-title": "Inf. Syst. Manag."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0038",
+        "series-title": "Cyber Influence and Cognitive Threats",
+        "first-page": "129",
+        "article-title": "Understanding users’ information security awareness and intentions: a full nomology of protection motivation theory",
+        "author": "Hassandoust",
+        "year": "2019"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0039",
+        "doi-asserted-by": "crossref",
+        "first-page": "115",
+        "DOI": "10.1007/s11747-014-0403-8",
+        "article-title": "A new criterion for assessing discriminant validity in variance-based structural equation modeling",
+        "volume": "43",
+        "author": "Henseler",
+        "year": "2015",
+        "journal-title": "J. Acad. Mark. Sci."
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0040",
+        "doi-asserted-by": "crossref",
+        "first-page": "106",
+        "DOI": "10.1057/ejis.2009.6",
+        "article-title": "Protection motivation and deterrence: a framework for security policy compliance in organisations",
+        "volume": "18",
+        "author": "Herath",
+        "year": "2009",
+        "journal-title": "Eur. J. Inf. Syst."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0041",
+        "doi-asserted-by": "crossref",
+        "first-page": "64",
+        "DOI": "10.1016/j.techfore.2017.03.023",
+        "article-title": "Understanding organisational responses to regulative pressures in information security management: the case of a Chinese hospital",
+        "volume": "126",
+        "author": "Hou",
+        "year": "2018",
+        "journal-title": "Technol. Forecast. Soc. Change"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0042",
+        "doi-asserted-by": "crossref",
+        "first-page": "99",
+        "DOI": "10.1016/j.im.2011.12.005",
+        "article-title": "Applying an extended model of deterrence across cultures: an investigation of information systems misuse in the U.S. and South Korea",
+        "volume": "49",
+        "author": "Hovav",
+        "year": "2012",
+        "journal-title": "Inf. Manag."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0043",
+        "doi-asserted-by": "crossref",
+        "first-page": "615",
+        "DOI": "10.1111/j.1540-5915.2012.00361.x",
+        "article-title": "Managing employee compliance with information security policies: the critical role of top management and organizational culture*",
+        "volume": "43",
+        "author": "Hu",
+        "year": "2012",
+        "journal-title": "Decis. Sci."
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.cose.2023.103208_bib0044",
+        "doi-asserted-by": "crossref",
+        "first-page": "54",
+        "DOI": "10.1145/1953122.1953142",
+        "article-title": "Does deterrence work in reducing information security policy abuse by employees?",
+        "volume": "54",
+        "author": "Hu",
+        "year": "2011",
+        "journal-title": "Commun. ACM"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0045",
+        "doi-asserted-by": "crossref",
+        "first-page": "2",
+        "DOI": "10.1108/OIR-11-2015-0358",
+        "article-title": "Why not comply with information security? An empirical approach for the causes of non-compliance",
+        "volume": "41",
+        "author": "Hwang",
+        "year": "2017",
+        "journal-title": "Online Inf. Rev."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0046",
+        "doi-asserted-by": "crossref",
+        "first-page": "83",
+        "DOI": "10.1016/j.cose.2011.10.007",
+        "article-title": "Understanding information systems security policy compliance: an integration of the theory of planned behavior and the protection motivation theory",
+        "volume": "31",
+        "author": "Ifinedo",
+        "year": "2012",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0047",
+        "first-page": "1",
+        "article-title": "Sustainable Performance and Green Innovation: green Human Resources Management and Big Data as Antecedents",
+        "author": "Imran",
+        "year": "2022",
+        "journal-title": "IEEE Trans. Eng. Manage."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0048",
+        "article-title": "The role of deterrability for the effect of multi-level sanctions on information security policy compliance: results of a multigroup analysis",
+        "author": "Jaeger",
+        "year": "2020",
+        "journal-title": "Inf. Manag."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0049",
+        "doi-asserted-by": "crossref",
+        "first-page": "40",
+        "DOI": "10.1016/j.ijhcs.2018.10.004",
+        "article-title": "The design and evaluation of a theory-based intervention to promote security behaviour against phishing",
+        "volume": "123",
+        "author": "Jansen",
+        "year": "2019",
+        "journal-title": "Int. J. Hum. Comput. Stud."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0050",
+        "doi-asserted-by": "crossref",
+        "first-page": "549",
+        "DOI": "10.2307/25750691",
+        "article-title": "Fear appeals and information s ecurity behaviors: an empirical study",
+        "volume": "34",
+        "author": "Johnston",
+        "year": "2010",
+        "journal-title": "MIS Q."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0051",
+        "doi-asserted-by": "crossref",
+        "first-page": "113",
+        "DOI": "10.25300/MISQ/2015/39.1.06",
+        "article-title": "An Enhanced Fear Appeal Rhetorical Framework: leveraging Threats to the Human Asset Through Sanctioning Rhetoric",
+        "volume": "39",
+        "author": "Johnston",
+        "year": "2015",
+        "journal-title": "MIS Q."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0052",
+        "doi-asserted-by": "crossref",
+        "first-page": "113",
+        "DOI": "10.25300/MISQ/2015/39.1.06",
+        "article-title": "An enhanced fear appeal rhetorical framework: leveraging threats to the human asset through sanctioning rhetoric",
+        "volume": "39",
+        "author": "Johnston",
+        "year": "2015",
+        "journal-title": "MIS Q."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0053",
+        "doi-asserted-by": "crossref",
+        "first-page": "387",
+        "DOI": "10.1057/ejis.2008.29",
+        "article-title": "Personality traits and concern for privacy: an empirical study in the context of location-based services",
+        "volume": "17",
+        "author": "Junglas",
+        "year": "2008",
+        "journal-title": "Eur. J. Inf. Syst."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0054",
+        "series-title": "Twenty-Third European Conference on Information Systems (ECIS)",
+        "article-title": "A Tale of Two Cities: policy Compliance of the Banks in the United States and South Korea",
+        "author": "Kam",
+        "year": "2015"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0055",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.techfore.2022.121735",
+        "article-title": "Firm performance and information security technology intellectual property",
+        "volume": "181",
+        "author": "Kang",
+        "year": "2022",
+        "journal-title": "Technol. Forecast. Soc. Change"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0056",
+        "doi-asserted-by": "crossref",
+        "first-page": "687",
+        "DOI": "10.1287/isre.2018.0827",
+        "article-title": "Toward a theory of information systems security behaviors of organizational employees: a dialectical process perspective",
+        "volume": "30",
+        "author": "Karjalainen",
+        "year": "2019",
+        "journal-title": "Inf. Syst. Res."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0057",
+        "series-title": "PACIS 2013 Proceedings",
+        "article-title": "One Size Does Not Fit All: different Cultures Require Different Information Systems Security Interventions",
+        "author": "Karjalainen",
+        "year": "2013"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0058",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2021.102578",
+        "article-title": "Information security policy compliance-eliciting requirements for a computerized software to support value-based compliance analysis",
+        "volume": "114",
+        "author": "Karlsson",
+        "year": "2022",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0059",
+        "series-title": "Perspectives in the Development of Mobile Medical Information Systems",
+        "first-page": "101",
+        "article-title": "Emotional-persuasive and habit-change assessment of mobile medical information Systems (mMIS)",
+        "author": "Keikhosrokiani",
+        "year": "2020"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0060",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1108/ICS-11-2018-0128",
+        "article-title": "An activity theory approach to information security non-compliance",
+        "author": "Khatib",
+        "year": "2020",
+        "journal-title": "Inf. Comput. Secur."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0061",
+        "doi-asserted-by": "crossref",
+        "first-page": "149",
+        "DOI": "10.1109/TEM.2020.2974210",
+        "article-title": "Enabling secure trustworthiness assessment and privacy protection in integrating data for trading person-specific information",
+        "volume": "68",
+        "author": "Khokhar",
+        "year": "2021",
+        "journal-title": "IEEE Trans. Eng. Manage."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0062",
+        "article-title": "A new perspective on online malicious comments: effects of attention and neutralization",
+        "author": "Kim",
+        "year": "2020",
+        "journal-title": "Inf. Technol. People"
+      },
+      {
+        "issue": "7",
+        "key": "10.1016/j.cose.2023.103208_bib0063",
+        "doi-asserted-by": "crossref",
+        "first-page": "931",
+        "DOI": "10.1177/0093650214548575",
+        "article-title": "The Intertwined Model of Reactance for Resistance and Persuasive Boomerang",
+        "volume": "44",
+        "author": "Kim",
+        "year": "2017",
+        "journal-title": "Commun. Res."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0064",
+        "doi-asserted-by": "crossref",
+        "first-page": "231",
+        "DOI": "10.1108/IMDS-07-2019-0412",
+        "article-title": "Building an awareness-centered information security policy compliance model",
+        "volume": "120",
+        "author": "Koohang",
+        "year": "2019",
+        "journal-title": "Ind. Manag. Data Syst."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0065",
+        "article-title": "Reliability, Validity, and Strength of a Unified Model for Information Security Policy Compliance",
+        "author": "Koohang",
+        "year": "2020",
+        "journal-title": "J. Comput. Inf. Syst."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0066",
+        "first-page": "1",
+        "article-title": "Information Security Policy Compliance: leadership, Trust, Role Values, and Awareness",
+        "volume": "60",
+        "author": "Koohang",
+        "year": "2020",
+        "journal-title": "J. Comput. Inf. Syst."
+      },
+      {
+        "issue": "5–6",
+        "key": "10.1016/j.cose.2023.103208_bib0067",
+        "doi-asserted-by": "crossref",
+        "first-page": "300",
+        "DOI": "10.1016/j.im.2010.06.004",
+        "article-title": "Antecedents and determinants of information technology habit",
+        "volume": "47",
+        "author": "Lankton",
+        "year": "2010",
+        "journal-title": "Inf. Manag."
+      },
+      {
+        "issue": "8",
+        "key": "10.1016/j.cose.2023.103208_bib0068",
+        "doi-asserted-by": "crossref",
+        "first-page": "819",
+        "DOI": "10.1037/0003-066X.46.8.819",
+        "article-title": "Progress on a cognitive-motivational-relational theory of emotion",
+        "volume": "46",
+        "author": "Lazarus",
+        "year": "1991",
+        "journal-title": "Am. Psychol."
+      },
+      {
+        "issue": "8",
+        "key": "10.1016/j.cose.2023.103208_bib0069",
+        "doi-asserted-by": "crossref",
+        "first-page": "448",
+        "DOI": "10.1016/j.im.2009.07.005",
+        "article-title": "Psychological reactance to online recommendation services",
+        "volume": "46",
+        "author": "Lee",
+        "year": "2009",
+        "journal-title": "Inf. Manag."
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0070",
+        "doi-asserted-by": "crossref",
+        "first-page": "177",
+        "DOI": "10.1057/ejis.2009.11",
+        "article-title": "Threat or coping appraisal: determinants of SMB executives′ decision to adopt anti-malware software",
+        "volume": "18",
+        "author": "Lee",
+        "year": "2009",
+        "journal-title": "Eur. J. Inf. Syst."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0071",
+        "doi-asserted-by": "crossref",
+        "first-page": "191",
+        "DOI": "10.1108/JEIM-01-2019-0018",
+        "article-title": "From hindrance to challenge: how employees understand and respond to information security policies",
+        "volume": "33",
+        "author": "Li",
+        "year": "2019",
+        "journal-title": "J. Enterprise Inf. Manag."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0072",
+        "doi-asserted-by": "crossref",
+        "first-page": "71",
+        "DOI": "10.2307/20650279",
+        "article-title": "Avoidance of information technology threats: a theoretical perspective",
+        "volume": "33",
+        "author": "Liang",
+        "year": "2009",
+        "journal-title": "MIS Q."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0073",
+        "first-page": "65",
+        "article-title": "Force of Habit and Information Systems Usage: theory and Initial Validation",
+        "volume": "4",
+        "author": "Limayem",
+        "year": "2003",
+        "journal-title": "J. Assoc. Inf. Syst."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0074",
+        "doi-asserted-by": "crossref",
+        "first-page": "705",
+        "DOI": "10.2307/25148817",
+        "article-title": "How habit limits the predictive power of intention: the case of information systems continuance",
+        "volume": "31",
+        "author": "Limayem",
+        "year": "2007",
+        "journal-title": "MIS Q."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0075",
+        "article-title": "Motivating information security policy compliance: the critical role of supervisor-subordinate guanxi and organizational commitment",
+        "volume": "54",
+        "author": "Liu",
+        "year": "2020",
+        "journal-title": "Int. J. Inf. Manage."
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.cose.2023.103208_bib0076",
+        "doi-asserted-by": "crossref",
+        "first-page": "433",
+        "DOI": "10.1111/isj.12043",
+        "article-title": "Proposing the control-reactance compliance model (CRCM) to explain opposing motivations to comply with organisational information security policies",
+        "volume": "25",
+        "author": "Lowry",
+        "year": "2015",
+        "journal-title": "Inf. Syst. J."
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0077",
+        "doi-asserted-by": "crossref",
+        "first-page": "116",
+        "DOI": "10.1080/10413209308411310",
+        "article-title": "Social cognitive models of health and exercise behavior: an introduction and review of conceptual issues",
+        "volume": "5",
+        "author": "Maddux",
+        "year": "1993",
+        "journal-title": "J. Appl. Sport Psychol."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0078",
+        "doi-asserted-by": "crossref",
+        "first-page": "221",
+        "DOI": "10.1086/655355",
+        "article-title": "What Have We Learned from Five Decades of Neutralization Research?",
+        "volume": "32",
+        "author": "Maruna",
+        "year": "2005",
+        "journal-title": "Crime Justice"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0079",
+        "doi-asserted-by": "crossref",
+        "first-page": "41",
+        "DOI": "10.1111/j.0023-9216.2004.03801002.x",
+        "article-title": "Compliance Motivations: affirmative and Negative Bases",
+        "volume": "38",
+        "author": "May",
+        "year": "2004",
+        "journal-title": "Law <html_ent Glyph=\"@amp;\" Ascii=\"&\"/>Society Review"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0080",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2021.102526",
+        "article-title": "Information security policy non-compliance: can capitulation theory explain user behaviors?",
+        "volume": "112",
+        "author": "McLeod",
+        "year": "2022",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0081",
+        "doi-asserted-by": "crossref",
+        "first-page": "1203",
+        "DOI": "10.1080/07421222.2017.1394083",
+        "article-title": "User Motivations in Protecting Information Security: protection Motivation Theory Versus Self-Determination Theory",
+        "volume": "34",
+        "author": "Menard",
+        "year": "2017",
+        "journal-title": "J. Manag. Inf. Syst."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0082",
+        "doi-asserted-by": "crossref",
+        "first-page": "87",
+        "DOI": "10.1109/TEM.2020.2977815",
+        "article-title": "Exploring the Adoption of the International Information Security Management System Standard ISO/IEC 27001: a Web Mining-Based Analysis",
+        "volume": "68",
+        "author": "Mirtsch",
+        "year": "2021",
+        "journal-title": "IEEE Trans. Eng. Manage."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0083",
+        "doi-asserted-by": "crossref",
+        "first-page": "285",
+        "DOI": "10.25300/MISQ/2018/13853",
+        "article-title": "Toward a Unified Model of Information Security Policy Compliance",
+        "volume": "42",
+        "author": "Moody",
+        "year": "2018",
+        "journal-title": "MIS Q."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0084",
+        "doi-asserted-by": "crossref",
+        "first-page": "774",
+        "DOI": "10.1108/IMDS-02-2018-0060",
+        "article-title": "Examining factors that influence information disclosure on social network sites from the perspective of network externalities",
+        "volume": "119",
+        "author": "Mouakket",
+        "year": "2019",
+        "journal-title": "Ind. Manag. Data Syst."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0085",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.techsoc.2019.03.005",
+        "article-title": "Understanding the gap between perceived threats to and preparedness for cybersecurity",
+        "volume": "58",
+        "author": "Nam",
+        "year": "2019",
+        "journal-title": "Technol. Soc."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0086",
+        "unstructured": "NCSC, N. C. S. C. (2021). Annual Review 2021 Making the UK the safest place to live and work online. https://www.ncsc.gov.uk/files/NCSC-Annual-Review-2021.pdf."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0087",
+        "unstructured": "NIST. (2022). Getting Started with Cybersecurity Risk Management: ransomware."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0088",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2019.101608",
+        "article-title": "State of the art in information security policy development",
+        "volume": "88",
+        "author": "Paananen",
+        "year": "2020",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0089",
+        "doi-asserted-by": "crossref",
+        "first-page": "120",
+        "DOI": "10.1016/j.im.2008.01.004",
+        "article-title": "Explaining non-work-related computing in the workplace: a comparison of alternative models",
+        "volume": "45",
+        "author": "Pee",
+        "year": "2008",
+        "journal-title": "Inf. Manag."
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0090",
+        "doi-asserted-by": "crossref",
+        "first-page": "125",
+        "DOI": "10.1016/S0148-2963(01)00297-1",
+        "article-title": "On assuring valid measures for theoretical models using survey data",
+        "volume": "57",
+        "author": "Ping",
+        "year": "2004",
+        "journal-title": "J. Bus. Res."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0091",
+        "doi-asserted-by": "crossref",
+        "first-page": "539",
+        "DOI": "10.1146/annurev-psych-120710-100452",
+        "article-title": "Sources of Method Bias in Social Science Research and Recommendations on How to Control It",
+        "volume": "63",
+        "author": "Podsakoff",
+        "year": "2012",
+        "journal-title": "Annu. Rev. Psychol."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0092",
+        "series-title": "A design theory for information security awareness",
+        "author": "Puhakainen",
+        "year": "2006"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0093",
+        "series-title": "European conference on information systems (ECIS) 2014 proceedings",
+        "article-title": "Employees’ compliance with byod security policy: insights from reactance, organizational justice, and protection motivation theory",
+        "author": "Putri",
+        "year": "2014"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0094",
+        "doi-asserted-by": "crossref",
+        "first-page": "379",
+        "DOI": "10.1080/10410236.2016.1266738",
+        "article-title": "Examining mechanisms underlying fear-control in the extended parallel process model",
+        "volume": "33",
+        "author": "Quick",
+        "year": "2018",
+        "journal-title": "Health Commun."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0095",
+        "doi-asserted-by": "crossref",
+        "first-page": "211",
+        "DOI": "10.1016/j.cose.2018.09.016",
+        "article-title": "Evaluating the explanatory power of theoretical frameworks on intention to comply with information security policies in higher education",
+        "volume": "80",
+        "author": "Rajab",
+        "year": "2019",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0096",
+        "doi-asserted-by": "crossref",
+        "first-page": "376",
+        "DOI": "10.1108/IMR-04-2014-0148",
+        "article-title": "A critical look at the use of SEM in international business research",
+        "volume": "33",
+        "author": "Richter",
+        "year": "2016",
+        "journal-title": "Int. Mark. Rev."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0097",
+        "first-page": "153",
+        "article-title": "Cognitive and physiological process in fear appeals and attitudes changer: a revised theory of protection motivation",
+        "author": "Rogers",
+        "year": "1983",
+        "journal-title": "Soc. Psychophysiol."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0098",
+        "doi-asserted-by": "crossref",
+        "first-page": "93",
+        "DOI": "10.1080/00223980.1975.9915803",
+        "article-title": "A protection motivation theory of fear appeals and attitude change1",
+        "volume": "91",
+        "author": "Rogers",
+        "year": "1975",
+        "journal-title": "J. Psychol."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0099",
+        "series-title": "Handbook of Health Behavior Research 1: Personal and Social Determinants",
+        "first-page": "113",
+        "article-title": "Protection motivation theory",
+        "author": "Rogers",
+        "year": "1997"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0100",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2020.102063",
+        "article-title": "Requirements for computerized tools to design information security policies",
+        "volume": "99",
+        "author": "Rostami",
+        "year": "2020",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "issue": "8",
+        "key": "10.1016/j.cose.2023.103208_bib0101",
+        "doi-asserted-by": "crossref",
+        "first-page": "1023",
+        "DOI": "10.1016/j.im.2017.02.007",
+        "article-title": "A new perspective on neutralization and deterrence: predicting shadow IT usage",
+        "volume": "54",
+        "author": "Silic",
+        "year": "2017",
+        "journal-title": "Inf. Manag."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0102",
+        "doi-asserted-by": "crossref",
+        "first-page": "129",
+        "DOI": "10.1080/07421222.2019.1705512",
+        "article-title": "Using design-science based gamification to improve organizational security training and compliance",
+        "volume": "37",
+        "author": "Silic",
+        "year": "2020",
+        "journal-title": "J. Manag. Inf. Syst."
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0103",
+        "doi-asserted-by": "crossref",
+        "first-page": "217",
+        "DOI": "10.1016/j.im.2013.08.006",
+        "article-title": "Employees’ adherence to information security policies: an exploratory field study",
+        "volume": "51",
+        "author": "Siponen",
+        "year": "2014",
+        "journal-title": "Inf. Manag."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0104",
+        "doi-asserted-by": "crossref",
+        "first-page": "487",
+        "DOI": "10.2307/25750688",
+        "article-title": "Neutralization: new Insights into the Problem of Employee Information Systems Security Policy Violations",
+        "volume": "34",
+        "author": "Siponen",
+        "year": "2010",
+        "journal-title": "MIS Q."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0105",
+        "doi-asserted-by": "crossref",
+        "first-page": "487",
+        "DOI": "10.2307/25750688",
+        "article-title": "Neutralization: new Insights into the Problem of Employee Information Systems Security Policy Violations",
+        "volume": "34",
+        "author": "Siponen",
+        "year": "2010",
+        "journal-title": "MIS Q."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0106",
+        "doi-asserted-by": "crossref",
+        "first-page": "289",
+        "DOI": "10.1057/ejis.2012.59",
+        "article-title": "Guidelines for improving the contextual relevance of field surveys: the case of information security policy violations",
+        "volume": "23",
+        "author": "Siponen",
+        "year": "2014",
+        "journal-title": "Eur. J. Inf. Syst."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0107",
+        "doi-asserted-by": "crossref",
+        "first-page": "42",
+        "DOI": "10.1108/IMCS-08-2012-0045",
+        "article-title": "Variables influencing information security policy compliance: a systematic review of quantitative studies",
+        "volume": "22",
+        "author": "Sommestad",
+        "year": "2014",
+        "journal-title": "Inf. Manag. Comput. Secur."
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.cose.2023.103208_bib0108",
+        "doi-asserted-by": "crossref",
+        "first-page": "664",
+        "DOI": "10.2307/2089195",
+        "article-title": "Techniques of neutralization: a theory of delinquency",
+        "volume": "22",
+        "author": "Sykes",
+        "year": "1957",
+        "journal-title": "Am. Sociol. Rev."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0109",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2019.101709",
+        "article-title": "Information security assessment in public administration",
+        "volume": "90",
+        "author": "Szczepaniuk",
+        "year": "2020",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0110",
+        "doi-asserted-by": "crossref",
+        "first-page": "376",
+        "DOI": "10.1016/j.cose.2017.07.003",
+        "article-title": "Security begins at home”: determinants of home computer and mobile device security behavior",
+        "volume": "70",
+        "author": "Thompson",
+        "year": "2017",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0111",
+        "series-title": "Nebraska Symposium on Motivation. Nebraska Symposium on Motivation",
+        "first-page": "195",
+        "article-title": "Values, attitudes, and interpersonal behavior",
+        "volume": "27",
+        "author": "Triandis",
+        "year": "1980"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0112",
+        "doi-asserted-by": "crossref",
+        "first-page": "138",
+        "DOI": "10.1016/j.cose.2016.02.009",
+        "article-title": "Understanding online safety behaviors: a protection motivation theory perspective",
+        "volume": "59",
+        "author": "Tsai",
+        "year": "2016",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0113",
+        "doi-asserted-by": "crossref",
+        "first-page": "128",
+        "DOI": "10.1016/j.cose.2015.04.006",
+        "article-title": "Analyzing the role of cognitive and cultural biases in the internalization of information security policies: recommendations for information security awareness programs",
+        "volume": "52",
+        "author": "Tsohou",
+        "year": "2015",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0114",
+        "doi-asserted-by": "crossref",
+        "first-page": "263",
+        "DOI": "10.2753/MIS0742-1222290410",
+        "article-title": "Using accountability to reduce access policy violations in information systems",
+        "volume": "29",
+        "author": "Vance",
+        "year": "2013",
+        "journal-title": "J. Manag. Inf. Syst."
+      },
+      {
+        "issue": "3–4",
+        "key": "10.1016/j.cose.2023.103208_bib0115",
+        "doi-asserted-by": "crossref",
+        "first-page": "190",
+        "DOI": "10.1016/j.im.2012.04.002",
+        "article-title": "Motivating IS security compliance: insights from habit and protection motivation theory",
+        "volume": "49",
+        "author": "Vance",
+        "year": "2012",
+        "journal-title": "Inf. Manag."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0116",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.im.2019.103212",
+        "article-title": "Effects of sanctions, moral beliefs, and neutralization on information security policy violations across cultures",
+        "volume": "57",
+        "author": "Vance",
+        "year": "2020",
+        "journal-title": "Inf. Manag."
+      },
+      {
+        "issue": "40",
+        "key": "10.1016/j.cose.2023.103208_bib0117",
+        "doi-asserted-by": "crossref",
+        "first-page": "33",
+        "DOI": "10.7748/ns2002.06.16.40.33.c3214",
+        "article-title": "The importance of pilot studies",
+        "volume": "16",
+        "author": "van Teijlingen",
+        "year": "2002",
+        "journal-title": "Nursing Standard (Royal College of Nursing (Great Britain) : 1987)"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0118",
+        "doi-asserted-by": "crossref",
+        "first-page": "425",
+        "DOI": "10.2307/30036540",
+        "article-title": "User Acceptance of Information Technology: toward a Unified View",
+        "volume": "27",
+        "author": "Venkatesh",
+        "year": "2003",
+        "journal-title": "MIS Q."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0119",
+        "unstructured": "Verison. (2020). 2020 Data Breach Investigations Report. https://enterprise.verizon.com/resources/reports/dbir/?CMP=OOH_SMB_OTH_22222_MC_20200501_NA_NM20200079_00001."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0120",
+        "doi-asserted-by": "crossref",
+        "first-page": "860",
+        "DOI": "10.1016/j.cose.2018.03.008",
+        "article-title": "Understanding smartphone security behaviors: an extension of the protection motivation theory with anticipated regret",
+        "volume": "77",
+        "author": "Verkijika",
+        "year": "2018",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.cose.2023.103208_bib0121",
+        "doi-asserted-by": "crossref",
+        "first-page": "539",
+        "DOI": "10.1002/(SICI)1099-0992(199709/10)27:5<539::AID-EJSP831>3.0.CO;2-A",
+        "article-title": "Habit, information acquisition, and the process of making travel mode choices",
+        "volume": "27",
+        "author": "Verplanken",
+        "year": "1997",
+        "journal-title": "Eur. J. Soc. Psychol."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.cose.2023.103208_bib0122",
+        "doi-asserted-by": "crossref",
+        "first-page": "111",
+        "DOI": "10.1111/j.2044-8309.1998.tb01160.x",
+        "article-title": "Habit versus planned behaviour: a field experiment",
+        "volume": "37",
+        "author": "Verplanken",
+        "year": "1998",
+        "journal-title": "Br. J. Soc. Psychol."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0123",
+        "doi-asserted-by": "crossref",
+        "first-page": "52",
+        "DOI": "10.1080/15536548.2013.10845690",
+        "article-title": "Control-Related Motivations and Information Security Policy Compliance: the Role of Autonomy and Efficacy",
+        "volume": "9",
+        "author": "Wall",
+        "year": "2013",
+        "journal-title": "J. Inf. Privacy Secur."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0124",
+        "article-title": "Understanding the deterrence effect of punishment for marine information security policies non-compliance",
+        "author": "Wang",
+        "year": "2022",
+        "journal-title": "J. Ocean Eng. Sci."
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.cose.2023.103208_bib0125",
+        "doi-asserted-by": "crossref",
+        "first-page": "423",
+        "DOI": "10.1108/ICS-12-2018-0142",
+        "article-title": "Assessing the current state of information security policies in academic organizations",
+        "volume": "28",
+        "author": "Weidman",
+        "year": "2019",
+        "journal-title": "Inf. Comput. Secur."
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0126",
+        "doi-asserted-by": "crossref",
+        "first-page": "34",
+        "DOI": "10.1145/1330311.1330320",
+        "article-title": "The psychology of security",
+        "volume": "51",
+        "author": "West",
+        "year": "2008",
+        "journal-title": "Commun. ACM"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0127",
+        "doi-asserted-by": "crossref",
+        "first-page": "329",
+        "DOI": "10.1080/03637759209376276",
+        "article-title": "Putting the fear back into fear appeals: the extended parallel process model",
+        "volume": "59",
+        "author": "Witte",
+        "year": "1992",
+        "journal-title": "Commun. Monogr."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0128",
+        "series-title": "Handbook of Communication and Emotion",
+        "first-page": "423",
+        "article-title": "Fear as motivator, fear as inhibitor",
+        "author": "Witte",
+        "year": "1996"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.cose.2023.103208_bib0129",
+        "doi-asserted-by": "crossref",
+        "first-page": "591",
+        "DOI": "10.1177/109019810002700506",
+        "article-title": "A meta-analysis of fear appeals: implications for effective public health campaigns",
+        "volume": "27",
+        "author": "Witte",
+        "year": "2000",
+        "journal-title": "Health Educ. Behav."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0130",
+        "series-title": "Proceedings of the International Conference on Information Systems, ICIS 2005",
+        "article-title": "A Protection Motivation Theory Approach to Home Wireless Security",
+        "author": "Woon",
+        "year": "2005"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.cose.2023.103208_bib0131",
+        "doi-asserted-by": "crossref",
+        "first-page": "869",
+        "DOI": "10.1108/IntR-10-2014-0239",
+        "article-title": "Nurturing user creative performance in social media networks: an integration of habit of use with social capital and information exchange theories",
+        "volume": "26",
+        "author": "Wu",
+        "year": "2016",
+        "journal-title": "Internet Res."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0132",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.cose.2021.102455",
+        "article-title": "The moderating effect of abusive supervision on information security policy compliance: evidence from the hospitality industry",
+        "volume": "111",
+        "author": "Xu",
+        "year": "2021",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.cose.2023.103208_bib0133",
+        "doi-asserted-by": "crossref",
+        "first-page": "791",
+        "DOI": "10.1111/isj.12271",
+        "article-title": "Peers matter: the moderating role of social influence on information security policy compliance",
+        "volume": "30",
+        "author": "Yazdanmehr",
+        "year": "2020",
+        "journal-title": "Inf. Syst. J."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0134",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.techfore.2020.120192",
+        "article-title": "Do-It-Yourself laboratories and attitude toward use: the effects of self-efficacy and the perception of security and privacy",
+        "volume": "159",
+        "author": "Yoon",
+        "year": "2020",
+        "journal-title": "Technol. Forecast. Soc. Change"
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0135",
+        "doi-asserted-by": "crossref",
+        "first-page": "232",
+        "DOI": "10.1016/j.chb.2019.04.025",
+        "article-title": "Understanding ad avoidance on Facebook: antecedents and outcomes of psychological reactance",
+        "volume": "98",
+        "author": "Youn",
+        "year": "2019",
+        "journal-title": "Comput. Hum. Behav."
+      },
+      {
+        "key": "10.1016/j.cose.2023.103208_bib0136",
+        "series-title": "The Industries Most Affected by Ransomware",
+        "author": "Zandt",
+        "year": "2021"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.cose.2023.103208_bib0137",
+        "doi-asserted-by": "crossref",
+        "first-page": "304",
+        "DOI": "10.1108/ITP-03-2014-0047",
+        "article-title": "Brand loyalty in enterprise microblogs: influence of community commitment, IT habit, and participation",
+        "volume": "28",
+        "author": "Zhang",
+        "year": "2015",
+        "journal-title": "Inf. Technol. People"
+      }
+    ],
+    "container-title": [
+      "Computers &amp; Security"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0167404823001189?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0167404823001189?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          9,
+          28
+        ]
+      ],
+      "date-time": "2025-09-28T19:19:26Z",
+      "timestamp": 1759087166000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0167404823001189"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          6
+        ]
+      ]
+    },
+    "references-count": 136,
+    "alternative-id": [
+      "S0167404823001189"
+    ],
+    "URL": "https://doi.org/10.1016/j.cose.2023.103208",
+    "relation": {},
+    "ISSN": [
+      "0167-4048"
+    ],
+    "issn-type": [
+      {
+        "value": "0167-4048",
+        "type": "print"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          6
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "Elsevier",
+        "name": "publisher",
+        "label": "This article is maintained by"
+      },
+      {
+        "value": "Information security policies compliance in a global setting: An employee's perspective",
+        "name": "articletitle",
+        "label": "Article Title"
+      },
+      {
+        "value": "Computers & Security",
+        "name": "journaltitle",
+        "label": "Journal Title"
+      },
+      {
+        "value": "https://doi.org/10.1016/j.cose.2023.103208",
+        "name": "articlelink",
+        "label": "CrossRef DOI link to publisher maintained version"
+      },
+      {
+        "value": "article",
+        "name": "content_type",
+        "label": "Content Type"
+      },
+      {
+        "value": "Crown Copyright © 2023 Published by Elsevier Ltd.",
+        "name": "copyright",
+        "label": "Copyright"
+      }
+    ],
+    "article-number": "103208"
+  }
+}

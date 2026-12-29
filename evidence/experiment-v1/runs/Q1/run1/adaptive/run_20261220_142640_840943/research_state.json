@@ -1,0 +1,1572 @@
+{
+  "research_question": "What factors are associated with burnout among hospital nurses?",
+  "plan": {
+    "research_question": "What factors are associated with burnout among hospital nurses?",
+    "subquestions": [
+      {
+        "id": "subq1",
+        "question": "Which individual and work-related factors are associated with burnout among nurses working in hospitals?"
+      },
+      {
+        "id": "subq2",
+        "question": "How do hospital and unit-level organizational factors relate to burnout among nurses working in hospitals?"
+      }
+    ],
+    "search_queries": [
+      {
+        "query": "hospital nurses burnout associated factors individual work-related predictors",
+        "subquestion_ids": [
+          "subq1"
+        ]
+      },
+      {
+        "query": "hospital nursing staff burnout organizational factors unit work environment",
+        "subquestion_ids": [
+          "subq2"
+        ]
+      }
+    ],
+    "reasoning": "The original question specifies burnout, associated factors, and the population of nurses working in hospitals. Subq1 covers individual and work-related correlates, while subq2 distinguishes organizational and unit-level correlates; together they provide complementary angles without changing the population or outcome."
+  },
+  "plan_history": [
+    {
+      "research_question": "What factors are associated with burnout among hospital nurses?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "Which individual and work-related factors are associated with burnout among nurses working in hospitals?"
+        },
+        {
+          "id": "subq2",
+          "question": "How do hospital and unit-level organizational factors relate to burnout among nurses working in hospitals?"
+        }
+      ],
+      "search_queries": [
+        {
+          "query": "hospital nurses burnout associated factors individual work-related predictors",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "hospital nursing staff burnout organizational factors unit work environment",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reasoning": "The original question specifies burnout, associated factors, and the population of nurses working in hospitals. Subq1 covers individual and work-related correlates, while subq2 distinguishes organizational and unit-level correlates; together they provide complementary angles without changing the population or outcome."
+    }
+  ],
+  "pending_search_queries": [],
+  "search_history": [
+    {
+      "query": "hospital nurses burnout associated factors individual work-related predictors",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "hospital nursing staff burnout organizational factors unit work environment",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W1974303463",
+      "title": "Work Related Stress, Burnout, Job Satisfaction and General Health of Nurses",
+      "abstract": "Gaps in research focusing on work related stress, burnout, job satisfaction and general health of nurses is evident within developing contexts like South Africa. This study identified the relationship between work related stress, burnout, job satisfaction and general health of nurses. A total of 1200 nurses from four hospitals were invited to participate in this cross-sectional study (75% response rate). Participants completed five questionnaires and multiple linear regression analysis was used to determine significant relationships between variables. Staff issues are best associated with burnout as well as job satisfaction. Burnout explained the highest amount of variance in mental health of nurses. These are known to compromise productivity and performance, as well as affect the quality of patient care. Issues, such as security risks in the workplace, affect job satisfaction and health of nurses. Although this is more salient to developing contexts it is important in developing strategies and intervention programs towards improving nurse and patient related outcomes.",
+      "authors": [
+        "Natasha Khamisa",
+        "Brian F. Oldenburg",
+        "Karl Peltzer",
+        "Dragan Ilić"
+      ],
+      "publication_year": 2015,
+      "doi": "https://doi.org/10.3390/ijerph120100652",
+      "venue": "International Journal of Environmental Research and Public Health",
+      "work_type": "article",
+      "cited_by_count": 1324,
+      "relevance_score": 4,
+      "relevance_justification": "Directly examines burnout and associated work-related factors among nurses recruited from four hospitals, making it directly relevant to factors associated with burnout among hospital nurses.",
+      "key_findings": [
+        "In a cross-sectional study of nurses from four hospitals, staff issues were most strongly associated with burnout and job satisfaction.",
+        "The study also reports that workplace security risks affect nurses’ job satisfaction and health."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not specify which staff issues were associated with burnout."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W1996123498",
+      "title": "Burnout among Nurses in a Nigerian General Hospital: Prevalence and Associated Factors",
+      "abstract": "Objective. To evaluate the prevalence and associated factors of burnout among nurses in a Nigerian general hospital. Methods. A total sampling method was utilized. Measurements. Burnout was evaluated using the Maslach Burnout Inventory; GHQ-12 was used to determine the presence of psychiatric morbidity. Results. A high level of burnout was identified in 39.1% of the respondents in the area of emotional exhaustion (EE), 29.2% in the area of depersonalization and 40.0% in the area of reduced personal accomplishment. Multivariate analysis showed that doctor/nurse conflict (OR = 3.1, 95% CI: 1.9-6.3), inadequate nursing personnel (OR = 2.6, 95% CI: 1.5-5.1), and too frequent night duties (OR = 3.1, 95% CI: 1.7-5.6) were predictors of burnout in the area of EE, doctor/nurse conflict (OR = 3.4, 95% CI: 2.2-7.6) and too frequent night duties (OR = 2.4, 95% CI 1.5-4.8) in the area of D, high nursing hierarchy (OR = 2.7, 95% CI: 1.5-4.8), poor wages (OR = 2.9, 95% CI: 1.6-5,6), and too frequent night duties (OR = 2.3, 95% CI: 2.3-4.5) in the area of RPA. Conclusions. Prevalence of burnout among these nurses was high. The government therefore needs to look into factors that will enhance nurses' recruitment and retention for effective health care delivery system.",
+      "authors": [
+        "Victor Olufolahan Lasebikan",
+        "Modupe Olusola Oyetunde"
+      ],
+      "publication_year": 2012,
+      "doi": "https://doi.org/10.5402/2012/402157",
+      "venue": "ISRN Nursing",
+      "work_type": "article",
+      "cited_by_count": 194,
+      "relevance_score": 4,
+      "relevance_justification": "Directly evaluates burnout and its associated factors among nurses in a general hospital, including specific workplace predictors.",
+      "key_findings": [
+        "Burnout was common across the measured dimensions: high emotional exhaustion was reported by 39.1%, depersonalization by 29.2%, and reduced personal accomplishment by 40.0% of respondents.",
+        "Predictors included doctor/nurse conflict, inadequate nursing personnel, and frequent night duties; high nursing hierarchy and poor wages were also associated with reduced personal accomplishment. "
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract reports work-related predictors but does not identify individual-level factors associated with burnout."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W1970203148",
+      "title": "Personality, organizational stress, and attitudes toward work as prospective predictors of professional burnout in hospital nurses",
+      "abstract": "AIM: To examine to what extent personality traits (extraversion, agreeableness, conscientiousness, neuroticism, and openness), organizational stress, and attitudes toward work and interactions between personality and either organizational stress or attitudes toward work prospectively predict 3 components of burnout. METHODS: The study was carried out on 118 hospital nurses. Data were analyzed by a set of hierarchical regression analyses, in which personality traits, measures of organizational stress, and attitudes toward work, as well as interactions between personality and either organizational stress or attitudes toward work were included as predictors, while 3 indices of burnout were measured 4 years later as criteria variables. RESULTS: Personality traits proved to be significant but weak prospective predictors of burnout and as a group predicted only reduced professional efficacy (R(2)=0.10), with agreeableness being a single negative predictor. Organizational stress was positive, affective-normative commitment negative predictor, while continuance commitment was not related to any dimension of burnout. We found interactions between neuroticism as well as conscientiousness and organizational stress, measured as role conflict and work overload, on reduced professional efficacy (βNRCWO=-0.30; βcRCWO=-0.26). We also found interactions between neuroticism and affective normative commitment (β=0.24) and between openness and continuance commitment on reduced professional efficacy (β=-0.23), as well as interactions between conscientiousness and continuance commitment on exhaustion. CONCLUSION: Although contextual variables were strong prospective predictors and personality traits weak predictors of burnout, the results suggested the importance of the interaction between personality and contextual variables in predicting burnout.",
+      "authors": [
+        "Jasna Hudek‐Knežević",
+        "Barbara Kalebić Maglica",
+        "Nada Krapić"
+      ],
+      "publication_year": 2011,
+      "doi": "https://doi.org/10.3325/cmj.2011.52.538",
+      "venue": "Croatian Medical Journal",
+      "work_type": "article",
+      "cited_by_count": 131,
+      "relevance_score": 4,
+      "relevance_justification": "Directly studies prospective predictors of burnout in hospital nurses, including personality, organizational stress, and work attitudes.",
+      "key_findings": [
+        "In a four-year prospective study of 118 hospital nurses, personality traits were weak predictors and predicted only reduced professional efficacy, while organizational stress positively predicted burnout and affective-normative commitment negatively predicted it.",
+        "Interactions between personality traits and organizational stress or work attitudes also predicted some burnout dimensions."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": []
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2800973135",
+      "title": "Organizational Factors and Burnout of Perioperative Nurses",
+      "abstract": "BACKGROUND: Knowing the organizational factors that predict burnout in perioperative nurses is paramount for improving the care of patients and promoting nurses' psychosocial well-being and health. OBJECTIVE: To determine the influence of organizational factors of the perioperative nurse's work environment on the three burnout dimensions: emotional exhaustion, despersonalization, and personal accomplishment. METHOD: A cross-sectional study was conducted among 136 nurses in a perioperative care unit at a university hospital in Barcelona, Spain. Data were collected using a demographic data form, and the Spanish versions of the Practice Environment Scale of the Nursing Work Index and Maslach Burnout Inventory. RESULTS: Findings showed emotional exhaustion in 43% (56) of nurses, depersonalization in 21% (28), and reduced personal accomplisment in 53% (69). The degree of general burnout was moderate. The work environment was considered unfavourable as only one factor of five was favourable (Nursing foundations of quality care). Multiple regression analyses showed three organizational factors were associated with all three dimensions of burnout: \"Nurse manager ability, leadership, and support of nurses\"; \"Staffing and resources adequacy\"; and \"Nursing foundations of quality care\". CONCLUSIONS: In this study three organizational factors played a significant role in predicting burnout among perioperative nurses. We recommend hospital management implement policies to improve these organizational factors. Promoting positive leadership styles, providing necessary resources, and creating a positive climate in the work environment could increase psychosocial wellbeing and decrease burnout among perioperative nurses.",
+      "authors": [
+        "Amalia Sillero Sillero",
+        "Adelaida Zabalegui"
+      ],
+      "publication_year": 2018,
+      "doi": "https://doi.org/10.2174/1745017901814010132",
+      "venue": "Clinical Practice and Epidemiology in Mental Health",
+      "work_type": "article",
+      "cited_by_count": 124,
+      "relevance_score": 4,
+      "relevance_justification": "Directly examines how organizational factors relate to burnout among perioperative nurses in a hospital unit.",
+      "key_findings": [
+        "Among 136 perioperative nurses at a university hospital, three organizational factors—nurse manager ability, leadership and support; staffing and resource adequacy; and nursing foundations of quality care—were associated with all three burnout dimensions.",
+        "The study reports moderate general burnout and recommends improving leadership, resources, and the work environment."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": []
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2887431845",
+      "title": "Burnout Syndrome and shift work among the nursing staff",
+      "abstract": "OBJECTIVE: to analyze the factors associated with Burnout Syndrome among nursing workers according to work shift. METHOD: cross-sectional study addressing a representative sample of 502 nursing workers from a philanthropic hospital facility. Data were collected using a characterization instrument, the Maslach Burnout Inventory - Human Service Survey and the Demand-Control-Support Questionnaire. Data were analyzed using descriptive statistics and multiple binary logistic regression. RESULTS: levels of Burnout Syndrome were significantly higher among those working the day shift and associated factors included: high demand; low control; low social support; dissatisfaction with sleep and financial resources; being a nurse; and sedentariness. Professionals working the night shift, having low social support, being dissatisfied with sleep, having children, not having a religion, having worked for a short period in the institution, and being a nursing technician or aid were significantly more likely to experience high levels of the syndrome. CONCLUSION: psychosocial factors and factors from the work context, mainly low social support, were associated with the syndrome dimensions among nursing workers of both shifts.",
+      "authors": [
+        "Viviane Vidotti",
+        "Renata Perfeito Ribeiro",
+        "Maria José Quina Galdino",
+        "Júlia Trevisan Martins"
+      ],
+      "publication_year": 2018,
+      "doi": "https://doi.org/10.1590/1518-8345.2550.3022",
+      "venue": "Revista Latino-Americana de Enfermagem",
+      "work_type": "article",
+      "cited_by_count": 310,
+      "relevance_score": 4,
+      "relevance_justification": "Directly examines factors associated with burnout among nursing workers in a hospital, including work-shift and psychosocial and work-context factors.",
+      "key_findings": [
+        "In a cross-sectional study of 502 nursing workers at a philanthropic hospital, burnout levels were significantly higher among day-shift workers; associated factors varied by shift.",
+        "High demand, low control, and low social support were associated with burnout-related dimensions, alongside sleep and financial dissatisfaction and other personal or work characteristics; low social support was highlighted across both shifts."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The abstract reports work-context and psychosocial associations but does not specify hospital- or unit-level organizational factors beyond these, such as unit-level practices or leadership."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W1484571381",
+      "title": "Nursing unit managers, staff retention and the work environment",
+      "abstract": "AIM AND OBJECTIVE: This paper examined the impact of leadership characteristics of nursing unit managers, as perceived by staff nurses, on staff satisfaction and retention. BACKGROUND: A positive work environment will increase levels of job satisfaction and staff retention. Nurse leaders play a critical role in creating a positive work environment. Important leadership characteristics of the front-line nurse manager include visibility, accessibility, consultation, recognition and support. DESIGN: Secondary analysis of data collected on 94 randomly selected wards in 21 public hospitals across two Australian states between 2004-2006. METHODS: All nurses (n = 2488, 80·3% response rate) on the selected wards were asked to complete a survey that included the 49-item Nursing Work Index-Revised [NWI-R] together with measures of job satisfaction, satisfaction with nursing and intention to leave. Subscales of the NWI-R were calculated. Leadership, the domain of interest, consisted of 12 items. Wards were divided into those reporting either positive or negative leadership. Data were analysed at the nurse level using spss version 16. RESULTS: A nursing manager who was perceived to be a good leader, was visible, consulted with staff, provided praise and recognition and where flexible work schedules were available was found to distinguish the positive and negative wards. However, for a ward to be rated as positive overall, nurse leaders need to perform well on all the leadership items. CONCLUSION: An effective nursing unit manager who consults with staff and provides positive feedback and who is rated highly on a broad range of leadership items is instrumental in increasing job satisfaction and satisfaction with nursing. RELEVANCE TO CLINICAL PRACTICE: Good nurse managers play an important role in staff retention and satisfaction. Improved retention will lead to savings for the organisation, which may be allocated to activities such as training and mentorship to assist nurse leaders in developing [Truncated]",
+      "authors": [
+        "Christine Margaret Duffield",
+        "Michael Anthony Roche",
+        "Nicole Blay",
+        "Helen Stasa"
+      ],
+      "publication_year": 2010,
+      "doi": "https://doi.org/10.1111/j.1365-2702.2010.03478.x",
+      "venue": "Journal of Clinical Nursing",
+      "work_type": "article",
+      "cited_by_count": 420,
+      "relevance_score": 2,
+      "relevance_justification": "Examines unit-manager leadership, work environment, job satisfaction, and retention in hospital nurses, but does not measure or report burnout, so its contribution to the research question is indirect.",
+      "key_findings": [
+        "A survey-based secondary analysis across 94 wards in 21 Australian public hospitals found that perceived manager visibility, consultation, recognition, support, and flexible scheduling distinguished wards with positive versus negative leadership ratings.",
+        "Effective unit managers and strong performance across leadership characteristics were associated with greater job satisfaction and satisfaction with nursing; the abstract also identifies staff retention as a focus."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The study examines satisfaction and retention rather than burnout, so it does not establish how the organizational factors relate to nurse burnout."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    }
+  ],
+  "publication_mappings": {},
+  "assessment_results": {
+    "coverage_counts": {
+      "subq1": 3,
+      "subq2": 2
+    },
+    "subquestions_needing_search": [],
+    "justification": "Operational coverage only; semantic evidence assessment pending.",
+    "assessment_format_version": 3,
+    "assessment_status": "completed",
+    "claims": [
+      {
+        "text": "Across hospital-nurse samples, organizational and work-context factors were associated with burnout. Reported factors included organizational stress and work overload, staffing and resource adequacy, nurse-manager leadership and support, nursing foundations of quality care, doctor/nurse conflict, frequent night duties, high job demands, low control, and low social support.",
+        "citation_ids": [
+          "https://openalex.org/W1970203148",
+          "https://openalex.org/W1996123498",
+          "https://openalex.org/W2800973135",
+          "https://openalex.org/W2887431845"
+        ]
+      },
+      {
+        "text": "Individual and work-related associations were also reported: personality traits were weak prospective predictors, with agreeableness negatively predicting reduced professional efficacy; other reported correlates included sleep and financial dissatisfaction, nursing role, sedentariness, children, religion, and tenure at the institution. These findings vary by burnout dimension and, in one study, work shift.",
+        "citation_ids": [
+          "https://openalex.org/W1970203148",
+          "https://openalex.org/W2887431845"
+        ]
+      },
+      {
+        "text": "In a cross-sectional study of nurses from four South African hospitals, staff issues were associated with burnout, but the abstract does not specify which staff issues or their direction or relative strength. Workplace security risks were reported as affecting job satisfaction and health, not explicitly burnout.",
+        "citation_ids": [
+          "https://openalex.org/W1974303463"
+        ]
+      },
+      {
+        "text": "A Nigerian general-hospital study reported associations between doctor/nurse conflict, inadequate nursing personnel, and frequent night duties and burnout dimensions; high nursing hierarchy and poor wages were associated with reduced personal accomplishment. These are reported predictors from observational analysis, not evidence that the factors cause burnout.",
+        "citation_ids": [
+          "https://openalex.org/W1996123498"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "The retrieved abstracts do not provide a consistent, detailed account of which individual-level factors are associated with burnout across hospital-nurse populations; the individual correlates reported are limited and differ across studies and burnout dimensions.",
+        "citation_ids": [
+          "https://openalex.org/W1970203148",
+          "https://openalex.org/W2887431845"
+        ]
+      },
+      {
+        "text": "Evidence on hospital- and unit-level organizational factors is concentrated in a single perioperative unit study; the other abstracts report broader work-context factors but do not establish how specific unit-level practices or leadership relate to burnout across settings.",
+        "citation_ids": [
+          "https://openalex.org/W2800973135",
+          "https://openalex.org/W2887431845",
+          "https://openalex.org/W1970203148"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "Most findings are cross-sectional or observational associations and therefore do not establish causal effects. The prospective study offers temporal evidence, but its sample was 118 hospital nurses and personality traits were weak predictors.",
+        "citation_ids": [
+          "https://openalex.org/W1974303463",
+          "https://openalex.org/W1996123498",
+          "https://openalex.org/W2800973135",
+          "https://openalex.org/W2887431845",
+          "https://openalex.org/W1970203148"
+        ]
+      },
+      {
+        "text": "The samples and settings are narrow or varied: studies include one Nigerian general hospital, one Barcelona perioperative unit, a philanthropic hospital, and four South African hospitals. Findings may not generalize uniformly across hospital types, units, or nurse populations.",
+        "citation_ids": [
+          "https://openalex.org/W1974303463",
+          "https://openalex.org/W1996123498",
+          "https://openalex.org/W2800973135",
+          "https://openalex.org/W2887431845"
+        ]
+      },
+      {
+        "text": "Burnout was measured or reported across different dimensions and instruments or analytic approaches, and some abstracts report dimension-specific associations rather than a single overall outcome, limiting direct comparison across studies.",
+        "citation_ids": [
+          "https://openalex.org/W1996123498",
+          "https://openalex.org/W1970203148",
+          "https://openalex.org/W2800973135",
+          "https://openalex.org/W2887431845"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficiency": "partial",
+    "assessment": {
+      "text": "The supplied abstracts answer part of the question: they identify several work-related and organizational correlates, and some individual characteristics associated with burnout among hospital nursing staff. They do not provide a sufficiently consistent account of individual-level factors across populations, and evidence for specific hospital- or unit-level organizational factors is concentrated in one perioperative unit study. Thus, at least these aspects remain incompletely addressed in this sample.",
+      "citation_ids": [
+        "https://openalex.org/W1970203148",
+        "https://openalex.org/W1996123498",
+        "https://openalex.org/W2800973135",
+        "https://openalex.org/W2887431845",
+        "https://openalex.org/W1974303463"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future studies could assess individual characteristics and work-context factors together using clearly specified burnout dimensions, since the retrieved studies report differing individual correlates and dimension-specific associations.",
+        "citation_ids": [
+          "https://openalex.org/W1970203148",
+          "https://openalex.org/W2887431845",
+          "https://openalex.org/W1996123498"
+        ]
+      },
+      {
+        "text": "Future work could examine leadership, staffing, resources, and quality-of-care foundations across multiple hospital units and settings, because the detailed evidence for these organizational factors comes from one perioperative unit study.",
+        "citation_ids": [
+          "https://openalex.org/W2800973135"
+        ]
+      }
+    ],
+    "evidence_sufficiency_source": "model"
+  },
+  "retrieval_diagnostics": {
+    "subq1": {
+      "subquestion_id": "subq1",
+      "retrieved_count": 3,
+      "relevant_count": 3,
+      "screened_count": 3,
+      "relevance_rate": 1.0
+    },
+    "subq2": {
+      "subquestion_id": "subq2",
+      "retrieved_count": 3,
+      "relevant_count": 2,
+      "screened_count": 3,
+      "relevance_rate": 0.6666666666666666
+    }
+  },
+  "budget_reserve": {
+    "reserve_enabled": true,
+    "startup_estimate_tokens": 55689,
+    "startup_estimate_calls": 4,
+    "warnings": [],
+    "checks": [
+      {
+        "step": "retrieval",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 3,
+        "needed_tokens": 16977,
+        "remaining_calls": 39,
+        "remaining_tokens": 98732,
+        "ratio": 0.16286400480336236
+      },
+      {
+        "step": "retrieval",
+        "iteration": 1,
+        "allowed": true,
+        "needed_calls": 4,
+        "needed_tokens": 24313,
+        "remaining_calls": 38,
+        "remaining_tokens": 98732,
+        "ratio": 0.16286400480336236
+      }
+    ],
+    "stopped_retrieval": false,
+    "final_max_output_tokens": 6000,
+    "assessment_estimate_tokens": 11358,
+    "assessment_actual_tokens": 4653,
+    "assessment_usage_estimated": false
+  },
+  "assessment_evidence_ids": [
+    "https://openalex.org/W1974303463",
+    "https://openalex.org/W1996123498",
+    "https://openalex.org/W1970203148",
+    "https://openalex.org/W2800973135",
+    "https://openalex.org/W2887431845"
+  ],
+  "assessment_selection": {
+    "cap": 9,
+    "rule": "highest relevance score; ties in retrieval order",
+    "screened_relevant": 5,
+    "passed": 5,
+    "cap_applied": false,
+    "not_passed_ids": []
+  },
+  "synthesis_evidence": [
+    {
+      "publication_id": "https://openalex.org/W1974303463",
+      "title": "Work Related Stress, Burnout, Job Satisfaction and General Health of Nurses",
+      "authors": [
+        "Natasha Khamisa",
+        "Brian F. Oldenburg",
+        "Karl Peltzer",
+        "Dragan Ilić"
+      ],
+      "publication_year": 2015,
+      "doi": "https://doi.org/10.3390/ijerph120100652"
+    },
+    {
+      "publication_id": "https://openalex.org/W1996123498",
+      "title": "Burnout among Nurses in a Nigerian General Hospital: Prevalence and Associated Factors",
+      "authors": [
+        "Victor Olufolahan Lasebikan",
+        "Modupe Olusola Oyetunde"
+      ],
+      "publication_year": 2012,
+      "doi": "https://doi.org/10.5402/2012/402157"
+    },
+    {
+      "publication_id": "https://openalex.org/W1970203148",
+      "title": "Personality, organizational stress, and attitudes toward work as prospective predictors of professional burnout in hospital nurses",
+      "authors": [
+        "Jasna Hudek‐Knežević",
+        "Barbara Kalebić Maglica",
+        "Nada Krapić"
+      ],
+      "publication_year": 2011,
+      "doi": "https://doi.org/10.3325/cmj.2011.52.538"
+    },
+    {
+      "publication_id": "https://openalex.org/W2800973135",
+      "title": "Organizational Factors and Burnout of Perioperative Nurses",
+      "authors": [
+        "Amalia Sillero Sillero",
+        "Adelaida Zabalegui"
+      ],
+      "publication_year": 2018,
+      "doi": "https://doi.org/10.2174/1745017901814010132"
+    },
+    {
+      "publication_id": "https://openalex.org/W2887431845",
+      "title": "Burnout Syndrome and shift work among the nursing staff",
+      "authors": [
+        "Viviane Vidotti",
+        "Renata Perfeito Ribeiro",
+        "Maria José Quina Galdino",
+        "Júlia Trevisan Martins"
+      ],
+      "publication_year": 2018,
+      "doi": "https://doi.org/10.1590/1518-8345.2550.3022"
+    }
+  ],
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nWhat factors are associated with burnout among hospital nurses?\n\n## 2. Research Plan\n\n- **subq1:** Which individual and work-related factors are associated with burnout among nurses working in hospitals?\n- **subq2:** How do hospital and unit-level organizational factors relate to burnout among nurses working in hospitals?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 3 publication(s) — Meets minimum\n- **subq2:** 2 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Assessment reserve:** before each search, the agent checked that screening its results and the final assessment would still fit in the remaining budget.\n- **Final assessment budget:** estimated 11358 tokens; 4653 tokens used.\n- Limits are application safeguards, not provider or account spending caps.\n\n### API usage by component\n\n| Component | Budgeted | Calls | Input tokens | Cached input | Output tokens | Reasoning | Latency (s) | Est. cost (USD) |\n|---|---|---|---|---|---|---|---|---|\n| planner_initial | yes | 1 | 1085 | 0 | 183 | 0 | 3.76 | 0.0002 |\n| screening | yes | 2 | 4132 | 0 | 974 | 0 | 5.69 | 0.0009 |\n| assessment | yes | 1 | 3556 | 0 | 1097 | 0 | 7.29 | 0.0009 |\n| openalex | yes | 2 | n/a | n/a | n/a | n/a | 2.16 | n/a |\n\n- Budgeted calls: 6, tokens: 11027.\n- Estimated LLM cost: $0.0020. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here.\n- Missing usage figures are shown as n/a, not zero.\n\n| Component | Calls with estimate | Estimated tokens | Actual tokens | Exceeded | Max actual/estimate |\n|---|---|---|---|---|---|\n| planner_initial | 1 | 8162 | 1268 | 0 | 0.1554 |\n| screening | 2 | 9909 | 5106 | 0 | 0.5916 |\n| assessment | 1 | 11358 | 4653 | 0 | 0.4097 |\n- Estimate check: actual tokens exceeded the estimate in 0 of 4 calls (largest actual/estimate 0.5916).\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- Across hospital-nurse samples, organizational and work-context factors were associated with burnout. Reported factors included organizational stress and work overload, staffing and resource adequacy, nurse-manager leadership and support, nursing foundations of quality care, doctor/nurse conflict, frequent night duties, high job demands, low control, and low social support. [https://openalex.org/W1970203148, https://openalex.org/W1996123498, https://openalex.org/W2800973135, https://openalex.org/W2887431845]\n- Individual and work-related associations were also reported: personality traits were weak prospective predictors, with agreeableness negatively predicting reduced professional efficacy; other reported correlates included sleep and financial dissatisfaction, nursing role, sedentariness, children, religion, and tenure at the institution. These findings vary by burnout dimension and, in one study, work shift. [https://openalex.org/W1970203148, https://openalex.org/W2887431845]\n- In a cross-sectional study of nurses from four South African hospitals, staff issues were associated with burnout, but the abstract does not specify which staff issues or their direction or relative strength. Workplace security risks were reported as affecting job satisfaction and health, not explicitly burnout. [https://openalex.org/W1974303463]\n- A Nigerian general-hospital study reported associations between doctor/nurse conflict, inadequate nursing personnel, and frequent night duties and burnout dimensions; high nursing hierarchy and poor wages were associated with reduced personal accomplishment. These are reported predictors from observational analysis, not evidence that the factors cause burnout. [https://openalex.org/W1996123498]\n\n### Evidence gaps\n\n- The retrieved abstracts do not provide a consistent, detailed account of which individual-level factors are associated with burnout across hospital-nurse populations; the individual correlates reported are limited and differ across studies and burnout dimensions. [https://openalex.org/W1970203148, https://openalex.org/W2887431845]\n- Evidence on hospital- and unit-level organizational factors is concentrated in a single perioperative unit study; the other abstracts report broader work-context factors but do not establish how specific unit-level practices or leadership relate to burnout across settings. [https://openalex.org/W2800973135, https://openalex.org/W2887431845, https://openalex.org/W1970203148]\n\n### Evidence limitations\n\n- Most findings are cross-sectional or observational associations and therefore do not establish causal effects. The prospective study offers temporal evidence, but its sample was 118 hospital nurses and personality traits were weak predictors. [https://openalex.org/W1974303463, https://openalex.org/W1996123498, https://openalex.org/W2800973135, https://openalex.org/W2887431845, https://openalex.org/W1970203148]\n- The samples and settings are narrow or varied: studies include one Nigerian general hospital, one Barcelona perioperative unit, a philanthropic hospital, and four South African hospitals. Findings may not generalize uniformly across hospital types, units, or nurse populations. [https://openalex.org/W1974303463, https://openalex.org/W1996123498, https://openalex.org/W2800973135, https://openalex.org/W2887431845]\n- Burnout was measured or reported across different dimensions and instruments or analytic approaches, and some abstracts report dimension-specific associations rather than a single overall outcome, limiting direct comparison across studies. [https://openalex.org/W1996123498, https://openalex.org/W1970203148, https://openalex.org/W2800973135, https://openalex.org/W2887431845]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future studies could assess individual characteristics and work-context factors together using clearly specified burnout dimensions, since the retrieved studies report differing individual correlates and dimension-specific associations. [https://openalex.org/W1970203148, https://openalex.org/W2887431845, https://openalex.org/W1996123498]\n- Future work could examine leadership, staffing, resources, and quality-of-care foundations across multiple hospital units and settings, because the detailed evidence for these organizational factors comes from one perioperative unit study. [https://openalex.org/W2800973135]\n\n### Evidence sufficiency\n\nEvidence sufficiency (model assessment): Partial (the retrieved studies answer some parts of the question, but important parts have no evidence).\n- The supplied abstracts answer part of the question: they identify several work-related and organizational correlates, and some individual characteristics associated with burnout among hospital nursing staff. They do not provide a sufficiently consistent account of individual-level factors across populations, and evidence for specific hospital- or unit-level organizational factors is concentrated in one perioperative unit study. Thus, at least these aspects remain incompletely addressed in this sample. [https://openalex.org/W1970203148, https://openalex.org/W1996123498, https://openalex.org/W2800973135, https://openalex.org/W2887431845, https://openalex.org/W1974303463]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n### References\n\n- **Work Related Stress, Burnout, Job Satisfaction and General Health of Nurses** — Natasha Khamisa, Brian F. Oldenburg, Karl Peltzer, Dragan Ilić; 2015  \nOpenAlex ID: https://openalex.org/W1974303463 | DOI: https://doi.org/10.3390/ijerph120100652\n- **Burnout among Nurses in a Nigerian General Hospital: Prevalence and Associated Factors** — Victor Olufolahan Lasebikan, Modupe Olusola Oyetunde; 2012  \nOpenAlex ID: https://openalex.org/W1996123498 | DOI: https://doi.org/10.5402/2012/402157\n- **Personality, organizational stress, and attitudes toward work as prospective predictors of professional burnout in hospital nurses** — Jasna Hudek‐Knežević, Barbara Kalebić Maglica, Nada Krapić; 2011  \nOpenAlex ID: https://openalex.org/W1970203148 | DOI: https://doi.org/10.3325/cmj.2011.52.538\n- **Organizational Factors and Burnout of Perioperative Nurses** — Amalia Sillero Sillero, Adelaida Zabalegui; 2018  \nOpenAlex ID: https://openalex.org/W2800973135 | DOI: https://doi.org/10.2174/1745017901814010132\n- **Burnout Syndrome and shift work among the nursing staff** — Viviane Vidotti, Renata Perfeito Ribeiro, Maria José Quina Galdino, Júlia Trevisan Martins; 2018  \nOpenAlex ID: https://openalex.org/W2887431845 | DOI: https://doi.org/10.1590/1518-8345.2550.3022\n\n### Bibliography\n\nScreened-relevant publications that no statement cites.\n\nNone: every one is cited above.\n\n> References and claim-to-source alignment have not been independently verified.\n",
+  "verification_results": {
+    "verifier_version": 3,
+    "system": "adaptive",
+    "verification_status": "completed",
+    "integrity_passed": true,
+    "mechanical_checks_passed": true,
+    "rendering_failures": [],
+    "report_structure": "pass",
+    "consistency": {
+      "rendered_values": [
+        {
+          "field": "execution_status",
+          "state": "coverage_met",
+          "rendered": "coverage_met",
+          "result": "pass"
+        },
+        {
+          "field": "coverage_counts",
+          "state": {
+            "subq1": 3,
+            "subq2": 2
+          },
+          "rendered": {
+            "subq1": 3,
+            "subq2": 2
+          },
+          "result": "pass"
+        },
+        {
+          "field": "assessment_status",
+          "state": "completed",
+          "rendered": "completed",
+          "result": "pass"
+        },
+        {
+          "field": "evidence_sufficiency",
+          "state": "partial",
+          "rendered": "partial",
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_entries",
+          "state": 5,
+          "rendered": 5,
+          "result": "pass"
+        },
+        {
+          "field": "not_passed_to_assessment",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.claims",
+          "state": [
+            [
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845"
+            ],
+            [
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W2887431845"
+            ],
+            [
+              "https://openalex.org/W1974303463"
+            ],
+            [
+              "https://openalex.org/W1996123498"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845"
+            ],
+            [
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W2887431845"
+            ],
+            [
+              "https://openalex.org/W1974303463"
+            ],
+            [
+              "https://openalex.org/W1996123498"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.evidence_gaps",
+          "state": [
+            [
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W2887431845"
+            ],
+            [
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845",
+              "https://openalex.org/W1970203148"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W2887431845"
+            ],
+            [
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845",
+              "https://openalex.org/W1970203148"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.limitations",
+          "state": [
+            [
+              "https://openalex.org/W1974303463",
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845",
+              "https://openalex.org/W1970203148"
+            ],
+            [
+              "https://openalex.org/W1974303463",
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845"
+            ],
+            [
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W1974303463",
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845",
+              "https://openalex.org/W1970203148"
+            ],
+            [
+              "https://openalex.org/W1974303463",
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845"
+            ],
+            [
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.contradictions",
+          "state": [],
+          "rendered": [],
+          "result": "pass"
+        },
+        {
+          "field": "citations.recommendations",
+          "state": [
+            [
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W2887431845",
+              "https://openalex.org/W1996123498"
+            ],
+            [
+              "https://openalex.org/W2800973135"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W2887431845",
+              "https://openalex.org/W1996123498"
+            ],
+            [
+              "https://openalex.org/W2800973135"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "citations.assessment",
+          "state": [
+            [
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845",
+              "https://openalex.org/W1974303463"
+            ]
+          ],
+          "rendered": [
+            [
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845",
+              "https://openalex.org/W1974303463"
+            ]
+          ],
+          "result": "pass"
+        },
+        {
+          "field": "reference_lists",
+          "state": {
+            "references": [
+              "https://openalex.org/W1974303463",
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845"
+            ],
+            "bibliography": []
+          },
+          "rendered": {
+            "references": [
+              "https://openalex.org/W1974303463",
+              "https://openalex.org/W1996123498",
+              "https://openalex.org/W1970203148",
+              "https://openalex.org/W2800973135",
+              "https://openalex.org/W2887431845"
+            ],
+            "bibliography": []
+          },
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W1974303463",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W1996123498",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W1970203148",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W2800973135",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "bibliography_record",
+          "publication_id": "https://openalex.org/W2887431845",
+          "entries": 1,
+          "result": "pass"
+        },
+        {
+          "field": "deterministic_rerender",
+          "result": "pass"
+        }
+      ]
+    },
+    "evidence_sufficiency": {
+      "format": 3,
+      "level": "partial",
+      "source": "model"
+    },
+    "bibliography": [
+      {
+        "publication_id": "https://openalex.org/W1974303463",
+        "doi": "10.3390/ijerph120100652",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": "polite",
+        "cache": false,
+        "retrieved_at": "2026-12-20T13:26:41.251097+00:00",
+        "source_url": "https://api.crossref.org/works/10.3390/ijerph120100652",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2015,
+          "openalex": 2015
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W1996123498",
+        "doi": "10.5402/2012/402157",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": "polite",
+        "cache": false,
+        "retrieved_at": "2026-12-20T13:26:41.567908+00:00",
+        "source_url": "https://api.crossref.org/works/10.5402/2012/402157",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2012,
+          "openalex": 2012
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W1970203148",
+        "doi": "10.3325/cmj.2011.52.538",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": "polite",
+        "cache": false,
+        "retrieved_at": "2026-12-20T13:26:41.900058+00:00",
+        "source_url": "https://api.crossref.org/works/10.3325/cmj.2011.52.538",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2011,
+          "openalex": 2011
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W2800973135",
+        "doi": "10.2174/1745017901814010132",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": "polite",
+        "cache": false,
+        "retrieved_at": "2026-12-20T13:26:42.236488+00:00",
+        "source_url": "https://api.crossref.org/works/10.2174/1745017901814010132",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-print",
+          "crossref": 2018,
+          "openalex": 2018
+        },
+        "outcome": "verified"
+      },
+      {
+        "publication_id": "https://openalex.org/W2887431845",
+        "doi": "10.1590/1518-8345.2550.3022",
+        "source": "crossref",
+        "fields_compared": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "fields_not_compared": {},
+        "conflicts": [],
+        "ambiguous": [],
+        "notes": [],
+        "pool": "polite",
+        "cache": false,
+        "retrieved_at": "2026-12-20T13:26:42.558548+00:00",
+        "source_url": "https://api.crossref.org/works/10.1590/1518-8345.2550.3022",
+        "title_match": {
+          "result": "match",
+          "rule": "equal_after_normalisation"
+        },
+        "year_match": {
+          "result": "match",
+          "matched_field": "published-online",
+          "crossref": 2018,
+          "openalex": 2018
+        },
+        "outcome": "verified"
+      }
+    ],
+    "evidence_set": [
+      "https://openalex.org/W1974303463",
+      "https://openalex.org/W1996123498",
+      "https://openalex.org/W1970203148",
+      "https://openalex.org/W2800973135",
+      "https://openalex.org/W2887431845"
+    ],
+    "claim_support": "not_checked",
+    "citation_integrity": {
+      "status": "pass",
+      "schema_enforces_membership": true,
+      "citations": [
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1970203148",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1996123498",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2800973135",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2887431845",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 1,
+          "publication_id": "https://openalex.org/W1970203148",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2887431845",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 2,
+          "publication_id": "https://openalex.org/W1974303463",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "claims",
+          "index": 3,
+          "publication_id": "https://openalex.org/W1996123498",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1970203148",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2887431845",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2800973135",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2887431845",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "evidence_gaps",
+          "index": 1,
+          "publication_id": "https://openalex.org/W1970203148",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1974303463",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1996123498",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2800973135",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2887431845",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1970203148",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W1974303463",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W1996123498",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2800973135",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2887431845",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "https://openalex.org/W1996123498",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "https://openalex.org/W1970203148",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "https://openalex.org/W2800973135",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "limitations",
+          "index": 2,
+          "publication_id": "https://openalex.org/W2887431845",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1970203148",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2887431845",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1996123498",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "recommendations",
+          "index": 1,
+          "publication_id": "https://openalex.org/W2800973135",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1970203148",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1996123498",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2800973135",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W2887431845",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        },
+        {
+          "item": "assessment",
+          "index": 0,
+          "publication_id": "https://openalex.org/W1974303463",
+          "bibliographic_accuracy": "verified",
+          "result": "pass"
+        }
+      ]
+    },
+    "online_reference_lookup": "crossref",
+    "crossref": {
+      "pool": "polite",
+      "requests": 5,
+      "cache_hits": 0,
+      "time_budget_seconds": 60
+    },
+    "metrics": {
+      "citation_integrity": {
+        "citations": 35,
+        "failures": 0,
+        "failures_by_kind": {}
+      },
+      "bibliography": {
+        "references": 5,
+        "verified": 5,
+        "conflict_found": 0,
+        "unresolved": 0,
+        "not_checked": 0,
+        "unresolved_by_reason": {}
+      },
+      "conflicts_by_field": {},
+      "ambiguous_by_field": {},
+      "notes_by_reason": {},
+      "rendering_failures": 0
+    },
+    "elapsed_seconds": 1.718
+  },
+  "final_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nWhat factors are associated with burnout among hospital nurses?\n\n## 2. Research Plan\n\n- **subq1:** Which individual and work-related factors are associated with burnout among nurses working in hospitals?\n- **subq2:** How do hospital and unit-level organizational factors relate to burnout among nurses working in hospitals?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 3 publication(s) — Meets minimum\n- **subq2:** 2 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Assessment reserve:** before each search, the agent checked that screening its results and the final assessment would still fit in the remaining budget.\n- **Final assessment budget:** estimated 11358 tokens; 4653 tokens used.\n- Limits are application safeguards, not provider or account spending caps.\n\n### API usage by component\n\n| Component | Budgeted | Calls | Input tokens | Cached input | Output tokens | Reasoning | Latency (s) | Est. cost (USD) |\n|---|---|---|---|---|---|---|---|---|\n| planner_initial | yes | 1 | 1085 | 0 | 183 | 0 | 3.76 | 0.0002 |\n| screening | yes | 2 | 4132 | 0 | 974 | 0 | 5.69 | 0.0009 |\n| assessment | yes | 1 | 3556 | 0 | 1097 | 0 | 7.29 | 0.0009 |\n| openalex | yes | 2 | n/a | n/a | n/a | n/a | 2.16 | n/a |\n\n- Budgeted calls: 6, tokens: 11027.\n- Estimated LLM cost: $0.0020. Prices: gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna (checked 2026-12-19). Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here.\n- Missing usage figures are shown as n/a, not zero.\n\n| Component | Calls with estimate | Estimated tokens | Actual tokens | Exceeded | Max actual/estimate |\n|---|---|---|---|---|---|\n| planner_initial | 1 | 8162 | 1268 | 0 | 0.1554 |\n| screening | 2 | 9909 | 5106 | 0 | 0.5916 |\n| assessment | 1 | 11358 | 4653 | 0 | 0.4097 |\n- Estimate check: actual tokens exceeded the estimate in 0 of 4 calls (largest actual/estimate 0.5916).\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- Across hospital-nurse samples, organizational and work-context factors were associated with burnout. Reported factors included organizational stress and work overload, staffing and resource adequacy, nurse-manager leadership and support, nursing foundations of quality care, doctor/nurse conflict, frequent night duties, high job demands, low control, and low social support. [https://openalex.org/W1970203148, https://openalex.org/W1996123498, https://openalex.org/W2800973135, https://openalex.org/W2887431845]\n- Individual and work-related associations were also reported: personality traits were weak prospective predictors, with agreeableness negatively predicting reduced professional efficacy; other reported correlates included sleep and financial dissatisfaction, nursing role, sedentariness, children, religion, and tenure at the institution. These findings vary by burnout dimension and, in one study, work shift. [https://openalex.org/W1970203148, https://openalex.org/W2887431845]\n- In a cross-sectional study of nurses from four South African hospitals, staff issues were associated with burnout, but the abstract does not specify which staff issues or their direction or relative strength. Workplace security risks were reported as affecting job satisfaction and health, not explicitly burnout. [https://openalex.org/W1974303463]\n- A Nigerian general-hospital study reported associations between doctor/nurse conflict, inadequate nursing personnel, and frequent night duties and burnout dimensions; high nursing hierarchy and poor wages were associated with reduced personal accomplishment. These are reported predictors from observational analysis, not evidence that the factors cause burnout. [https://openalex.org/W1996123498]\n\n### Evidence gaps\n\n- The retrieved abstracts do not provide a consistent, detailed account of which individual-level factors are associated with burnout across hospital-nurse populations; the individual correlates reported are limited and differ across studies and burnout dimensions. [https://openalex.org/W1970203148, https://openalex.org/W2887431845]\n- Evidence on hospital- and unit-level organizational factors is concentrated in a single perioperative unit study; the other abstracts report broader work-context factors but do not establish how specific unit-level practices or leadership relate to burnout across settings. [https://openalex.org/W2800973135, https://openalex.org/W2887431845, https://openalex.org/W1970203148]\n\n### Evidence limitations\n\n- Most findings are cross-sectional or observational associations and therefore do not establish causal effects. The prospective study offers temporal evidence, but its sample was 118 hospital nurses and personality traits were weak predictors. [https://openalex.org/W1974303463, https://openalex.org/W1996123498, https://openalex.org/W2800973135, https://openalex.org/W2887431845, https://openalex.org/W1970203148]\n- The samples and settings are narrow or varied: studies include one Nigerian general hospital, one Barcelona perioperative unit, a philanthropic hospital, and four South African hospitals. Findings may not generalize uniformly across hospital types, units, or nurse populations. [https://openalex.org/W1974303463, https://openalex.org/W1996123498, https://openalex.org/W2800973135, https://openalex.org/W2887431845]\n- Burnout was measured or reported across different dimensions and instruments or analytic approaches, and some abstracts report dimension-specific associations rather than a single overall outcome, limiting direct comparison across studies. [https://openalex.org/W1996123498, https://openalex.org/W1970203148, https://openalex.org/W2800973135, https://openalex.org/W2887431845]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future studies could assess individual characteristics and work-context factors together using clearly specified burnout dimensions, since the retrieved studies report differing individual correlates and dimension-specific associations. [https://openalex.org/W1970203148, https://openalex.org/W2887431845, https://openalex.org/W1996123498]\n- Future work could examine leadership, staffing, resources, and quality-of-care foundations across multiple hospital units and settings, because the detailed evidence for these organizational factors comes from one perioperative unit study. [https://openalex.org/W2800973135]\n\n### Evidence sufficiency\n\nEvidence sufficiency (model assessment): Partial (the retrieved studies answer some parts of the question, but important parts have no evidence).\n- The supplied abstracts answer part of the question: they identify several work-related and organizational correlates, and some individual characteristics associated with burnout among hospital nursing staff. They do not provide a sufficiently consistent account of individual-level factors across populations, and evidence for specific hospital- or unit-level organizational factors is concentrated in one perioperative unit study. Thus, at least these aspects remain incompletely addressed in this sample. [https://openalex.org/W1970203148, https://openalex.org/W1996123498, https://openalex.org/W2800973135, https://openalex.org/W2887431845, https://openalex.org/W1974303463]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n### References\n\n- **Work Related Stress, Burnout, Job Satisfaction and General Health of Nurses** — Natasha Khamisa, Brian F. Oldenburg, Karl Peltzer, Dragan Ilić; 2015  \nOpenAlex ID: https://openalex.org/W1974303463 | DOI: https://doi.org/10.3390/ijerph120100652\n- **Burnout among Nurses in a Nigerian General Hospital: Prevalence and Associated Factors** — Victor Olufolahan Lasebikan, Modupe Olusola Oyetunde; 2012  \nOpenAlex ID: https://openalex.org/W1996123498 | DOI: https://doi.org/10.5402/2012/402157\n- **Personality, organizational stress, and attitudes toward work as prospective predictors of professional burnout in hospital nurses** — Jasna Hudek‐Knežević, Barbara Kalebić Maglica, Nada Krapić; 2011  \nOpenAlex ID: https://openalex.org/W1970203148 | DOI: https://doi.org/10.3325/cmj.2011.52.538\n- **Organizational Factors and Burnout of Perioperative Nurses** — Amalia Sillero Sillero, Adelaida Zabalegui; 2018  \nOpenAlex ID: https://openalex.org/W2800973135 | DOI: https://doi.org/10.2174/1745017901814010132\n- **Burnout Syndrome and shift work among the nursing staff** — Viviane Vidotti, Renata Perfeito Ribeiro, Maria José Quina Galdino, Júlia Trevisan Martins; 2018  \nOpenAlex ID: https://openalex.org/W2887431845 | DOI: https://doi.org/10.1590/1518-8345.2550.3022\n\n### Bibliography\n\nScreened-relevant publications that no statement cites.\n\nNone: every one is cited above.\n\n> References and claim-to-source alignment have not been independently verified.\n\n## Verification\n\n- **Verification status:** `completed`\n- **Integrity passed:** True\n- **Rendering failures:** 0\n- **Citation integrity:** pass\n- **References:** 5 (verified 5, conflict found 0, unresolved 0)\n- Claim support is not checked automatically.\n- https://openalex.org/W1974303463: verified\n- https://openalex.org/W1996123498: verified\n- https://openalex.org/W1970203148: verified\n- https://openalex.org/W2800973135: verified\n- https://openalex.org/W2887431845: verified\n",
+  "report_files": {
+    "run_dir": "~/ia_individual_submission/reports/experiment-v1/Q1/run1/adaptive/run_20261220_142640_840943",
+    "report_draft_md": "~/ia_individual_submission/reports/experiment-v1/Q1/run1/adaptive/run_20261220_142640_840943/report_draft.md",
+    "verification_json": "~/ia_individual_submission/reports/experiment-v1/Q1/run1/adaptive/run_20261220_142640_840943/verification.json",
+    "report_md": "~/ia_individual_submission/reports/experiment-v1/Q1/run1/adaptive/run_20261220_142640_840943/report.md",
+    "report_html": "~/ia_individual_submission/reports/experiment-v1/Q1/run1/adaptive/run_20261220_142640_840943/report.html",
+    "report_html_uri": "file://~/ia_individual_submission/reports/experiment-v1/Q1/run1/adaptive/run_20261220_142640_840943/report.html"
+  },
+  "human_review_path": "~/ia_individual_submission/reports/experiment-v1/Q1/run1/adaptive/run_20261220_142640_840943/human_review.csv",
+  "execution": {
+    "iteration": 1,
+    "max_iterations": 3,
+    "api_calls": 6,
+    "tokens_used": 11027,
+    "runtime_seconds": 18.99,
+    "api_latency_seconds": 18.899584,
+    "usage_ledger": [
+      {
+        "component": "planner_initial",
+        "iteration": null,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 3.756703,
+        "input_tokens": 1085,
+        "output_tokens": 183,
+        "total_tokens": 1268,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_bytes": 5638,
+        "estimated_tokens": 8162,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "openalex",
+        "iteration": 1,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 1.441228,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "openalex",
+        "iteration": 1,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.718663,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "screening",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 3.216195,
+        "input_tokens": 2608,
+        "output_tokens": 591,
+        "total_tokens": 3199,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_bytes": 12919,
+        "estimated_tokens": 5407,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "screening",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 2.473067,
+        "input_tokens": 1524,
+        "output_tokens": 383,
+        "total_tokens": 1907,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_bytes": 7893,
+        "estimated_tokens": 4502,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "assessment",
+        "iteration": 1,
+        "model": "gpt-6-luna",
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 7.293728,
+        "input_tokens": 3556,
+        "output_tokens": 1097,
+        "total_tokens": 4653,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_bytes": 18072,
+        "estimated_tokens": 11358,
+        "budgeted": true,
+        "usage_estimated": false
+      },
+      {
+        "component": "crossref",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.371579,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": false,
+        "usage_estimated": false
+      },
+      {
+        "component": "crossref",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.314862,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": false,
+        "usage_estimated": false
+      },
+      {
+        "component": "crossref",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.330103,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": false,
+        "usage_estimated": false
+      },
+      {
+        "component": "crossref",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.33588,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": false,
+        "usage_estimated": false
+      },
+      {
+        "component": "crossref",
+        "iteration": null,
+        "model": null,
+        "attempt": 1,
+        "status": "ok",
+        "reason": null,
+        "latency_seconds": 0.320275,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "request_bytes": null,
+        "estimated_tokens": null,
+        "budgeted": false,
+        "usage_estimated": false
+      }
+    ],
+    "usage_summary": {
+      "components": {
+        "planner_initial": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 1268,
+          "input_tokens": 1085,
+          "output_tokens": 183,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0,
+          "latency_seconds": 3.756703,
+          "estimated_cost_usd": 0.0002,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 8162,
+            "actual_tokens": 1268,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.1554
+          }
+        },
+        "openalex": {
+          "budgeted": true,
+          "calls": 2,
+          "total_tokens": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "latency_seconds": 2.159891,
+          "estimated_cost_usd": null,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 0,
+            "estimated_tokens": 0,
+            "actual_tokens": 0,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": null
+          }
+        },
+        "screening": {
+          "budgeted": true,
+          "calls": 2,
+          "total_tokens": 5106,
+          "input_tokens": 4132,
+          "output_tokens": 974,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0,
+          "latency_seconds": 5.689262,
+          "estimated_cost_usd": 0.0009001999999999999,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 2,
+            "estimated_tokens": 9909,
+            "actual_tokens": 5106,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.5916
+          }
+        },
+        "assessment": {
+          "budgeted": true,
+          "calls": 1,
+          "total_tokens": 4653,
+          "input_tokens": 3556,
+          "output_tokens": 1097,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0,
+          "latency_seconds": 7.293728,
+          "estimated_cost_usd": 0.0009041,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 1,
+            "estimated_tokens": 11358,
+            "actual_tokens": 4653,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": 0.4097
+          }
+        },
+        "crossref": {
+          "budgeted": false,
+          "calls": 5,
+          "total_tokens": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "latency_seconds": 1.672699,
+          "estimated_cost_usd": null,
+          "cost_complete": true,
+          "usage_estimated_calls": 0,
+          "estimate_check": {
+            "calls": 0,
+            "estimated_tokens": 0,
+            "actual_tokens": 0,
+            "exceeded_calls": 0,
+            "max_actual_to_estimate": null
+          }
+        }
+      },
+      "budgeted_total": {
+        "calls": 6,
+        "total_tokens": 11027,
+        "latency_seconds": 18.899584,
+        "estimated_cost_usd": 0.0020043,
+        "cost_complete": true
+      },
+      "unbudgeted_total": {
+        "calls": 5,
+        "total_tokens": 0,
+        "latency_seconds": 1.672699,
+        "estimated_cost_usd": null,
+        "cost_complete": true
+      },
+      "run_total": {
+        "calls": 11,
+        "total_tokens": 11027,
+        "latency_seconds": 20.572283,
+        "estimated_cost_usd": 0.0020043,
+        "cost_complete": true
+      },
+      "prices": {
+        "gpt-6-luna": {
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked": "2026-12-19"
+        }
+      },
+      "cost_note": "Estimated from list prices (see source and check date); not a billing figure. OpenAlex and Crossref requests are not priced here."
+    },
+    "unresolved_subquestion_ids": [],
+    "status": "coverage_met"
+  },
+  "mapping_assessed_ids": []
+}

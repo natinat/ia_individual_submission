@@ -1,0 +1,706 @@
+{
+  "doi": "10.1371/journal.pone.0261844",
+  "result": "found",
+  "http_status": 200,
+  "source": "crossref",
+  "pool": "polite",
+  "retrieved_at": "2026-12-20T13:27:43.808959+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          17
+        ]
+      ],
+      "date-time": "2026-11-17T12:13:18Z",
+      "timestamp": 1794917598245,
+      "version": "4.9.1"
+    },
+    "reference-count": 41,
+    "publisher": "Public Library of Science (PLoS)",
+    "issue": "12",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              12,
+              23
+            ]
+          ],
+          "date-time": "2021-12-23T00:00:00Z",
+          "timestamp": 1640217600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/100014589",
+        "name": "chief scientist office, scottish government health and social care directorate",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "CGA/19/52"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "CGA/19/52"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100014589",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "www.plosone.org"
+      ],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "PLoS ONE"
+    ],
+    "abstract": "<jats:sec id=\"sec001\">\n<jats:title>Background</jats:title>\n<jats:p>The rapid development of COVID-19 vaccines has brought an unprecedented focus on public attitudes to vaccines, with intention to accept a COVID-19 vaccine fluctuating during the pandemic. However, it is unclear how the pandemic may influence attitudes and behaviour in relation to vaccines in general. The aim of the current study is to examine older adults’ changes in vaccination attitudes and behaviour over the first year of the pandemic.</jats:p>\n</jats:sec>\n<jats:sec id=\"sec002\">\n<jats:title>Methods</jats:title>\n<jats:p>In February-March 2020 (before the first COVID-19 national lockdown in the UK), 372 older adults (aged 65+) provided sociodemographic information, self-reported influenza vaccine uptake, and completed two measures of vaccination attitudes: the 5C scale and the Vaccination Attitudes Examination Scale. One-year later, following rollout of COVID-19 vaccines to older adults, participants provided information on their COVID-19 and influenza vaccine uptake in the previous 12 months, and completed the 5C and VAX scales again. Paired samples t-tests were used to examine changes in vaccination attitudes over time.</jats:p>\n</jats:sec>\n<jats:sec id=\"sec003\">\n<jats:title>Results</jats:title>\n<jats:p>Almost all participants (98.7%) had received at least one dose of a COVID-19 vaccine, and a significant increase in influenza uptake was identified (83.6% in 2020 to 91.6% in 2021). Complacency, mistrust of vaccine benefit, concerns about commercial profiteering, and constraints to vaccination had significantly decreased between Time 1 and Time 2, and collective responsibility had significant increased. However, calculation and worries about unforeseen future effects had increased, indicating that participants now perceived higher risks related to vaccination and were taking a more deliberative information-seeking approach.</jats:p>\n</jats:sec>\n<jats:sec id=\"sec004\">\n<jats:title>Conclusion</jats:title>\n<jats:p>The results show significant changes in vaccination attitudes across the pandemic. These changes suggest that while older adults became less complacent about the importance of vaccines, concerns about potential risks associated with vaccination increased. It will be important for public health communication to address these concerns for all vaccines offered to this group.</jats:p>\n</jats:sec>",
+    "DOI": "10.1371/journal.pone.0261844",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          12,
+          23
+        ]
+      ],
+      "date-time": "2021-12-23T18:26:17Z",
+      "timestamp": 1640283977000
+    },
+    "page": "e0261844",
+    "update-policy": "https://doi.org/10.1371/journal.pone.corrections_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 68,
+    "title": [
+      "Changes in attitudes to vaccination as a result of the COVID-19 pandemic: A longitudinal study of older adults in the UK"
+    ],
+    "prefix": "10.1371",
+    "volume": "16",
+    "author": [
+      {
+        "given": "Allyson J.",
+        "family": "Gallant",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Louise A. Brown",
+        "family": "Nicholls",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Susan",
+        "family": "Rasmussen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nicola",
+        "family": "Cogan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "David",
+        "family": "Young",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2735-9219",
+        "authenticated-orcid": true,
+        "given": "Lynn",
+        "family": "Williams",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "340",
+    "published-online": {
+      "date-parts": [
+        [
+          2021,
+          12,
+          23
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "issue": "1",
+        "key": "pone.0261844.ref001",
+        "first-page": "157",
+        "article-title": "WHO Declares COVID-19 a Pandemic",
+        "volume": "91",
+        "author": "D Cucinotta",
+        "year": "2020",
+        "journal-title": "Acta Bio-Medica Atenei Parm"
+      },
+      {
+        "key": "pone.0261844.ref002",
+        "unstructured": "UK Government- Cabinet Office. Our plan to rebuild: The UK Government’s COVID-19 recovery strategy [Internet]. GOV.UK. 2020 [cited 2021 Jun 25]. https://www.gov.uk/government/publications/our-plan-to-rebuild-the-uk-governments-covid-19-recovery-strategy/our-plan-to-rebuild-the-uk-governments-covid-19-recovery-strategy"
+      },
+      {
+        "key": "pone.0261844.ref003",
+        "doi-asserted-by": "crossref",
+        "first-page": "ciab213",
+        "DOI": "10.1093/cid/ciab213",
+        "article-title": "Are some COVID vaccines better than others? Interpreting and comparing estimates of efficacy in trials of COVID-19 vaccines",
+        "author": "RR Rapaka",
+        "year": "2021",
+        "journal-title": "Clin Infect Dis"
+      },
+      {
+        "key": "pone.0261844.ref004",
+        "article-title": "Effectiveness of COVID-19 vaccines against the B.1.617.2 variant",
+        "author": "JL Bernal",
+        "year": "2021",
+        "journal-title": "Epidemiology"
+      },
+      {
+        "key": "pone.0261844.ref005",
+        "unstructured": "PINHO AC. COVID-19 Vaccine AstraZeneca: benefits still outweigh the risks despite possible link to rare blood clots with low platelets [Internet]. European Medicines Agency. 2021 [cited 2021 Mar 20]. https://www.ema.europa.eu/en/news/covid-19-vaccine-astrazeneca-benefits-still-outweigh-risks-despite-possible-link-rare-blood-clots"
+      },
+      {
+        "key": "pone.0261844.ref006",
+        "doi-asserted-by": "crossref",
+        "first-page": "n421",
+        "DOI": "10.1136/bmj.n421",
+        "article-title": "Covid-19: How the UK vaccine rollout delivered success, so far",
+        "volume": "372",
+        "author": "C. Baraniuk",
+        "year": "2021",
+        "journal-title": "BMJ"
+      },
+      {
+        "key": "pone.0261844.ref007",
+        "unstructured": "Van Buynder P, Woodward M. Importance and challenges of vaccination in older people. 2019 Feb 1 [cited 2021 May 17]; https://medicinetoday.com.au/2019/february/feature-article/importance-and-challenges-vaccination-older-people"
+      },
+      {
+        "key": "pone.0261844.ref008",
+        "unstructured": "Public Health England. Flu vaccine uptake among over 65s highest on record [Internet]. GOV.UK. 2021 [cited 2021 Jun 20]. https://www.gov.uk/government/news/flu-vaccine-uptake-among-over-65s-highest-on-record"
+      },
+      {
+        "key": "pone.0261844.ref009",
+        "unstructured": "Health Protection Scotland. HPS Website—Shingles [Internet]. 2021 [cited 2021 Jun 20]. https://www.hps.scot.nhs.uk/a-to-z-of-topics/shingles/"
+      },
+      {
+        "key": "pone.0261844.ref010",
+        "unstructured": "Public Health England. Pneumococcal Polysaccharide Vaccine (PPV) coverage report, England, April 2019 to March 2020. Public Health Engl- UK Gov. 2020;14(13):13."
+      },
+      {
+        "issue": "1",
+        "key": "pone.0261844.ref011",
+        "doi-asserted-by": "crossref",
+        "first-page": "e0170550",
+        "DOI": "10.1371/journal.pone.0170550",
+        "article-title": "Barriers of Influenza Vaccination Intention and Behavior—A Systematic Review of Influenza Vaccine Hesitancy, 2005–2016",
+        "volume": "12",
+        "author": "P Schmid",
+        "year": "2017",
+        "journal-title": "PLOS ONE"
+      },
+      {
+        "issue": "1",
+        "key": "pone.0261844.ref012",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1186/s12889-018-5787-9",
+        "article-title": "Increasing influenza and pneumococcal vaccine uptake in the elderly: study protocol for the multi-methods prospective intervention study Vaccination60+",
+        "volume": "18",
+        "author": "C Betsch",
+        "year": "2018",
+        "journal-title": "BMC Public Health"
+      },
+      {
+        "issue": "10263",
+        "key": "pone.0261844.ref013",
+        "doi-asserted-by": "crossref",
+        "first-page": "1614",
+        "DOI": "10.1016/S0140-6736(20)32318-7",
+        "article-title": "Challenges in creating herd immunity to SARS-CoV-2 infection by mass vaccination",
+        "volume": "396",
+        "author": "RM Anderson",
+        "year": "2020",
+        "journal-title": "The Lancet"
+      },
+      {
+        "issue": "34",
+        "key": "pone.0261844.ref014",
+        "doi-asserted-by": "crossref",
+        "first-page": "4161",
+        "DOI": "10.1016/j.vaccine.2015.04.036",
+        "article-title": "Vaccine hesitancy: Definition, scope and determinants",
+        "volume": "33",
+        "author": "SAGE Working Group on Vaccine Hesitancy",
+        "year": "2015",
+        "journal-title": "Vaccine"
+      },
+      {
+        "issue": "3",
+        "key": "pone.0261844.ref015",
+        "first-page": "E340",
+        "article-title": "Resources for assessing parents’ vaccine hesitancy: a systematic review of the literature",
+        "volume": "61",
+        "author": "P Cella",
+        "year": "2020",
+        "journal-title": "J Prev Med Hyg"
+      },
+      {
+        "issue": "12",
+        "key": "pone.0261844.ref016",
+        "doi-asserted-by": "crossref",
+        "first-page": "e0208601",
+        "DOI": "10.1371/journal.pone.0208601",
+        "article-title": "Beyond confidence: Development of a measure assessing the 5C psychological antecedents of vaccination",
+        "volume": "13",
+        "author": "C Betsch",
+        "year": "2018",
+        "journal-title": "PLOS ONE"
+      },
+      {
+        "issue": "12",
+        "key": "pone.0261844.ref017",
+        "doi-asserted-by": "crossref",
+        "first-page": "e033938",
+        "DOI": "10.1136/bmjopen-2019-033938",
+        "article-title": "Instruments that measure psychosocial factors related to vaccination: a scoping review protocol",
+        "volume": "9",
+        "author": "J Kaufman",
+        "year": "2019",
+        "journal-title": "BMJ Open"
+      },
+      {
+        "key": "pone.0261844.ref018",
+        "unstructured": "Learning Network for Countries in Transition. Catalog of Tools for Assessing and Addressing Vaccine Hesitancy [Internet]. LNCT. 2020 [cited 2021 Aug 12]. https://lnct.global/resources/catalog-of-tools-for-assessing-and-addressing-vaccine-hesitancy/"
+      },
+      {
+        "issue": "26",
+        "key": "pone.0261844.ref019",
+        "doi-asserted-by": "crossref",
+        "first-page": "3520",
+        "DOI": "10.1016/j.vaccine.2021.04.062",
+        "article-title": "Older adults’ vaccine hesitancy: Psychosocial factors associated with influenza, pneumococcal, and shingles vaccine uptake",
+        "volume": "39",
+        "author": "LAB Nicholls",
+        "year": "2021",
+        "journal-title": "Vaccine"
+      },
+      {
+        "issue": "4",
+        "key": "pone.0261844.ref020",
+        "doi-asserted-by": "crossref",
+        "first-page": "1039",
+        "DOI": "10.1111/bjhp.12468",
+        "article-title": "Towards intervention development to increase the uptake of COVID-19 vaccination among those at high risk: Outlining evidence-based and theoretically informed future intervention content",
+        "volume": "25",
+        "author": "L Williams",
+        "year": "2020",
+        "journal-title": "Br J Health Psychol"
+      },
+      {
+        "issue": "1",
+        "key": "pone.0261844.ref021",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.3390/vaccines9010062",
+        "article-title": "Change of Willingness to Accept COVID-19 Vaccine and Reasons of Vaccine Hesitancy of Working People at Different Waves of Local Epidemic in Hong Kong, China: Repeated Cross-Sectional Surveys",
+        "volume": "9",
+        "author": "K Wang",
+        "year": "2021",
+        "journal-title": "Vaccines"
+      },
+      {
+        "issue": "4",
+        "key": "pone.0261844.ref022",
+        "doi-asserted-by": "crossref",
+        "first-page": "e0250123",
+        "DOI": "10.1371/journal.pone.0250123",
+        "article-title": "COVID-19 and vaccine hesitancy: A longitudinal study",
+        "volume": "16",
+        "author": "A Fridman",
+        "year": "2021",
+        "journal-title": "PLOS ONE"
+      },
+      {
+        "issue": "34",
+        "key": "pone.0261844.ref023",
+        "doi-asserted-by": "crossref",
+        "first-page": "5398",
+        "DOI": "10.1016/j.vaccine.2020.06.047",
+        "article-title": "Use of seasonal influenza and pneumococcal polysaccharide vaccines in older adults to reduce COVID-19 mortality",
+        "volume": "38",
+        "author": "D Thindwa",
+        "year": "2020",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "pone.0261844.ref024",
+        "first-page": "1",
+        "article-title": "Attitudes towards vaccines and intention to vaccinate against COVID-19: Implications for public health communications",
+        "author": "E Paul",
+        "year": "2021",
+        "journal-title": "Lancet Reg Health—Eur"
+      },
+      {
+        "issue": "5",
+        "key": "pone.0261844.ref025",
+        "doi-asserted-by": "crossref",
+        "first-page": "652",
+        "DOI": "10.1007/s12160-017-9888-y",
+        "article-title": "Understanding the Dimensions of Anti-Vaccination Attitudes: the Vaccination Attitudes Examination (VAX) Scale",
+        "volume": "51",
+        "author": "LR Martin",
+        "year": "2017",
+        "journal-title": "Ann Behav Med Publ Soc Behav Med"
+      },
+      {
+        "issue": "3",
+        "key": "pone.0261844.ref026",
+        "doi-asserted-by": "crossref",
+        "first-page": "e034869",
+        "DOI": "10.1136/bmjopen-2019-034869",
+        "article-title": "Sample study protocol for adapting and translating the 5C scale to assess the psychological antecedents of vaccination",
+        "volume": "10",
+        "author": "C Betsch",
+        "year": "2020",
+        "journal-title": "BMJ Open"
+      },
+      {
+        "key": "pone.0261844.ref027",
+        "volume-title": "Statistical power analysis for the behavioural sciences",
+        "author": "J. Cohen",
+        "year": "1988",
+        "edition": "2"
+      },
+      {
+        "key": "pone.0261844.ref028",
+        "unstructured": "Crawshaw J, Konnyu K, Castillo G, van Allen Z, Grimshaw J, Presseau J. Factors affecting COVID-19 vaccination acceptance and uptake among the general public: a living behavioural science evidence synthesis."
+      },
+      {
+        "key": "pone.0261844.ref029",
+        "doi-asserted-by": "crossref",
+        "first-page": "n699",
+        "DOI": "10.1136/bmj.n699",
+        "article-title": "Covid-19: European countries suspend use of Oxford-AstraZeneca vaccine after reports of blood clots",
+        "volume": "372",
+        "author": "J. Wise",
+        "year": "2021",
+        "journal-title": "BMJ"
+      },
+      {
+        "issue": "3",
+        "key": "pone.0261844.ref030",
+        "doi-asserted-by": "crossref",
+        "first-page": "268",
+        "DOI": "10.3390/vaccines9030268",
+        "article-title": "Italian Adults’ Likelihood of Getting COVID-19 Vaccine: A Second Online Survey",
+        "volume": "9",
+        "author": "LR Biasio",
+        "year": "2021",
+        "journal-title": "Vaccines"
+      },
+      {
+        "key": "pone.0261844.ref031",
+        "article-title": "International attitudes on COVID-19 vaccination: repeat national cross-sectional surveys across 15 countries",
+        "author": "RF Crespo",
+        "year": "2021",
+        "journal-title": "medRxiv"
+      },
+      {
+        "issue": "4",
+        "key": "pone.0261844.ref032",
+        "doi-asserted-by": "crossref",
+        "first-page": "711",
+        "DOI": "10.3390/vaccines8040711",
+        "article-title": "Attitudes and Beliefs on Influenza Vaccination during the COVID-19 Pandemic: Results from a Representative Italian Survey",
+        "volume": "8",
+        "author": "A Domnich",
+        "year": "2020",
+        "journal-title": "Vaccines"
+      },
+      {
+        "issue": "10",
+        "key": "pone.0261844.ref033",
+        "doi-asserted-by": "crossref",
+        "first-page": "790",
+        "DOI": "10.1080/10810730.2020.1865488",
+        "article-title": "Which Beliefs Predict Intention to Get Vaccinated against COVID-19? A Mixed-Methods Reasoned Action Approach Applied to Health Communication",
+        "volume": "25",
+        "author": "JA Lueck",
+        "year": "2020",
+        "journal-title": "J Health Commun"
+      },
+      {
+        "key": "pone.0261844.ref034",
+        "unstructured": "Office of National Statistics. Coronavirus and vaccination rates in people aged 70 years and over by socio-demographic characteristic, England—Office for National Statistics [Internet]. 2021 [cited 2021 Jun 25]. https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/healthinequalities/bulletins/coronavirusandvaccinationratesinpeopleaged70yearsandoverbysociodemographiccharacteristicengland/8december2020to11march2021"
+      },
+      {
+        "key": "pone.0261844.ref035",
+        "unstructured": "Scottish Government. Coronavirus (COVID-19): vaccine deployment plan: update—March 2021—gov.scot [Internet]. 2021 [cited 2021 Jun 25]. https://www.gov.scot/publications/coronavirus-covid-19-vaccine-deployment-plan-update-march-2021/pages/where-we-have-got-to-so-far/"
+      },
+      {
+        "issue": "1",
+        "key": "pone.0261844.ref036",
+        "doi-asserted-by": "crossref",
+        "first-page": "175",
+        "DOI": "10.1146/annurev-publhealth-090419-102240",
+        "article-title": "Vaccine Hesitancy, Acceptance, and Anti-Vaccination: Trends and Future Prospects for Public Health",
+        "volume": "42",
+        "author": "È Dubé",
+        "year": "2021",
+        "journal-title": "Annu Rev Public Health"
+      },
+      {
+        "key": "pone.0261844.ref037",
+        "doi-asserted-by": "crossref",
+        "first-page": "n664",
+        "DOI": "10.1136/bmj.n664",
+        "article-title": "Covid-19: Booster dose will be needed in autumn to avoid winter surge, says government adviser",
+        "volume": "372",
+        "author": "E. Mahase",
+        "year": "2021",
+        "journal-title": "BMJ"
+      },
+      {
+        "issue": "5",
+        "key": "pone.0261844.ref038",
+        "doi-asserted-by": "crossref",
+        "first-page": "240",
+        "DOI": "10.1177/01410768211001581",
+        "article-title": "COVID-19 vaccine allocation: addressing the United Kingdom’s colour-blind strategy",
+        "volume": "114",
+        "author": "T Osama",
+        "year": "2021",
+        "journal-title": "J R Soc Med"
+      },
+      {
+        "key": "pone.0261844.ref039",
+        "doi-asserted-by": "crossref",
+        "first-page": "41",
+        "DOI": "10.1016/j.bbi.2021.03.008",
+        "article-title": "Predictors of COVID-19 vaccine hesitancy in the UK household longitudinal study",
+        "volume": "94",
+        "author": "E Robertson",
+        "year": "2021",
+        "journal-title": "Brain Behav Immun"
+      },
+      {
+        "issue": "4",
+        "key": "pone.0261844.ref040",
+        "doi-asserted-by": "crossref",
+        "first-page": "696",
+        "DOI": "10.1111/jgs.12747",
+        "article-title": "Systematic Review of the Use of Online Questionnaires among the Geriatric Population",
+        "volume": "62",
+        "author": "ML Remillard",
+        "year": "2014",
+        "journal-title": "J Am Geriatr Soc"
+      },
+      {
+        "issue": "25",
+        "key": "pone.0261844.ref041",
+        "doi-asserted-by": "crossref",
+        "first-page": "4775",
+        "DOI": "10.1016/j.vaccine.2007.04.015",
+        "article-title": "Validity of self-reported influenza and pneumococcal vaccination status among a cohort of hospitalized elderly inpatients",
+        "volume": "25",
+        "author": "SA Skull",
+        "year": "2007",
+        "journal-title": "Vaccine"
+      }
+    ],
+    "container-title": [
+      "PLOS ONE"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://dx.plos.org/10.1371/journal.pone.0261844",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          12,
+          23
+        ]
+      ],
+      "date-time": "2021-12-23T18:26:50Z",
+      "timestamp": 1640284010000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://dx.plos.org/10.1371/journal.pone.0261844"
+      }
+    },
+    "subtitle": [],
+    "editor": [
+      {
+        "given": "Anat",
+        "family": "Gesser-Edelsburg",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "editor"
+          }
+        ]
+      }
+    ],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          12,
+          23
+        ]
+      ]
+    },
+    "references-count": 41,
+    "journal-issue": {
+      "issue": "12",
+      "published-online": {
+        "date-parts": [
+          [
+            2021,
+            12,
+            23
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1371/journal.pone.0261844",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0261844.t001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0261844.t002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0261844.t003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0261844.s001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0261844.s002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0261844.r001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0261844.r002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0261844.r003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0261844.r004",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "ISSN": [
+      "1932-6203"
+    ],
+    "issn-type": [
+      {
+        "value": "1932-6203",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          12,
+          23
+        ]
+      ]
+    }
+  }
+}

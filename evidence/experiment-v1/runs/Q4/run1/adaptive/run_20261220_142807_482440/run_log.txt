@@ -1,0 +1,16 @@
+[    0.0 s] Assessment reserve: kept (start-up estimate 4 calls, 55770 tokens)
+[    1.8 s] Plan: 2 subquestions, 2 search queries
+[    1.8 s]   subq1: What individual-level factors influence employees' compliance with cybersecurity policies in organisations?
+[    1.8 s]   subq2: What organisational and policy-related factors influence employees' compliance with cybersecurity policies in organisations?
+[    1.8 s]   query for subq1: employee cybersecurity policy compliance individual factors security awareness attitudes self-efficacy
+[    1.8 s]   query for subq2: organisational factors information security policy compliance employees management support policy characteristics
+[    2.6 s] Iteration 1 search for subq1: "employee cybersecurity policy compliance individual factors security awareness attitudes self-efficacy": 3 results
+[    3.3 s] Iteration 1 search for subq2: "organisational factors information security policy compliance employees management support policy characteristics": 3 results
+[    6.7 s] Screening batch 1: 4 publications, 3 relevant (subq1 2, subq2 1)
+[    8.7 s] Screening batch 2: 2 publications, 2 relevant (subq1 0, subq2 2)
+[    8.7 s] Iteration 1 coverage (relevant/target): subq1 2/2, subq2 3/2
+[    8.7 s] Iteration 1 decision: stop, every subquestion meets the coverage target
+[    8.7 s] Assessment input: 5 of 5 screened-relevant publications (cap of 9 not reached)
+[   13.9 s] Assessment: completed; sufficiency sufficient (model)
+[   15.6 s] Verification: completed; integrity passed; references verified 3 of 5
+[   15.6 s] Report: ~/ia_individual_submission/reports/experiment-v1/Q4/run1/adaptive/run_20261220_142807_482440/report.html

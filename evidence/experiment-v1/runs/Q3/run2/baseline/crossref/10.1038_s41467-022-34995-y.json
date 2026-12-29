@@ -1,0 +1,1162 @@
+{
+  "doi": "10.1038/s41467-022-34995-y",
+  "result": "found",
+  "http_status": 200,
+  "source": "cache",
+  "pool": null,
+  "retrieved_at": "2026-12-20T13:27:52.859572+00:00",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          11
+        ]
+      ],
+      "date-time": "2026-12-11T08:35:55Z",
+      "timestamp": 1796978155410,
+      "version": "4.11.3"
+    },
+    "reference-count": 67,
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              12,
+              6
+            ]
+          ],
+          "date-time": "2022-12-06T00:00:00Z",
+          "timestamp": 1670284800000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              12,
+              6
+            ]
+          ],
+          "date-time": "2022-12-06T00:00:00Z",
+          "timestamp": 1670284800000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "link.springer.com"
+      ],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Nat Commun"
+    ],
+    "DOI": "10.1038/s41467-022-34995-y",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          12,
+          6
+        ]
+      ],
+      "date-time": "2022-12-06T18:48:53Z",
+      "timestamp": 1670352533000
+    },
+    "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 24,
+    "title": [
+      "A call for immediate action to increase COVID-19 vaccination uptake to prepare for the third pandemic winter"
+    ],
+    "prefix": "10.1038",
+    "volume": "13",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-2856-7303",
+        "authenticated-orcid": false,
+        "given": "Cornelia",
+        "family": "Betsch",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2966-0806",
+        "authenticated-orcid": false,
+        "given": "Philipp",
+        "family": "Schmid",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Pierre",
+        "family": "Verger",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1655-2013",
+        "authenticated-orcid": false,
+        "given": "Stephan",
+        "family": "Lewandowsky",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Anna",
+        "family": "Soveri",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9908-9556",
+        "authenticated-orcid": false,
+        "given": "Ralph",
+        "family": "Hertwig",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Angelo",
+        "family": "Fasce",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6392-3991",
+        "authenticated-orcid": false,
+        "given": "Dawn",
+        "family": "Holford",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8255-061X",
+        "authenticated-orcid": false,
+        "given": "Paul",
+        "family": "De Raeve",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Arnaud",
+        "family": "Gagneur",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Pia",
+        "family": "Vuolanto",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6015-3314",
+        "authenticated-orcid": false,
+        "given": "Tiago",
+        "family": "Correia",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lara",
+        "family": "Tavoschi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Silvia",
+        "family": "Declich",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Maurizio",
+        "family": "Marceca",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Athena",
+        "family": "Linos",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Pania",
+        "family": "Karnaki",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Linda",
+        "family": "Karlsson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Amanda",
+        "family": "Garrison",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "297",
+    "published-online": {
+      "date-parts": [
+        [
+          2022,
+          12,
+          6
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "34995_CR1",
+        "unstructured": "Global Change Data Lab. Coronavirus (COVID-19) Vaccinations. Our world in data https://ourworldindata.org/ (2022)."
+      },
+      {
+        "key": "34995_CR2",
+        "doi-asserted-by": "publisher",
+        "first-page": "3825",
+        "DOI": "10.1016/j.vaccine.2022.04.091",
+        "volume": "40",
+        "author": "F Rees",
+        "year": "2022",
+        "unstructured": "Rees, F. et al. Measuring parents’ readiness to vaccinate themselves and their children against COVID-19. Vaccine 40, 3825–3834 (2022).",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "34995_CR3",
+        "doi-asserted-by": "publisher",
+        "first-page": "048172",
+        "DOI": "10.1136/bmjopen-2020-048172",
+        "volume": "11",
+        "author": "MF Lindholt",
+        "year": "2021",
+        "unstructured": "Lindholt, M. F., Jørgensen, F., Bor, A. & Petersen, M. B. Public acceptance of COVID-19 vaccines: cross-national evidence on levels and individual-level predictors using observational data. BMJ Open 11, 048172 (2021).",
+        "journal-title": "BMJ Open"
+      },
+      {
+        "key": "34995_CR4",
+        "doi-asserted-by": "publisher",
+        "first-page": "179",
+        "DOI": "10.1007/s11606-021-07171-z",
+        "volume": "37",
+        "author": "SR Neely",
+        "year": "2022",
+        "unstructured": "Neely, S. R., Eldredge, C., Ersing, R. & Remington, C. Vaccine Hesitancy and Exposure to Misinformation: a Survey Analysis. J. Gen. Intern. Med. 37, 179–187 (2022).",
+        "journal-title": "J. Gen. Intern. Med"
+      },
+      {
+        "key": "34995_CR5",
+        "doi-asserted-by": "publisher",
+        "first-page": "107176",
+        "DOI": "10.1016/j.chb.2021.107176",
+        "volume": "130",
+        "author": "A Honora",
+        "year": "2022",
+        "unstructured": "Honora, A., Wang, K.-Y. & Chih, W.-H. How does information overload about COVID-19 vaccines influence individuals’ vaccination intentions? The roles of cyberchondria, perceived risk, and vaccine skepticism. Computers Hum. Behav. 130, 107176 (2022).",
+        "journal-title": "Computers Hum. Behav."
+      },
+      {
+        "key": "34995_CR6",
+        "doi-asserted-by": "publisher",
+        "first-page": "676",
+        "DOI": "10.1016/S0140-6736(20)30461-X",
+        "volume": "395",
+        "author": "J Zarocostas",
+        "year": "2020",
+        "unstructured": "Zarocostas, J. How to fight an infodemic. Lancet 395, 676 (2020).",
+        "journal-title": "Lancet"
+      },
+      {
+        "key": "34995_CR7",
+        "doi-asserted-by": "publisher",
+        "first-page": "631",
+        "DOI": "10.1177/17456916211026896",
+        "volume": "17",
+        "author": "R Hertwig",
+        "year": "2022",
+        "unstructured": "Hertwig, R. & Wulff, D. U. A description–experience framework of the psychology of risk. Perspect. psychological Sci. 17, 631–651 (2022).",
+        "journal-title": "Perspect. psychological Sci."
+      },
+      {
+        "key": "34995_CR8",
+        "doi-asserted-by": "publisher",
+        "first-page": "6456",
+        "DOI": "10.1002/jmv.27221",
+        "volume": "93",
+        "author": "P Sprengholz",
+        "year": "2021",
+        "unstructured": "Sprengholz, P. & Betsch, C. Previous SARS‐CoV‐2 infection is linked to lower vaccination intentions. J. Med. Virol. 93, 6456–6457 (2021).",
+        "journal-title": "J. Med. Virol."
+      },
+      {
+        "key": "34995_CR9",
+        "doi-asserted-by": "publisher",
+        "first-page": "1221",
+        "DOI": "10.1056/NEJMoa2119497",
+        "volume": "386",
+        "author": "A Hammerman",
+        "year": "2022",
+        "unstructured": "Hammerman, A. et al. Effectiveness of the BNT162b2 Vaccine after Recovery from Covid-19. N. Engl. J. Med. 386, 1221–1229 (2022).",
+        "journal-title": "N. Engl. J. Med"
+      },
+      {
+        "key": "34995_CR10",
+        "doi-asserted-by": "publisher",
+        "first-page": "840",
+        "DOI": "10.1111/bjop.12441",
+        "volume": "111",
+        "author": "MN Torres",
+        "year": "2020",
+        "unstructured": "Torres, M. N., Barberia, I. & Rodríguez‐Ferreiro, J. Causal illusion as a cognitive basis of pseudoscientific beliefs. Br. J. Psychol. 111, 840–852 (2020).",
+        "journal-title": "Br. J. Psychol."
+      },
+      {
+        "key": "34995_CR11",
+        "doi-asserted-by": "publisher",
+        "first-page": "1097",
+        "DOI": "10.3390/vaccines10071097",
+        "volume": "10",
+        "author": "P Galanis",
+        "year": "2022",
+        "unstructured": "Galanis, P. et al. First COVID-19 Booster Dose in the General Population: A Systematic Review and Meta-Analysis of Willingness and Its Predictors. Vaccines 10, 1097 (2022).",
+        "journal-title": "Vaccines"
+      },
+      {
+        "key": "34995_CR12",
+        "doi-asserted-by": "publisher",
+        "first-page": "22",
+        "DOI": "10.1038/d41586-022-01827-4",
+        "volume": "607",
+        "author": "L Drew",
+        "year": "2022",
+        "unstructured": "Drew, L. Did COVID vaccine mandates work? What the data say. Nature 607, 22–25 (2022).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "34995_CR13",
+        "doi-asserted-by": "publisher",
+        "first-page": "101632",
+        "DOI": "10.1016/j.eclinm.2022.101632",
+        "volume": "53",
+        "author": "R Böhm",
+        "year": "2022",
+        "unstructured": "Böhm, R. et al. Crowdsourcing interventions to promote uptake of COVID-19 booster vaccines. EClinicalMedicine 53, 101632 (2022).",
+        "journal-title": "EClinicalMedicine"
+      },
+      {
+        "key": "34995_CR14",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Verger, P. et al. Vaccine hesitancy in health-care providers in Western countries: a narrative review. Expert Rev. Vaccines 1–19 https://doi.org/10.1080/14760584.2022.2056026 (2022).",
+        "DOI": "10.1080/14760584.2022.2056026"
+      },
+      {
+        "key": "34995_CR15",
+        "doi-asserted-by": "publisher",
+        "first-page": "337",
+        "DOI": "10.1038/s41562-021-01056-1",
+        "volume": "5",
+        "author": "S Loomba",
+        "year": "2021",
+        "unstructured": "Loomba, S., Figueiredo, A., Piatek, S. J., Graaf, K. & Larson, H. J. Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nat. Hum. Behav. 5, 337–348 (2021).",
+        "journal-title": "Nat. Hum. Behav."
+      },
+      {
+        "key": "34995_CR16",
+        "doi-asserted-by": "publisher",
+        "first-page": "404",
+        "DOI": "10.1038/s41586-021-03843-2",
+        "volume": "597",
+        "author": "H Dai",
+        "year": "2021",
+        "unstructured": "Dai, H. et al. Behavioural nudges increase COVID-19 vaccinations. Nature 597, 404–409 (2021).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "34995_CR17",
+        "doi-asserted-by": "publisher",
+        "first-page": "386",
+        "DOI": "10.3390/vaccines10030386",
+        "volume": "10",
+        "author": "E Batteux",
+        "year": "2022",
+        "unstructured": "Batteux, E., Mills, F., Jones, L. F., Symons, C. & Weston, D. The Effectiveness of Interventions for Increasing COVID-19 Vaccine Uptake: A Systematic Review. Vaccines 10, 386 (2022).",
+        "journal-title": "Vaccines"
+      },
+      {
+        "key": "34995_CR18",
+        "doi-asserted-by": "publisher",
+        "first-page": "149",
+        "DOI": "10.1177/1529100618760521",
+        "volume": "18",
+        "author": "NT Brewer",
+        "year": "2017",
+        "unstructured": "Brewer, N. T., Chapman, G. B., Rothman, A. J., Leask, J. & Kempe, A. Increasing vaccination: putting psychological science into action. Psychol. Sci. Public Interest 18, 149–207 (2017).",
+        "journal-title": "Psychol. Sci. Public Interest"
+      },
+      {
+        "key": "34995_CR19",
+        "doi-asserted-by": "publisher",
+        "first-page": "837",
+        "DOI": "10.1177/0272989X221101536",
+        "volume": "42",
+        "author": "K Tentori",
+        "year": "2022",
+        "unstructured": "Tentori, K. et al. Nudging COVID-19 Vaccine Uptake by Changing the Default: A Randomized Controlled Trial. Med. Decis. Mak. 42, 837–841 (2022).",
+        "journal-title": "Med. Decis. Mak."
+      },
+      {
+        "key": "34995_CR20",
+        "doi-asserted-by": "publisher",
+        "first-page": "43",
+        "DOI": "10.1001/jama.2010.892",
+        "volume": "304",
+        "author": "GB Chapman",
+        "year": "2010",
+        "unstructured": "Chapman, G. B., Li, M., Colby, H. & Yoon, H. Opting In vs Opting Out of Influenza Vaccination. JAMA 304, 43–44 (2010).",
+        "journal-title": "JAMA"
+      },
+      {
+        "key": "34995_CR21",
+        "doi-asserted-by": "publisher",
+        "first-page": "10415",
+        "DOI": "10.1073/pnas.1103170108",
+        "volume": "108",
+        "author": "KL Milkman",
+        "year": "2011",
+        "unstructured": "Milkman, K. L., Beshears, J., Choi, J. J., Laibson, D. & Madrian, B. C. Using implementation intentions prompts to enhance influenza vaccination rates. PNAS 108, 10415–10420 (2011).",
+        "journal-title": "PNAS"
+      },
+      {
+        "key": "34995_CR22",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2101165118",
+        "DOI": "10.1073/pnas.2101165118",
+        "volume": "118",
+        "author": "KL Milkman",
+        "year": "2021",
+        "unstructured": "Milkman, K. L. et al. A megastudy of text-based nudges encouraging patients to get vaccinated at an upcoming doctor’s appointment. Proc. Natl. Acad. Sci. U.S.A. 118, e2101165118 (2021).",
+        "journal-title": "Proc. Natl. Acad. Sci. U.S.A."
+      },
+      {
+        "key": "34995_CR23",
+        "doi-asserted-by": "publisher",
+        "first-page": "469",
+        "DOI": "10.1038/d41586-019-02232-0",
+        "volume": "571",
+        "author": "SB Omer",
+        "year": "2019",
+        "unstructured": "Omer, S. B., Betsch, C. & Leask, J. Mandate vaccination with care. Nature 571, 469–472 (2019).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "34995_CR24",
+        "unstructured": "Thaler, R. H. & Sunstein, C. R. Nudge: Improving decisions about health, wealth, and happiness. (Penguin, 2009)."
+      },
+      {
+        "key": "34995_CR25",
+        "doi-asserted-by": "crossref",
+        "first-page": "e00516",
+        "DOI": "10.1002/hsr2.516",
+        "volume": "5",
+        "author": "S SeyedAlinaghi",
+        "year": "2021",
+        "unstructured": "SeyedAlinaghi, S. et al. Impact of COVID‐19 pandemic on routine vaccination coverage of children and adolescents: A systematic review. Health Sci. Rep. 5, e00516 (2022).",
+        "journal-title": "Health Sci. Rep."
+      },
+      {
+        "key": "34995_CR26",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Collis, A. et al. Global survey on COVID-19 beliefs, behaviours and norms. Nat. Hum. Behav. https://doi.org/10.1038/s41562-022-01347-1 (2022).",
+        "DOI": "10.1038/s41562-022-01347-1"
+      },
+      {
+        "key": "34995_CR27",
+        "doi-asserted-by": "publisher",
+        "first-page": "48",
+        "DOI": "10.14745/ccdr.v46i23a05",
+        "volume": "46",
+        "author": "E Dubé",
+        "year": "2020",
+        "unstructured": "Dubé, E., Gagnon, D. & Vivion, M. Optimizing communication material to address vaccine hesitancy. CCDR 46, 48–52 (2020).",
+        "journal-title": "CCDR"
+      },
+      {
+        "key": "34995_CR28",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2024597118",
+        "DOI": "10.1073/pnas.2024597118",
+        "volume": "118",
+        "author": "MB Petersen",
+        "year": "2021",
+        "unstructured": "Petersen, M. B., Bor, A., Jørgensen, F. & Lindholt, M. F. Transparent communication about negative features of COVID-19 vaccines decreases acceptance but increases trust. Proc. Natl. Acad. Sci. U.S.A. 118, e2024597118 (2021).",
+        "journal-title": "Proc. Natl. Acad. Sci. U.S.A."
+      },
+      {
+        "key": "34995_CR29",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-022-20340-2",
+        "volume": "12",
+        "author": "J Tjaden",
+        "year": "2022",
+        "unstructured": "Tjaden, J., Haarmann, E. & Savaskan, N. Experimental evidence on improving COVID-19 vaccine outreach among migrant communities on social media. Sci. Rep. 12, 16256 (2022).",
+        "journal-title": "Sci. Rep."
+      },
+      {
+        "key": "34995_CR30",
+        "doi-asserted-by": "publisher",
+        "first-page": "3",
+        "DOI": "10.1007/s11019-021-10055-y",
+        "volume": "25",
+        "author": "K Kärki",
+        "year": "2022",
+        "unstructured": "Kärki, K. Listening to vaccine refusers. Med. Health Care Philos. 25, 3–9 (2022).",
+        "journal-title": "Med. Health Care Philos."
+      },
+      {
+        "key": "34995_CR31",
+        "doi-asserted-by": "publisher",
+        "first-page": "2032335",
+        "DOI": "10.1001/jamanetworkopen.2020.32335",
+        "volume": "3",
+        "author": "O Wegwarth",
+        "year": "2020",
+        "unstructured": "Wegwarth, O., Wagner, G. G., Spies, C. & Hertwig, R. Assessment of German public attitudes toward health communications with varying degrees of scientific uncertainty regarding COVID-19. JAMA Netw. Open 3, 2032335–2032335 (2020).",
+        "journal-title": "JAMA Netw. Open"
+      },
+      {
+        "key": "34995_CR32",
+        "doi-asserted-by": "publisher",
+        "first-page": "407",
+        "DOI": "10.46542/pe.2021.211.407419",
+        "volume": "21",
+        "author": "N Ali",
+        "year": "2021",
+        "unstructured": "Ali, N., Ashiru-Oredope, D. & Murdan, S. Training university students as vaccination champions to promote vaccination in their multiple identities and help address vaccine hesitancy. Pharm. Educ. 21, 407–419 (2021).",
+        "journal-title": "Pharm. Educ."
+      },
+      {
+        "key": "34995_CR33",
+        "doi-asserted-by": "publisher",
+        "first-page": "e243",
+        "DOI": "10.1097/INF.0000000000003499",
+        "volume": "41",
+        "author": "J Tuckerman",
+        "year": "2022",
+        "unstructured": "Tuckerman, J., Kaufman, J. & Danchin, M. Effective Approaches to Combat Vaccine Hesitancy. Pediatr. Infect. Dis. J. 41, e243–e245 (2022).",
+        "journal-title": "Pediatr. Infect. Dis. J."
+      },
+      {
+        "key": "34995_CR34",
+        "doi-asserted-by": "publisher",
+        "first-page": "931",
+        "DOI": "10.1038/s41562-019-0632-4",
+        "volume": "3",
+        "author": "P Schmid",
+        "year": "2019",
+        "unstructured": "Schmid, P. & Betsch, C. Effective strategies for rebutting science denialism in public discussions. Nat. Hum. Behav. 3, 931–939 (2019).",
+        "journal-title": "Nat. Hum. Behav."
+      },
+      {
+        "key": "34995_CR35",
+        "doi-asserted-by": "publisher",
+        "first-page": "531",
+        "DOI": "10.1177/10755470221129608",
+        "volume": "44",
+        "author": "P Schmid",
+        "year": "2022",
+        "unstructured": "Schmid, P. & Betsch, C. Benefits and pitfalls of debunking interventions to counter mRNA vaccination misinformation during the COVID-19 pandemic. Sci. Commun. 44, 531–558 (2022).",
+        "journal-title": "Sci. Commun."
+      },
+      {
+        "key": "34995_CR36",
+        "doi-asserted-by": "publisher",
+        "first-page": "1489",
+        "DOI": "10.1016/S0140-6736(22)00172-6",
+        "volume": "399",
+        "author": "TJ Bollyky",
+        "year": "2022",
+        "unstructured": "Bollyky, T. J. et al. Pandemic preparedness and COVID-19: an exploratory analysis of infection and fatality rates, and contextual factors associated with preparedness in 177 countries, from Jan 1, 2020, to Sept 30, 2021. Lancet 399, 1489–1512 (2022).",
+        "journal-title": "Lancet"
+      },
+      {
+        "key": "34995_CR37",
+        "doi-asserted-by": "publisher",
+        "first-page": "542",
+        "DOI": "10.1038/s41586-022-04805-y",
+        "volume": "606",
+        "author": "V Bartoš",
+        "year": "2022",
+        "unstructured": "Bartoš, V., Bauer, M., Cahlíková, J. & Chytilová, J. Communicating doctors’ consensus persistently increases COVID-19 vaccinations. Nature 606, 542–549 (2022).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "34995_CR38",
+        "doi-asserted-by": "publisher",
+        "first-page": "358",
+        "DOI": "10.1177/1075547012458290",
+        "volume": "35",
+        "author": "GN Dixon",
+        "year": "2013",
+        "unstructured": "Dixon, G. N. & Clarke, C. E. Heightening Uncertainty Around Certain Science: Media Coverage, False Balance, and the Autism-Vaccine Controversy. Sci. Commun. 35, 358–382 (2013).",
+        "journal-title": "Sci. Commun."
+      },
+      {
+        "key": "34995_CR39",
+        "doi-asserted-by": "publisher",
+        "first-page": "352",
+        "DOI": "10.1093/her/cys110",
+        "volume": "28",
+        "author": "G Dixon",
+        "year": "2013",
+        "unstructured": "Dixon, G. & Clarke, C. The effect of falsely balanced reporting of the autism-vaccine controversy on vaccine safety perceptions and behavioral intentions. Health Educ. Res. 28, 352–359 (2013).",
+        "journal-title": "Health Educ. Res."
+      },
+      {
+        "key": "34995_CR40",
+        "doi-asserted-by": "publisher",
+        "first-page": "36",
+        "DOI": "10.5334/joc.125",
+        "volume": "3",
+        "author": "P Schmid",
+        "year": "2020",
+        "unstructured": "Schmid, P., Schwarzer, M. & Betsch, C. Weight-of-Evidence Strategies to Mitigate the Influence of Messages of Science Denialism in Public Discussions. J. Cognit. 3, 36 (2020).",
+        "journal-title": "J. Cognit."
+      },
+      {
+        "key": "34995_CR41",
+        "doi-asserted-by": "publisher",
+        "first-page": "4176",
+        "DOI": "10.1016/j.vaccine.2015.04.038",
+        "volume": "33",
+        "author": "R Butler",
+        "year": "2015",
+        "unstructured": "Butler, R. & MacDonald, N. E. Diagnosing the determinants of vaccine hesitancy in specific subgroups: The Guide to Tailoring Immunization Programmes (TIP). Vaccine 33, 4176–4179 (2015).",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "34995_CR42",
+        "doi-asserted-by": "publisher",
+        "first-page": "100305",
+        "DOI": "10.1016/j.puhip.2022.100305",
+        "volume": "4",
+        "author": "A Jama",
+        "year": "2022",
+        "unstructured": "Jama, A. et al. Design and implementation of tailored intervention to increase vaccine acceptance in a Somali community in Stockholm, Sweden—based on the Tailoring Immunization Programmes approach. Public Health Pract. 4, 100305 (2022).",
+        "journal-title": "Public Health Pract."
+      },
+      {
+        "key": "34995_CR43",
+        "doi-asserted-by": "publisher",
+        "first-page": "228",
+        "DOI": "10.1080/21645515.2020.1769396",
+        "volume": "17",
+        "author": "S Musa",
+        "year": "2021",
+        "unstructured": "Musa, S. et al. Tailoring Immunization Programmes: using patient file data to explore vaccination uptake and associated factors. Hum. Vaccines Immunotherapeutics 17, 228–236 (2021).",
+        "journal-title": "Hum. Vaccines Immunotherapeutics"
+      },
+      {
+        "key": "34995_CR44",
+        "doi-asserted-by": "publisher",
+        "first-page": "1913962",
+        "DOI": "10.1080/21645515.2021.1913962",
+        "volume": "18",
+        "author": "V Trifunović",
+        "year": "2022",
+        "unstructured": "Trifunović, V. et al. Understanding vaccination communication between health workers and parents: a Tailoring Immunization Programmes (TIP) qualitative study in Serbia. Hum. Vaccines Immunotherapeutics 18, 1913962 (2022).",
+        "journal-title": "Hum. Vaccines Immunotherapeutics"
+      },
+      {
+        "key": "34995_CR45",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Neufeind, J. et al. Barriers and drivers to adult vaccination among family physicians—Insights for tailoring the immunization program in Germany. Vaccine https://doi.org/10.1016/j.vaccine.2020.04.052 (2020).",
+        "DOI": "10.1016/j.vaccine.2020.04.052"
+      },
+      {
+        "key": "34995_CR46",
+        "doi-asserted-by": "publisher",
+        "first-page": "1906",
+        "DOI": "10.1016/j.vaccine.2020.01.025",
+        "volume": "38",
+        "author": "S Musa",
+        "year": "2020",
+        "unstructured": "Musa, S. et al. Identifying barriers and drivers to vaccination: A qualitative interview study with health workers in the Federation of Bosnia and Herzegovina. Vaccine 38, 1906–1914 (2020).",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "34995_CR47",
+        "doi-asserted-by": "publisher",
+        "first-page": "1800641",
+        "DOI": "10.2807/1560-7917.ES.2019.24.36.1800641",
+        "volume": "24",
+        "author": "A Gagneur",
+        "year": "2019",
+        "unstructured": "Gagneur, A. et al. Promoting vaccination in maternity wards—motivational interview technique reduces hesitancy and enhances intention to vaccinate, results from a multicentre non-controlled pre- and post-intervention RCT-nested study, Quebec, March 2014 to February 2015. Euro-. Surveill. 24, 1800641 (2019).",
+        "journal-title": "Euro-. Surveill"
+      },
+      {
+        "key": "34995_CR48",
+        "doi-asserted-by": "publisher",
+        "first-page": "732",
+        "DOI": "10.1080/21645515.2018.1549451",
+        "volume": "15",
+        "author": "T Lemaitre",
+        "year": "2019",
+        "unstructured": "Lemaitre, T. et al. Impact of a vaccination promotion intervention using motivational interview techniques on long-term vaccine coverage: the PromoVac strategy. Hum. Vaccines Immunother. 15, 732–739 (2019).",
+        "journal-title": "Hum. Vaccines Immunother."
+      },
+      {
+        "key": "34995_CR49",
+        "doi-asserted-by": "publisher",
+        "first-page": "811",
+        "DOI": "10.1186/s12889-018-5724-y",
+        "volume": "18",
+        "author": "A Gagneur",
+        "year": "2018",
+        "unstructured": "Gagneur, A. et al. A postpartum vaccination promotion intervention using motivational interviewing techniques improves short-term vaccine coverage: PromoVac study. BMC Public Health 18, 811 (2018).",
+        "journal-title": "BMC Public Health"
+      },
+      {
+        "key": "34995_CR50",
+        "doi-asserted-by": "publisher",
+        "first-page": "93",
+        "DOI": "10.14745/ccdr.v46i04a06",
+        "volume": "46",
+        "author": "A Gagneur",
+        "year": "2020",
+        "unstructured": "Gagneur, A. Motivational interviewing: A powerful tool to address vaccine hesitancy. Can. Commun. Dis. Rep. 46, 93–97 (2020).",
+        "journal-title": "Can. Commun. Dis. Rep."
+      },
+      {
+        "key": "34995_CR51",
+        "unstructured": "Miller, W. R. & Rollnick, S. Motivational interviewing: helping people change. (Guilford Press, 2013)."
+      },
+      {
+        "key": "34995_CR52",
+        "doi-asserted-by": "publisher",
+        "first-page": "459",
+        "DOI": "10.1037/a0040437",
+        "volume": "72",
+        "author": "MJ Hornsey",
+        "year": "2017",
+        "unstructured": "Hornsey, M. J. & Fielding, K. S. Attitude roots and Jiu Jitsu persuasion: Understanding and overcoming the motivated rejection of science. Am. Psychol. 72, 459–473 (2017).",
+        "journal-title": "Am. Psychol."
+      },
+      {
+        "key": "34995_CR53",
+        "doi-asserted-by": "publisher",
+        "first-page": "583",
+        "DOI": "10.1177/0963721420969364",
+        "volume": "29",
+        "author": "MJ Hornsey",
+        "year": "2020",
+        "unstructured": "Hornsey, M. J. Why Facts Are Not Enough: Understanding and Managing the Motivated Rejection of Science. Curr. Direct. Psychol. Sci. 29, 583–591 (2020).",
+        "journal-title": "Curr. Direct. Psychol. Sci."
+      },
+      {
+        "key": "34995_CR54",
+        "doi-asserted-by": "publisher",
+        "first-page": "307",
+        "DOI": "10.1037/hea0000586",
+        "volume": "37",
+        "author": "MJ Hornsey",
+        "year": "2018",
+        "unstructured": "Hornsey, M. J., Harris, E. & Fielding, K. S. The psychological roots of anti-vaccination attitudes: A 24-nation investigation. Health Psychol. 37, 307–315 (2018).",
+        "journal-title": "Health Psychol."
+      },
+      {
+        "key": "34995_CR55",
+        "unstructured": "Fasce, A. et al. (under review). A Taxonomy of Anti-Vaccination Arguments. Systematic Literature Review and Text Modeling."
+      },
+      {
+        "key": "34995_CR56",
+        "doi-asserted-by": "publisher",
+        "first-page": "2748",
+        "DOI": "10.1016/j.vaccine.2019.03.076",
+        "volume": "37",
+        "author": "A Gagneur",
+        "year": "2019",
+        "unstructured": "Gagneur, A., Bergeron, J., Gosselin, V., Farrands, A. & Baron, G. A complementary approach to the vaccination promotion continuum: An immunization-specific motivational-interview training for nurses. Vaccine 37, 2748–2756 (2019).",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "34995_CR57",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Lewandowsky, S., Cook, J. & Lombardi, D. Debunking Handbook 2020. https://doi.org/10.17910/B7.1182 (2020).",
+        "DOI": "10.17910/B7.1182"
+      },
+      {
+        "key": "34995_CR58",
+        "doi-asserted-by": "publisher",
+        "first-page": "e0210746",
+        "DOI": "10.1371/journal.pone.0210746",
+        "volume": "14",
+        "author": "J Paynter",
+        "year": "2019",
+        "unstructured": "Paynter, J. et al. Evaluation of a template for countering misinformation—Real-world Autism treatment myth debunking. PLoS ONE 14, e0210746 (2019).",
+        "journal-title": "PLoS ONE"
+      },
+      {
+        "key": "34995_CR59",
+        "doi-asserted-by": "publisher",
+        "first-page": "1776",
+        "DOI": "10.1080/10410236.2020.1794553",
+        "volume": "36",
+        "author": "N Walter",
+        "year": "2021",
+        "unstructured": "Walter, N., Brooks, J. J., Saucier, C. J. & Suresh, S. Evaluating the Impact of Attempts to Correct Health Misinformation on Social Media: A Meta-Analysis. Health Commun. 36, 1776–1784 (2021).",
+        "journal-title": "Health Commun."
+      },
+      {
+        "key": "34995_CR60",
+        "doi-asserted-by": "publisher",
+        "first-page": "1531",
+        "DOI": "10.1177/0956797617714579",
+        "volume": "28",
+        "author": "MS Chan",
+        "year": "2017",
+        "unstructured": "Chan, M. S., Jones, C. R., Hall Jamieson, K. & Albarracín, D. Debunking: A Meta-Analysis of the Psychological Efficacy of Messages Countering Misinformation. Psychol. Sci. 28, 1531–1546 (2017).",
+        "journal-title": "Psychol. Sci."
+      },
+      {
+        "key": "34995_CR61",
+        "doi-asserted-by": "publisher",
+        "first-page": "11727",
+        "DOI": "10.1073/pnas.2003138117",
+        "volume": "117",
+        "author": "J Shang",
+        "year": "2020",
+        "unstructured": "Shang, J. et al. Cell entry mechanisms of SARS-CoV-2. Proc. Natl. Acad. Sci. 117, 11727–11734 (2020).",
+        "journal-title": "Proc. Natl. Acad. Sci."
+      },
+      {
+        "key": "34995_CR62",
+        "doi-asserted-by": "publisher",
+        "first-page": "120",
+        "DOI": "10.1038/s41435-021-00136-6",
+        "volume": "22",
+        "author": "OS Abu Abed",
+        "year": "2021",
+        "unstructured": "Abu Abed, O. S. Gene therapy avenues and COVID-19 vaccines. Genes Immun. 22, 120–124 (2021).",
+        "journal-title": "Genes Immun."
+      },
+      {
+        "key": "34995_CR63",
+        "doi-asserted-by": "publisher",
+        "first-page": "490",
+        "DOI": "10.1097/AOG.0000000000004713",
+        "volume": "139",
+        "author": "D Aharon",
+        "year": "2022",
+        "unstructured": "Aharon, D. et al. In vitro fertilization and early pregnancy outcomes after coronavirus disease 2019 (COVID-19) vaccination. Obstet. Gynecol. 139, 490–497 (2022).",
+        "journal-title": "Obstet. Gynecol."
+      },
+      {
+        "key": "34995_CR64",
+        "first-page": "253",
+        "volume": "2",
+        "author": "RS Morris",
+        "year": "2021",
+        "unstructured": "Morris, R. S. SARS-CoV-2 spike protein seropositivity from vaccination or infection does not cause sterility. Fs Rep. 2, 253–255 (2021).",
+        "journal-title": "Fs Rep."
+      },
+      {
+        "key": "34995_CR65",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1186/s12958-021-00757-6",
+        "volume": "19",
+        "author": "R Orvieto",
+        "year": "2021",
+        "unstructured": "Orvieto, R. et al. Does mRNA SARS-CoV-2 vaccine influence patients’ performance during IVF-ET cycle? Reprod. Biol. Endocrinol. 19, 1–4 (2021).",
+        "journal-title": "Reprod. Biol. Endocrinol."
+      },
+      {
+        "key": "34995_CR66",
+        "doi-asserted-by": "publisher",
+        "first-page": "1383",
+        "DOI": "10.1093/aje/kwac011",
+        "volume": "191",
+        "author": "AK Wesselink",
+        "year": "2022",
+        "unstructured": "Wesselink, A. K. et al. A prospective cohort study of COVID-19 vaccination, SARS-CoV-2 infection, and fertility. Am. J. Epidemiol. 191, 1383–1395 (2022).",
+        "journal-title": "Am. J. Epidemiol."
+      },
+      {
+        "key": "34995_CR67",
+        "doi-asserted-by": "publisher",
+        "first-page": "n509",
+        "DOI": "10.1136/bmj.n509",
+        "volume": "372",
+        "author": "G Iacobucci",
+        "year": "2021",
+        "unstructured": "Iacobucci, G. Covid-19: No evidence that vaccines can affect fertility, says new guidance. BMJ 372, n509 (2021).",
+        "journal-title": "BMJ"
+      }
+    ],
+    "container-title": [
+      "Nature Communications"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.nature.com/articles/s41467-022-34995-y.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.nature.com/articles/s41467-022-34995-y",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.nature.com/articles/s41467-022-34995-y.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          12,
+          2
+        ]
+      ],
+      "date-time": "2023-12-02T15:31:11Z",
+      "timestamp": 1701531071000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.nature.com/articles/s41467-022-34995-y"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          12,
+          6
+        ]
+      ]
+    },
+    "references-count": 67,
+    "journal-issue": {
+      "issue": "1",
+      "published-online": {
+        "date-parts": [
+          [
+            2022,
+            12
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "34995"
+    ],
+    "URL": "https://doi.org/10.1038/s41467-022-34995-y",
+    "relation": {},
+    "ISSN": [
+      "2041-1723"
+    ],
+    "issn-type": [
+      {
+        "value": "2041-1723",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          12,
+          6
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "21 June 2022",
+        "order": 1,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "15 November 2022",
+        "order": 2,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "6 December 2022",
+        "order": 3,
+        "name": "first_online",
+        "label": "First Online",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "The authors declare no competing interests.",
+        "order": 1,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Competing interests"
+        }
+      }
+    ],
+    "article-number": "7511"
+  }
+}

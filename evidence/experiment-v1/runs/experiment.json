@@ -1,0 +1,506 @@
+{
+  "format": 1,
+  "created_at": "2026-12-20T13:26:21.787072+00:00",
+  "frozen": true,
+  "dry_run": false,
+  "freeze_check": {
+    "clean": true,
+    "head": "d174ca9a20b779e3e617e8a133d30f07d23d88ab",
+    "tag": "experiment-v1",
+    "tag_commit": "d174ca9a20b779e3e617e8a133d30f07d23d88ab",
+    "frozen": true
+  },
+  "implementation_version": {
+    "git_head": "d174ca9a20b779e3e617e8a133d30f07d23d88ab",
+    "source_sha256": "bff10f5215ad690a097868d293ad93e3444c2e0428899ce0f4d4afb1ce716c62",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "settings": {
+    "max_iterations": 3,
+    "max_api_calls": 40,
+    "max_tokens": 100000,
+    "max_results_per_query": 3,
+    "max_output_tokens": 6000,
+    "baseline_max_queries": 1,
+    "baseline_max_results_per_query": 9,
+    "baseline_max_selected": 9,
+    "adaptive_assessment_cap": 9,
+    "model": "gpt-6-luna",
+    "temperature": 0,
+    "reasoning": {
+      "effort": "none"
+    },
+    "structured_input": true
+  },
+  "runs_per_question": 3,
+  "questions_file": {
+    "path": "evaluation/experiment/questions.json",
+    "sha256": "442e85535d6e591226815eaa1b4c6149d7e5ed2a60baedab6789d52e9e19c4de"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "field": "health",
+      "question": "What factors are associated with burnout among hospital nurses?"
+    },
+    {
+      "id": "Q2",
+      "field": "education",
+      "question": "How do Free School Meals affect attendance in UK secondary schools?"
+    },
+    {
+      "id": "Q3",
+      "field": "health",
+      "question": "How did the COVID-19 pandemic affect uptake of routine vaccinations across age groups in the UK?"
+    },
+    {
+      "id": "Q4",
+      "field": "technology",
+      "question": "What factors influence employees' compliance with cybersecurity policies in organisations?"
+    }
+  ],
+  "crossref_cache": "crossref-cache",
+  "rerun_rule": "A run that failed with an infrastructure error and produced no output is repeated once; any run that completes, including one that fails a check, counts as it is.",
+  "interruption_rule": "A run interrupted before it finished is tried once more on resume; after a second interruption the experiment stops for the repository owner to decide.",
+  "run_order": [
+    "Q1/run1/adaptive",
+    "Q1/run1/baseline",
+    "Q2/run1/adaptive",
+    "Q2/run1/baseline",
+    "Q3/run1/adaptive",
+    "Q3/run1/baseline",
+    "Q4/run1/adaptive",
+    "Q4/run1/baseline",
+    "Q1/run2/adaptive",
+    "Q1/run2/baseline",
+    "Q2/run2/adaptive",
+    "Q2/run2/baseline",
+    "Q3/run2/adaptive",
+    "Q3/run2/baseline",
+    "Q4/run2/adaptive",
+    "Q4/run2/baseline",
+    "Q1/run3/adaptive",
+    "Q1/run3/baseline",
+    "Q2/run3/adaptive",
+    "Q2/run3/baseline",
+    "Q3/run3/adaptive",
+    "Q3/run3/baseline",
+    "Q4/run3/adaptive",
+    "Q4/run3/baseline"
+  ],
+  "status": "complete",
+  "units": [
+    {
+      "unit": "Q1/run1/adaptive",
+      "question_id": "Q1",
+      "run": 1,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q1/run1",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q1/run1/adaptive/run_20261220_142640_840943/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q1/run1/baseline",
+      "question_id": "Q1",
+      "run": 1,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q1/run1",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q1/run1/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q2/run1/adaptive",
+      "question_id": "Q2",
+      "run": 1,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q2/run1",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q2/run1/adaptive/run_20261220_142713_116525/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q2/run1/baseline",
+      "question_id": "Q2",
+      "run": 1,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q2/run1",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q2/run1/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q3/run1/adaptive",
+      "question_id": "Q3",
+      "run": 1,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q3/run1",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q3/run1/adaptive/run_20261220_142743_113701/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q3/run1/baseline",
+      "question_id": "Q3",
+      "run": 1,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q3/run1",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q3/run1/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q4/run1/adaptive",
+      "question_id": "Q4",
+      "run": 1,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q4/run1",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q4/run1/adaptive/run_20261220_142807_482440/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q4/run1/baseline",
+      "question_id": "Q4",
+      "run": 1,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q4/run1",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q4/run1/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q1/run2/adaptive",
+      "question_id": "Q1",
+      "run": 2,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q1/run2",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q1/run2/adaptive/run_20261220_142835_761692/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q1/run2/baseline",
+      "question_id": "Q1",
+      "run": 2,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q1/run2",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q1/run2/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q2/run2/adaptive",
+      "question_id": "Q2",
+      "run": 2,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q2/run2",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q2/run2/adaptive/run_20261220_142853_251078/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q2/run2/baseline",
+      "question_id": "Q2",
+      "run": 2,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q2/run2",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q2/run2/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q3/run2/adaptive",
+      "question_id": "Q3",
+      "run": 2,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q3/run2",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q3/run2/adaptive/run_20261220_142913_543807/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q3/run2/baseline",
+      "question_id": "Q3",
+      "run": 2,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q3/run2",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q3/run2/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q4/run2/adaptive",
+      "question_id": "Q4",
+      "run": 2,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q4/run2",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q4/run2/adaptive/run_20261220_142932_987405/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q4/run2/baseline",
+      "question_id": "Q4",
+      "run": 2,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q4/run2",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q4/run2/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q1/run3/adaptive",
+      "question_id": "Q1",
+      "run": 3,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q1/run3",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q1/run3/adaptive/run_20261220_142955_234809/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q1/run3/baseline",
+      "question_id": "Q1",
+      "run": 3,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q1/run3",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q1/run3/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q2/run3/adaptive",
+      "question_id": "Q2",
+      "run": 3,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q2/run3",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q2/run3/adaptive/run_20261220_143013_848094/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q2/run3/baseline",
+      "question_id": "Q2",
+      "run": 3,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q2/run3",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q2/run3/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q3/run3/adaptive",
+      "question_id": "Q3",
+      "run": 3,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q3/run3",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q3/run3/adaptive/run_20261220_143037_404679/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q3/run3/baseline",
+      "question_id": "Q3",
+      "run": 3,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q3/run3",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q3/run3/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q4/run3/adaptive",
+      "question_id": "Q4",
+      "run": 3,
+      "system": "adaptive",
+      "attempts": [
+        {
+          "comparison_dir": "Q4/run3",
+          "status": "coverage_met",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q4/run3/adaptive/run_20261220_143058_628223/research_state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    },
+    {
+      "unit": "Q4/run3/baseline",
+      "question_id": "Q4",
+      "run": 3,
+      "system": "baseline",
+      "attempts": [
+        {
+          "comparison_dir": "Q4/run3",
+          "status": "completed",
+          "exit_code": 0,
+          "failure_type": null,
+          "state_path": "Q4/run3/baseline/state.json"
+        }
+      ],
+      "counted_attempt": 0,
+      "outcome": "completed"
+    }
+  ],
+  "in_progress": null,
+  "stops": [],
+  "resumes": [],
+  "finished_at": "2026-12-20T13:31:06.843044+00:00"
+}

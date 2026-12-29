@@ -1,0 +1,16 @@
+[    0.0 s] Assessment reserve: kept (start-up estimate 4 calls, 55689 tokens)
+[    1.5 s] Plan: 2 subquestions, 2 search queries
+[    1.5 s]   subq1: What individual and work-related factors are associated with burnout among nurses working in hospitals?
+[    1.5 s]   subq2: How do hospital and unit-level organizational conditions relate to burnout among nurses working in hospitals?
+[    1.5 s]   query for subq1: hospital nurses burnout associated factors individual work-related factors
+[    1.5 s]   query for subq2: hospital nurses burnout organizational conditions unit-level hospital environment
+[    2.4 s] Iteration 1 search for subq1: "hospital nurses burnout associated factors individual work-related factors": 3 results
+[    3.3 s] Iteration 1 search for subq2: "hospital nurses burnout organizational conditions unit-level hospital environment": 3 results
+[    6.9 s] Screening batch 1: 4 publications, 4 relevant (subq1 3, subq2 1)
+[    9.1 s] Screening batch 2: 2 publications, 2 relevant (subq1 0, subq2 2)
+[    9.1 s] Iteration 1 coverage (relevant/target): subq1 3/2, subq2 3/2
+[    9.1 s] Iteration 1 decision: stop, every subquestion meets the coverage target
+[    9.1 s] Assessment input: 6 of 6 screened-relevant publications (cap of 9 not reached)
+[   15.2 s] Assessment: completed; sufficiency partial (model)
+[   16.0 s] Verification: completed; integrity passed; references verified 4 of 6
+[   16.0 s] Report: ~/ia_individual_submission/reports/experiment-v1/Q1/run3/adaptive/run_20261220_142955_234809/report.html
