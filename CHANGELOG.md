@@ -16,6 +16,9 @@ for provenance.
   cited publication of the experiment-v1 review sample, shuffled with the
   recorded seed, with no system names, judge labels or support scores; built
   offline by `make_citation_sheet.py` and committed before labelling.
+- The labelled citation annotation sheet (`citation_sheet_labelled.xlsx`)
+  and its key (`citation_key.json`), in `evidence/experiment-v1/citation-review/`,
+  committed before any comparison with the LLM judge (R-025).
 - Remediation entry R-025 (Open): citation relevance has no human validation
   for multi-citation statements, so citation precision rests on the LLM judge
   alone. The experiment report describes the planned follow-up citation

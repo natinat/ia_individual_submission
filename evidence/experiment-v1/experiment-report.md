@@ -173,6 +173,8 @@ To resolve the identified design gap on citation evaluation (R-025), another ann
 
 The blank sheet, `citation-review/citation_sheet.xlsx`, has 110 rows: one per statement and cited publication, for all 40 statements of the sample (12 cite one publication, 28 cite several). It was built offline by `citation-review/make_citation_sheet.py` (seed 20261220; a copy of the script as run, from `reports/` at the repository root) and committed before any labelling; the key that maps its rows to the statements is committed after the labelling, because it links each row to the earlier support score.
 
+The labelled sheet, `citation-review/citation_sheet_labelled.xlsx`, and the key, `citation-review/citation_key.json`, were committed before any comparison with the judge. Only the `relevance` and `justification` columns differ from the blank sheet. Labelling took 1 hour 35 minutes.
+
 ## Evidence in this folder
 
 - `runs/`: the experiment record (`experiment.json`), and for every run its `comparison.json`, states, reports (`report.md`, `report.html`), `verification.json`, `run_log.txt`, evidence files and Crossref records; `runs/crossref-cache/` is the experiment's Crossref cache
