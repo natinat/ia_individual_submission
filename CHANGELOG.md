@@ -202,8 +202,9 @@ for provenance.
   ([PR #16](https://github.com/natinat/ia_individual_submission/pull/16))
 - Remediation entry R-024 (the ambiguous sufficiency definitions) is withdrawn:
   it is an accepted limitation, recorded in ADR-006 and ADR-003, not a
-  remediation. The log gains the status **Withdrawn**, and the row and its ID
-  are kept because the dry-run evidence cites it. ADR-003 and ADR-006 no
+  remediation. The log gains the status **Withdrawn** (also allowed by
+  `tests/test_remediation_log.py`), and the row and its ID are kept because
+  the dry-run evidence cites it. ADR-003 and ADR-006 no
   longer cite R-024 and record the change in their Amendment history.
   ([PR #16](https://github.com/natinat/ia_individual_submission/pull/16))
 - ADR-003 Validation records the freeze: the tag `experiment-v1` on the
