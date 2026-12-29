@@ -252,6 +252,19 @@ for provenance.
 
 ### Changed
 
+- `README.md` rewritten for the individual submission: project overview and
+  provenance from the group project, the two agents and how their reports are
+  checked, architecture and execution flow, an updated repository structure,
+  installation and environment set-up, usage, testing, evaluation, known
+  limitations, development records and the use of AI tools, with its cited
+  references (R-002). Priem, Piwowar and Orr (2022) and Crossref (2020) are
+  added to `docs/references.md`.
+- `docs/evaluation_history.md` and the README mark text generated with Claude
+  Code (🤖).
+- The AI-use disclaimer (🤖) in the six ADRs and the experiment report now
+  has one wording: "generated with Claude Code with the repository owner's
+  input, review and edits". The disclaimer is not part of any decision, so the
+  ADRs' Amendment history sections are unchanged.
 - Remediation entry R-011 (the unbudgeted input-parser call) is withdrawn:
   it is an accepted limitation, recorded in ADR-002, not a remediation. The
   row and its ID are kept because the reports' usage line, the README and

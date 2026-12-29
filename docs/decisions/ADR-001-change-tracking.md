@@ -77,4 +77,4 @@ Nygard, M. (2011) *Documenting architecture decisions*. Available at:
 https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
 (Accessed: 17 December 2026).
 
-🤖 The above documentation was generated with Claude Code with my input, review and edits
+🤖 The above documentation was generated with Claude Code with the repository owner's input, review and edits

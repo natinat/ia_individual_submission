@@ -17,6 +17,8 @@ repository owner.
 
 ## Group-phase commits
 
+🤖 *The table in section was generated with Claude Code with the repository owner's input, review and edits*
+
 The group phase has 8 commits. Most bundle several changes, so a change cannot be linked to the result that motivated it. The design report describes three to four testing rounds per design iteration (section 5); the rounds were not committed separately.
 
 | Commit | Date | Message |
@@ -30,7 +32,7 @@ The group phase has 8 commits. Most bundle several changes, so a change cannot b
 | `32fb556` | 2026-11-10 | Constrain planner requery mappings and add evaluation templates |
 | `32caa6e` | 2026-11-16 | Update assessment workflow, planner diagnostics and comparison evaluations |
 
-## 1. Relevance judge: zero-shot and few-shot (`bc35a44`)
+### 1. Relevance judge: zero-shot and few-shot (`bc35a44`)
 
 **What was evaluated.** A relevance judge that scored each publication from 1
 to 5 for the research question "intelligent agents academic literature
@@ -47,6 +49,7 @@ retrieval"; a score of 3 or more counts as relevant
 
 **Results (recomputed;** `evidence/group-phase-recompute/recompute.json`**).**
 
+🤖 *The figures in this table were generated with Claude Code with the repository owner's input, review and edits*
 | Test | Publications | Relevant / not relevant agreement | Exact score agreement |
 |------|--------------|-----------------------------------|-----------------------|
 | 1 | 16 | 11 of 16 | 3 of 16 |
@@ -74,7 +77,7 @@ three tests' results.
 **Traceability:** partly recorded (inputs, outputs and labels; no earlier
 prompt; the reason for the zero-shot choice is documented in the design report).
 
-## 2. First pipeline: mapping, coverage, sufficiency and Replan (`bc35a44`, `0509ea8`)
+### 2. First pipeline: mapping, coverage, sufficiency and Replan (`bc35a44`, `0509ea8`)
 
 **What was evaluated.** A first pipeline with further LLM and rule-based steps:
 
@@ -116,7 +119,7 @@ these components existed; none of the earlier ones is committed.
 **Traceability:** partly recorded (inputs, labels and the replanning code; no
 sufficiency judge outputs; the reason for removing Replan is in the design report).
 
-## 3. Consolidated API calls (`0509ea8`, `df5e114`)
+### 3. Consolidated API calls (`0509ea8`, `df5e114`)
 
 **What changed.** Before: relevance and subquestion mapping were separate LLM
 calls (`archive/relevance_judge.py`, which returns a score and a justification,
@@ -152,7 +155,7 @@ step 4 sample). No human labels were recorded for the other 48 publications in t
 judge's outputs; the reason and the figures are in the design report, not
 their runs).
 
-## 4. Current screening schema and deterministic coverage (`a670242`)
+### 4. Current screening schema and deterministic coverage (`a670242`)
 
 **What changed.** The Screening Judge adopted the group-submission schema: a relevance score
 from 1 to 4, key findings and gaps by subquestion, with no subquestion mapping.
@@ -181,7 +184,7 @@ inconsistent.
 **Traceability:** partly recorded (the schema evaluation; the reason is in the
 design report, not its runs).
 
-## 5. Screening samples (`32caa6e`)
+### 5. Screening samples (`32caa6e`)
 
 **What was evaluated.** The current Screening Judge on two samples of 12
 publications each, on bedtime routines and on generative AI tools. The blank
@@ -206,6 +209,7 @@ as relevant. One publication in the AI sample, which R1 marked "N/A", is
 excluded. The judge's scores in the annotated workbooks are identical to those
 in the `_current_screened` copies committed in `32caa6e`.
 
+🤖 *The figures in this table were generated with Claude Code with the repository owner's input, review and edits*
 | Sample | Compared | Precision | Recall | F1 | Relevant / not relevant agreement | Exact score agreement | Mean absolute error |
 |--------|----------|-----------|--------|----|-----------------------------------|-----------------------|---------------------|
 | Bedtime | 12 | 0.70 | 1.00 | 0.82 | 9 of 12 | 6 of 12 | 0.58 |
@@ -225,7 +229,7 @@ R1 rated the extracted findings and gaps highly. The small, imbalanced sample, t
 **Traceability:** recorded (inputs, outputs and labels; the comparison was
 computed after the group phase).
 
-## 6. Planner (`a670242`, `32fb556`, `32caa6e`)
+### 6. Planner (`a670242`, `32fb556`, `32caa6e`)
 
 **What changed.**
 
@@ -270,6 +274,7 @@ offline from R1's workbook
 (`evidence/group-phase-planner/summarise_planner_scores.py`, output in
 `summary.json`). Scores are out of 5.
 
+🤖 *The figures in this table were generated with Claude Code with the repository owner's input, review and edits*
 | Criterion | Cases | Mean | Lowest | Scores of 5 |
 |---|---|---|---|---|
 | Fit with the research question (initial) | 12 | 4.58 | 3 | 9 |
@@ -327,7 +332,7 @@ publications retrieved, screened and judged relevant, and the relevance rate
 the mapping change and the count diagnostics are written retrospectively, not
 recorded in the group phase.
 
-## 7. Post-loop assessment, deterministic stopping and evidence verification (`df5e114`, `32caa6e`)
+### 7. Post-loop assessment, deterministic stopping and evidence verification (`df5e114`, `32caa6e`)
 
 **What changed.** The action-based judges (`archive/sufficiency_judge.py`,
 `archive/assessment-depracated.py`) were replaced by a single Assessment Judge
@@ -371,7 +376,7 @@ shown from the repository.
 
 **Traceability.** Partly recorded. The implementation and evaluation scenarios are available. The link between the review in step 8 and the verification change remains unconfirmed.
 
-## 8. Baseline comparison (`32caa6e`)
+### 8. Baseline comparison (`32caa6e`)
 
 **What was evaluated.** The adaptive agent against the fixed-search baseline
 (`agent/baseline.py`, `evaluation/run_comparison.py`), in two iterations
@@ -395,6 +400,7 @@ individual assignment (ADR-003).
 
 ## Summary
 
+🤖 *The summary was generated with Claude Code with the repository owner's input, review and edits*
 | Step | Inputs | Outputs | Human labels | Reason for the change |
 |------|--------|---------|--------------|-----------------------|
 | 1. Relevance judge | Recorded | Recorded | Recorded (R1) | Design report (zero-shot); tests 1 to 2 written retrospectively |
