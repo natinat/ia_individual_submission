@@ -23,6 +23,8 @@ for provenance.
   (`compare_citations.py`, `comparison.json`) and its results in the experiment
   report: 110 of 110 citations labelled Relevant by both, Cohen's kappa
   undefined. ADR-003 records the remaining limitation.
+- ADR-003 Status note: experiment v1 is complete, outcome no demonstrated
+  benefit.
 - Remediation entry R-025 (Open): citation relevance has no human validation
   for multi-citation statements, so citation precision rests on the LLM judge
   alone. The experiment report describes the planned follow-up citation

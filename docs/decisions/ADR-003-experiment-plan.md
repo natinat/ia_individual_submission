@@ -6,6 +6,8 @@ Accepted
 
 Note (2026-12-29): after the experiment-v1 results, an exploratory human annotation of each citation was added to the LLM judge validation (R-025); the decision rule is unchanged. See the Amendment history.
 
+Note (2026-12-29): experiment v1 is complete. Outcome: no demonstrated benefit. The results are in `evidence/experiment-v1/experiment-report.md`, and the human validation of citation relevance is done (R-025).
+
 ## Date
 
 2026-12-19
@@ -178,5 +180,6 @@ Wilson, E.B. (1927) 'Probable inference, the law of succession, and statistical 
 | 2026-12-29 | The reference to remediation entry R-024 is removed from the limitation on the sufficiency definitions; R-024 is withdrawn. The limitation and the plan are unchanged. | An accepted limitation is recorded in the ADR, not in the remediation log. | [PR #16](https://github.com/natinat/ia_individual_submission/pull/16) |
 | 2026-12-29 | An exploratory follow-up is added to the LLM judge validation: a human annotation of each citation in the review sample as Relevant or Irrelevant, on a new sheet without judge labels, system names or support scores, with agreement with the judge reported as percentage agreement and Cohen's kappa (R-025). The decision rule, the measures and citation precision as the judge's measure are unchanged. | The experiment-v1 results showed that citation relevance had no human validation for multi-citation statements; the follow-up was added after the aggregate results were known, so it is reported as exploratory (`evidence/experiment-v1/experiment-report.md`). | [PR #16](https://github.com/natinat/ia_individual_submission/pull/16) |
 | 2026-12-29 | A limitation records the result of the citation annotation (R-025): 110 of 110 citations labelled Relevant by both the reviewer and the judge, kappa undefined, and no irrelevant citation in the sample to test the judge's detection of one. The decision rule and its outcome are unchanged. | An accepted limitation is recorded in the ADR, not in the remediation log. | <THIS-PR> |
+| 2026-12-29 | A Status note records that experiment v1 is complete, with its outcome (no demonstrated benefit) and where the results are. The plan is unchanged. | Records that the plan has been carried out. | <THIS-PR> |
 
 🤖 The above documentation was generated with Claude Code with my input, review and edits
