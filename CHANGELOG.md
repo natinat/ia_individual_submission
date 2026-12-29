@@ -15,16 +15,19 @@ for provenance.
   evaluations and design changes (R-026), from the committed files, the git
   history and the design report, with each step marked by how far it can be
   traced. The design report is listed in `docs/references.md`.
+  ([PR #20](https://github.com/natinat/ia_individual_submission/pull/20))
 - `evidence/group-phase-screening/`: an offline comparison of the Screening
   Judge's relevance scores with R1's labels for the two group-phase screening
   samples, which the group phase never computed (`compare_screening.py`,
   `comparison.json`): precision 0.85, recall 0.94 on 23 publications.
+  ([PR #20](https://github.com/natinat/ia_individual_submission/pull/20))
 - Remediation entry R-026: the group-phase evaluation iterations are not
   recorded in the repository (earlier prompt versions, the results behind
   several design changes, what changed between rounds and why, and two label
   sets kept outside the repository). The retrospective record
   `docs/evaluation_history.md` addresses it; the missing prompt versions and
   results are recorded as a limitation.
+  ([PR #20](https://github.com/natinat/ia_individual_submission/pull/20))
 - Two group-phase label sets, as anonymised workbooks in
   `evaluation/data/human_annotations/` (R-026): R1's labels for the
   action-based assessment sample (`assessment/assessment_R1.xlsx`, 9 scenarios)
@@ -32,17 +35,21 @@ for provenance.
   (`comparison/comparison_R1.xlsx`, 11 and 5 statements). The README there
   describes both, with their provenance, scales and protocol; R-013 has a dated
   note.
+  ([PR #20](https://github.com/natinat/ia_individual_submission/pull/20))
 - `evidence/group-phase-recompute/`: an offline recomputation of the figures in
   steps 1 and 2 of the evaluation history (`recompute_steps_1_2.py`,
   `recompute.json`): the relevance tests' agreement with R1, and the 9 of 9
   agreement of the action-based assessment with R1's labels.
+  ([PR #20](https://github.com/natinat/ia_individual_submission/pull/20))
 - `evidence/group-phase-planner/`: an offline summary of R1's scores for the 16
   group-phase planner cases, which the group phase never summarised
   (`summarise_planner_scores.py`, `summary.json`): initial plans 4.58 to 4.92
   out of 5 by criterion, requery novelty 3.00.
+  ([PR #20](https://github.com/natinat/ia_individual_submission/pull/20))
 - CLAUDE.md: a section "Prompts and evaluations": each prompt change is
   committed with the evaluation results it produced, one change per commit,
   and what each round showed is recorded (R-026).
+  ([PR #20](https://github.com/natinat/ia_individual_submission/pull/20))
 - `evidence/tests/rerender_reverify.py`: an offline re-run of the
   deterministic re-render check on saved runs, from the saved state and from
   the state with the verification-time Crossref usage removed, with its output
@@ -259,12 +266,15 @@ for provenance.
   limitations, development records and the use of AI tools, with its cited
   references (R-002). Priem, Piwowar and Orr (2022) and Crossref (2020) are
   added to `docs/references.md`.
+  ([PR #20](https://github.com/natinat/ia_individual_submission/pull/20))
 - `docs/evaluation_history.md` and the README mark text generated with Claude
   Code (🤖).
+  ([PR #20](https://github.com/natinat/ia_individual_submission/pull/20))
 - The AI-use disclaimer (🤖) in the six ADRs and the experiment report now
   has one wording: "generated with Claude Code with the repository owner's
   input, review and edits". The disclaimer is not part of any decision, so the
   ADRs' Amendment history sections are unchanged.
+  ([PR #20](https://github.com/natinat/ia_individual_submission/pull/20))
 - Remediation entry R-011 (the unbudgeted input-parser call) is withdrawn:
   it is an accepted limitation, recorded in ADR-002, not a remediation. The
   row and its ID are kept because the reports' usage line, the README and
