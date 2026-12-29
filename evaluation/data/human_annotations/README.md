@@ -1,14 +1,15 @@
 # Human annotations
 
-Human labels for the evaluation of the Screening Judge and the Planner. They were
+Human labels for the evaluation of the Screening Judge, the Planner and the
+comparison of the adaptive agent with the baseline. They were
 kept in Google Sheets during the group phase and never committed (R-013 in
 [`docs/remediation_log.md`](../../../docs/remediation_log.md)). The workbooks here
 are anonymised copies of the exports.
 
 ## Provenance
 
-All three workbooks are **group-phase work**. They were created and scored on 10
-and 11 November 2026, before the tag `group-submission`. They are committed after
+All the workbooks here are **group-phase work**, scored before the tag
+`group-submission` (2026-11-16). They are committed after
 the tag only as a record of that work, which was missing from the repository.
 They are not new individual work. Any annotation made after this commit will be
 listed separately as individual work.
@@ -23,13 +24,25 @@ listed separately as individual work.
 | [`screening/screening_bedtime.xlsx`](screening/screening_bedtime.xlsx) | Screening Judge output for 12 publications on the research question "How do bedtime routines and sleep habits affect sleep quality among children aged 6–12 years?" | 12 of 12 scored | R1 | 2026-11-11 | `screening_evaluation_sample_bedtime` |
 | [`screening/screening_ai.xlsx`](screening/screening_ai.xlsx) | Screening Judge output for 12 publications on the research question "How does the use of generative AI tools affect critical thinking skills among undergraduate university students?" | 12 of 12 scored | R1 | 2026-11-11 | `screening_evaluation_sample_ai` |
 | [`planner/planner_R1.xlsx`](planner/planner_R1.xlsx) | Planner output for 16 cases: 12 initial plans and 4 requeries | 16 of 16 scored (two scores added after export; see below) | R1 | 2026-11-10 (initial cases), 2026-11-11 (requeries) | `Planner evaluation` |
+| [`comparison/comparison_R1.xlsx`](comparison/comparison_R1.xlsx) | Report statements (claims, evidence gaps, limitations, recommendations, assessment) of the baseline and the adaptive agent for the research question "Factors impacting sleeping habits of 1–5-year-old children", against the cited abstracts | Baseline: 11 of 11 scored; adaptive agent: 5 of 15 scored (items 1 to 5) | R1 | 2026-11-14 | `Baseline__Adaptive agent Human review` |
+| [`assessment/assessment_R1.xlsx`](assessment/assessment_R1.xlsx) | Action-based assessment output for 10 scenarios on remote working (from `archive/assessement_evaluation_sample_assessed.xlsx`): whether to revise the search, whether to revise the plan, the final decision, and expected new subquestions | 9 of 10 labelled (the "Full evidence" scenario has no output and no labels) | R1 | 2026-11-08 (from R1; the workbook has no date column) | Not recorded; added on 2026-12-29 as a tab of a combined workbook |
 
-All three files were exported on 2026-12-17. The Sheet titles are the export file
-names without the `-annotated` suffix.
+The screening and planner files were exported on 2026-12-17; their Sheet titles
+are the export file names without the `-annotated` suffix. The comparison file
+was added on 2026-12-29; its Sheet title is its export file name. The assessment
+file comes from one tab of a combined workbook of group-phase datasets, added on
+2026-12-29. Its sheet is renamed "Assessment evaluation", as in the archived
+file. The workbook's other tabs repeated labels already committed in
+`evaluation/data/` (relevance tests, sufficiency cases and the 76-publication
+screening data) and were not copied, so that each label set is kept once. The
+assessment labels are the latest version of
+`archive/assessement_evaluation_sample_assessed.xlsx`, whose human columns are
+empty; `archive/` is not edited.
 
 ## Scales and rubrics
 
-Each workbook contains its full rubric, in its "Review guide" or "Review rubric"
+Each workbook contains its full rubric, in its "Review guide", "Review rubric" or
+"Instructions"
 sheet. In summary:
 
 - **Screening** (sheet "Screening annotations"):
@@ -48,6 +61,21 @@ sheet. In summary:
     `rq_alignment` (column X), `subquestion_coverage` (Z),
     `subquestion_distinctness` (AB), `query_usefulness` (AD) and
     `requery_novelty` (AF).
+
+- **Assessment** (sheet "Assessment evaluation"): `human_revise_search (yes/no)`,
+  `human_revise_plan (yes/no)`, `human_final_decision` (`refine_search` or
+  `stop`) and `human_expected_new_subquestions` (free text), beside the judge's
+  columns of the same names. The workbook has no rubric sheet.
+- **Comparison** (sheets "baseline" and "Adaptive"; the plans and queries are in
+  "Research Plan"):
+  - `score`: support of the statement by the cited abstracts, from 1
+    (unsupported or contradicted) to 4 (fully supported). Recommendations use
+    a 1–4 justification scale, also in "Instructions".
+  - `correct_attribution`: whether the cited publications support the
+    statement.
+  - `supporting_quote` and `notes` hold the evidence and the justification.
+  - Adaptive item 5 is scored, but its `reviewer` and `review_date` are empty.
+    Adaptive items 6 to 15 are unscored.
 
 ### Planner: which criteria apply to which cases
 
@@ -76,11 +104,13 @@ that applies to them.
 
 ## Protocol
 
-- **Blind labelling.** R1 labelled blind. **All judge output columns were
+- **Blind labelling.** R1 labelled the screening, planner and assessment files blind. **All judge output columns were
   hidden during annotation**, until scoring was complete. The exported files do not
   reflect this. In `screening_ai.xlsx` only the judge's relevance column (K) is still hidden, and
   in the other files no column is hidden. The hidden or visible state in these
   files is therefore not evidence of how the labelling was done.
+- **Comparison review not blind.** In `comparison/comparison_R1.xlsx`, R1 knew
+  which agent produced each statement (the sheets are named by agent).
 - **No inter-rater agreement.** The planner cases were scored by different
   reviewers with no overlap. These files contain only R1's scores, so
   inter-rater agreement cannot be computed. A second, overlapping set of labels

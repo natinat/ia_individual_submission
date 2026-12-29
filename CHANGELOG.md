@@ -11,10 +11,35 @@ for provenance.
 
 ### Added
 
-- Remediation entry R-026 (Open): the group-phase evaluation iterations are
-  not recorded in the repository (earlier prompt versions, the results behind
-  several design changes, and what changed between rounds and why). A
-  retrospective record, `docs/evaluation_history.md`, is planned.
+- `docs/evaluation_history.md`: a retrospective record of the group-phase
+  evaluations and design changes (R-026), from the committed files, the git
+  history and the design report, with each step marked by how far it can be
+  traced. The design report is listed in `docs/references.md`.
+- `evidence/group-phase-screening/`: an offline comparison of the Screening
+  Judge's relevance scores with R1's labels for the two group-phase screening
+  samples, which the group phase never computed (`compare_screening.py`,
+  `comparison.json`): precision 0.85, recall 0.94 on 23 publications.
+- Remediation entry R-026: the group-phase evaluation iterations are not
+  recorded in the repository (earlier prompt versions, the results behind
+  several design changes, what changed between rounds and why, and two label
+  sets kept outside the repository). The retrospective record
+  `docs/evaluation_history.md` addresses it; the missing prompt versions and
+  results are recorded as a limitation.
+- Two group-phase label sets, as anonymised workbooks in
+  `evaluation/data/human_annotations/` (R-026): R1's labels for the
+  action-based assessment sample (`assessment/assessment_R1.xlsx`, 9 scenarios)
+  and R1's partial, non-blind review of the baseline and adaptive agent reports
+  (`comparison/comparison_R1.xlsx`, 11 and 5 statements). The README there
+  describes both, with their provenance, scales and protocol; R-013 has a dated
+  note.
+- `evidence/group-phase-recompute/`: an offline recomputation of the figures in
+  steps 1 and 2 of the evaluation history (`recompute_steps_1_2.py`,
+  `recompute.json`): the relevance tests' agreement with R1, and the 9 of 9
+  agreement of the action-based assessment with R1's labels.
+- `evidence/group-phase-planner/`: an offline summary of R1's scores for the 16
+  group-phase planner cases, which the group phase never summarised
+  (`summarise_planner_scores.py`, `summary.json`): initial plans 4.58 to 4.92
+  out of 5 by criterion, requery novelty 3.00.
 - CLAUDE.md: a section "Prompts and evaluations": each prompt change is
   committed with the evaluation results it produced, one change per commit,
   and what each round showed is recorded (R-026).
