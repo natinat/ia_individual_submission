@@ -104,7 +104,35 @@ Per question (Full of 5 reviewed):
 - **Citation relevance:** validated on the 11 single-citation statements (all Relevant, all agreed); the 28 multi-citation statements are not validated (these will be added in the next commit).
 - Over all statements of all runs, the judge scored adaptive 117 of 133 Full (88.0%) and baseline 142 of 155 Full (91.6%), with no None.
 
-## 8. Secondary measures
+## 8. Secondary analysis
+
+Two calculations added after the results, outside the plan of ADR-003. They do not change the decision rule or its outcome. Computed offline by `analysis/secondary_analysis.py`, output in `analysis/secondary_analysis.json`; the intervals use the same Wilson and Newcombe methods as the primary measure.
+
+🤖 The figures in the 2 tables below were generated with Claude Code with the repository owner's input, review and edits:
+
+### 8.1. Sensitivity analysis: Partial counted as supported
+
+A sensitivity analysis treating partially supported statements as supported reduced the performance gap from 30 to 5 percentage points. This suggests that the observed difference was largely driven by the extent of evidence support rather than a complete absence of supporting evidence. However, the adaptive agent still did not outperform the baseline.
+
+| System | Full + Partial | Reviewed | Citation recall | 95% Wilson interval |
+|---|---:|---:|---:|---|
+| Adaptive | 19 | 20 | 95.0% | 76.4% to 99.1% |
+| Baseline | 20 | 20 | 100.0% | 83.9% to 100.0% |
+
+Difference (adaptive minus baseline): −5.0 percentage points; 95% Newcombe interval −23.6 to 11.6. The interval includes zero. Per question (of 5 reviewed), the adaptive agent had 4, 5, 5 and 5 and the baseline 5 on every question; the only statement not counted is the adaptive statement scored None (Q1).
+
+### 8.2. LLM-assessed citation recall: all statements
+
+The full LLM-based evaluation showed a smaller performance gap while preserving the direction of the human-reviewed results. The evaluation did not demonstrate an improvement in citation recall for the adaptive agent.
+
+| System | Full | Judged statements | Citation recall (LLM judge) | 95% Wilson interval |
+|---|---:|---:|---:|---|
+| Adaptive | 117 | 133 | 88.0% | 81.4% to 92.5% |
+| Baseline | 142 | 155 | 91.6% | 86.2% to 95.0% |
+
+Difference (adaptive minus baseline): −3.6 percentage points; 95% Newcombe interval −11.1 to 3.4. The interval includes zero. The judge scored the remaining statements Partial (adaptive 16, baseline 13) and none None. Per question, the adaptive share was higher only on Q3 (29 of 33 against 28 of 32). The interval assumes independent statements, but the 288 statements come from 24 runs of 4 questions, so statements of the same run or question are not independent, and the interval is narrower than the data justify. The LLM judge agreed with the human reviewer on 80% of claim support assessments (κ = 0.37). However, it classified six of the ten statements rated as partially supported or unsupported by the human reviewer as fully supported. This suggests a potential tendency towards more lenient assessments, which may inflate automated citation recall estimates.
+
+## 9. Secondary measures
 
 - **Evidence used.** The adaptive agent retrieved 3 to 8 publications per run (mean 5.75) and passed 2 to 6 to its assessment (mean 4.58); the cap of 9 was never reached. The baseline retrieved and used 9 in every run.
 - **Share of selected publications cited.** Adaptive 95.1%, baseline 73.1% (mean per run).
@@ -113,7 +141,7 @@ Per question (Full of 5 reviewed):
 - **Variation across runs.** When comparing the publications passed to the final call (the adaptive assessment, the baseline synthesis), the baseline agent’s evidence was identical across all three runs of each question (overlap = 1.0), as was its evidence sufficiency assessment. The adaptive agent’s evidence overlap ranged from 0.17 to 0.58 between runs, and its sufficiency assessment varied for Q1 and Q4. This highlights another distinction between the agents, with the baseline demonstrating greater consistency in both evidence selection and sufficiency assessment across repeated runs.
 - **Cost and time.** See Usage below.
 
-## 9. Usage: time, API calls, tokens and cost
+## 10. Usage: time, API calls, tokens and cost
 
 The following covers all 12 runs of each system. Costs are estimates from list prices, not billing figures; OpenAlex and Crossref requests are not priced here. API calls are those counted against each run's budget (LLM and OpenAlex); the verifier's Crossref requests come after the run and are listed apart.
 
@@ -151,12 +179,12 @@ The LLM judge (`gpt-6-sol`):
 
 In all, the experiment's LLM cost was about 1.71 USD: 0.032 for the 24 runs and 1.68 for the judge.
 
-## 10. Observations, not tested
+## 11. Observations, not tested
 
 - The adaptive agent worked with fewer publications than the baseline (a mean of 4.58 compared with 9). It retrieved three results per query and retained between two and six publications following screening. This design decision may have disadvantaged the adaptive agent by limiting the evidence available for synthesis. However, the adaptive agent cited almost all of its retained publications, whereas the baseline cited a smaller proportion. The extent to which evidence volume influenced citation recall was not tested.
 - The adaptive agent’s lower citation recall was largely attributable to a higher number of partially supported statements (7 compared with 2). As the scoring methodology assigns no credit to partially supported statements, even minor unsupported elements result in the entire statement being excluded from the recall numerator.
 
-## 11. Limitations
+## 12. Limitations
 
 - The evaluation relied on a single human reviewer and a sample of 20 statements per agent, making the results sensitive to individual annotation decisions. A single statement can change an agent’s citation recall by five percentage points.
 - The relatively wide Wilson confidence intervals (Wilson, 1927) reflect substantial uncertainty due to the small sample size. Given the educational and exploratory nature of this exercise, this limitation was considered acceptable, although a larger sample would be required to draw more robust conclusions.
@@ -167,7 +195,7 @@ In all, the experiment's LLM cost was about 1.71 USD: 0.032 for the 24 runs and 
 - The sufficiency definitions are ambiguous for open questions (ADR-006 Consequences; ADR-003 Limitations).
 - The comparison is of the two complete workflows as configured (ADR-003 Settings), not of search quality alone.
 
-## 12. Follow-up citation annotation
+## 13. Follow-up citation annotation
 
 To resolve the identified design gap on citation evaluation (R-025), another annotation run was done for each citation in the same sample of statements as Relevant (it supports at least part of the claim) or Irrelevant. The labels were made on a new sheet with no judge labels, system names or earlier support scores, in an order newly shuffled from the recorded seed. These were committed before any comparison with the judge. Agreement between the reviewer and the judge is reported as percentage agreement. Since both the reviewer and the judge labelled every citation Relevant, Cohen's kappa cannot be calculated. The decision rule is unchanged: citation precision remains the judge's measure, and this review only tests how far that measure can be trusted. Precision computed from the human labels is reported as exploratory. Limitations: the review was added after the aggregate results were known (it was blind at the item level only), and it uses a single annotator.
 
@@ -175,7 +203,7 @@ The blank sheet, `citation-review/citation_sheet.xlsx`, has 110 rows: one per st
 
 The labelled sheet, `citation-review/citation_sheet_labelled.xlsx`, and the key, `citation-review/citation_key.json`, were committed before any comparison with the judge. Only the `relevance` and `justification` columns differ from the blank sheet. Labelling took 1 hour 35 minutes.
 
-### 12.1. Results
+### 13.1. Results
 
 🤖 The figures in the table below were generated with Claude Code with the repository owner's input, review and edits:
 
@@ -193,14 +221,14 @@ Computed offline by `citation-review/compare_citations.py`, output in `citation-
 
 Limitations of this result: the sample contained only Relevant scores, and therefore it can confirm that the judge does not label Relevant publications as Irrelevant. However, it did not contain any Irrelevant scores, and so it cannot confirm the judge would not label Irrelevant publications as Relevant. The judge's three Irrelevant labels (one adaptive, two baseline) lie outside the sample and were not reviewed. The decision rule and its outcome are unchanged.
 
-## 13. Evidence in this folder
+## 14. Evidence in this folder
 
 🤖 *This section was generated with Claude Code with the repository owner's input, review and edits
 
 - `runs/`: the experiment record (`experiment.json`), and for every run its `comparison.json`, states, reports (`report.md`, `report.html`), `verification.json`, `run_log.txt`, evidence files and Crossref records; `runs/crossref-cache/` is the experiment's Crossref cache
 - `review/`: `review_sheet.xlsx` (the scored sheet), `review_items.json` and `review_key.json`
 - `judge/`: `judge_all.json`, `judge_sample.json` and their console output
-- `analysis/`: `results.json` and `summary.md`
+- `analysis/`: `results.json` and `summary.md`, and the secondary analysis (`secondary_analysis.py`, `secondary_analysis.json`)
 
 Every text file was redacted by the rule of `evidence/README.md` (the home path becomes `~`, the hostname `<host>`); the workbook's metadata names no person, and its `Reviewer` cells read `R1` (see Departures from the plan).
 

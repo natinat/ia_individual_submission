@@ -11,6 +11,14 @@ for provenance.
 
 ### Added
 
+- A "Secondary analysis" section in the experiment-v1 report, computed
+  offline by `evidence/experiment-v1/analysis/secondary_analysis.py`
+  (`secondary_analysis.json`): citation recall with Partial counted as
+  supported (adaptive 95.0%, baseline 100.0%, difference −5.0 points), and the
+  LLM judge's citation recall over all 288 statements (88.0% and 91.6%,
+  −3.6 points). Added after the results and outside ADR-003's plan, so the
+  decision rule and its outcome are unchanged; the later sections are
+  renumbered.
 - `docs/evaluation_history.md`: a retrospective record of the group-phase
   evaluations and design changes (R-026), from the committed files, the git
   history and the design report, with each step marked by how far it can be
