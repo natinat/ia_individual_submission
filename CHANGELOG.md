@@ -23,7 +23,8 @@ for provenance.
   Partial, has no derived label), the reason for the baseline's identical
   evidence across runs, the limitation on the decision rule, and proposed
   future work on claim-level scoring (Es *et al.*, 2024, added to
-  `docs/references.md`).
+  `docs/references.md`). `CHANGELOG.md` and `evidence/README.md` now carry
+  the Claude Code disclaimer.
 - `docs/evaluation_history.md`: a retrospective record of the group-phase
   evaluations and design changes (R-026), from the committed files, the git
   history and the design report, with each step marked by how far it can be
@@ -541,3 +542,5 @@ starting point of individual development
 
 [Unreleased]: https://github.com/natinat/ia_individual_submission/compare/group-submission...main
 [group-submission]: https://github.com/natinat/ia_individual_submission/tree/group-submission
+
+🤖 *This was generated with Claude Code with the repository owner's input, review and edits*

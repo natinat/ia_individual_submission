@@ -110,7 +110,7 @@ Per question (Full of 5 reviewed):
 
 Two calculations added after the results, outside the plan of ADR-003. They do not change the decision rule or its outcome. Computed offline by `analysis/secondary_analysis.py`, output in `analysis/secondary_analysis.json`; the intervals use the same Wilson and Newcombe methods as the primary measure.
 
-🤖 The figures in the 2 tables below were generated with Claude Code with the repository owner's input, review and edits:
+🤖 *The figures in the 2 tables below were generated with Claude Code with the repository owner's input, review and edits*
 
 ### 8.1. Sensitivity analysis: Partial counted as supported
 
