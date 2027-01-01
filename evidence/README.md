@@ -80,3 +80,5 @@ the result counts (for example `325 passed`, `tests="325"`) must be unchanged.
 evidence file means that the file must not be committed at all. Delete it,
 fix the cause (for example, a key printed by the code) and produce the
 evidence again.
+
+🤖 *This was generated with Claude Code with the repository owner's input, review and edits*

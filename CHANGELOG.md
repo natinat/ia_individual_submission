@@ -11,6 +11,21 @@ for provenance.
 
 ### Added
 
+- A "Secondary analysis" section in the experiment-v1 report, computed
+  offline by `evidence/experiment-v1/analysis/secondary_analysis.py`
+  (`secondary_analysis.json`): citation recall with Partial counted as
+  supported (adaptive 95.0%, baseline 100.0%, difference −5.0 points), and the
+  LLM judge's citation recall over all 288 statements (88.0% and 91.6%,
+  −3.6 points). Added after the results and outside ADR-003's plan, so the
+  decision rule and its outcome are unchanged; the later sections are
+  renumbered. The report is also clarified elsewhere: the citation relevance
+  check covered 11 of the 12 single-citation statements (the twelfth, scored
+  Partial, has no derived label), the reason for the baseline's identical
+  evidence across runs, the limitation on the decision rule, and proposed
+  future work on claim-level scoring (Es *et al.*, 2024, added to
+  `docs/references.md`). `CHANGELOG.md` and `evidence/README.md` now carry
+  the Claude Code disclaimer.
+  ([PR #22](https://github.com/natinat/ia_individual_submission/pull/22))
 - `docs/evaluation_history.md`: a retrospective record of the group-phase
   evaluations and design changes (R-026), from the committed files, the git
   history and the design report, with each step marked by how far it can be
@@ -528,3 +543,5 @@ starting point of individual development
 
 [Unreleased]: https://github.com/natinat/ia_individual_submission/compare/group-submission...main
 [group-submission]: https://github.com/natinat/ia_individual_submission/tree/group-submission
+
+🤖 *This was generated with Claude Code with the repository owner's input, review and edits*
