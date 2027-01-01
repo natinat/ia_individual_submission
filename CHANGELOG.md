@@ -25,6 +25,7 @@ for provenance.
   future work on claim-level scoring (Es *et al.*, 2024, added to
   `docs/references.md`). `CHANGELOG.md` and `evidence/README.md` now carry
   the Claude Code disclaimer.
+  ([PR #22](https://github.com/natinat/ia_individual_submission/pull/22))
 - `docs/evaluation_history.md`: a retrospective record of the group-phase
   evaluations and design changes (R-026), from the committed files, the git
   history and the design report, with each step marked by how far it can be
