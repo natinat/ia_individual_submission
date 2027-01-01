@@ -18,7 +18,12 @@ for provenance.
   LLM judge's citation recall over all 288 statements (88.0% and 91.6%,
   −3.6 points). Added after the results and outside ADR-003's plan, so the
   decision rule and its outcome are unchanged; the later sections are
-  renumbered.
+  renumbered. The report is also clarified elsewhere: the citation relevance
+  check covered 11 of the 12 single-citation statements (the twelfth, scored
+  Partial, has no derived label), the reason for the baseline's identical
+  evidence across runs, the limitation on the decision rule, and proposed
+  future work on claim-level scoring (Es *et al.*, 2024, added to
+  `docs/references.md`).
 - `docs/evaluation_history.md`: a retrospective record of the group-phase
   evaluations and design changes (R-026), from the committed files, the git
   history and the design report, with each step marked by how far it can be
